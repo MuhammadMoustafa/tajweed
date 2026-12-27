@@ -56,13 +56,14 @@ export function AboutPage() {
             {MUTOON_SOURCE.publisher}
           </a>
         </p>
-        {/* No dir on the items: a list item takes the page's direction, so its bullet stays on the page's own side. */}
+        {/* dir is on the link, not the item: the bullet stays on the page's own side, while the title's
+            trailing punctuation keeps its right-to-left order on the English page. */}
         <ul>
           {(['tuhfa', 'jazariyya'] as const).map((id) => {
             const meta = getMatnMeta(id)
             return (
               <li key={id}>
-                <a href={meta.url} {...EXTERNAL} lang="ar">
+                <a href={meta.url} {...EXTERNAL} lang="ar" dir="rtl">
                   {meta.title}
                 </a>
               </li>
