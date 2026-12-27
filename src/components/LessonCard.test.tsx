@@ -98,6 +98,7 @@ describe('LessonCard', () => {
     expect(link).toHaveTextContent(button)
     expect(link.nextElementSibling).toHaveClass('lesson-card-attempt')
     expect(link.nextElementSibling?.textContent).toBe(text)
+    expect(link.nextElementSibling).toHaveClass('is-failed')
     expect(container.querySelector('.lesson-card-grade-best')).toBeNull()
   })
 
@@ -106,6 +107,7 @@ describe('LessonCard', () => {
     setLessonLearned(baseLesson.id, false)
     const { container } = renderCard(baseLesson)
     expect(container.querySelector('.lesson-card-attempt')?.textContent).toBe('Last score 1/1')
+    expect(container.querySelector('.lesson-card-attempt')).not.toHaveClass('is-failed')
   })
 
   it('shows the best/last grade and a "Retry quiz" link once a learned lesson has attempts', () => {

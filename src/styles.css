@@ -17,10 +17,14 @@
      text-contrast floor. */
   --success-bg: #bfe4ca;
   --success-text: #146c2e;
-  /* The "next lesson" blue (frame, badge, swatch, its filled button), apart from the green of
-     "learned" and from every --tj-* rule color. Contrast, light/dark: against --surface (also the
-     button and badge text) 6.70/7.65; against --bg 6.43/8.49. */
-  --next: #1d4ed8;
+  /* The "next lesson" violet (frame, badge, swatch, its filled button), apart from the green of
+     "learned", the amber of a failed attempt and from every --tj-* rule color (violet sits near
+     --tj-izhar, but that is a letter color on the text, never a card state). Contrast, light/dark:
+     against --surface (also the button and badge text) 7.10/8.19; against --bg 6.82/9.21. */
+  --next: #6d28d9;
+  /* A failed quiz attempt's line on a lesson card ("Not passed", LessonCard.tsx). The text says it
+     too, so the amber is not the only cue. Contrast against --surface: 5.43 light, 8.87 dark. */
+  --attempt-failed-text: #9a5b00;
   /* The dot on the header's Update button (src/update/UpdateButton.tsx); the button's text carries the meaning. */
   --update-dot: #c81e3a;
 
@@ -80,17 +84,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14161a;
-    --surface: #1d2026;
+    --bg: #121212;
+    --surface: #1e1e1e;
     --text: #e8e6e1;
-    --muted: #a3a9b3;
-    --border: #30343c;
+    --muted: #ababab;
+    --border: #333333;
     --accent: #5eead4;
     --notice-bg: #453408;
     --notice-text: #f5d98b;
     --success-bg: #0f4028;
     --success-text: #4ccf73;
-    --next: #7db4ff;
+    --next: #c4a7ff;
+    --attempt-failed-text: #f5b042;
     --update-dot: #ff6b7f;
 
     --matn-tuhfa-bg: #1a211c;
@@ -555,6 +560,12 @@ main {
 .lesson-card-attempt {
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+/* A failed attempt (not passed) only; its words "Not passed" carry the meaning too. */
+.lesson-card-attempt.is-failed {
+  color: var(--attempt-failed-text);
+  font-weight: 600;
 }
 
 .lesson-card-retry {

@@ -68,7 +68,7 @@ export function LessonCard({ lesson, isNext }: LessonCardProps) {
               </a>
               {!learned && last && (
                 // A passing score on an unlearned lesson means the learner unmarked it: not a failure.
-                <span className="lesson-card-attempt">
+                <span className={`lesson-card-attempt${passesQuiz(last.score) ? '' : ' is-failed'}`}>
                   {t(ui.lastScore)} {formatScore(locale, last.score)}
                   {!passesQuiz(last.score) && ` · ${t(ui.quizNotPassed)}`}
                 </span>

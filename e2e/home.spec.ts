@@ -55,7 +55,7 @@ test.describe('home page units', () => {
   }
 })
 
-// Only the next lesson is marked blue and has a filled button; the unit header fills as a progress bar.
+// Only the next lesson is marked violet and has a filled button; the unit header fills as a progress bar.
 test.describe('home page next lesson and unit progress', () => {
   const [first, second] = LESSONS
   const cardFor = (page: Page, id: string) =>
@@ -65,17 +65,17 @@ test.describe('home page next lesson and unit progress', () => {
   const TRANSPARENT = 'rgba(0, 0, 0, 0)'
 
   for (const colorScheme of ['light', 'dark'] as const) {
-    test(`fills only the next lesson's button, in the next blue (${colorScheme})`, async ({ page }) => {
+    test(`fills only the next lesson's button, in the next violet (${colorScheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme })
       await page.goto('/')
-      const blue = colorScheme === 'light' ? 'rgb(29, 78, 216)' : 'rgb(125, 180, 255)'
+      const violet = colorScheme === 'light' ? 'rgb(109, 40, 217)' : 'rgb(196, 167, 255)'
       const next = cardFor(page, first.id)
-      expect(await styleOf(next, 'borderTopColor')).toBe(blue)
-      expect(await styleOf(page.locator(`.lesson-unit[data-unit="${first.unit}"] summary`), 'borderTopColor')).toBe(blue)
-      expect(await styleOf(next.locator('.card-badge.next'), 'backgroundColor')).toBe(blue)
-      expect(await styleOf(page.locator('.state-swatch.is-next'), 'backgroundColor')).toBe(blue)
-      expect(await styleOf(next.locator('.lesson-card-action'), 'backgroundColor')).toBe(blue)
-      expect(await styleOf(page.locator('.continue-lesson'), 'backgroundColor')).toBe(blue)
+      expect(await styleOf(next, 'borderTopColor')).toBe(violet)
+      expect(await styleOf(page.locator(`.lesson-unit[data-unit="${first.unit}"] summary`), 'borderTopColor')).toBe(violet)
+      expect(await styleOf(next.locator('.card-badge.next'), 'backgroundColor')).toBe(violet)
+      expect(await styleOf(page.locator('.state-swatch.is-next'), 'backgroundColor')).toBe(violet)
+      expect(await styleOf(next.locator('.lesson-card-action'), 'backgroundColor')).toBe(violet)
+      expect(await styleOf(page.locator('.continue-lesson'), 'backgroundColor')).toBe(violet)
       const other = cardFor(page, second.id)
       expect(await styleOf(other.locator('.lesson-card-action'), 'backgroundColor')).toBe(TRANSPARENT)
       for (const quiz of await page.locator('.lesson-card-quiz-link').all()) {

@@ -167,8 +167,8 @@ export const ui = {
   /** The home page's button to the next lesson; `{title}` is the lesson's title. */
   continueLesson: { ar: 'تابع: {title}', en: 'Continue: {title}' },
   cardStateLegend: {
-    ar: 'أخضر: تم التعلّم · حدّ أزرق: الدرس التالي المقترح',
-    en: 'Green: learned · Blue border: suggested next lesson',
+    ar: 'أخضر: تم التعلّم · حدّ بنفسجي: الدرس التالي المقترح',
+    en: 'Green: learned · Violet border: suggested next lesson',
   },
   // Header navigation (src/components/SiteHeader.tsx) and the About page (#/about; AboutPage.tsx)
   siteNav: { ar: 'التنقّل الرئيسي', en: 'Main navigation' },
