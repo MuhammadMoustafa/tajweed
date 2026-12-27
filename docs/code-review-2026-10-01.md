@@ -271,7 +271,7 @@ they do not exhaustively cover the failure paths in R1–R9.
 ## Coding-instruction review and changes
 
 Added [AGENTS.md](../AGENTS.md) as an agent-neutral entry point to the existing
-instructions. Added **Code quality** to [CLAUDE.md](../CLAUDE.md#code-quality),
+instructions. Added **Code quality** to [AGENTS.md](../AGENTS.md#code-quality),
 including ownership, runtime validation, transactional content generation,
 error recovery, limits, lifecycle cleanup, bilingual/accessibility rules,
 platform coverage, meaningful tests, release traceability and process safety.
