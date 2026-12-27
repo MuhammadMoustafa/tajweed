@@ -56,6 +56,7 @@ in brackets picks the agent.
 | T35 | #67 | [task] Examples under each section in lessons whose sections teach their own rules (idgham-letters first, then every lesson where it fits); general sections and single-rule lessons keep them at the end; the quiz still draws from all of them (maintainer, 2026-12-26). | T34 | done |
 | T36 | #68 | [task] Mutaqaribayn and mutajanisayn clips show which letter comes from which place and what happens to the place during the merge (maintainer, 2026-12-27). | none | dropped |
 | T37 | #69 | [task] Roof-of-the-mouth view for the tongue letters beside the side view (letter pages, makharij lessons, idgham clips) and a short how-to-read explanation; replaces T36's labels; shapes need a teacher's check (maintainer, 2026-12-27). | none | done |
+| T38 | #70 | [task-hard] The Android app downloads, verifies and installs its own update as Laser Pointer does (maintainer, 2026-12-27). Trust boundary: the downloaded APK. | none | ready |
 | L1 | #7 | [task] Foundations: letters, harakat, sukun, shadda, tanween, istiʿadha and basmala. Animation: marks landing on a letter with their sound. Allows lessons with no focus rule (adjust lessons.test.ts). | T2 | done |
 | L2 | #8 | [task-hard] Makharij: a reusable MouthDiagram SVG (side view: jawf, halq, lisan, shafatan, khayshum) with highlightable regions, used by later lessons. | T2 | done |
 | L2b | #31 | [task] One controllable makharij clip per section (jawf, halq, lisan, shafatan, khayshum) on MouthDiagram, slow enough to read captions. | T10 | done |
