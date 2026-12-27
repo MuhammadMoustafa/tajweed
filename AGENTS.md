@@ -23,6 +23,8 @@ gates below apply to all coding agents and human contributors.
 - A design question is open: list the questions with the count, then settle
   them one at a time with the count remaining. (skill: settle-design)
   The outcome goes to a GitHub Discussion. (skill: design-discussions)
+- Any UI task: show the maintainer an HTML mockup of it before asking
+  about or building it.
 - Work handed to Codex: skill delegate.
 - Before any merge, push or report to the maintainer: the background-task
   register holds no finished work.
