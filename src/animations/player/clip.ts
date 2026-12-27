@@ -51,6 +51,12 @@ export interface ClipStep {
   pauseAfter?: boolean
 }
 
+/** How to read a clip's pictures, folded under its player. */
+export interface ClipGuide {
+  title: Bilingual
+  paragraphs: readonly Bilingual[]
+}
+
 /**
  * An animation drawn in the app and played by AnimationPlayer: a timeline of steps the learner
  * can play, pause, step through and seek. Registered by id in src/animations/index.ts.
@@ -59,6 +65,7 @@ export interface Clip {
   /** Accessible name of the player, e.g. "The five qalqalah letters". */
   title: Bilingual
   steps: readonly ClipStep[]
+  guide?: ClipGuide
 }
 
 /** Total length of a clip at 1× speed, in ms. */

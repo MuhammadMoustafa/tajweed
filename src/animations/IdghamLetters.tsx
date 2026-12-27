@@ -1,12 +1,16 @@
 import { joinBilingual, type Bilingual } from '../i18n/bilingual'
 import { Localized } from '../i18n/LocaleProvider'
 import { LETTER_NAMES, type ArabicLetter } from '../tajweed/letters'
+import { MOUTH_GUIDE } from './mouth/guide'
+import { makhrajOfLetter } from './mouth/makharij'
 import { MouthDiagram, type MakhrajRegion } from './mouth/MouthDiagram'
+import { RoofViews, type RoofPicture } from './mouth/RoofDiagram'
 import type { Clip, ClipStep } from './player/clip'
 
 /**
  * The idgham-of-letters clips (L18): one per kind (mithlayn, mutajanisayn, mutaqaribayn), each
- * showing the first letter (with a sukun) merging into the second on MouthDiagram. Practice
+ * showing the first letter (with a sukun) merging into the second on MouthDiagram and, for tongue
+ * letters, on the roof view: one picture per place, the merged letter's fading. Practice
  * syllables of one letter plus its harakah, never Quran text.
  */
 
@@ -40,6 +44,23 @@ const same = (a: readonly MakhrajRegion[], b: readonly MakhrajRegion[]) =>
 
 const FIRST_X = 200
 const SECOND_X = 100
+/** How much of the merged letter's roof picture stays, so the two places can still be compared. */
+const MERGED_OPACITY = 0.3
+
+/**
+ * The roof pictures of a frame, under their letters in the strip: the second letter's on the left,
+ * the first's on the right. Letters made at one place share one picture. While only the first
+ * letter is being shown (`firstOnly`) the second's keeps its column, unseen.
+ */
+function roofPictures(kind: Kind, progress: number, firstOnly: boolean): RoofPicture[] {
+  const first = makhrajOfLetter(kind.first.letter)
+  const second = makhrajOfLetter(kind.second.letter)
+  if (first === second) return [{ makhraj: first }]
+  return [
+    { makhraj: second, hidden: firstOnly },
+    { makhraj: first, opacity: 1 - progress + MERGED_OPACITY * progress },
+  ]
+}
 
 /**
  * The letters strip. Arabic reads right to left, so the first letter starts on the right. At
@@ -86,10 +107,22 @@ const letterStrip = (kind: Kind, progress: number) => (
   </svg>
 )
 
-const frame = (kind: Kind, heading: Bilingual, lit: readonly MakhrajRegion[], names: Bilingual, progress: number) => (
+const frame = (
+  kind: Kind,
+  heading: Bilingual,
+  lit: readonly MakhrajRegion[],
+  names: Bilingual,
+  progress: number,
+  firstOnly = false,
+) => (
   <div className="makharij-tour">
-    <MouthDiagram highlight={lit} labels={lit} />
-    {letterStrip(kind, progress)}
+    <div className="mouth-views">
+      <MouthDiagram highlight={lit} labels={lit} />
+      <div className="idgham-pair">
+        {letterStrip(kind, progress)}
+        <RoofViews pictures={roofPictures(kind, progress, firstOnly)} />
+      </div>
+    </div>
     <div className="makharij-caption">
       <strong>
         <Localized text={heading} />
@@ -119,7 +152,7 @@ function idghamClip(kind: Kind): Clip {
       render: () =>
         samePlace
           ? frame(kind, { ar: 'مخرج الحرفين', en: 'Where both are made' }, first.regions, namesOf(first, second), 0)
-          : frame(kind, placeHeading(first), first.regions, namesOf(first), 0),
+          : frame(kind, placeHeading(first), first.regions, namesOf(first), 0, true),
     },
   ]
   if (!samePlace && kind.secondCaption) {
@@ -152,7 +185,8 @@ function idghamClip(kind: Kind): Clip {
         frame(kind, { ar: 'حرف واحد مشدَّد', en: 'One doubled letter' }, second.regions, namesOf(second), 1),
     },
   )
-  return { title: kind.title, steps }
+  const hasRoof = makhrajOfLetter(second.letter).roof !== undefined
+  return { title: kind.title, steps, guide: hasRoof ? MOUTH_GUIDE : undefined }
 }
 
 /** Mithlayn: the same letter twice (two ba, made at the lips), the first with a sukun. */

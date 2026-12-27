@@ -11,6 +11,7 @@ import {
   makharijLisan,
   makharijShafatan,
 } from './MakharijClips'
+import { MOUTH_GUIDE } from './mouth/guide'
 import { MAKHARIJ, MAKHARIJ_AREAS, makharijOf, type MakharijArea } from './mouth/makharij'
 import { contactPoints, inDiagramView } from './mouth/regions'
 import { labelSpans, type Clip } from './player/clip'
@@ -161,6 +162,20 @@ describe.each(MAKHARIJ_AREAS)('the %s clip', (area) => {
       for (const letter of makhraj.letters) expect(letterName(end)).toContain(letter.name.en)
     },
   )
+
+  it('shows the roof view beside the side view for the tongue only, with each makhraj’s own shape', () => {
+    const tongue = area === 'lisan'
+    expect(clip.guide).toBe(tongue ? MOUTH_GUIDE : undefined)
+    makharijOf(area).forEach((makhraj, i) => {
+      const container = renderFrame(clip, i, 1)
+      const roofs = container.querySelectorAll('.roof-diagram')
+      expect(roofs).toHaveLength(tongue ? 1 : 0)
+      if (!tongue) return
+      expect(roofs[0]).toHaveAttribute('data-roof', makhraj.letters[0].letter)
+      const { touch, gap } = makhraj.roof!
+      expect(roofs[0].querySelector(`[data-shape="${touch ? 'touch' : 'gap'}"]`)).toHaveAttribute('d', touch ?? gap!)
+    })
+  })
 
   it('names the letters in Arabic when the locale is Arabic', () => {
     localStorage.setItem('tajweed.locale', 'ar')

@@ -85,10 +85,9 @@ export function AnimationPlayer({ clip, clock = frameClock, audio }: AnimationPl
   const stepRef = step.audio && clipAudioRef(step.audio)
 
   const onKeyDown = (event: KeyboardEvent) => {
-    const onButton = event.target instanceof HTMLButtonElement
     if (event.key === ' ') {
-      // A focused button already acts on Space.
-      if (onButton) return
+      // A focused button, or the guide's summary, already acts on Space.
+      if ((event.target as Element).closest('button, summary')) return
       event.preventDefault()
       dispatch({ type: 'toggle' })
     } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -237,6 +236,15 @@ export function AnimationPlayer({ clip, clock = frameClock, audio }: AnimationPl
           </button>
         )}
       </div>
+
+      {clip.guide && (
+        <details className="player-guide">
+          <summary>{t(clip.guide.title)}</summary>
+          {clip.guide.paragraphs.map((paragraph) => (
+            <p key={paragraph.en}>{t(paragraph)}</p>
+          ))}
+        </details>
+      )}
     </div>
   )
 }

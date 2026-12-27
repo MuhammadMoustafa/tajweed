@@ -3,6 +3,7 @@ import type { Bilingual } from '../i18n/bilingual'
 import { ui } from '../i18n/ui'
 import { letterName, letterWord, splitAtLetter, type LetterCard } from '../letters/letters'
 import { AREA_CAPTIONS, AREA_TITLES, letterTourFrame } from './MakharijClips'
+import { MOUTH_GUIDE } from './mouth/guide'
 import { makharijOf, makhrajOfLetter } from './mouth/makharij'
 import type { Clip, ClipStep } from './player/clip'
 
@@ -69,7 +70,7 @@ function listenCaption(card: LetterCard): Bilingual {
 /**
  * A letter card's clip (the letters page, #/letters/<id>): the general area it comes from (when
  * that area holds more than one makhraj), then its exact point with the contact drawn, both on the
- * makharij unit's frame; then al-Husary says a Quran word with the letter (LETTER_WORDS).
+ * makharij unit's frame (a tongue letter's point also from below); then al-Husary says a Quran word with the letter (LETTER_WORDS).
  */
 export function letterClip(card: LetterCard): Clip {
   const makhraj = makhrajOfLetter(card.letter)
@@ -88,6 +89,7 @@ export function letterClip(card: LetterCard): Clip {
       : []
   return {
     title: { ar: `مخرج ${letterName(card).ar} وصوتها`, en: `${letterName(card).en}: its makhraj and its sound` },
+    guide: makhraj.roof ? MOUTH_GUIDE : undefined,
     steps: [
       ...area,
       {
@@ -99,6 +101,7 @@ export function letterClip(card: LetterCard): Clip {
             heading: makhraj.name,
             highlight: makhraj.regions,
             contact: makhraj.contact,
+            roofOf: makhraj,
             letters,
             current: 0,
             names: shown.name,

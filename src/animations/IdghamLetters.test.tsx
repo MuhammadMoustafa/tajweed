@@ -2,6 +2,7 @@ import { render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { idghamMithlayn, idghamMutajanisayn, idghamMutaqaribayn } from './IdghamLetters'
+import { MOUTH_GUIDE } from './mouth/guide'
 import type { Clip } from './player/clip'
 
 afterEach(() => localStorage.clear())
@@ -44,5 +45,48 @@ describe.each([
 
   it('lights the second letter’s place on the mouth diagram while they merge', () => {
     expect(lit(renderStep(clip, clip.steps.length - 2, 1).container)).toEqual(secondLit)
+  })
+})
+
+describe('the roof view in the idgham clips', () => {
+  const pictures = (container: HTMLElement) =>
+    [...container.querySelectorAll<HTMLElement>('.roof-picture')].map((el) => ({
+      letter: el.querySelector('.roof-diagram')!.getAttribute('data-roof'),
+      opacity: el.style.opacity,
+      hidden: el.style.visibility === 'hidden',
+    }))
+
+  it('is absent from the lips’ clip, which has no guide either', () => {
+    expect(renderStep(idghamMithlayn, 0, 1).container.querySelector('.roof-diagram')).toBeNull()
+    expect(idghamMithlayn.guide).toBeUndefined()
+  })
+
+  it('shows one picture for dal and ta, made at one place, through every step', () => {
+    expect(idghamMutajanisayn.guide).toBe(MOUTH_GUIDE)
+    idghamMutajanisayn.steps.forEach((_, i) => {
+      expect(pictures(renderStep(idghamMutajanisayn, i, 1).container)).toEqual([{ letter: 'ط', opacity: '', hidden: false }])
+    })
+  })
+
+  it('shows lam’s and ra’s pictures, ra on the left, and fades lam’s as it merges', () => {
+    expect(idghamMutaqaribayn.guide).toBe(MOUTH_GUIDE)
+    const at = (step: number, progress: number) => pictures(renderStep(idghamMutaqaribayn, step, progress).container)
+    const ra = { letter: 'ر', opacity: '', hidden: false }
+    const lam = (opacity: string) => ({ letter: 'ل', opacity, hidden: false })
+    // Lam alone first: ra's column is kept, unseen.
+    expect(at(0, 1)).toEqual([{ ...ra, hidden: true }, lam('1')])
+    expect(at(1, 1)).toEqual([ra, lam('1')])
+    expect(at(2, 0)).toEqual([ra, lam('1')])
+    expect(at(2, 1)).toEqual([ra, lam('0.3')])
+    expect(at(3, 1)).toEqual([ra, lam('0.3')])
+  })
+
+  it('writes each place name and letter once per frame', () => {
+    const { container } = renderStep(idghamMutaqaribayn, 2, 1)
+    expect(container.querySelectorAll('figcaption')).toHaveLength(1)
+    const labels = [...container.querySelectorAll('[data-label]')].map((el) => el.getAttribute('data-label'))
+    expect(new Set(labels).size).toBe(labels.length)
+    expect(container.querySelectorAll('[data-part="first"]')).toHaveLength(1)
+    expect(container.querySelectorAll('[data-part="second"]')).toHaveLength(1)
   })
 })

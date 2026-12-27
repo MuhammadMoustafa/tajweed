@@ -174,6 +174,22 @@ describe('AnimationPlayer', () => {
     expect(screen.getByText('Caption 1')).toBeInTheDocument()
   })
 
+  it.each(['ar', 'en'] as const)('folds a clip’s reading guide under it in %s, which Space leaves to the summary', (locale) => {
+    const guide = { title: { ar: 'دليل', en: 'Guide' }, paragraphs: [{ ar: 'فقرة', en: 'Paragraph' }] }
+    const { player, running } = renderPlayer(locale, { ...clip, guide })
+    const details = player.querySelector('details.player-guide')!
+    expect(details).not.toHaveAttribute('open')
+    expect(details.querySelector('summary')).toHaveTextContent(guide.title[locale])
+    expect(details.querySelector('p')).toHaveTextContent(guide.paragraphs[0][locale])
+    // Not prevented, so the browser opens the details, and the clip does not start.
+    expect(fireEvent.keyDown(details.querySelector('summary')!, { key: ' ' })).toBe(true)
+    expect(running()).toBe(false)
+  })
+
+  it('has no guide for a clip without one', () => {
+    expect(renderPlayer().player.querySelector('details')).toBeNull()
+  })
+
   it('in Arabic, reverses the arrow keys and shows Arabic-Indic digits', () => {
     const { screen, player } = renderPlayer('ar')
     expect(screen.getByText('الخطوة ١ من ٣')).toBeInTheDocument()

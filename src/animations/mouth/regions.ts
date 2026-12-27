@@ -106,3 +106,15 @@ export type ContactMarker =
 /** Every point a marker is drawn through. */
 export const contactPoints = (contact: ContactMarker): readonly HeadPoint[] =>
   contact.kind === 'point' ? [contact.at] : contact.kind === 'edge' ? [contact.from, contact.to] : contact.path
+
+export const pathThrough = (points: readonly HeadPoint[]) =>
+  points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ')
+
+/** An arrowhead at the end of a path, pointing along its last segment. */
+export function arrowHead(points: readonly HeadPoint[]): string {
+  const [[x0, y0], [x1, y1]] = points.slice(-2)
+  const length = Math.hypot(x1 - x0, y1 - y0)
+  const [dx, dy] = [(x1 - x0) / length, (y1 - y0) / length]
+  const [bx, by] = [x1 - 8 * dx, y1 - 8 * dy]
+  return `M${x1} ${y1} L${bx - 5 * dy} ${by + 5 * dx} L${bx + 5 * dy} ${by - 5 * dx} Z`
+}

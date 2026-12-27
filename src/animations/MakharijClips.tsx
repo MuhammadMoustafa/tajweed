@@ -1,7 +1,9 @@
 import { joinBilingual, type Bilingual } from '../i18n/bilingual'
 import { Localized } from '../i18n/LocaleProvider'
 import { MAKHARIJ_AREAS, makharijOf, type MakharijArea, type Makhraj } from './mouth/makharij'
+import { MOUTH_GUIDE } from './mouth/guide'
 import { MouthDiagram, type MouthDiagramProps } from './mouth/MouthDiagram'
+import { RoofViews } from './mouth/RoofDiagram'
 import type { Clip, ClipStep } from './player/clip'
 
 /** How long each letter of a makhraj stays on its own, and the closing "all together" view, in ms. */
@@ -39,6 +41,8 @@ export interface LetterTourFrameProps {
   contact?: MouthDiagramProps['contact']
   /** Passed on to MouthDiagram: the nasal cloud of the ghunnah, 0 to 1. */
   nasal?: MouthDiagramProps['nasal']
+  /** The makhraj whose roof view goes beside the diagram, if it is one of the tongue's. */
+  roofOf?: Makhraj
   /** Texts in the letters row; `current` (when set) is the one marked as shown now. */
   letters: readonly string[]
   current?: number
@@ -50,9 +54,12 @@ export interface LetterTourFrameProps {
  * A step's frame: the lit point on the diagram, with its name, its letters and their names. Also
  * the sifat clips' frame (SifatClips.tsx), which add the tongue's position and an overlay.
  */
-export const letterTourFrame = ({ heading, highlight, tongue, overlay, nasal, contact, letters, current, names }: LetterTourFrameProps) => (
+export const letterTourFrame = ({ heading, highlight, tongue, overlay, nasal, contact, roofOf, letters, current, names }: LetterTourFrameProps) => (
   <div className="makharij-tour">
-    <MouthDiagram highlight={highlight} labels={highlight} tongue={tongue} overlay={overlay} nasal={nasal} contact={contact} />
+    <div className="mouth-views">
+      <MouthDiagram highlight={highlight} labels={highlight} tongue={tongue} overlay={overlay} nasal={nasal} contact={contact} />
+      {roofOf && <RoofViews pictures={[{ makhraj: roofOf }]} />}
+    </div>
     <div className="makharij-caption">
       <strong>
         <Localized text={heading} />
@@ -88,6 +95,7 @@ const makhrajStep = (makhraj: Makhraj): ClipStep => ({
       heading: makhraj.name,
       highlight: makhraj.regions,
       contact: makhraj.contact,
+      roofOf: makhraj,
       letters: makhraj.letters.map((l) => l.text),
       current,
       names: current === undefined ? joinBilingual(makhraj.letters.map((l) => l.name)) : makhraj.letters[current].name,
@@ -96,7 +104,10 @@ const makhrajStep = (makhraj: Makhraj): ClipStep => ({
 })
 
 /** A chapter's clip: one step per makhraj of `area`, in teaching order. */
-const areaClip = (area: MakharijArea, title: Bilingual): Clip => ({ title, steps: makharijOf(area).map(makhrajStep) })
+const areaClip = (area: MakharijArea, title: Bilingual): Clip => {
+  const makharij = makharijOf(area)
+  return { title, steps: makharij.map(makhrajStep), guide: makharij.some((m) => m.roof) ? MOUTH_GUIDE : undefined }
+}
 
 export const AREA_TITLES: Record<MakharijArea, Bilingual> = {
   jawf: { ar: 'الجوف', en: 'Al-jawf' },

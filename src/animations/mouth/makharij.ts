@@ -1,6 +1,7 @@
 import type { Bilingual } from '../../i18n/bilingual'
 import { LETTER_NAMES, type ArabicLetter } from '../../tajweed/letters'
 import type { ContactMarker, MakhrajRegion } from './regions'
+import type { RoofContact } from './roof'
 
 /**
  * The seventeen makharij on Ibn al-Jazari's count (al-Muqaddimah al-Jazariyyah, lines 9–19), each
@@ -33,6 +34,9 @@ export interface Makhraj {
   regions: MakhrajRegion[]
   /** Where exactly the articulators meet, drawn over the lit regions (see ContactMarker). */
   contact: ContactMarker
+  /** Where the tongue meets the roof of the mouth, seen from below (RoofDiagram): every
+   *  makhraj of the tongue has one, no other does. Not yet checked by a teacher. */
+  roof?: RoofContact
   /** In the order the step shows them. */
   letters: MakhrajLetter[]
 }
@@ -91,6 +95,8 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-back', 'palate'],
     contact: { kind: 'point', at: [175, 166] },
+    // Across the soft palate, the furthest back.
+    roof: { touch: 'M82 212 C82 204 99 197 120 197 C141 197 158 204 158 212 C158 220 141 227 120 227 C99 227 82 220 82 212 Z' },
     letters: [plain('ق')],
   },
   {
@@ -102,6 +108,8 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-back', 'palate'],
     contact: { kind: 'point', at: [160, 156] },
+    // Forward of qaf's, where the soft palate meets the hard one.
+    roof: { touch: 'M76 180 C76 172 96 166 120 166 C144 166 164 172 164 180 C164 188 144 194 120 194 C96 194 76 188 76 180 Z' },
     letters: [plain('ك')],
   },
   {
@@ -113,6 +121,8 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-middle', 'palate'],
     contact: { kind: 'point', at: [128, 150] },
+    // The middle of the hard palate.
+    roof: { touch: 'M84 115 C84 100 100 87 120 87 C140 87 156 100 156 115 C156 130 140 143 120 143 C100 143 84 130 84 115 Z' },
     letters: [plain('ج'), plain('ش'), { letter: 'ي', text: 'ي', name: { ar: 'الياء غير المدية', en: 'Ya (not a madd letter)' } }],
   },
   {
@@ -124,6 +134,11 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-sides', 'molars-upper'],
     contact: { kind: 'edge', from: [88, 157], to: [122, 155] },
+    // Along the upper molars: the speaker's left (the picture's right), and the right one paler.
+    roof: {
+      touch: 'M172 96 C180 90 190 94 192 104 C197 126 198 148 197 168 C195 178 180 178 178 168 C179 146 177 122 172 96 Z',
+      lesser: 'M68 96 C60 90 50 94 48 104 C43 126 42 148 43 168 C45 178 60 178 62 168 C61 146 63 122 68 96 Z',
+    },
     letters: [plain('ض')],
   },
   {
@@ -135,6 +150,12 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-sides', 'tongue-tip', 'gums'],
     contact: { kind: 'edge', from: [66, 154], to: [86, 150] },
+    // A wide arc on the gums, from the sides of the front round to the tip; no side is preferred.
+    roof: {
+      touch:
+        'M58 104 C63 80 71 62 81 50 C91 39 105 32 120 32 C135 32 149 39 159 50 C169 62 177 80 182 104 ' +
+        'L170 108 C166 88 159 72 149 61 C141 51 131 45 120 45 C109 45 99 51 91 61 C81 72 74 88 70 108 Z',
+    },
     letters: [plain('ل')],
   },
   {
@@ -146,6 +167,8 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-tip', 'gums'],
     contact: { kind: 'point', at: [70, 151] },
+    // A small spot on the gums at the tip, just inside lam's arc.
+    roof: { touch: 'M111 44 C111 41 115 38 120 38 C125 38 129 41 129 44 C129 47 125 50 120 50 C115 50 111 47 111 44 Z' },
     letters: [plain('ن')],
   },
   {
@@ -157,6 +180,8 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-tip', 'gums'],
     contact: { kind: 'point', at: [76, 148] },
+    // Further in than noon's, and longer: the tip and the top of the tongue behind it.
+    roof: { touch: 'M106 60 C106 52 112 47 120 47 C128 47 134 52 134 60 C134 67 128 71 120 71 C112 71 106 67 106 60 Z' },
     letters: [plain('ر')],
   },
   {
@@ -168,6 +193,8 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-tip', 'teeth-upper'],
     contact: { kind: 'point', at: [65, 156] },
+    // Where the front teeth meet the gums.
+    roof: { touch: 'M90 30 C98 26 108 25 120 25 C132 25 142 26 150 30 L147 37 C139 34 130 33 120 33 C110 33 101 34 93 37 Z' },
     letters: [plain('ط'), plain('د'), plain('ت')],
   },
   {
@@ -179,6 +206,14 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-tip', 'teeth-lower'],
     contact: { kind: 'point', at: [64, 171] },
+    // The tip is by the lower teeth, which this view does not show: only the gap is drawn.
+    roof: {
+      gap: 'M102 40 C102 35 110 31 120 31 C130 31 138 35 138 40 C138 45 130 49 120 49 C110 49 102 45 102 40 Z',
+      note: {
+        ar: 'طرف اللسان فوق الثنايا السفلى، ولا تظهر في هذا الرسم. والخط المتقطع فُرجة الصفير.',
+        en: 'The tip is just above the lower front teeth, not shown in this view. Dashed: the gap for the whistle.',
+      },
+    },
     letters: [plain('ص'), plain('ز'), plain('س')],
   },
   {
@@ -190,6 +225,8 @@ export const MAKHARIJ: readonly Makhraj[] = [
     },
     regions: ['tongue-tip', 'teeth-upper'],
     contact: { kind: 'point', at: [60, 167] },
+    // The biting edges of the front teeth.
+    roof: { touch: 'M88 17 C98 13 108 12 120 12 C132 12 142 13 152 17 L151 23 C141 20 131 19 120 19 C109 19 99 20 89 23 Z' },
     letters: [plain('ظ'), plain('ذ'), plain('ث')],
   },
   {

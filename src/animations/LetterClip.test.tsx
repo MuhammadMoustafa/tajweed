@@ -4,6 +4,7 @@ import { getWord } from '../data/quran'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { LETTER_CARDS, letterWord, splitAtLetter } from '../letters/letters'
 import { letterClip } from './LetterClip'
+import { MOUTH_GUIDE } from './mouth/guide'
 import { makharijOf, makhrajOfLetter } from './mouth/makharij'
 import type { Clip } from './player/clip'
 
@@ -40,6 +41,15 @@ describe.each(LETTER_CARDS.map((c) => [c.id, c] as const))('letter clip %s', (_i
       expect(frame.querySelector(`[data-lit="true"]`)).not.toBeNull()
     }
     if (withArea) expect(renderFrame(clip, 0, 1).querySelector(`[data-label="${makhraj.area}"]`)).not.toBeNull()
+  })
+
+  it('shows a tongue letter’s own roof view at its exact point, and no other letter’s', () => {
+    const point = clip.steps.length - 2
+    const roof = renderFrame(clip, point, 1).querySelector('.roof-diagram')
+    expect(roof !== null).toBe(makhraj.area === 'lisan')
+    expect(clip.guide).toBe(makhraj.area === 'lisan' ? MOUTH_GUIDE : undefined)
+    if (roof) expect(roof).toHaveAttribute('data-roof', makhraj.letters[0].letter)
+    if (point > 0) expect(renderFrame(clip, 0, 1).querySelector('.roof-diagram')).toBeNull()
   })
 
   it('ends by playing its word, shown from the data with the letter colored', () => {

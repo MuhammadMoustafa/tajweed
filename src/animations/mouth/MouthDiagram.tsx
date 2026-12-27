@@ -1,7 +1,15 @@
 import { useId, type ReactNode } from 'react'
 import { joinBilingual, type Bilingual } from '../../i18n/bilingual'
 import { useLocale } from '../../i18n/LocaleProvider'
-import { DIAGRAM_VIEW, LABELS, MAKHRAJ_REGION_NAMES, type ContactMarker, type MakhrajRegion } from './regions'
+import {
+  arrowHead,
+  DIAGRAM_VIEW,
+  LABELS,
+  MAKHRAJ_REGION_NAMES,
+  pathThrough,
+  type ContactMarker,
+  type MakhrajRegion,
+} from './regions'
 
 export type { ContactMarker, MakhrajRegion } from './regions'
 
@@ -90,18 +98,6 @@ export interface MouthDiagramProps {
    *  path), drawn above everything else in its own color. */
   contact?: ContactMarker
   className?: string
-}
-
-const pathThrough = (points: readonly (readonly [number, number])[]) =>
-  points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ')
-
-/** An arrowhead at the end of a path, pointing along its last segment. */
-function arrowHead(points: readonly (readonly [number, number])[]): string {
-  const [[x0, y0], [x1, y1]] = points.slice(-2)
-  const length = Math.hypot(x1 - x0, y1 - y0)
-  const [dx, dy] = [(x1 - x0) / length, (y1 - y0) / length]
-  const [bx, by] = [x1 - 8 * dx, y1 - 8 * dy]
-  return `M${x1} ${y1} L${bx - 5 * dy} ${by + 5 * dx} L${bx + 5 * dy} ${by - 5 * dx} Z`
 }
 
 /** Each shape twice: a wide halo underneath so the marker reads on any part it crosses. */

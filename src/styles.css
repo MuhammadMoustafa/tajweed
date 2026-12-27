@@ -712,6 +712,10 @@ main {
     order: 0;
     position: sticky;
     inset-block-start: 1rem;
+    /* A clip taller than the window (two mouth pictures) scrolls inside itself, so its controls
+       stay reachable while it sticks. */
+    max-block-size: calc(100dvh - 2rem);
+    overflow-y: auto;
   }
 }
 
@@ -785,6 +789,12 @@ main {
   color: var(--bg);
   opacity: 0.9;
   box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+
+/* With two mouth pictures the middle of the stage is the roof view: start over the side view. */
+.player-stage:has(.roof-views) .player-big-play {
+  inset-block-end: auto;
+  margin-block-start: 4rem;
 }
 
 .player-big-play .player-icon {
@@ -1138,6 +1148,148 @@ main {
 
 .anat-leader-dot {
   fill: var(--muted);
+}
+
+/* The side view and, for tongue letters, the roof view beside it, stacked when there is no room
+   for both (the side view's labels need the width). */
+.mouth-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.mouth-views > .mouth-diagram {
+  flex: 1 1 24rem;
+  min-inline-size: 0;
+}
+
+.mouth-views > .roof-views {
+  flex: 0 1 13rem;
+}
+
+/* The letters strip over their roof pictures; with none (the lips' clip) it keeps the full width. */
+.idgham-pair {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+}
+
+.idgham-pair:has(.roof-views) {
+  max-inline-size: 22rem;
+}
+
+.roof-views {
+  margin: 0;
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.roof-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.roof-picture {
+  flex: 0 1 11rem;
+  min-inline-size: 0;
+}
+
+.roof-diagram {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.roof-views figcaption {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.roof-diagram .anat-skin,
+.roof-diagram .anat-cavity,
+.roof-hard,
+.roof-gums,
+.roof-soft,
+.roof-tooth {
+  stroke: var(--anat-edge);
+  stroke-width: 1.5;
+}
+
+.roof-hard {
+  fill: var(--anat-skin);
+}
+
+.roof-gums {
+  fill: var(--anat-lip);
+  fill-opacity: 0.55;
+}
+
+.roof-soft {
+  fill: var(--anat-tongue);
+  fill-opacity: 0.55;
+}
+
+.roof-tooth {
+  fill: var(--anat-teeth);
+}
+
+/* Where the tongue touches: the side view's contact color, on a halo. */
+.roof-touch {
+  fill: var(--anat-contact);
+  stroke: var(--anat-halo);
+  stroke-width: 1.5;
+}
+
+.roof-lesser {
+  fill-opacity: 0.4;
+  stroke: var(--anat-contact);
+}
+
+.roof-gap {
+  fill: var(--anat-halo);
+  stroke: var(--anat-contact);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 3;
+}
+
+.roof-air {
+  fill: none;
+  stroke: var(--anat-breath);
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+.roof-air-head {
+  fill: var(--anat-breath);
+  stroke: var(--anat-halo);
+}
+
+.roof-sides text {
+  font-family: var(--font-ui-en);
+  font-size: 17px;
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+:lang(ar) .roof-sides text {
+  font-family: var(--font-ui-ar);
+}
+
+.player-guide {
+  text-align: start;
+  font-size: 0.95rem;
+}
+
+.player-guide summary {
+  cursor: pointer;
+  font-weight: 600;
 }
 
 /* Makharij clips (src/animations/MakharijClips.tsx) */
