@@ -3,17 +3,9 @@ import { formatDate, type Bilingual, type Locale } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { formatAttemptsCount, formatScore, ui } from '../i18n/ui'
 import { LESSONS } from '../lessons'
-import { bestAttempt, lastAttempt, useProgress, type LessonCardState, type QuizAttempt } from '../progress'
+import { bestAttempt, lastAttempt, useProgress, type QuizAttempt } from '../progress'
 import { DIFFICULTY_LABEL } from '../quiz/difficultyLabel'
 import { ALL_RULES } from '../tajweed/rules'
-
-/** Bilingual label for a lesson's card state, reusing the same strings as the home cards
- *  (src/components/LessonCard.tsx): "learned" reuses ui.markedAsLearned. */
-const STATE_LABEL: Record<LessonCardState, Bilingual> = {
-  learned: ui.markedAsLearned,
-  started: ui.cardStateStarted,
-  'not-started': ui.cardStateNotStarted,
-}
 
 /**
  * Per-lesson attempt history and cross-lesson per-rule accuracy (#/progress), linked from the
@@ -21,7 +13,7 @@ const STATE_LABEL: Record<LessonCardState, Bilingual> = {
  */
 export function ProgressPage() {
   const { locale, t, n } = useLocale()
-  const { isLearned, attemptsFor, cardState, ruleStats, reset } = useProgress()
+  const { isLearned, attemptsFor, ruleStats, reset } = useProgress()
   const [confirmingReset, setConfirmingReset] = useState(false)
 
   const hasAnyProgress = LESSONS.some((lesson) => isLearned(lesson.id) || attemptsFor(lesson.id).length > 0)
@@ -55,7 +47,7 @@ export function ProgressPage() {
                       <strong>{t(lesson.title)}</strong>
                     </a>
                     <p className="progress-lesson-status">
-                      {t(STATE_LABEL[cardState(lesson.id)])} ·{' '}
+                      {t(isLearned(lesson.id) ? ui.markedAsLearned : ui.cardStateNotLearned)} ·{' '}
                       {attempts.length > 0 ? formatAttemptsCount(locale, attempts.length) : t(ui.noAttemptsYet)}
                     </p>
                     {best && last && (

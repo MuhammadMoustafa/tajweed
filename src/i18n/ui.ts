@@ -137,8 +137,8 @@ export const ui = {
   cancel: { ar: 'إلغاء', en: 'Cancel' },
   // Lesson-card states on the home page: color is never the only signal (each also gets this text).
   // The "learned" state reuses ui.markedAsLearned (same meaning as the lesson page's toggle).
-  cardStateStarted: { ar: 'بدأ التعلّم', en: 'Started' },
-  cardStateNotStarted: { ar: 'لم يبدأ', en: 'Not started' },
+  cardStateNotLearned: { ar: 'لم يُتعلَّم بعد', en: 'Not learned yet' },
+  quizNotPassed: { ar: 'لم تُجتَز', en: 'Not passed' },
   nextLessonBadge: { ar: 'التالي', en: 'Next' },
   // Lesson-card primary action (label follows the card's state).
   startLessonAction: { ar: 'ابدأ الدرس', en: 'Start lesson' },
@@ -168,9 +168,11 @@ export const ui = {
   letterSingleSifat: { ar: 'صفات خاصة ببعض الحروف', en: 'Qualities only some letters have' },
   /** Followed by the lesson's title. */
   moreInLesson: { ar: 'المزيد في درس', en: 'More in the lesson' },
+  /** The home page's button to the next lesson; `{title}` is the lesson's title. */
+  continueLesson: { ar: 'تابع: {title}', en: 'Continue: {title}' },
   cardStateLegend: {
-    ar: 'أخضر: تم التعلّم · كهرماني: بدأ التعلّم · حدّ ملوّن: الدرس التالي المقترح',
-    en: 'Green: learned · Amber: started · Accent border: suggested next lesson',
+    ar: 'أخضر: تم التعلّم · حدّ أزرق: الدرس التالي المقترح',
+    en: 'Green: learned · Blue border: suggested next lesson',
   },
   // Footer and About page (#/about; src/components/Footer.tsx, AboutPage.tsx)
   aboutTitle: { ar: 'عن التطبيق', en: 'About' },

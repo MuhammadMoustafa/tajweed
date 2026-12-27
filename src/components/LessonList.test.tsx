@@ -5,7 +5,7 @@ import { ui } from '../i18n/ui'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { LESSONS } from '../lessons'
 import { splitByLevel, UNITS } from '../lessons/units'
-import { recordQuizAttempt, setLessonLearned } from '../progress'
+import { recordQuizAttempt, resetAllProgress, setLessonLearned } from '../progress'
 import { LessonList } from './LessonList'
 
 const renderList = () => {
@@ -20,7 +20,7 @@ const renderList = () => {
 // The state classes live on the card container, not the link inside it (no nested links: the
 // container is a plain div with the lesson link and the quiz side panel as separate children).
 const cardFor = (container: HTMLElement, lessonId: string) =>
-  container.querySelector(`a[href="#/lesson/${lessonId}"]`)?.closest('.lesson-card')
+  container.querySelector(`.lesson-card-main[href="#/lesson/${lessonId}"]`)?.closest('.lesson-card')
 
 beforeEach(() => {
   localStorage.clear()
@@ -61,19 +61,19 @@ describe('LessonList', () => {
     const { container } = renderList()
     const firstCard = cardFor(container, LESSONS[0].id)
     expect(firstCard).toHaveClass('is-next')
-    expect(firstCard).toHaveClass('is-not-started')
-    expect(container.querySelectorAll('.lesson-list .is-next')).toHaveLength(1)
+    expect(firstCard).not.toHaveClass('is-learned')
+    expect(container.querySelectorAll('.lesson-card.is-next')).toHaveLength(1)
   })
 
-  it('gives a lesson with a failed attempt (so not learned) the "started" state and a badge', () => {
+  it('keeps a lesson with a failed attempt plain, with the attempt on its card', () => {
     const lesson = LESSONS[0]
     recordQuizAttempt(lesson.id, 'easy', [{ correct: false }])
     const { container } = renderList()
 
     const card = cardFor(container, lesson.id)
-    expect(card).toHaveClass('is-started')
     expect(card).not.toHaveClass('is-learned')
-    expect(card?.querySelector('.card-badge.started')).not.toBeNull()
+    expect(card?.querySelector('.card-badge:not(.next)')).toBeNull()
+    expect(card?.querySelector('.lesson-card-attempt')).toHaveTextContent('Last score 0/1 · Not passed')
   })
 
   it('gives a learned lesson the "learned" state even if it also has attempts, and moves "next" on', () => {
@@ -146,6 +146,80 @@ describe('LessonList', () => {
       )
       unmount()
     }
+  })
+
+  it.each(['en', 'ar'] as const)('makes each unit header a progress bar of its learned lessons (%s)', (locale) => {
+    localStorage.setItem('tajweed.locale', locale)
+    const unitId = LESSONS[0].unit!
+    const members = LESSONS.filter((l) => l.unit === unitId)
+    const { container } = renderList()
+    const header = container.querySelector(`.lesson-unit[data-unit="${unitId}"] summary`) as HTMLElement
+    const bar = within(header).getByRole('progressbar', { name: UNITS[unitId].title[locale] })
+    const expectProgress = (learned: number) => {
+      const [done, total] = [formatNumber(locale, learned), formatNumber(locale, members.length)]
+      const text = locale === 'en' ? `${done} of ${total} learned` : `${done} من ${total} تم تعلّمها`
+      expect(header.querySelector('.lesson-unit-progress')).toHaveTextContent(text)
+      expect(bar).toHaveAttribute('aria-valuenow', String(learned))
+      expect(bar).toHaveAttribute('aria-valuemax', String(members.length))
+      expect(bar).toHaveAttribute('aria-valuetext', text)
+      const fill = bar.firstElementChild as HTMLElement
+      expect(parseFloat(fill.style.inlineSize)).toBeCloseTo((100 * learned) / members.length)
+    }
+
+    expectProgress(0)
+    act(() => setLessonLearned(members[0].id, true))
+    expectProgress(1)
+    act(() => {
+      for (const l of members) setLessonLearned(l.id, true)
+    })
+    expectProgress(members.length)
+  })
+
+  it.each(['en', 'ar'] as const)('frames and labels the unit holding the next lesson (%s)', (locale) => {
+    localStorage.setItem('tajweed.locale', locale)
+    const { container } = renderList()
+    const framed = () =>
+      [...container.querySelectorAll('.lesson-unit summary.is-next')].map((header) => {
+        expect(header.querySelector('.card-badge.next')).toHaveTextContent(ui.nextLessonBadge[locale])
+        return header.closest('.lesson-unit')!.getAttribute('data-unit')
+      })
+    const learn = (lessons: readonly { id: string }[]) =>
+      act(() => {
+        for (const l of lessons) setLessonLearned(l.id, true)
+      })
+    const { core, advanced } = splitByLevel(LESSONS)
+    const secondUnit = core.find((l) => l.unit !== core[0].unit)!.unit
+
+    expect(framed()).toEqual([core[0].unit])
+    learn(core.filter((l) => l.unit === core[0].unit))
+    expect(framed()).toEqual([secondUnit])
+    expect(container.querySelectorAll('summary .card-badge.next')).toHaveLength(1)
+    // With the core done, "next" (and its frame) moves to Advanced; with everything done it is gone.
+    learn(core)
+    expect(framed()).toEqual([advanced[0].unit])
+    learn(advanced)
+    expect(framed()).toEqual([])
+    expect(container.querySelector('summary .card-badge.next')).toBeNull()
+  })
+
+  it.each(['en', 'ar'] as const)('offers to continue with the next lesson (%s)', (locale) => {
+    localStorage.setItem('tajweed.locale', locale)
+    resetAllProgress()
+    const { container } = renderList()
+    const expectContinue = (lesson: (typeof LESSONS)[number]) => {
+      const link = container.querySelector('.continue-lesson')!
+      expect(link).toHaveAttribute('href', `#/lesson/${lesson.id}`)
+      expect(link).toHaveTextContent(`${locale === 'en' ? 'Continue' : 'تابع'}: ${lesson.title[locale]}`)
+      expect(cardFor(container, lesson.id)).toHaveClass('is-next')
+    }
+
+    expectContinue(LESSONS[0])
+    act(() => setLessonLearned(LESSONS[0].id, true))
+    expectContinue(LESSONS[1])
+    act(() => {
+      for (const l of LESSONS) setLessonLearned(l.id, true)
+    })
+    expect(container.querySelector('.continue-lesson')).toBeNull()
   })
 
   it('shows a legend explaining the card colors', () => {

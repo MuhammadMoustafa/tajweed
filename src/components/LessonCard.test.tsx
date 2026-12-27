@@ -2,7 +2,7 @@ import { render, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import type { Lesson } from '../lessons/types'
-import { recordQuizAttempt, type LessonCardState } from '../progress'
+import { recordQuizAttempt, setLessonLearned } from '../progress'
 import { LessonCard } from './LessonCard'
 
 const baseLesson: Lesson = {
@@ -18,10 +18,10 @@ const baseLesson: Lesson = {
 
 const lessonWithoutQuiz: Lesson = { ...baseLesson, id: 'no-quiz-lesson', focusRules: [], quiz: undefined }
 
-const renderCard = (lesson: Lesson, state: LessonCardState = 'not-started') => {
+const renderCard = (lesson: Lesson) => {
   const { container } = render(
     <LocaleProvider>
-      <LessonCard lesson={lesson} state={state} isNext={false} />
+      <LessonCard lesson={lesson} isNext={false} />
     </LocaleProvider>,
   )
   return { container, screen: within(container) }
@@ -35,23 +35,27 @@ afterEach(() => {
   localStorage.clear()
 })
 
+const fail = () => recordQuizAttempt(baseLesson.id, 'easy', [{ correct: true }, { correct: false }])
+
 describe('LessonCard primary action', () => {
-  const cases: [LessonCardState, string, string][] = [
-    ['not-started', 'Start lesson', 'ابدأ الدرس'],
-    ['started', 'Review lesson', 'راجع الدرس'],
-    ['learned', 'Review lesson', 'راجع الدرس'],
+  const cases: [string, () => void, string, string][] = [
+    ['new', () => {}, 'Start lesson', 'ابدأ الدرس'],
+    ['attempted', fail, 'Review lesson', 'راجع الدرس'],
+    ['learned', () => setLessonLearned(baseLesson.id, true), 'Review lesson', 'راجع الدرس'],
   ]
-  for (const [state, en, ar] of cases) {
-    it(`labels the ${state} card's lesson link in English and Arabic`, () => {
-      const { container } = renderCard(baseLesson, state)
+  for (const [name, arrange, en, ar] of cases) {
+    it(`labels the ${name} card's lesson link in English and Arabic`, () => {
+      arrange()
+      const { container } = renderCard(baseLesson)
       const link = container.querySelector('.lesson-card-main')
       expect(link).toHaveAttribute('href', `#/lesson/${baseLesson.id}`)
       expect(link).toHaveAttribute('aria-label', `${en}: Test lesson`)
       expect(container.querySelector('.lesson-card-action')?.textContent).toBe(`${en} ›`)
     })
-    it(`uses a leading-direction arrow in Arabic for ${state}`, () => {
+    it(`uses a leading-direction arrow in Arabic for ${name}`, () => {
+      arrange()
       localStorage.setItem('tajweed.locale', 'ar')
-      const { container } = renderCard(baseLesson, state)
+      const { container } = renderCard(baseLesson)
       expect(container.querySelector('.lesson-card-main')).toHaveAttribute('aria-label', `${ar}: درس تجريبي`)
       expect(container.querySelector('.lesson-card-action')?.textContent).toBe(`${ar} ‹`)
     })
@@ -79,10 +83,33 @@ describe('LessonCard', () => {
     const { container, screen } = renderCard(baseLesson)
     const link = screen.getByText('Take the quiz')
     expect(link.closest('a')).toHaveAttribute('href', `#/lesson/${baseLesson.id}/quiz`)
-    expect(container.querySelector('.lesson-card-grade')).toBeNull()
+    expect(container.querySelector('.lesson-card-grade-best')).toBeNull()
+    expect(container.querySelector('.lesson-card-attempt')).toBeNull()
   })
 
-  it('shows the best/last grade and a "Retry quiz" link once the quiz has been attempted', () => {
+  it.each([
+    ['en', 'Last score 1/2 · Not passed', 'Take the quiz'],
+    ['ar', 'آخر نتيجة ١/٢ · لم تُجتَز', 'ابدأ الاختبار'],
+  ])('shows a failed attempt under the quiz button of an unlearned lesson (%s)', (locale, text, button) => {
+    localStorage.setItem('tajweed.locale', locale)
+    fail()
+    const { container } = renderCard(baseLesson)
+    const link = container.querySelector('.lesson-card-quiz-link')!
+    expect(link).toHaveTextContent(button)
+    expect(link.nextElementSibling).toHaveClass('lesson-card-attempt')
+    expect(link.nextElementSibling?.textContent).toBe(text)
+    expect(container.querySelector('.lesson-card-grade-best')).toBeNull()
+  })
+
+  it('does not call a passing score a failure on a lesson unmarked again', () => {
+    recordQuizAttempt(baseLesson.id, 'easy', [{ correct: true }])
+    setLessonLearned(baseLesson.id, false)
+    const { container } = renderCard(baseLesson)
+    expect(container.querySelector('.lesson-card-attempt')?.textContent).toBe('Last score 1/1')
+  })
+
+  it('shows the best/last grade and a "Retry quiz" link once a learned lesson has attempts', () => {
+    setLessonLearned(baseLesson.id, true)
     recordQuizAttempt(baseLesson.id, 'easy', [{ correct: true }, { correct: true }, { correct: false }])
     recordQuizAttempt(baseLesson.id, 'medium', [{ correct: true }, { correct: false }])
 

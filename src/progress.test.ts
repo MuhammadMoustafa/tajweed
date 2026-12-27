@@ -301,16 +301,6 @@ describe('per-rule accuracy', () => {
   })
 })
 
-describe('lessonCardState', () => {
-  it('derives learned/started/not-started from the learned flag and whether there is an attempt', async () => {
-    const { lessonCardState } = await loadProgress()
-    expect(lessonCardState(true, true)).toBe('learned')
-    expect(lessonCardState(true, false)).toBe('learned')
-    expect(lessonCardState(false, true)).toBe('started')
-    expect(lessonCardState(false, false)).toBe('not-started')
-  })
-})
-
 describe('resetAllProgress', () => {
   it('clears both learned lessons and recorded attempts', async () => {
     const { isLessonLearned, setLessonLearned, attemptsForLesson, recordQuizAttempt, resetAllProgress } = await loadProgress()
@@ -486,7 +476,7 @@ describe('R3: changes from another tab', () => {
 
     otherTabWrites(ATTEMPTS_KEY, JSON.stringify({ version: 1, attempts: { ra: [storedAttempt()] } }))
     for (const view of [home, progressPage]) {
-      expect(view.result.current.cardState('ra')).toBe('started')
+      expect(view.result.current.hasAttempts('ra')).toBe(true)
       expect(view.result.current.ruleStats).toEqual([{ rule: 'qalaqah', correct: 1, total: 1 }])
     }
 

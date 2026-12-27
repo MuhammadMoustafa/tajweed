@@ -19,10 +19,6 @@ function CardStateLegend() {
           {t(ui.markedAsLearned)}
         </li>
         <li>
-          <span className="swatch state-swatch is-started" aria-hidden="true" />
-          {t(ui.cardStateStarted)}
-        </li>
-        <li>
           <span className="swatch state-swatch is-next" aria-hidden="true" />
           {t(ui.nextLessonBadge)}
         </li>
@@ -33,13 +29,14 @@ function CardStateLegend() {
 
 export function LessonList() {
   const { locale, t } = useLocale()
-  const { isLearned, cardState } = useProgress()
+  const { isLearned } = useProgress()
   const idPrefix = useId()
   // The next lesson to take: the first not-learned core lesson; advanced only once core is done.
-  const nextId = nextLesson(LESSONS, isLearned)?.id
+  const next = nextLesson(LESSONS, isLearned)
+  const nextId = next?.id
   // The unit holding the next lesson starts open, the rest closed. Fixed at first render, so a
   // unit the learner opens or closes stays as they left it when progress changes.
-  const [initiallyOpen] = useState(() => LESSONS.find((lesson) => lesson.id === nextId)?.unit)
+  const [initiallyOpen] = useState(() => next?.unit)
   const { core, advanced } = splitByLevel(LESSONS)
   const learnedIn = (lessons: readonly Lesson[]) => lessons.filter((l) => isLearned(l.id)).length
 
@@ -47,7 +44,7 @@ export function LessonList() {
     groupByUnit(lessons).map((group) => {
       const cards = group.lessons.map((lesson) => (
         <li key={lesson.id}>
-          <LessonCard lesson={lesson} state={cardState(lesson.id)} isNext={lesson.id === nextId} />
+          <LessonCard lesson={lesson} isNext={lesson.id === nextId} />
         </li>
       ))
       if (group.unit === undefined) return cards
@@ -56,17 +53,33 @@ export function LessonList() {
       const unit = UNITS[group.unit]
       const learned = learnedIn(group.lessons)
       const titleId = `${idPrefix}unit-${group.unit}`
+      const total = group.lessons.length
+      const hasNext = group.lessons.some((l) => l.id === nextId)
+      const count = formatLearnedCount(locale, learned, total)
       return (
         <li key={titleId} className="lesson-unit" data-unit={group.unit}>
           <details open={group.unit === initiallyOpen}>
-            <summary>
+            <summary className={hasNext ? 'is-next' : undefined}>
+              {/* The header's background is the progress bar; the fill grows from the inline start. */}
+              <span
+                className="lesson-unit-bar"
+                role="progressbar"
+                aria-labelledby={titleId}
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={learned}
+                aria-valuetext={count}
+              >
+                <span className="lesson-unit-bar-fill" style={{ inlineSize: `${(100 * learned) / total}%` }} />
+              </span>
               <span className="lesson-unit-heading">
                 <span className="lesson-unit-number">{formatTemplate(locale, ui.unitNumber, { n: unit.order })}</span>
                 <strong id={titleId} className="lesson-unit-title">
                   {t(unit.title)}
                 </strong>
+                {hasNext && <span className="card-badge next">{t(ui.nextLessonBadge)}</span>}
               </span>
-              <span className="lesson-unit-progress">{formatLearnedCount(locale, learned, group.lessons.length)}</span>
+              <span className="lesson-unit-progress">{count}</span>
             </summary>
             <ol className="lesson-list lesson-unit-chapters" aria-labelledby={titleId}>
               {cards}
@@ -79,6 +92,11 @@ export function LessonList() {
   return (
     <section>
       <h2>{t(ui.lessons)}</h2>
+      {next && (
+        <a href={`#/lesson/${next.id}`} className="continue-lesson">
+          {formatTemplate(locale, ui.continueLesson, { title: t(next.title) })}
+        </a>
+      )}
       <p className="progress-summary">{formatLearnedCount(locale, learnedIn(core), core.length)}</p>
       <CardStateLegend />
       <ol className="lesson-list">{renderGroups(core)}</ol>

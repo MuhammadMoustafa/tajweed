@@ -325,19 +325,6 @@ export function resetAllProgress(): void {
   emit()
 }
 
-// ---- Home card state ---------------------------------------------------------------------------
-
-/** A lesson card's state on the home page (src/components/LessonList.tsx): color/badge only, never
- *  the only signal — every state also carries a text badge or sr-only label. */
-export type LessonCardState = 'learned' | 'started' | 'not-started'
-
-/** Derives a lesson card's state from its learned flag and whether it has any attempt. */
-export function lessonCardState(learned: boolean, attempted: boolean): LessonCardState {
-  if (learned) return 'learned'
-  if (attempted) return 'started'
-  return 'not-started'
-}
-
 // ---- Hook ---------------------------------------------------------------------------------------
 
 export interface ProgressState {
@@ -347,7 +334,6 @@ export interface ProgressState {
   count: number
   attemptsFor: (lessonId: string) => readonly QuizAttempt[]
   hasAttempts: (lessonId: string) => boolean
-  cardState: (lessonId: string) => LessonCardState
   ruleStats: readonly RuleStat[]
   reset: () => void
 }
@@ -366,7 +352,6 @@ export function useProgress(): ProgressState {
     count: learnedIds.size,
     attemptsFor: (id: string) => attempts[id] ?? EMPTY_ATTEMPTS,
     hasAttempts: (id: string) => (attempts[id]?.length ?? 0) > 0,
-    cardState: (id: string) => lessonCardState(learnedIds.has(id), (attempts[id]?.length ?? 0) > 0),
     ruleStats,
     reset: resetAllProgress,
   }

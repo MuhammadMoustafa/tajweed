@@ -21,7 +21,7 @@ test.describe('progress page', () => {
     await expect(page.locator('.reset-progress')).toHaveCount(0)
   })
 
-  test('taking a quiz shows the attempt on the progress page and starts the home card (learned if passed)', async ({
+  test('taking a quiz shows the attempt on the progress page and marks the home card (learned if passed)', async ({
     page,
   }) => {
     const lesson = LESSONS.find(hasQuiz)!
@@ -41,7 +41,8 @@ test.describe('progress page', () => {
 
     await page.goto('/')
     const homeCard = page.locator('.lesson-card', { has: page.locator(`a[href="#/lesson/${lesson.id}"]`) })
-    await expect(homeCard).toHaveClass(passed ? /is-learned/ : /is-started/)
+    if (passed) await expect(homeCard).toHaveClass(/is-learned/)
+    else await expect(homeCard.locator('.lesson-card-attempt')).toBeVisible()
   })
 
   test('marking a lesson learned turns its card green and moves the "next" badge', async ({ page }) => {
@@ -88,16 +89,21 @@ test.describe('progress page', () => {
     await expect(page).toHaveURL(new RegExp(`#/lesson/${next.id}$`))
   })
 
-  test('after a quiz the card shows the grade and a "Retry quiz" link that opens the quiz page', async ({ page }) => {
+  test('after a quiz a learned lesson\'s card shows the grade and a "Retry quiz" link that opens the quiz page', async ({ page }) => {
     const lesson = LESSONS.find(hasQuiz)!
 
     await page.goto(`/#/lesson/${lesson.id}/quiz`)
     await answerAll(page)
     await page.locator('.quiz-actions button').click()
     await expect(page.locator('.quiz-score')).toBeVisible()
+    // Whatever the score, mark the lesson learned: only then does the card show the grade.
+    await page.goto(`/#/lesson/${lesson.id}`)
+    const toggle = page.locator('.learned-toggle')
+    if ((await toggle.getAttribute('aria-pressed')) === 'false') await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
 
     await page.goto('/')
-    const card = page.locator('.lesson-card', { has: page.locator(`a[href="#/lesson/${lesson.id}"]`) })
+    const card = page.locator('.lesson-card', { has: page.locator(`.lesson-card-main[href="#/lesson/${lesson.id}"]`) })
     await expect(card.locator('.lesson-card-quiz-link')).toHaveCount(0)
     await expect(card.locator('.lesson-card-grade-best')).toBeVisible()
 
