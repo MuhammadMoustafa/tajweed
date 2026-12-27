@@ -36,7 +36,7 @@ describe('idgham-letters lesson (L18, unit 5)', () => {
     ['2:60', 'idgham_mithlayn', 'ب'],
     ['27:28', 'idgham_mithlayn', 'ب'],
     ['109:4', 'idgham_mutajanisayn', 'د'],
-    ['74:14', 'idgham_mutajanisayn', 'د'],
+    ['43:39', 'idgham_mutajanisayn', 'ذ'],
     ['11:42', 'idgham_mutajanisayn', 'ب'],
     ['23:93', 'idgham_mutaqaribayn', 'ل'],
     ['77:20', 'idgham_mutaqaribayn', 'ق'],

@@ -66,10 +66,10 @@ export const idghamLetters: Lesson = {
           },
         },
         {
-          verseKey: '74:14',
+          verseKey: '43:39',
           note: {
-            ar: 'متجانسان: الدال والتاء مرة أخرى، داخل الكلمة نفسها هذه المرة.',
-            en: 'Mutajanisayn: dal and ta again, this time inside the word itself.',
+            ar: 'متجانسان: الذال الملوَّنة تدخل في الظاء بعدها. وهما من مخرج واحد.',
+            en: 'Mutajanisayn: the colored dhal goes into the ẓa after it. They share one place.',
           },
         },
         {
