@@ -41,6 +41,25 @@ describe('releaseFromApi', () => {
     expect(releaseFromApi({ ...latest(), assets: [] })).toEqual({ version: '0.3.0', downloadUrl: PAGE_URL })
   })
 
+  it('gives the size and digest of exactly this version\'s APK, for the app to install itself', () => {
+    const sha256 = '0123456789abcdef'.repeat(4)
+    const good = { name: 'tajweed.apk', browser_download_url: APK_URL, size: 3882450, digest: `sha256:${sha256}` }
+    const apkOf = (asset: unknown) => releaseFromApi({ ...latest(), assets: [asset] })?.apk
+    expect(apkOf(good)).toEqual({ size: 3882450, sha256 })
+    for (const digest of [undefined, null, sha256, `sha512:${sha256}`, `sha256:${sha256}0`, `sha256:${sha256.toUpperCase()}`]) {
+      expect(apkOf({ ...good, digest })).toBeUndefined()
+    }
+    for (const size of [undefined, '3882450', 0, -1, 1.5, 2 ** 60]) expect(apkOf({ ...good, size })).toBeUndefined()
+    expect(apkOf({ ...good, browser_download_url: APK_URL.replace('v0.3.0', 'v0.2.0') })).toBeUndefined()
+  })
+
+  it('never links outside this repo\'s releases', () => {
+    const evil = 'https://github.com.evil.example/MuhammadMoustafa/tajweed/releases/x'
+    const asset = { name: 'tajweed.apk', browser_download_url: 'javascript:alert(1)' }
+    expect(releaseFromApi({ ...latest(), assets: [null, asset] })?.downloadUrl).toBe(PAGE_URL)
+    expect(releaseFromApi({ ...latest(), html_url: evil, assets: [asset] })).toBeUndefined()
+  })
+
   it('rejects a response without a version tag or any link', () => {
     expect(releaseFromApi({ ...latest(), tag_name: 'nightly' })).toBeUndefined()
     expect(releaseFromApi({ tag_name: 'v0.3.0' })).toBeUndefined()
@@ -100,14 +119,26 @@ describe('isCheckDue', () => {
 })
 
 describe('startupUpdateCheck', () => {
-  it('checks at most once a day', async () => {
+  it.each([
+    ['up to date', '0.3.0'],
+    ['the update was put off with Later', '0.2.0'],
+  ])('checks at most once a day when %s', async (_, current) => {
+    const storage = memoryStorage()
+    dismissVersion('0.3.0', storage)
+    const fetch = answering(latest())
+    await startupUpdateCheck(current, { fetch, storage, now: () => T0 })
+    await startupUpdateCheck(current, { fetch, storage, now: () => T0 + DAY / 2 })
+    expect(fetch).toHaveBeenCalledTimes(1)
+    await startupUpdateCheck(current, { fetch, storage, now: () => T0 + DAY })
+    expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('offers a waiting update again at the next start', async () => {
     const storage = memoryStorage()
     const fetch = answering(latest())
-    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 })).toEqual({ version: '0.3.0', downloadUrl: APK_URL })
-    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY / 2 })).toBeUndefined()
-    expect(fetch).toHaveBeenCalledTimes(1)
-    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY })).toBeDefined()
-    expect(fetch).toHaveBeenCalledTimes(2)
+    const waiting = { version: '0.3.0', downloadUrl: APK_URL }
+    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 })).toEqual(waiting)
+    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + 1000 })).toEqual(waiting)
   })
 
   it('tries again at the next startup after a failed check', async () => {

@@ -5,10 +5,14 @@ import { LATEST_RELEASE_API } from './releases'
 import { UpdateBanner } from './UpdateBanner'
 
 const platform = vi.hoisted(() => ({ value: 'android' }))
-vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => platform.value } }))
+const bridge = await vi.hoisted(async () => (await import('../test/updateBridge')).fakeBridge())
+vi.mock('@capacitor/core', () => ({
+  Capacitor: { getPlatform: () => platform.value },
+  registerPlugin: () => bridge,
+}))
 
 const APK_URL = 'https://github.com/MuhammadMoustafa/tajweed/releases/download/v99.0.0/tajweed.apk'
-const fetchMock = vi.fn(async () => ({
+const fetchMock = vi.fn(async (): Promise<{ ok: boolean; json: () => Promise<unknown> }> => ({
   ok: true,
   json: async () => ({
     tag_name: 'v99.0.0',
@@ -73,6 +77,24 @@ describe('UpdateBanner', () => {
     const again = await renderBanner('en')
     expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(again.container.querySelector('.update-banner')).toBeNull()
+  })
+
+  it('downloads an update with a digest itself; Later deletes it', async () => {
+    const digest = `sha256:${'b'.repeat(64)}`
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        tag_name: 'v99.0.0',
+        html_url: 'https://github.com/MuhammadMoustafa/tajweed/releases/tag/v99.0.0',
+        assets: [{ name: 'tajweed.apk', browser_download_url: APK_URL, size: 4000, digest }],
+      }),
+    })
+    const { container, screen } = await renderBanner('en')
+    expect(bridge.download).toHaveBeenCalledWith({ version: '99.0.0', size: 4000, sha256: 'b'.repeat(64) })
+    expect(screen.getByRole('button', { name: 'Install' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Later' }))
+    expect(bridge.cancel).toHaveBeenCalledTimes(1)
+    expect(container.querySelector('.update-banner')).toBeNull()
   })
 
   it('is silent when the check fails', async () => {

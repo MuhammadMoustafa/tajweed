@@ -3,11 +3,12 @@ import { useLocale } from '../i18n/LocaleProvider'
 import { formatTemplate, ui } from '../i18n/ui'
 import { APP_VERSION } from './appVersion'
 import { browserStorage, dismissVersion, startupUpdateCheck, type Release } from './check'
-import { DownloadLink } from './DownloadLink'
 import { isAndroidApp } from './platform'
+import { updateTransfer } from './transfer'
+import { UpdateInstall } from './UpdateInstall'
 
 /**
- * "A new version is available" with Download and Later, shown at startup in the Android APK only when
+ * "A new version is available" with its install (UpdateInstall) and Later, shown at startup in the Android APK only when
  * the daily check (src/update/check.ts) finds a newer release that was not put off with Later.
  * Renders nothing in a browser, the PWA or the iOS app, and nothing while offline or on any error.
  */
@@ -29,6 +30,7 @@ export function UpdateBanner() {
   if (!release) return null
 
   const later = () => {
+    updateTransfer.cancel()
     dismissVersion(release.version, browserStorage())
     setRelease(undefined)
   }
@@ -37,7 +39,7 @@ export function UpdateBanner() {
     <div className="update-banner" role="status">
       <p>{formatTemplate(locale, ui.updateAvailable, { version: release.version })}</p>
       <div className="update-banner-actions">
-        <DownloadLink url={release.downloadUrl} />
+        <UpdateInstall release={release} />
         <button type="button" className="update-later" onClick={later}>
           {t(ui.updateLater)}
         </button>

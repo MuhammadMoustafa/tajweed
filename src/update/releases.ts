@@ -9,7 +9,11 @@ export const REPO = 'MuhammadMoustafa/tajweed'
 export const APK_ASSET_NAME = 'tajweed.apk'
 /** Public, no login: the newest non-draft, non-prerelease release. */
 export const LATEST_RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`
-export const LATEST_APK_URL = `https://github.com/${REPO}/releases/latest/download/${APK_ASSET_NAME}`
+/** Every page and asset of the repo's releases is under this address. */
+export const RELEASES_URL = `https://github.com/${REPO}/releases/`
+/** The APK of one release. The app's own downloader builds the same address (UpdateDownload.java). */
+export const releaseApkUrl = (version: string) => `${RELEASES_URL}download/v${version}/${APK_ASSET_NAME}`
+export const LATEST_APK_URL = `${RELEASES_URL}latest/download/${APK_ASSET_NAME}`
 /**
  * The unsigned iOS build's asset name. .github/workflows/ios.yml builds it on GitHub and uploads it
  * to the tag's release a few minutes after `npm run release` creates it (keep the two in step).

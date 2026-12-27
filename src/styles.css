@@ -681,8 +681,10 @@ main {
   margin: 0;
 }
 
-.update-banner-actions {
+.update-banner-actions,
+.update-install {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
 }

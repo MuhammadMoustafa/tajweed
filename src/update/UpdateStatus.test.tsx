@@ -5,7 +5,7 @@ import { APP_VERSION } from './appVersion'
 import { UpdateStatus } from './UpdateStatus'
 
 const platform = vi.hoisted(() => ({ value: 'android' }))
-vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => platform.value } }))
+vi.mock('@capacitor/core', () => ({ Capacitor: { getPlatform: () => platform.value }, registerPlugin: () => ({}) }))
 
 const APK_URL = 'https://github.com/MuhammadMoustafa/tajweed/releases/download/v99.0.0/tajweed.apk'
 const release = (tag: string) => ({

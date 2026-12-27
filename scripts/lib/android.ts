@@ -1,6 +1,6 @@
 /**
  * Builds the Android APK from the web app via Capacitor: web build -> `cap sync android` ->
- * Gradle `assembleDebug` or `assembleRelease` -> copies the APK to the given path. Used by
+ * Gradle `assembleDebug` (after the native unit tests) or `assembleRelease` -> copies the APK to the given path. Used by
  * scripts/build-apk.ts (`npm run apk`, debug) and scripts/release.ts (`npm run release`, signed).
  *
  * Locates the Android SDK and a JDK without relying on ANDROID_HOME/JAVA_HOME being set:
@@ -77,8 +77,9 @@ export async function buildApk({ variant, outPath, skipWebBuild = false }: Build
   await run('npx', ['cap', 'sync', 'android'])
 
   const task = assembleTask(variant)
-  console.log(`\n> ${gradlew()} ${task}`)
-  await run(gradlew(), [task], { cwd: ANDROID_DIR, env: { ...process.env, JAVA_HOME: javaHome } })
+  const tasks = variant === 'debug' ? ['testDebugUnitTest', task] : [task]
+  console.log(`\n> ${gradlew()} ${tasks.join(' ')}`)
+  await run(gradlew(), tasks, { cwd: ANDROID_DIR, env: { ...process.env, JAVA_HOME: javaHome } })
 
   const builtDir = join(ANDROID_DIR, 'app', 'build', 'outputs', 'apk', variant)
   // A release build without a signing config would be named *-unsigned.apk: never pick that up.

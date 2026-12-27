@@ -223,6 +223,19 @@ export const ui = {
   /** Template filled by formatTemplate with `{version}`. */
   updateAvailable: { ar: 'يتوفّر إصدار جديد: {version}', en: 'A new version is available: {version}' },
   updateDownload: { ar: 'تنزيل', en: 'Download' },
+  updateDownloading: { ar: 'جارٍ تنزيل التحديث…', en: 'Downloading the update…' },
+  updateInstall: { ar: 'تثبيت', en: 'Install' },
+  updateInstalling: { ar: 'أكمِل التثبيت في نافذة أندرويد.', en: "Finish the installation in Android's window." },
+  updateAllowInstall: {
+    ar: 'لا يسمح أندرويد لهذا التطبيق بتثبيت التحديثات بعد. افتح الإعداد وفعّل «السماح من هذا المصدر» ثم ارجع إلى هنا.',
+    en: 'Android does not let this app install updates yet. Open the setting, turn on "Allow from this source", then come back here.',
+  },
+  updateOpenSetting: { ar: 'فتح الإعداد', en: 'Open the setting' },
+  updateFailed: {
+    ar: 'لم يُثبَّت التحديث. حاول مرة أخرى أو نزّله بالمتصفّح.',
+    en: 'The update was not installed. Try again, or download it in the browser.',
+  },
+  updateDownloadInBrowser: { ar: 'التنزيل بالمتصفّح', en: 'Download in the browser' },
   updateLater: { ar: 'لاحقًا', en: 'Later' },
   checkForUpdates: { ar: 'البحث عن تحديث', en: 'Check for updates' },
   checkingForUpdates: { ar: 'جارٍ البحث…', en: 'Checking…' },
