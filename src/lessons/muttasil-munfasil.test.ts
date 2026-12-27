@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LESSONS } from '.'
+import { allExamples } from './index'
 
 const lesson = LESSONS.find((l) => l.id === 'muttasil-munfasil')!
 
@@ -22,9 +23,9 @@ describe('muttasil-munfasil lesson clips', () => {
   })
 
   it('has at least 2 examples for each kind, told apart by their notes', () => {
-    expect(lesson.examples.length).toBeGreaterThanOrEqual(4)
-    const muttasilNotes = lesson.examples.filter((e) => e.note.en.includes('muttasil'))
-    const munfasilNotes = lesson.examples.filter((e) => e.note.en.includes('munfasil'))
+    expect(allExamples(lesson).length).toBeGreaterThanOrEqual(4)
+    const muttasilNotes = allExamples(lesson).filter((e) => e.note.en.includes('muttasil'))
+    const munfasilNotes = allExamples(lesson).filter((e) => e.note.en.includes('munfasil'))
     expect(muttasilNotes.length).toBeGreaterThanOrEqual(2)
     expect(munfasilNotes.length).toBeGreaterThanOrEqual(2)
   })

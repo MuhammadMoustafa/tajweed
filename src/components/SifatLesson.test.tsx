@@ -2,7 +2,7 @@ import { render, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { LessonView } from './LessonView'
 import { LocaleProvider } from '../i18n/LocaleProvider'
-import { LESSONS } from '../lessons'
+import { allExamples, LESSONS } from '../lessons'
 import { hasQuiz } from '../lessons/quiz'
 import { sifat } from '../lessons/sifat'
 
@@ -61,13 +61,13 @@ describe('sifat lesson (L20)', () => {
     }
     expect(container.querySelectorAll('.section-animation .player')).toHaveLength(8)
     const verses = container.querySelectorAll('.quran')
-    expect(verses).toHaveLength(sifat.examples.length)
+    expect(verses).toHaveLength(allExamples(sifat).length)
     for (const quran of verses) {
       expect(quran).toHaveAttribute('lang', 'ar')
       expect(quran).toHaveAttribute('dir', 'rtl')
       expect(quran.querySelectorAll('span[title]')).toHaveLength(0)
     }
-    for (const example of sifat.examples) {
+    for (const example of allExamples(sifat)) {
       expect(screen.getByText(example.note[locale])).toBeInTheDocument()
     }
   })

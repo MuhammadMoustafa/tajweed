@@ -38,7 +38,7 @@ import { saktat } from './saktat'
 import { imalahTashilIshmam } from './imalah-tashil-ishmam'
 import { sadSeen } from './sad-seen'
 import { hafsTwoWays } from './hafs-two-ways'
-import type { Lesson } from './types'
+import type { Lesson, LessonExample } from './types'
 
 /** Register new lessons here; they are shown in `order`. */
 export const LESSONS: Lesson[] = [foundations, foundationsBasmala, foundationsHarakat, foundationsShaddahTanween, heavyLight, ghunnahLesson, ra, maddLazim, izhar, idgham, iqlab, ikhfa, hamzatWasl, idghamLetters, makharij, makharijHalq, makharijJawf, makharijKhayshum, makharijLisan, makharijShafatan, meemSakinah, muttasilMunfasil, naturalMadd, maddWhenStopping, maddBadalSilah, lamRules, qalqalah, waqf, sifat, practiceFatiha, practiceIkhlasFalaq, practiceNas, practiceAsrKawthar, tafkhimLevels, ghunnahLevels, idghamNaqis, saktat, imalahTashilIshmam, sadSeen, hafsTwoWays].sort(
@@ -46,6 +46,12 @@ export const LESSONS: Lesson[] = [foundations, foundationsBasmala, foundationsHa
 )
 
 export const findLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id)
+
+/** Every example of a lesson in page order: each section's, then the lesson's own. */
+export const allExamples = (lesson: Pick<Lesson, 'sections' | 'examples'>): LessonExample[] => [
+  ...lesson.sections.flatMap((section) => section.examples ?? []),
+  ...lesson.examples,
+]
 
 /** The lesson immediately before/after `id` in `lessons` order (default LESSONS); undefined at either end. */
 export function adjacentLessons(

@@ -4,7 +4,7 @@ import { LessonView } from './LessonView'
 import { getVerseMarkup } from '../data/quran'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
-import { LESSONS } from '../lessons'
+import { allExamples, LESSONS } from '../lessons'
 import { parseTajweed } from '../tajweed/parse'
 import { ALL_RULES, type RuleId } from '../tajweed/rules'
 
@@ -54,8 +54,8 @@ describe.each(PRACTICE.map((l) => [l.id, l] as const))('practice lesson %s (L22)
   it.each(['ar', 'en'] as const)('colors every rule the API tags in each ayah, with its note, in %s', (locale) => {
     const container = renderLesson(lesson, locale)
     const cards = [...container.querySelectorAll<HTMLElement>('.example')]
-    expect(cards).toHaveLength(lesson.examples.length)
-    lesson.examples.forEach((example, i) => {
+    expect(cards).toHaveLength(allExamples(lesson).length)
+    allExamples(lesson).forEach((example, i) => {
       const card = cards[i]
       expect(card.querySelector('.verse-key')).toHaveAttribute('data-verse-key', example.verseKey)
       expect(within(card).getByText(example.note[locale])).toBeInTheDocument()

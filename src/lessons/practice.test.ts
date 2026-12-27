@@ -14,6 +14,7 @@ import { practiceNas } from './practice-nas'
 import { sifat } from './sifat'
 import type { Lesson, VerseKey } from './types'
 import { UNITS } from './units'
+import { allExamples } from './index'
 
 const pool = committedPool as QuizPool
 
@@ -49,7 +50,7 @@ describe('practice & review unit (L22)', () => {
     const keys = surahs.flatMap(([surah, ayat]) => Array.from({ length: ayat }, (_, i): VerseKey => `${surah}:${i + 1}`))
 
     it('reads every ayah of its surahs, in order, unreviewed', () => {
-      expect(lesson.examples.map((e) => e.verseKey)).toEqual(keys)
+      expect(allExamples(lesson).map((e) => e.verseKey)).toEqual(keys)
       expect(lesson.reviewed).toBe(false)
     })
 

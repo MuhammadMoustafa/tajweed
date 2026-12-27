@@ -3,6 +3,7 @@ import { getVerseMarkup } from '../data/quran'
 import { parseTajweed } from '../tajweed/parse'
 import { IKHFA_LETTERS } from '../animations/IkhfaClip'
 import { LESSONS } from '.'
+import { allExamples } from './index'
 
 const lesson = LESSONS.find((l) => l.id === 'ikhfa')!
 
@@ -21,7 +22,7 @@ describe('ikhfa lesson', () => {
   })
 
   it('colors ikhafa in every example', () => {
-    for (const { verseKey } of lesson.examples) {
+    for (const { verseKey } of allExamples(lesson)) {
       const { segments } = parseTajweed(getVerseMarkup(verseKey)!)
       expect(segments.some((s) => s.rule === 'ikhafa'), verseKey).toBe(true)
     }

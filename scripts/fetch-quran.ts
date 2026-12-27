@@ -10,13 +10,13 @@
  */
 import { FETCHED_WORDS } from '../src/animations/words.ts'
 import { splitWordKey, WORD_RECITATION } from '../src/data/quran.ts'
-import { LESSONS } from '../src/lessons/index.ts'
+import { allExamples, LESSONS } from '../src/lessons/index.ts'
 import { refreshQuranData } from './lib/quran-api.ts'
 
 // The lesson examples' verses, plus each fetched word's own verse (words.test.ts checks every word
 // against its verse's text). Everything is downloaded and checked before any file is replaced.
 const counts = await refreshQuranData({
-  verseKeys: [...LESSONS.flatMap((l) => l.examples.map((e) => e.verseKey)), ...FETCHED_WORDS.map((k) => splitWordKey(k).verseKey)],
+  verseKeys: [...LESSONS.flatMap((l) => allExamples(l).map((e) => e.verseKey)), ...FETCHED_WORDS.map((k) => splitWordKey(k).verseKey)],
   wordKeys: FETCHED_WORDS,
   recitationId: WORD_RECITATION.id,
   outputs: {

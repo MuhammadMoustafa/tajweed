@@ -5,12 +5,13 @@ import { getVerseMarkup } from '../data/quran'
 import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import { tapCorrectIndices } from './quiz'
+import { allExamples } from './index'
 
 const lesson = findLesson('meem-sakinah')!
 
 /** Text of the letters each rule colors in an example (API tags plus the example's marks). */
 const coloredBy = (verseKey: `${number}:${number}`, rule: string) => {
-  const ex = lesson.examples.find((e) => e.verseKey === verseKey)!
+  const ex = allExamples(lesson).find((e) => e.verseKey === verseKey)!
   const segments = applyMarks(parseTajweed(getVerseMarkup(verseKey)!).segments, ex.marks ?? [])
   return segments.filter((s) => s.rule === rule).map((s) => s.text)
 }

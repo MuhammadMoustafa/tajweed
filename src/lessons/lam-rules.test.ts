@@ -3,11 +3,12 @@ import { getVerseMarkup } from '../data/quran'
 import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import { LESSONS } from '.'
+import { allExamples } from './index'
 
 const lesson = LESSONS.find((l) => l.id === 'lam-rules')!
 
 const rulesOf = (verseKey: string) => {
-  const example = lesson.examples.find((e) => e.verseKey === verseKey)!
+  const example = allExamples(lesson).find((e) => e.verseKey === verseKey)!
   const segments = applyMarks(parseTajweed(getVerseMarkup(verseKey as `${number}:${number}`)!).segments, example.marks ?? [])
   return segments.filter((s) => s.rule).map((s) => [s.rule, s.text] as const)
 }

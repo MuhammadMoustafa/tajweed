@@ -21,6 +21,15 @@ export const foundationsShaddahTanween: Lesson = {
         en: 'The shaddah (ـّ) marks a doubled letter: the first copy has a sukun and the second has the vowel, so two letters are said in one place. The vowel of the second copy is written together with the shaddah, above or below it.',
       },
       animation: 'foundations-shadda',
+      examples: [
+        {
+          verseKey: '1:1',
+          note: {
+            ar: 'في الكلمة الثانية شدّة على اللام: حرفان في موضع واحد.',
+            en: 'In the second word the lam carries a shaddah: two letters said in one place.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'التنوين', en: 'Tanween' },
@@ -29,25 +38,19 @@ export const foundationsShaddahTanween: Lesson = {
         en: `Tanween is an extra noon sakinah added to the end of a noun; it is pronounced but not written as a letter. It has three forms: tanween fath (ـً) gives ${an}, tanween damm (ـٌ) gives ${un}, and tanween kasr (ـٍ) gives ${inn}. When you stop on the word the tanween is dropped, except that tanween fath is turned into a long alif. The noon sakinah and tanween have their own rules, taught in a later unit.`,
       },
       animation: 'foundations-tanween',
+      examples: [
+        {
+          verseKey: '112:4',
+          note: {
+            ar: `الكلمة الرابعة تنتهي بتنوين فتح، وصوته ${an}.`,
+            en: `The fourth word ends with a tanween fath, which gives ${SOUNDS.fathatan.ipa}.`,
+          },
+        },
+      ],
     },
   ],
   focusRules: [],
-  examples: [
-    {
-      verseKey: '1:1',
-      note: {
-        ar: 'في الكلمة الثانية شدّة على اللام: حرفان في موضع واحد.',
-        en: 'In the second word the lam carries a shaddah: two letters said in one place.',
-      },
-    },
-    {
-      verseKey: '112:4',
-      note: {
-        ar: `الكلمة الرابعة تنتهي بتنوين فتح، وصوته ${an}.`,
-        en: `The fourth word ends with a tanween fath, which gives ${SOUNDS.fathatan.ipa}.`,
-      },
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: 'not-covered',
     jazariyya: 'not-covered',

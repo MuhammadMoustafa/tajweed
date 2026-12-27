@@ -30,6 +30,22 @@ export const maddLazim: Lesson = {
         en: 'Muthaqqal: the letter after the madd letter carries a shadda (two letters, the first merged/idgham\'d into the second), which makes the pronunciation "heavier". Mukhaffaf: the letter after the madd letter is simply sakin, with no merging. Both are six counts all the same.',
       },
       animation: 'madd-lazim-cause',
+      examples: [
+        {
+          verseKey: '1:7',
+          note: {
+            ar: 'مدّ لازم كلْميّ مثقَّل: بعد حرف المدّ الملوَّن يأتي لام مشدَّدة (إدغام) في آخر الآية، داخل كلمة واحدة.',
+            en: 'Kalimi muthaqqal necessary madd: right after the colored madd letter comes a shaddah lam (idgham) in the last ayah\'s last word, within one word.',
+          },
+        },
+        {
+          verseKey: '10:51',
+          note: {
+            ar: 'مدّ لازم كلْميّ مخفَّف: بعد حرف المدّ الملوَّن سكون عادي من غير تشديد، داخل كلمة واحدة. هذا النوع نادر، ولا يقع في القرآن إلا هنا وفي موضع آخر من هذه السورة نفسها.',
+            en: 'Kalimi mukhaffaf necessary madd: right after the colored madd letter comes a plain sukun, no shaddah, within one word. This kind is rare — it occurs nowhere else in the Quran except here and one other place in this same surah.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'المدّ اللازم الحرفي وحروفه', en: 'Harfi necessary madd and its letters' },
@@ -37,6 +53,15 @@ export const maddLazim: Lesson = {
         ar: 'ثمانية من حروف الهجاء المقطَّعة أسماؤها على ثلاثة أحرف بحرف مدّ في الوسط، يجمعها قولهم «نقص عسلكم»: ن، ق، ص، ع، س، ل، ك، م. كلّها تُمدّ حركتين حركتين مدًا لازمًا حرفيًا (٦ حركات) إذا وقعت في أوائل السور، إلا العين ففيها للقرّاء وجهان (منهم من يمدّها أربع حركات لا ست)؛ وهذا تفصيل لا يُطال فيه هنا. أما بقية الفواتح (ا، ح، ي، ط، ه، ر) فأسماؤها على حرفين فقط، فلا مدّ لازم فيها.',
         en: 'Eight of the disjointed letters have three-letter spoken names with a madd letter in the middle, gathered in the phrase «نقص عسلكم» — ن، ق، ص، ع، س، ل، ك، م. Each one is stretched a necessary harfi madd (6 counts) when it opens a surah, except ʿayn (ع), where reciters differ — some give it only four counts instead of six; that detail is not pursued further here. The rest of the opening letters (ا، ح، ي، ط، ه، ر) have two-letter names, so they carry no necessary madd.',
       },
+      examples: [
+        {
+          verseKey: '2:1',
+          note: {
+            ar: 'مدّ لازم حرفيّ: هذه فاتحة السورة بحروف مقطَّعة. الحرف الأول ألف لا مدّ فيه. أما اللام فاسمها «لام» بمدّ لازم حرفيّ مثقَّل، لأن الميم الساكنة في آخر اسمها تُدغم في الميم التي يبدأ بها اسم «ميم» بعدها. والميم اسمها «ميم» بمدّ لازم حرفيّ مخفَّف (سكونها العادي في آخر اسمها).',
+            en: 'Harfi necessary madd: this is the surah\'s opening, in disjointed letters. The first, alif, carries no madd. Lam\'s spoken name, لَام /laːm/, is a muthaqqal harfi necessary madd, because the sakin meem that ends its name merges into the meem that starts the next letter’s name, مِيم /miːm/. Meem\'s spoken name, مِيم /miːm/, is a mukhaffaf harfi necessary madd (a plain sukun ends its name).',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'كيف تُحسب الحركات الست؟', en: 'How to count the six' },
@@ -48,29 +73,7 @@ export const maddLazim: Lesson = {
   ],
   animation: 'madd-lazim-bar',
   focusRules: ['madda_necessary'],
-  examples: [
-    {
-      verseKey: '1:7',
-      note: {
-        ar: 'مدّ لازم كلْميّ مثقَّل: بعد حرف المدّ الملوَّن يأتي لام مشدَّدة (إدغام) في آخر الآية، داخل كلمة واحدة.',
-        en: 'Kalimi muthaqqal necessary madd: right after the colored madd letter comes a shaddah lam (idgham) in the last ayah\'s last word, within one word.',
-      },
-    },
-    {
-      verseKey: '10:51',
-      note: {
-        ar: 'مدّ لازم كلْميّ مخفَّف: بعد حرف المدّ الملوَّن سكون عادي من غير تشديد، داخل كلمة واحدة. هذا النوع نادر، ولا يقع في القرآن إلا هنا وفي موضع آخر من هذه السورة نفسها.',
-        en: 'Kalimi mukhaffaf necessary madd: right after the colored madd letter comes a plain sukun, no shaddah, within one word. This kind is rare — it occurs nowhere else in the Quran except here and one other place in this same surah.',
-      },
-    },
-    {
-      verseKey: '2:1',
-      note: {
-        ar: 'مدّ لازم حرفيّ: هذه فاتحة السورة بحروف مقطَّعة. الحرف الأول ألف لا مدّ فيه. أما اللام فاسمها «لام» بمدّ لازم حرفيّ مثقَّل، لأن الميم الساكنة في آخر اسمها تُدغم في الميم التي يبدأ بها اسم «ميم» بعدها. والميم اسمها «ميم» بمدّ لازم حرفيّ مخفَّف (سكونها العادي في آخر اسمها).',
-        en: 'Harfi necessary madd: this is the surah\'s opening, in disjointed letters. The first, alif, carries no madd. Lam\'s spoken name, لَام /laːm/, is a muthaqqal harfi necessary madd, because the sakin meem that ends its name merges into the meem that starts the next letter’s name, مِيم /miːm/. Meem\'s spoken name, مِيم /miːm/, is a mukhaffaf harfi necessary madd (a plain sukun ends its name).',
-      },
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: [
       {

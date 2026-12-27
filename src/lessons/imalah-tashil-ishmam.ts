@@ -18,6 +18,16 @@ export const imalahTashilIshmam: Lesson = {
         en: 'Imalah means leaning the fatha toward a kasra and the alif toward a ya, so the vowel comes out between /a/ and /i/. Hafs does this in this one place only, on the colored ra, marked by a small diamond under it. The ra is then read light.',
       },
       animation: 'hafs-imalah',
+      examples: [
+        {
+          verseKey: '11:41',
+          note: {
+            ar: 'الإمالة على الراء الملوّنة في الكلمة السابعة (بعد علامة الحزب)، والوحيدة في رواية حفص.',
+            en: 'The imalah is on the colored ra in the seventh word (counting the hizb sign), the only one in the Hafs reading.',
+          },
+          marks: [{ word: 7, letter: 3, rule: 'hafs_special' }],
+        },
+      ],
     },
     {
       heading: { ar: 'التسهيل (فصلت ٤٤)', en: 'Tas-hil (Fussilat 44)' },
@@ -26,6 +36,16 @@ export const imalahTashilIshmam: Lesson = {
         en: 'This word has two hamzas in a row: the first is said in full, the second is eased — said between a hamza and an alif, without the hamza’s catch and without stretching it into an alif. Its sign is a small filled dot in its place.',
       },
       animation: 'hafs-tashil',
+      examples: [
+        {
+          verseKey: '41:44',
+          note: {
+            ar: 'الهمزة الثانية ملوّنة: تُسهَّل بين الهمزة والألف، والأولى قبلها تُنطق محقَّقة.',
+            en: 'The second hamza is colored: ease it between a hamza and an alif; the first hamza before it is said in full.',
+          },
+          marks: [{ word: 9, letter: 2, rule: 'hafs_special' }],
+        },
+      ],
     },
     {
       heading: { ar: 'الإشمام والروم (يوسف ١١)', en: 'Ishmam and rawm (Yusuf 11)' },
@@ -34,36 +54,21 @@ export const imalahTashilIshmam: Lesson = {
         en: 'The word is built on two noons: the first with a damma, the second with a fatha. Hafs has two ways here. Ishmam, the more common: merge the first noon fully into the second, rounding your lips as you say it to point at the lost damma — the rounding is seen, not heard. Rawm: say the first noon with a quick, partial damma (part of the vowel, softly), so the merge is not complete. Its sign is a small diamond before the noon.',
       },
       animation: 'hafs-ishmam',
+      examples: [
+        {
+          verseKey: '12:11',
+          note: {
+            ar: 'العلامة على الحرف الملوّن في الكلمة السادسة، وبعده النون المشدّدة التي يكون فيها الإشمام أو الروم.',
+            en: 'The sign sits on the colored letter in the sixth word; right after it comes the doubled noon, read with ishmam or rawm.',
+          },
+          marks: [{ word: 6, letter: 3, rule: 'hafs_special' }],
+        },
+      ],
     },
   ],
   animation: 'hafs-imalah',
   focusRules: ['hafs_special'],
-  examples: [
-    {
-      verseKey: '11:41',
-      note: {
-        ar: 'الإمالة على الراء الملوّنة في الكلمة السابعة (بعد علامة الحزب)، والوحيدة في رواية حفص.',
-        en: 'The imalah is on the colored ra in the seventh word (counting the hizb sign), the only one in the Hafs reading.',
-      },
-      marks: [{ word: 7, letter: 3, rule: 'hafs_special' }],
-    },
-    {
-      verseKey: '41:44',
-      note: {
-        ar: 'الهمزة الثانية ملوّنة: تُسهَّل بين الهمزة والألف، والأولى قبلها تُنطق محقَّقة.',
-        en: 'The second hamza is colored: ease it between a hamza and an alif; the first hamza before it is said in full.',
-      },
-      marks: [{ word: 9, letter: 2, rule: 'hafs_special' }],
-    },
-    {
-      verseKey: '12:11',
-      note: {
-        ar: 'العلامة على الحرف الملوّن في الكلمة السادسة، وبعده النون المشدّدة التي يكون فيها الإشمام أو الروم.',
-        en: 'The sign sits on the colored letter in the sixth word; right after it comes the doubled noon, read with ishmam or rawm.',
-      },
-      marks: [{ word: 6, letter: 3, rule: 'hafs_special' }],
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: 'not-covered',
     jazariyya: [

@@ -29,6 +29,22 @@ export const maddBadalSilah: Lesson = {
         en: 'When a hamza comes before a madd letter, with no hamza or sukun after it, the madd is madd al-badal. It is named "substitution" because its madd letter usually stands in for a second, sakin hamza. In Hafs it is only 2 counts, like natural madd; the Tuhfa lists it among the permissible madds because some readers, such as Warsh, stretch it longer. Our source does not color it, so look for a hamza right before the madd letter.',
       },
       animation: 'madd-badal',
+      examples: [
+        {
+          verseKey: '106:1',
+          note: {
+            ar: 'في الكلمة الأولى همزة بعدها ياء مدّية: مدّ بدل، حركتان، ولا تلوّنه المصادر؛ والألف الصغيرة بعدها مدّ طبيعي.',
+            en: 'In the first word, a hamza followed by a madd ya is madd al-badal, 2 counts, left uncolored by our source; the small alif after it is a natural madd.',
+          },
+        },
+        {
+          verseKey: '106:4',
+          note: {
+            ar: 'في الكلمة الخامسة همزة بعدها ألف: مدّ بدل، حركتان في حفص، ولا تلوّنه المصادر. أما الياء الملوّنة في الكلمة الأولى فمدّ منفصل (درس سابق).',
+            en: 'The fifth word has a hamza followed by an alif: madd al-badal, 2 counts in Hafs, left uncolored by our source. The colored ya in the first word is a munfasil madd (an earlier lesson).',
+          },
+        },
+      ],
     },
     {
       heading: { ar: '٢. مدّ الصلة', en: '2. Madd al-silah' },
@@ -37,6 +53,22 @@ export const maddBadalSilah: Lesson = {
         en: 'The pronoun ha is the ha added to a word to mean "him", "his" or "it". When it sits between two moving letters (the letter before it and the one after it both carry a harakah), its vowel is drawn out into a madd letter: a damma into a waw, a kasra into a ya, written in the mushaf as a small waw or small ya after the ha. If the next letter is not a hamza, this is silah sughra: 2 counts, like natural madd. If the next letter is a hamza, it is silah kubra, stretched like munfasil: 4 or 5 counts. There is no silah when you stop on the ha, or when the letter before or after it is sakin, apart from a few places Hafs reads differently, such as the ha lengthened after a sakin letter in Al-Furqan (25:69) and the one read short between moving letters in Az-Zumar (39:7). Our source colors sughra like natural madd, and kubra like muttasil and munfasil.',
       },
       animation: 'madd-silah',
+      examples: [
+        {
+          verseKey: '110:3',
+          note: {
+            ar: 'الواو الصغيرة الملوّنة في الكلمة الخامسة صلة صغرى: هاء الضمير بين متحرّكين، والحرف بعدها ليس همزة، فتُمدّ حركتين. أما الهاء في الكلمة الرابعة فقبلها ساكن، فلا صلة فيها.',
+            en: 'The small colored waw in the fifth word is silah sughra: the pronoun ha sits between two moving letters and the next letter is not a hamza, so hold it 2 counts. The ha in the fourth word comes after a sakin letter, so it gets no silah.',
+          },
+        },
+        {
+          verseKey: '104:3',
+          note: {
+            ar: 'الواو الصغيرة الملوّنة في الكلمة الثالثة صلة كبرى: هاء الضمير بين متحرّكين، وأول الكلمة التالية همزة، فتُمدّ كالمنفصل أربع حركات أو خمسًا. أما الهاء في آخر الآية فلا صلة فيها عند الوقف، ولذلك لم تُلوَّن واوها الصغيرة.',
+            en: 'The small colored waw in the third word is silah kubra: the pronoun ha sits between two moving letters and the next word starts with a hamza, so hold it like munfasil, 4 or 5 counts. The ha at the end of the ayah gets no silah when you stop there, which is why its small waw is not colored.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'الخلاصة', en: 'In short' },
@@ -48,36 +80,7 @@ export const maddBadalSilah: Lesson = {
   ],
   // What the API actually tags for these kinds (see the comment above): silah sughra, silah kubra; the natural madd beside badal.
   focusRules: ['madda_normal', 'madda_obligatory'],
-  examples: [
-    {
-      verseKey: '106:1',
-      note: {
-        ar: 'في الكلمة الأولى همزة بعدها ياء مدّية: مدّ بدل، حركتان، ولا تلوّنه المصادر؛ والألف الصغيرة بعدها مدّ طبيعي.',
-        en: 'In the first word, a hamza followed by a madd ya is madd al-badal, 2 counts, left uncolored by our source; the small alif after it is a natural madd.',
-      },
-    },
-    {
-      verseKey: '106:4',
-      note: {
-        ar: 'في الكلمة الخامسة همزة بعدها ألف: مدّ بدل، حركتان في حفص، ولا تلوّنه المصادر. أما الياء الملوّنة في الكلمة الأولى فمدّ منفصل (درس سابق).',
-        en: 'The fifth word has a hamza followed by an alif: madd al-badal, 2 counts in Hafs, left uncolored by our source. The colored ya in the first word is a munfasil madd (an earlier lesson).',
-      },
-    },
-    {
-      verseKey: '110:3',
-      note: {
-        ar: 'الواو الصغيرة الملوّنة في الكلمة الخامسة صلة صغرى: هاء الضمير بين متحرّكين، والحرف بعدها ليس همزة، فتُمدّ حركتين. أما الهاء في الكلمة الرابعة فقبلها ساكن، فلا صلة فيها.',
-        en: 'The small colored waw in the fifth word is silah sughra: the pronoun ha sits between two moving letters and the next letter is not a hamza, so hold it 2 counts. The ha in the fourth word comes after a sakin letter, so it gets no silah.',
-      },
-    },
-    {
-      verseKey: '104:3',
-      note: {
-        ar: 'الواو الصغيرة الملوّنة في الكلمة الثالثة صلة كبرى: هاء الضمير بين متحرّكين، وأول الكلمة التالية همزة، فتُمدّ كالمنفصل أربع حركات أو خمسًا. أما الهاء في آخر الآية فلا صلة فيها عند الوقف، ولذلك لم تُلوَّن واوها الصغيرة.',
-        en: 'The small colored waw in the third word is silah kubra: the pronoun ha sits between two moving letters and the next word starts with a hamza, so hold it like munfasil, 4 or 5 counts. The ha at the end of the ayah gets no silah when you stop there, which is why its small waw is not colored.',
-      },
-    },
-  ],
+  examples: [],
   // Silah is in neither poem; the Tuhfa's line 46 states badal.
   mutoon: {
     tuhfa: [

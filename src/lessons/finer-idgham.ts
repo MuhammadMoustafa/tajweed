@@ -23,6 +23,22 @@ export const idghamNaqis: Lesson = {
         ar: 'إذا أُدغمت النون الساكنة أو التنوين في الياء أو الواو ذهب لفظ النون وبقيت الغنة، فالإدغام ناقص. مقدار الغنة حركتان. وقد مرّت حروف الإدغام بغنة في الدرس السابق.',
         en: 'When a noon sakinah or tanween is merged into ya or waw, the sound of the noon goes but the ghunnah stays, so the idgham is incomplete. The ghunnah lasts two counts. The letters of idgham with ghunnah were covered in the earlier lesson.',
       },
+      examples: [
+        {
+          verseKey: '99:7',
+          note: {
+            ar: 'إدغام ناقص: النون الساكنة ثم الياء، والتنوين ثم الياء، تبقى الغنة في الموضعين.',
+            en: 'Incomplete: a noon sakinah then ya, and a tanween then ya; the ghunnah stays in both.',
+          },
+        },
+        {
+          verseKey: '104:2',
+          note: {
+            ar: 'إدغام ناقص في الواو: التنوين في آخر الكلمة الثالثة ثم واو في أول الكلمة بعدها.',
+            en: 'Incomplete into waw: the tanween ends the third word and a waw starts the next.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'الناقص: الطاء في التاء', en: 'Incomplete: ṭa into ta' },
@@ -30,6 +46,24 @@ export const idghamNaqis: Lesson = {
         ar: 'وكذلك الطاء الساكنة إذا جاءت بعدها تاء: تدخل الطاء في التاء لكن يبقى إطباقها، أي يظل اللسان مطبَقًا على الحنك لحظة، وهو صفة الطاء التي لا تذهب. وقد ذكر ابن الجزري ذلك في وجوب إبانة الإطباق.',
         en: 'In the same way a sakin ṭa followed by a ta: the ṭa enters the ta but its itbaq stays, meaning the tongue stays closed on the palate for a moment, the quality of the ṭa that does not go. Ibn al-Jazari points to this in his instruction to keep the itbaq clear.',
       },
+      examples: [
+        {
+          verseKey: '27:22',
+          note: {
+            ar: 'إدغام ناقص للطاء في التاء: الطاء الملوّنة بالأزرق في الكلمة الخامسة، وبعدها التاء، ويبقى إطباق الطاء. (الأخضر في هذه الآية إدغام بغنة تعلمته.)',
+            en: 'Incomplete idgham of ṭa into ta: the ṭa colored blue in the fifth word, with the ta right after it; the ṭa keeps its itbaq. (The green here is idgham with ghunnah, already learned.)',
+          },
+          marks: [{ word: 5, letter: 3, rule: 'tafkheem' }],
+        },
+        {
+          verseKey: '5:28',
+          note: {
+            ar: 'مثال ثانٍ للطاء والتاء: الطاء الملوّنة بالأزرق في الكلمة الثانية، ويبقى إطباقها.',
+            en: 'A second ṭa and ta: the ṭa colored blue in the second word keeps its itbaq.',
+          },
+          marks: [{ word: 2, letter: 3, rule: 'tafkheem' }],
+        },
+      ],
     },
     {
       heading: { ar: 'الكامل: النون في اللام والراء', en: 'Complete: noon into lam and ra' },
@@ -37,55 +71,26 @@ export const idghamNaqis: Lesson = {
         ar: 'أما النون الساكنة والتنوين إذا جاء بعدهما لام أو راء فيذهب لفظ النون وصفته كلها، فلا غنة ولا أثر، ويُنطق حرف واحد مشدد. ومثله إدغام النون في النون والميم، إلا أن الغنة هناك من الحرف المدغَم فيه نفسه.',
         en: 'When a noon sakinah or tanween is followed by lam or ra, both its sound and its quality go: no ghunnah and no trace, and one doubled letter is heard. Noon into noon or meem is complete too, except that the ghunnah there belongs to the letter it enters.',
       },
+      examples: [
+        {
+          verseKey: '100:11',
+          note: {
+            ar: 'إدغام كامل في اللام: تنوين في آخر الكلمة الرابعة، ولا غنة.',
+            en: 'Complete into lam: a tanween ending the fourth word, with no ghunnah.',
+          },
+        },
+        {
+          verseKey: '81:25',
+          note: {
+            ar: 'إدغام كامل في الراء: تنوين في آخر الكلمة الرابعة، ولا غنة.',
+            en: 'Complete into ra: a tanween ending the fourth word, with no ghunnah.',
+          },
+        },
+      ],
     },
   ],
   focusRules: ['idgham_ghunnah', 'idgham_wo_ghunnah', 'tafkheem'],
-  examples: [
-    {
-      verseKey: '99:7',
-      note: {
-        ar: 'إدغام ناقص: النون الساكنة ثم الياء، والتنوين ثم الياء، تبقى الغنة في الموضعين.',
-        en: 'Incomplete: a noon sakinah then ya, and a tanween then ya; the ghunnah stays in both.',
-      },
-    },
-    {
-      verseKey: '104:2',
-      note: {
-        ar: 'إدغام ناقص في الواو: التنوين في آخر الكلمة الثالثة ثم واو في أول الكلمة بعدها.',
-        en: 'Incomplete into waw: the tanween ends the third word and a waw starts the next.',
-      },
-    },
-    {
-      verseKey: '100:11',
-      note: {
-        ar: 'إدغام كامل في اللام: تنوين في آخر الكلمة الرابعة، ولا غنة.',
-        en: 'Complete into lam: a tanween ending the fourth word, with no ghunnah.',
-      },
-    },
-    {
-      verseKey: '81:25',
-      note: {
-        ar: 'إدغام كامل في الراء: تنوين في آخر الكلمة الرابعة، ولا غنة.',
-        en: 'Complete into ra: a tanween ending the fourth word, with no ghunnah.',
-      },
-    },
-    {
-      verseKey: '27:22',
-      note: {
-        ar: 'إدغام ناقص للطاء في التاء: الطاء الملوّنة بالأزرق في الكلمة الخامسة، وبعدها التاء، ويبقى إطباق الطاء. (الأخضر في هذه الآية إدغام بغنة تعلمته.)',
-        en: 'Incomplete idgham of ṭa into ta: the ṭa colored blue in the fifth word, with the ta right after it; the ṭa keeps its itbaq. (The green here is idgham with ghunnah, already learned.)',
-      },
-      marks: [{ word: 5, letter: 3, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '5:28',
-      note: {
-        ar: 'مثال ثانٍ للطاء والتاء: الطاء الملوّنة بالأزرق في الكلمة الثانية، ويبقى إطباقها.',
-        en: 'A second ṭa and ta: the ṭa colored blue in the second word keeps its itbaq.',
-      },
-      marks: [{ word: 2, letter: 3, rule: 'tafkheem' }],
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: [
       {

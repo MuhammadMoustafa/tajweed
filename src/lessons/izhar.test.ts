@@ -3,6 +3,7 @@ import { getVerseMarkup } from '../data/quran'
 import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import { LESSONS } from '.'
+import { allExamples } from './index'
 
 const lesson = LESSONS.find((l) => l.id === 'izhar')!
 
@@ -18,7 +19,7 @@ describe('izhar lesson', () => {
   // Each example colors exactly the marked letters: two in a word or across words, and the
   // tanween example's carrier letter plus the next word's throat letter.
   it('colors izhar spans (one when adjacent letters merge) in every example, from its marks', () => {
-    for (const example of lesson.examples) {
+    for (const example of allExamples(lesson)) {
       expect(example.marks?.length).toBe(2)
       const segments = applyMarks(parseTajweed(getVerseMarkup(example.verseKey) ?? '').segments, example.marks ?? [])
       const izhar = segments.filter((s) => s.rule === 'izhar')

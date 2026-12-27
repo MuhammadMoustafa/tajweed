@@ -5,6 +5,8 @@ import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import { WAQF_SIGNS } from '../animations/Waqf'
 import { waqf } from './waqf'
+import type { LessonExample } from './types'
+import { allExamples } from './index'
 
 // What each example's marks must land on, as the sign code points the verse text carries at those
 // letters (never the verse text itself), or the ending being taught for the stopping examples.
@@ -22,7 +24,7 @@ const ENDINGS_AT: Record<string, RegExp> = {
   '101:1': /^\u0629\u064F$/, // ta marbuta with its damma
 }
 
-const markedTexts = (key: string, marks: NonNullable<(typeof waqf.examples)[number]['marks']>) => {
+const markedTexts = (key: string, marks: NonNullable<LessonExample['marks']>) => {
   const parsed = parseTajweed(getVerseMarkup(key as `${number}:${number}`)!)
   return applyMarks(parsed.segments, marks)
     .filter((s) => s.rule === 'waqf_sign')
@@ -42,22 +44,22 @@ describe('waqf lesson (src/lessons/waqf.ts)', () => {
   })
 
   it.each(Object.entries(SIGNS_AT))('%s: the marked letters carry the expected sign(s)', (key, signs) => {
-    const example = waqf.examples.find((e) => e.verseKey === key)!
+    const example = allExamples(waqf).find((e) => e.verseKey === key)!
     const texts = markedTexts(key, example.marks!)
     expect(texts).toHaveLength(signs.length)
     signs.forEach((sign, i) => expect(texts[i]).toContain(sign))
   })
 
   it.each(Object.entries(ENDINGS_AT))('%s: the mark lands on the ending being taught', (key, ending) => {
-    const example = waqf.examples.find((e) => e.verseKey === key)!
+    const example = allExamples(waqf).find((e) => e.verseKey === key)!
     const texts = markedTexts(key, example.marks!)
     expect(texts).toHaveLength(1)
     expect(texts[0]).toMatch(ending)
   })
 
   it('has bilingual notes and covers every example above', () => {
-    expect(waqf.examples).toHaveLength(Object.keys(SIGNS_AT).length + Object.keys(ENDINGS_AT).length)
-    for (const e of waqf.examples) {
+    expect(allExamples(waqf)).toHaveLength(Object.keys(SIGNS_AT).length + Object.keys(ENDINGS_AT).length)
+    for (const e of allExamples(waqf)) {
       expect(e.note.ar.trim()).not.toBe('')
       expect(e.note.en.trim()).not.toBe('')
     }

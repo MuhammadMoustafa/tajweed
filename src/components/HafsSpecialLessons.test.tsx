@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { LessonView } from './LessonView'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { CUSTOM_RULES } from '../tajweed/rules'
-import { LESSONS } from '../lessons'
+import { allExamples, LESSONS } from '../lessons'
 import { UNITS } from '../lessons/units'
 import { hafsTwoWays } from '../lessons/hafs-two-ways'
 import { imalahTashilIshmam } from '../lessons/imalah-tashil-ishmam'
@@ -70,7 +70,7 @@ describe('Hafs special words unit (L23)', () => {
   })
 
   it('covers every place the card lists, each with a colored letter', () => {
-    expect(UNIT_LESSONS.flatMap((l) => l.examples.map((e) => e.verseKey)).sort()).toEqual(Object.keys(COLORED).sort())
+    expect(UNIT_LESSONS.flatMap((l) => allExamples(l).map((e) => e.verseKey)).sort()).toEqual(Object.keys(COLORED).sort())
   })
 
   it('gives each teaching section of imalah, tas-hil and ishmam its own clip', () => {
@@ -86,7 +86,7 @@ describe('Hafs special words unit (L23)', () => {
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(lesson.title[locale])
       for (const section of lesson.sections) expect(screen.getByText(section.body[locale])).toBeInTheDocument()
 
-      for (const { verseKey, note } of lesson.examples) {
+      for (const { verseKey, note } of allExamples(lesson)) {
         const card = example(container, verseKey)
         expect(card, verseKey).toBeDefined()
         expect(card).toHaveTextContent(note[locale])

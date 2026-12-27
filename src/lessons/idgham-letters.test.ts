@@ -5,12 +5,13 @@ import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import type { RuleId } from '../tajweed/rules'
 import type { VerseKey } from './types'
+import { allExamples } from './index'
 
 const lesson = LESSONS.find((l) => l.id === 'idgham-letters')!
 
 /** The rule-colored letters of an example, as the page renders them (API rules plus marks). */
 const coloredLetters = (verseKey: VerseKey) => {
-  const example = lesson.examples.find((e) => e.verseKey === verseKey)!
+  const example = allExamples(lesson).find((e) => e.verseKey === verseKey)!
   const parsed = parseTajweed(getVerseMarkup(verseKey)!)
   const segments = example.marks?.length ? applyMarks(parsed.segments, example.marks) : parsed.segments
   return segments

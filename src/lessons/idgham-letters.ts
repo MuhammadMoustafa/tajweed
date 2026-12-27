@@ -23,6 +23,32 @@ export const idghamLetters: Lesson = {
         en: 'Mithlayn are two letters that agree in place and in qualities, such as ba and ba, ta and ta, or lam and lam. When the first has a sukun and the second a vowel, they must be merged; this is the small (saghir) kind. They are not merged when the first is a madd letter, a waw or ya with a sukun after a matching vowel, which stays clear. When both letters carry vowels the kind is called large (kabir), and in Hafs it is not merged apart from a few special places.',
       },
       animation: 'idgham-mithlayn',
+      examples: [
+        {
+          verseKey: '2:16',
+          note: {
+            ar: 'مثلان: التاء الأولى في الكلمة السابعة ساكنة، والثانية متحركة في بداية الكلمة الثامنة.',
+            en: 'Mithlayn: the first ta, at the end of the seventh word, has a sukun; the second, at the start of the eighth word, carries a vowel.',
+          },
+          marks: [{ word: 7, letter: 4, rule: 'idgham_mithlayn' }],
+        },
+        {
+          verseKey: '2:60',
+          note: {
+            ar: 'مثلان: الباء الأخيرة في الكلمة السابعة تدخل في الباء التي تبدأ بها الكلمة بعدها.',
+            en: 'Mithlayn: the last ba of the seventh word goes into the ba that begins the word after it.',
+          },
+          marks: [{ word: 7, letter: 4, rule: 'idgham_mithlayn' }],
+        },
+        {
+          verseKey: '27:28',
+          note: {
+            ar: 'مثلان: باء ساكنة في آخر الكلمة الأولى وباء متحركة بعدها.',
+            en: 'Mithlayn: a ba with a sukun ends the first word, and a ba with a vowel follows it.',
+          },
+          marks: [{ word: 1, letter: 4, rule: 'idgham_mithlayn' }],
+        },
+      ],
     },
     {
       heading: { ar: 'المتجانسان', en: 'Mutajanisayn (same place, different qualities)' },
@@ -31,6 +57,29 @@ export const idghamLetters: Lesson = {
         en: 'Mutajanisayn are two letters that share a place but differ in qualities. The common sets are ta, dal and ṭa; tha, dhal and ẓa; and ba and meem. When the first has a sukun and the second a vowel, the first is merged into the second (the small kind).',
       },
       animation: 'idgham-mutajanisayn',
+      examples: [
+        {
+          verseKey: '109:4',
+          note: {
+            ar: 'متجانسان: الدال الملوَّنة في آخر الكلمة تدخل في التاء بعدها. وهما من مخرج واحد.',
+            en: 'Mutajanisayn: the colored dal at the end of the word goes into the ta after it. They share one place.',
+          },
+        },
+        {
+          verseKey: '74:14',
+          note: {
+            ar: 'متجانسان: الدال والتاء مرة أخرى، داخل الكلمة نفسها هذه المرة.',
+            en: 'Mutajanisayn: dal and ta again, this time inside the word itself.',
+          },
+        },
+        {
+          verseKey: '11:42',
+          note: {
+            ar: 'متجانسان: الباء والميم من الشفتين، فتُدغم الباء في الميم.',
+            en: 'Mutajanisayn: ba and meem both come from the lips, so the ba is merged into the meem.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'المتقاربان', en: 'Mutaqaribayn (nearby places)' },
@@ -39,77 +88,33 @@ export const idghamLetters: Lesson = {
         en: 'Mutaqaribayn are two letters made at nearby places, whether or not their qualities agree. The best-known cases in Hafs are lam meeting ra, and qaf meeting kaf. When the first has a sukun and the second a vowel, the first is merged into the second.',
       },
       animation: 'idgham-mutaqaribayn',
+      examples: [
+        {
+          verseKey: '23:93',
+          note: {
+            ar: 'متقاربان: اللام الملوَّنة تدخل في الراء بعدها.',
+            en: 'Mutaqaribayn: the colored lam goes into the ra after it.',
+          },
+        },
+        {
+          verseKey: '77:20',
+          note: {
+            ar: 'متقاربان: القاف الملوَّنة تدخل في الكاف، وهما من أقصى اللسان.',
+            en: 'Mutaqaribayn: the colored qaf goes into the kaf; both come from the back of the tongue.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'ما يدلك في الأمثلة', en: 'What to look for in the examples' },
       body: {
-        ar: 'في الأمثلة الأولى (المثلان) الحرف الملوَّن هو الأول الساكن. والقرآن يكتب الحرف الثاني مشدَّدًا حين يُدغم فيه ما قبله. وفي الأخيرين يظهر اللون نفسه على الحرف الأول.',
-        en: 'In the first examples (mithlayn) the colored letter is the first one, with the sukun. In the Quran text the second letter carries a shaddah when the letter before it is merged into it. In the other two kinds the same color is on the first letter.',
+        ar: 'في أمثلة المثلين الحرف الملوَّن هو الأول الساكن. والقرآن يكتب الحرف الثاني مشدَّدًا حين يُدغم فيه ما قبله. وفي الأخيرين يظهر اللون نفسه على الحرف الأول.',
+        en: 'In the mithlayn examples the colored letter is the first one, with the sukun. In the Quran text the second letter carries a shaddah when the letter before it is merged into it. In the other two kinds the same color is on the first letter.',
       },
     },
   ],
   focusRules: ['idgham_mithlayn', 'idgham_mutajanisayn', 'idgham_mutaqaribayn'],
-  examples: [
-    {
-      verseKey: '2:16',
-      note: {
-        ar: 'مثلان: التاء الأولى في الكلمة السابعة ساكنة، والثانية متحركة في بداية الكلمة الثامنة.',
-        en: 'Mithlayn: the first ta, at the end of the seventh word, has a sukun; the second, at the start of the eighth word, carries a vowel.',
-      },
-      marks: [{ word: 7, letter: 4, rule: 'idgham_mithlayn' }],
-    },
-    {
-      verseKey: '2:60',
-      note: {
-        ar: 'مثلان: الباء الأخيرة في الكلمة السابعة تدخل في الباء التي تبدأ بها الكلمة بعدها.',
-        en: 'Mithlayn: the last ba of the seventh word goes into the ba that begins the word after it.',
-      },
-      marks: [{ word: 7, letter: 4, rule: 'idgham_mithlayn' }],
-    },
-    {
-      verseKey: '27:28',
-      note: {
-        ar: 'مثلان: باء ساكنة في آخر الكلمة الأولى وباء متحركة بعدها.',
-        en: 'Mithlayn: a ba with a sukun ends the first word, and a ba with a vowel follows it.',
-      },
-      marks: [{ word: 1, letter: 4, rule: 'idgham_mithlayn' }],
-    },
-    {
-      verseKey: '109:4',
-      note: {
-        ar: 'متجانسان: الدال الملوَّنة في آخر الكلمة تدخل في التاء بعدها. وهما من مخرج واحد.',
-        en: 'Mutajanisayn: the colored dal at the end of the word goes into the ta after it. They share one place.',
-      },
-    },
-    {
-      verseKey: '74:14',
-      note: {
-        ar: 'متجانسان: الدال والتاء مرة أخرى، داخل الكلمة نفسها هذه المرة.',
-        en: 'Mutajanisayn: dal and ta again, this time inside the word itself.',
-      },
-    },
-    {
-      verseKey: '11:42',
-      note: {
-        ar: 'متجانسان: الباء والميم من الشفتين، فتُدغم الباء في الميم.',
-        en: 'Mutajanisayn: ba and meem both come from the lips, so the ba is merged into the meem.',
-      },
-    },
-    {
-      verseKey: '23:93',
-      note: {
-        ar: 'متقاربان: اللام الملوَّنة تدخل في الراء بعدها.',
-        en: 'Mutaqaribayn: the colored lam goes into the ra after it.',
-      },
-    },
-    {
-      verseKey: '77:20',
-      note: {
-        ar: 'متقاربان: القاف الملوَّنة تدخل في الكاف، وهما من أقصى اللسان.',
-        en: 'Mutaqaribayn: the colored qaf goes into the kaf; both come from the back of the tongue.',
-      },
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: [
       {

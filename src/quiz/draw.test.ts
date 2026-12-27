@@ -10,6 +10,7 @@ import type { RuleId } from '../tajweed/rules'
 import { drawQuiz, questionFor, QUIZ_LENGTH, ruleOptions, taughtRules, type DrawnQuestion } from './draw'
 import type { Difficulty, QuizPool } from './pool'
 import { createRng } from './random'
+import { allExamples } from '../lessons'
 
 const pool = committedPool as QuizPool
 const SEEDS = Array.from({ length: 25 }, (_, i) => i + 1)
@@ -131,7 +132,7 @@ describe('drawQuiz', () => {
       for (const difficulty of ['easy', 'hard'] as const) {
         for (const q of draw(naturalMadd, difficulty, seed)) {
           if (q.kind === 'choice') continue
-          const fromExample = naturalMadd.examples.some((e) => e.verseKey === q.verseKey)
+          const fromExample = allExamples(naturalMadd).some((e) => e.verseKey === q.verseKey)
           const inTier = pool.rules[ruleOf(q) as 'qalaqah']?.[difficulty].includes(q.verseKey)
           expect(fromExample || inTier, `${difficulty} ${q.verseKey}`).toBe(true)
         }
@@ -161,7 +162,7 @@ describe('drawQuiz', () => {
     const questions = drawQuiz({ lesson: qalqalah, difficulty: 'easy', rng: createRng(1), lessons: LESSONS_HERE })
     expect(questions.length).toBeGreaterThan(0)
     for (const q of questions) {
-      if (q.kind !== 'choice') expect(qalqalah.examples.map((e) => e.verseKey)).toContain(q.verseKey)
+      if (q.kind !== 'choice') expect(allExamples(qalqalah).map((e) => e.verseKey)).toContain(q.verseKey)
     }
   })
 })

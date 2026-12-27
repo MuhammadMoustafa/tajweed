@@ -30,6 +30,22 @@ export const idgham: Lesson = {
         en: 'When a noon sakinah or tanween is followed by one of the letters of "ينمو" (ي ن م و), the noon enters that letter but the ghunnah, the nasal hum, stays for about two counts. It is colored green, like every ghunnah.',
       },
       animation: 'idgham-ghunnah',
+      examples: [
+        {
+          verseKey: '99:7',
+          note: {
+            ar: 'إدغام بغنّة في موضعين: نون ساكنة ثم ياء، وتنوين ثم ياء.',
+            en: 'Idgham with ghunnah in two places: a noon sakinah then ya, and a tanween then ya.',
+          },
+        },
+        {
+          verseKey: '104:2',
+          note: {
+            ar: 'إدغام بغنّة بعد تنوين: التنوين في آخر الكلمة الثالثة والحرف بعده في أول الكلمة التالية.',
+            en: 'Idgham with ghunnah after tanween: the tanween ends the third word and the letter after it begins the next.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'إدغام بلا غنّة: ل ر', en: 'Without ghunnah: ل ر' },
@@ -38,39 +54,26 @@ export const idgham: Lesson = {
         en: 'When a noon sakinah or tanween is followed by lam or ra, the noon enters it completely with no ghunnah: the sound of the noon disappears, and the lam or ra is said at once with a shadda. It is colored, because the noon is not pronounced here.',
       },
       animation: 'idgham-wo-ghunnah',
+      examples: [
+        {
+          verseKey: '100:11',
+          note: {
+            ar: 'إدغام بلا غنّة: تنوين في آخر الكلمة الرابعة يدخل في اللام في أول الكلمة الخامسة.',
+            en: 'Idgham without ghunnah: the tanween ending the fourth word enters the lam that begins the fifth.',
+          },
+        },
+        {
+          verseKey: '81:25',
+          note: {
+            ar: 'إدغام بلا غنّة في الراء بعد تنوين، عند نهاية الكلمة الرابعة.',
+            en: 'Idgham without ghunnah into ra after a tanween, at the end of the fourth word.',
+          },
+        },
+      ],
     },
   ],
   focusRules: ['idgham_ghunnah', 'idgham_wo_ghunnah'],
-  examples: [
-    {
-      verseKey: '99:7',
-      note: {
-        ar: 'إدغام بغنّة في موضعين: نون ساكنة ثم ياء، وتنوين ثم ياء.',
-        en: 'Idgham with ghunnah in two places: a noon sakinah then ya, and a tanween then ya.',
-      },
-    },
-    {
-      verseKey: '104:2',
-      note: {
-        ar: 'إدغام بغنّة بعد تنوين: التنوين في آخر الكلمة الثالثة والحرف بعده في أول الكلمة التالية.',
-        en: 'Idgham with ghunnah after tanween: the tanween ends the third word and the letter after it begins the next.',
-      },
-    },
-    {
-      verseKey: '100:11',
-      note: {
-        ar: 'إدغام بلا غنّة: تنوين في آخر الكلمة الرابعة يدخل في اللام في أول الكلمة الخامسة.',
-        en: 'Idgham without ghunnah: the tanween ending the fourth word enters the lam that begins the fifth.',
-      },
-    },
-    {
-      verseKey: '81:25',
-      note: {
-        ar: 'إدغام بلا غنّة في الراء بعد تنوين، عند نهاية الكلمة الرابعة.',
-        en: 'Idgham without ghunnah into ra after a tanween, at the end of the fourth word.',
-      },
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: [
       {

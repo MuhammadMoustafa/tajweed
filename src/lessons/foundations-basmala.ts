@@ -23,18 +23,19 @@ export const foundationsBasmala: Lesson = {
         ar: 'البسملة هي الآية الأولى من سورة الفاتحة في رواية حفص عن عاصم. وتُقرأ في أول كل سورة بعد الاستعاذة إلا سورة التوبة، وفيما عدا الفاتحة لا تُعدّ آية من السورة.',
         en: 'The basmala is the first verse of al-Fatiha in the riwayah of Hafs ‘an ‘Asim. After the isti‘adha it is recited at the start of every surah except at-Tawba; outside al-Fatiha it is not counted as a verse of the surah.',
       },
+      examples: [
+        {
+          verseKey: '1:1',
+          note: {
+            ar: 'البسملة: الآية الأولى من الفاتحة. وفيها كسرات وفتحة وسكون وشدّة مما تعلّمته في الدروس السابقة.',
+            en: 'The basmala: the first verse of al-Fatiha. It carries kasras, a fatha, a sukun and a shaddah, all met in the earlier lessons.',
+          },
+        },
+      ],
     },
   ],
   focusRules: [],
-  examples: [
-    {
-      verseKey: '1:1',
-      note: {
-        ar: 'البسملة: الآية الأولى من الفاتحة. وفيها كسرات وفتحة وسكون وشدّة مما تعلّمته في الدروس السابقة.',
-        en: 'The basmala: the first verse of al-Fatiha. It carries kasras, a fatha, a sukun and a shaddah, all met in the earlier lessons.',
-      },
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: 'not-covered',
     jazariyya: 'not-covered',

@@ -11,6 +11,7 @@ import { LESSONS } from '.'
 import { tapCorrectIndices } from './quiz'
 import type { MatnId } from '../mutoon/types'
 import type { QuizChoiceQuestion, QuizTapQuestion } from './types'
+import { allExamples } from './index'
 
 const MATN_IDS: MatnId[] = ['tuhfa', 'jazariyya']
 
@@ -32,7 +33,7 @@ describe('lessons', () => {
         if (s.heading) expectBothLanguages(s.heading, `${id}.sections[${i}].heading`)
         expectBothLanguages(s.body, `${id}.sections[${i}].body`)
       })
-      lesson.examples.forEach((e) => expectBothLanguages(e.note, `${id} example ${e.verseKey}`))
+      allExamples(lesson).forEach((e) => expectBothLanguages(e.note, `${id} example ${e.verseKey}`))
       for (const text of MATN_IDS) {
         const coverage = lesson.mutoon?.[text]
         if (!coverage || coverage === 'not-covered') continue
@@ -72,7 +73,7 @@ describe('lessons', () => {
       }
     })
 
-    it.each(lesson.examples.map((e) => [e.verseKey, e] as const))(
+    it.each(allExamples(lesson).map((e) => [e.verseKey, e] as const))(
       'example %s is in quran.json (run `npm run fetch-quran`), has marks in range, and shows a focus rule if the lesson has any',
       (key, example) => {
         const markup = getVerseMarkup(key)

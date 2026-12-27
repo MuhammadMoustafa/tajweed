@@ -4,7 +4,7 @@ import { foundations } from './foundations'
 import { foundationsBasmala } from './foundations-basmala'
 import { foundationsHarakat } from './foundations-harakat'
 import { foundationsShaddahTanween } from './foundations-shaddah-tanween'
-import { findLesson, LESSONS } from './index'
+import { allExamples, findLesson, LESSONS } from './index'
 import { VOWELS } from './vowels'
 import { LETTER_CARDS } from '../letters/letters'
 import { LETTER_SIFAT } from '../animations/mouth/sifat'
@@ -28,7 +28,7 @@ describe('foundations lessons', () => {
   })
 
   it('uses the basmala, verse 1:1, as the basmala lesson example', () => {
-    expect(foundationsBasmala.examples[0].verseKey).toBe('1:1')
+    expect(allExamples(foundationsBasmala)[0].verseKey).toBe('1:1')
   })
 
   // The app counts 29 letters, hamzah and alif apart (maintainer, 2026-09-29): the lesson, its quiz,

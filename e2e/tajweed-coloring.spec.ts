@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { LESSONS } from '../src/lessons'
+import { allExamples, LESSONS } from '../src/lessons'
 
 // Iterates LESSONS so a newly added lesson is covered automatically.
 test.describe('tajweed rule coloring', () => {
@@ -8,7 +8,7 @@ test.describe('tajweed rule coloring', () => {
       await page.goto(`/#/lesson/${lesson.id}`)
       // Scoped to example cards: quizzes and other sections may render Quran text too.
       const quranBlocks = page.locator('.example .quran')
-      await expect(quranBlocks).toHaveCount(lesson.examples.length)
+      await expect(quranBlocks).toHaveCount(allExamples(lesson).length)
 
       // A lesson without focus rules (e.g. makharij) shows its examples uncolored and no legend.
       if (lesson.focusRules.length === 0) {
@@ -17,7 +17,7 @@ test.describe('tajweed rule coloring', () => {
         return
       }
 
-      for (let i = 0; i < lesson.examples.length; i++) {
+      for (let i = 0; i < allExamples(lesson).length; i++) {
         const block = quranBlocks.nth(i)
         const ruleSpan = block.locator('span[title]').first()
         await expect(ruleSpan).toBeVisible()

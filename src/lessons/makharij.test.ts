@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { LESSONS } from '.'
 import { hasQuiz } from './quiz'
+import { allExamples } from './index'
 
 const unit = LESSONS.filter((l) => l.unit === 'makharij')
 const intro = LESSONS.find((l) => l.id === 'makharij')!
@@ -35,7 +36,7 @@ describe('makharij unit', () => {
     expect(lesson.focusRules).toEqual([])
     expect(hasQuiz(lesson)).toBe(true)
     expect(lesson.quiz?.length).toBeGreaterThanOrEqual(3)
-    expect(lesson.examples.length).toBeGreaterThan(0)
+    expect(allExamples(lesson).length).toBeGreaterThan(0)
     expect(lesson.reviewed).toBe(false)
   })
 

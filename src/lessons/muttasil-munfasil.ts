@@ -23,6 +23,22 @@ export const muttasilMunfasil: Lesson = {
         en: 'When the hamza falls right after the madd letter in the same word, the madd is called wajib (obligatory) muttasil (connected): obligatory because every reciter lengthens it, and connected because the madd letter and the hamza stay joined in one word whether you stop or continue. For Hafs via the Shatibiyyah, it is 4 or 5 counts.',
       },
       animation: 'madd-muttasil',
+      examples: [
+        {
+          verseKey: '110:1',
+          note: {
+            ar: 'المدّ الملوَّن هنا في الكلمة الثانية: حرف المدّ والهمزة في نفس الكلمة، فهو مدّ واجب متصل.',
+            en: 'The colored madd here is in the second word: the madd letter and the hamza are in the same word, so this is madd wajib muttasil.',
+          },
+        },
+        {
+          verseKey: '85:1',
+          note: {
+            ar: 'المدّ الملوَّن هنا في الكلمة الأولى: حرف المدّ والهمزة في كلمة واحدة (بعد لام التعريف)، فهو مدّ واجب متصل.',
+            en: 'The colored madd here is in the first word: the madd letter and the hamza are in one word (after the definite article), so this is madd wajib muttasil.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'المدّ الجائز المنفصل', en: 'Madd jaiz munfasil' },
@@ -31,6 +47,22 @@ export const muttasilMunfasil: Lesson = {
         en: 'When the madd letter ends one word, and the hamza starts the next word, the madd is called jaiz (permissible) munfasil (separated): permissible because some reciters lengthen it and others shorten it, and separated because the madd letter and the hamza sit in two different words. For Hafs via the Shatibiyyah, it takes the same length as muttasil: 4 or 5 counts.',
       },
       animation: 'madd-munfasil',
+      examples: [
+        {
+          verseKey: '74:1',
+          note: {
+            ar: 'المدّ الملوَّن هنا في آخر الكلمة الأولى، وتليها كلمة تبدأ بهمزة؛ ولا فرق بينهما في رسم المصحف هنا، لكنهما كلمتان مستقلتان، فهو مدّ جائز منفصل.',
+            en: 'The colored madd here ends the first word, and the next word starts with a hamza; the mushaf script shows no visible gap here, but they are still two separate words, so this is madd jaiz munfasil.',
+          },
+        },
+        {
+          verseKey: '97:1',
+          note: {
+            ar: 'المدّ الملوَّن هنا في نهاية الكلمة الأولى، والهمزة في بداية الكلمة الثانية، فهو مدّ جائز منفصل — بخلاف الياء الطبيعية غير الملوّنة هنا في وسط الآية.',
+            en: 'The colored madd here is at the end of the first word, and the hamza starts the second word, so this is madd jaiz munfasil — unlike the uncolored natural madd letter in the middle of the ayah.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'مقدار واحد طوال القراءة', en: 'One length throughout a recitation' },
@@ -41,36 +73,7 @@ export const muttasilMunfasil: Lesson = {
     },
   ],
   focusRules: ['madda_obligatory'],
-  examples: [
-    {
-      verseKey: '110:1',
-      note: {
-        ar: 'المدّ الملوَّن هنا في الكلمة الثانية: حرف المدّ والهمزة في نفس الكلمة، فهو مدّ واجب متصل.',
-        en: 'The colored madd here is in the second word: the madd letter and the hamza are in the same word, so this is madd wajib muttasil.',
-      },
-    },
-    {
-      verseKey: '85:1',
-      note: {
-        ar: 'المدّ الملوَّن هنا في الكلمة الأولى: حرف المدّ والهمزة في كلمة واحدة (بعد لام التعريف)، فهو مدّ واجب متصل.',
-        en: 'The colored madd here is in the first word: the madd letter and the hamza are in one word (after the definite article), so this is madd wajib muttasil.',
-      },
-    },
-    {
-      verseKey: '74:1',
-      note: {
-        ar: 'المدّ الملوَّن هنا في آخر الكلمة الأولى، وتليها كلمة تبدأ بهمزة؛ ولا فرق بينهما في رسم المصحف هنا، لكنهما كلمتان مستقلتان، فهو مدّ جائز منفصل.',
-        en: 'The colored madd here ends the first word, and the next word starts with a hamza; the mushaf script shows no visible gap here, but they are still two separate words, so this is madd jaiz munfasil.',
-      },
-    },
-    {
-      verseKey: '97:1',
-      note: {
-        ar: 'المدّ الملوَّن هنا في نهاية الكلمة الأولى، والهمزة في بداية الكلمة الثانية، فهو مدّ جائز منفصل — بخلاف الياء الطبيعية غير الملوّنة هنا في وسط الآية.',
-        en: 'The colored madd here is at the end of the first word, and the hamza starts the second word, so this is madd jaiz munfasil — unlike the uncolored natural madd letter in the middle of the ayah.',
-      },
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: [
       {

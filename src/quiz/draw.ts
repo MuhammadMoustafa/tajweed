@@ -1,7 +1,7 @@
 import { getVerseMarkup } from '../data/quran'
 import type { Bilingual } from '../i18n/bilingual'
 import { ui, withRuleName } from '../i18n/ui'
-import { LESSONS } from '../lessons'
+import { allExamples, LESSONS } from '../lessons'
 import { ruleRunLetters } from '../lessons/quiz'
 import type { Lesson, QuizChoiceQuestion, QuizQuestion, VerseKey } from '../lessons/types'
 import type { Mark } from '../tajweed/marks'
@@ -150,7 +150,7 @@ export function drawQuiz({
   }
 
   const fromExamples: DrawnQuestion[] = []
-  const exampleItems = lesson.examples.flatMap((example) => lesson.focusRules.map((rule) => ({ example, rule })))
+  const exampleItems = allExamples(lesson).flatMap((example) => lesson.focusRules.map((rule) => ({ example, rule })))
   for (const { example, rule } of shuffle(exampleItems, rng)) {
     if (fromExamples.length >= MAX_FROM_EXAMPLES) break
     const markup = getVerseMarkup(example.verseKey)

@@ -23,6 +23,15 @@ export const meemSakinah: Lesson = {
         en: 'When ba comes after a meem sakinah, the meem is hidden before it with a ghunnah of about two counts, the lips closing gently. A tajweed mushaf colors it with the ghunnah color.',
       },
       animation: 'meem-ikhfa-shafawi',
+      examples: [
+        {
+          verseKey: '105:4',
+          note: {
+            ar: 'الميم الساكنة في الكلمة الأولى بعدها باء: إخفاء شفوي.',
+            en: 'The meem sakinah in the first word is followed by ba: labial ikhfa.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'الإدغام الشفوي', en: 'Labial idgham' },
@@ -31,6 +40,15 @@ export const meemSakinah: Lesson = {
         en: 'When a meem comes after a meem sakinah, the first is merged into the second and they become one doubled meem with a ghunnah of two counts. It is also called the small mithlayn idgham: the two letters are identical, the first with a sukun and the second with a vowel.',
       },
       animation: 'meem-idgham-shafawi',
+      examples: [
+        {
+          verseKey: '104:8',
+          note: {
+            ar: 'الميم الساكنة في الكلمة الثانية بعدها ميم: إدغام شفوي.',
+            en: 'The meem sakinah in the second word is followed by a meem: labial idgham.',
+          },
+        },
+      ],
     },
     {
       heading: { ar: 'الإظهار الشفوي', en: 'Labial izhar' },
@@ -39,44 +57,31 @@ export const meemSakinah: Lesson = {
         en: 'When any letter other than ba and meem follows a meem sakinah, the meem is pronounced clearly, with no hiding and no merging. Take special care before waw and fa: waw is made with the lips and fa is close to them, so a reader may hide the meem by mistake. Close the lips fully and keep the meem clear.',
       },
       animation: 'meem-izhar-shafawi',
-    },
-  ],
-  focusRules: ['ikhafa_shafawi', 'idgham_shafawi', 'izhar_shafawi'],
-  examples: [
-    {
-      verseKey: '105:4',
-      note: {
-        ar: 'الميم الساكنة في الكلمة الأولى بعدها باء: إخفاء شفوي.',
-        en: 'The meem sakinah in the first word is followed by ba: labial ikhfa.',
-      },
-    },
-    {
-      verseKey: '104:8',
-      note: {
-        ar: 'الميم الساكنة في الكلمة الثانية بعدها ميم: إدغام شفوي.',
-        en: 'The meem sakinah in the second word is followed by a meem: labial idgham.',
-      },
-    },
-    {
-      verseKey: '105:2',
-      note: {
-        ar: 'الميم الساكنة في الكلمة الثالثة بعدها فاء: إظهار شفوي، فانتبه ولا تُخفها.',
-        en: 'The meem sakinah in the third word is followed by fa: labial izhar. Take care not to hide it.',
-      },
-      marks: [{ word: 3, letter: 5, rule: 'izhar_shafawi' }],
-    },
-    {
-      verseKey: '1:7',
-      note: {
-        ar: 'ميمان ساكنتان: الأولى في الكلمة الرابعة قبل حرف من حروف الحلق، والثانية في الكلمة السابعة قبل الواو. والحكم فيهما إظهار شفوي.',
-        en: 'Two meems with a sukun: the first, in the fourth word, is before a throat letter, and the second, in the seventh word, before waw. Both are labial izhar.',
-      },
-      marks: [
-        { word: 4, letter: 5, rule: 'izhar_shafawi' },
-        { word: 7, letter: 5, rule: 'izhar_shafawi' },
+      examples: [
+        {
+          verseKey: '105:2',
+          note: {
+            ar: 'الميم الساكنة في الكلمة الثالثة بعدها فاء: إظهار شفوي، فانتبه ولا تُخفها.',
+            en: 'The meem sakinah in the third word is followed by fa: labial izhar. Take care not to hide it.',
+          },
+          marks: [{ word: 3, letter: 5, rule: 'izhar_shafawi' }],
+        },
+        {
+          verseKey: '1:7',
+          note: {
+            ar: 'ميمان ساكنتان: الأولى في الكلمة الرابعة قبل حرف من حروف الحلق، والثانية في الكلمة السابعة قبل الواو. والحكم فيهما إظهار شفوي.',
+            en: 'Two meems with a sukun: the first, in the fourth word, is before a throat letter, and the second, in the seventh word, before waw. Both are labial izhar.',
+          },
+          marks: [
+            { word: 4, letter: 5, rule: 'izhar_shafawi' },
+            { word: 7, letter: 5, rule: 'izhar_shafawi' },
+          ],
+        },
       ],
     },
   ],
+  focusRules: ['ikhafa_shafawi', 'idgham_shafawi', 'izhar_shafawi'],
+  examples: [],
   mutoon: {
     tuhfa: [
       {

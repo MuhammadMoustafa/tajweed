@@ -28,6 +28,59 @@ export const waqf: Lesson = {
         en: 'The Madani mushaf puts small signs above the text: meem for a required stop; lam-alif for do not stop; the sad-lam sign for "continuing is better"; the qaf-lam sign for "stopping is better"; and jeem for "either is fine". Three dots that come twice together are the muʿanaqah pair: stop at one of them, never at both. The end of an ayah is a recommended place to stop.',
       },
       animation: 'waqf-signs',
+      examples: [
+        {
+          verseKey: '54:6',
+          note: {
+            ar: 'الحرف الملوَّن عليه علامة الميم: وقف لازم.',
+            en: 'The colored letter carries the meem sign: a required stop.',
+          },
+          marks: [{ word: 2, letter: 4, rule: 'waqf_sign' }],
+        },
+        {
+          verseKey: '16:24',
+          note: {
+            ar: 'الحرف الملوَّن عليه علامة «لا»: لا نقف هنا.',
+            en: 'The colored letter carries the lam-alif sign: do not stop here.',
+          },
+          marks: [{ word: 6, letter: 4, rule: 'waqf_sign' }],
+        },
+        {
+          verseKey: '89:17',
+          note: {
+            ar: 'علامة «صلى» على الحرف الملوَّن في أول الآية: الوصل أولى.',
+            en: 'The sad-lam sign on the colored letter, in the first word: continuing is better.',
+          },
+          marks: [{ word: 1, letter: 3, rule: 'waqf_sign' }],
+        },
+        {
+          verseKey: '16:17',
+          note: {
+            ar: 'علامة «قلى» على الحرف الملوَّن في الكلمة الخامسة: الوقف أولى.',
+            en: 'The qaf-lam sign on the colored letter, in the fifth word: stopping is better.',
+          },
+          marks: [{ word: 5, letter: 4, rule: 'waqf_sign' }],
+        },
+        {
+          verseKey: '110:3',
+          note: {
+            ar: 'علامة الجيم على الحرف الملوَّن في الكلمة الرابعة: الوقف والوصل سواء.',
+            en: 'The jeem sign on the colored letter, in the fourth word: stopping and continuing are equal.',
+          },
+          marks: [{ word: 4, letter: 8, rule: 'waqf_sign' }],
+        },
+        {
+          verseKey: '2:2',
+          note: {
+            ar: 'المعانقة: ثلاث نقاط عند الحرفين الملوَّنين. نقف عند أحدهما لا عندهما معًا.',
+            en: 'The muʿanaqah pair: three dots at each of the two colored letters. We stop at one of them, not both.',
+          },
+          marks: [
+            { word: 4, letter: 3, rule: 'waqf_sign' },
+            { word: 5, letter: 3, rule: 'waqf_sign' },
+          ],
+        },
+      ],
     },
     {
       heading: { ar: 'كيف نقف على الكلمة', en: 'How to stop on a word' },
@@ -36,6 +89,32 @@ export const waqf: Lesson = {
         en: 'The basic way to stop is a sukun on the last letter. If it has tanween damma or kasra, the tanween drops. Tanween fatha turns into an alif. A ta marbuta is read as a sakin ha.',
       },
       animation: 'waqf-stop',
+      examples: [
+        {
+          verseKey: '83:9',
+          note: {
+            ar: 'الحرف الملوَّن في آخر الآية عليه تنوين ضم: عند الوقف يسقط التنوين ويسكن الحرف.',
+            en: 'The colored letter at the end of the ayah has tanween damma: stopping drops it and leaves a sukun.',
+          },
+          marks: [{ word: 2, letter: 5, rule: 'waqf_sign' }],
+        },
+        {
+          verseKey: '78:6',
+          note: {
+            ar: 'آخر الآية تنوين فتح: عند الوقف يُقرأ ألفًا، والألف هي الحرف الملوَّن.',
+            en: 'The end of the ayah has tanween fatha: stopping reads it as an alif, the colored letter.',
+          },
+          marks: [{ word: 4, letter: 5, rule: 'waqf_sign' }],
+        },
+        {
+          verseKey: '101:1',
+          note: {
+            ar: 'الحرف الملوَّن تاء مربوطة: عند الوقف تُقرأ هاءً ساكنة.',
+            en: 'The colored letter is a ta marbuta: stopping reads it as a sakin ha.',
+          },
+          marks: [{ word: 1, letter: 7, rule: 'waqf_sign' }],
+        },
+      ],
     },
     {
       heading: { ar: 'أين نبدأ', en: 'Where to restart' },
@@ -48,83 +127,7 @@ export const waqf: Lesson = {
   ],
   animation: 'waqf-signs',
   focusRules: ['waqf_sign'],
-  examples: [
-    {
-      verseKey: '54:6',
-      note: {
-        ar: 'الحرف الملوَّن عليه علامة الميم: وقف لازم.',
-        en: 'The colored letter carries the meem sign: a required stop.',
-      },
-      marks: [{ word: 2, letter: 4, rule: 'waqf_sign' }],
-    },
-    {
-      verseKey: '16:24',
-      note: {
-        ar: 'الحرف الملوَّن عليه علامة «لا»: لا نقف هنا.',
-        en: 'The colored letter carries the lam-alif sign: do not stop here.',
-      },
-      marks: [{ word: 6, letter: 4, rule: 'waqf_sign' }],
-    },
-    {
-      verseKey: '89:17',
-      note: {
-        ar: 'علامة «صلى» على الحرف الملوَّن في أول الآية: الوصل أولى.',
-        en: 'The sad-lam sign on the colored letter, in the first word: continuing is better.',
-      },
-      marks: [{ word: 1, letter: 3, rule: 'waqf_sign' }],
-    },
-    {
-      verseKey: '16:17',
-      note: {
-        ar: 'علامة «قلى» على الحرف الملوَّن في الكلمة الخامسة: الوقف أولى.',
-        en: 'The qaf-lam sign on the colored letter, in the fifth word: stopping is better.',
-      },
-      marks: [{ word: 5, letter: 4, rule: 'waqf_sign' }],
-    },
-    {
-      verseKey: '110:3',
-      note: {
-        ar: 'علامة الجيم على الحرف الملوَّن في الكلمة الرابعة: الوقف والوصل سواء.',
-        en: 'The jeem sign on the colored letter, in the fourth word: stopping and continuing are equal.',
-      },
-      marks: [{ word: 4, letter: 8, rule: 'waqf_sign' }],
-    },
-    {
-      verseKey: '2:2',
-      note: {
-        ar: 'المعانقة: ثلاث نقاط عند الحرفين الملوَّنين. نقف عند أحدهما لا عندهما معًا.',
-        en: 'The muʿanaqah pair: three dots at each of the two colored letters. We stop at one of them, not both.',
-      },
-      marks: [
-        { word: 4, letter: 3, rule: 'waqf_sign' },
-        { word: 5, letter: 3, rule: 'waqf_sign' },
-      ],
-    },
-    {
-      verseKey: '83:9',
-      note: {
-        ar: 'الحرف الملوَّن في آخر الآية عليه تنوين ضم: عند الوقف يسقط التنوين ويسكن الحرف.',
-        en: 'The colored letter at the end of the ayah has tanween damma: stopping drops it and leaves a sukun.',
-      },
-      marks: [{ word: 2, letter: 5, rule: 'waqf_sign' }],
-    },
-    {
-      verseKey: '78:6',
-      note: {
-        ar: 'آخر الآية تنوين فتح: عند الوقف يُقرأ ألفًا، والألف هي الحرف الملوَّن.',
-        en: 'The end of the ayah has tanween fatha: stopping reads it as an alif, the colored letter.',
-      },
-      marks: [{ word: 4, letter: 5, rule: 'waqf_sign' }],
-    },
-    {
-      verseKey: '101:1',
-      note: {
-        ar: 'الحرف الملوَّن تاء مربوطة: عند الوقف تُقرأ هاءً ساكنة.',
-        en: 'The colored letter is a ta marbuta: stopping reads it as a sakin ha.',
-      },
-      marks: [{ word: 1, letter: 7, rule: 'waqf_sign' }],
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: 'not-covered',
     jazariyya: [

@@ -3,7 +3,7 @@ import { AnimationPlayer } from '../animations/player/AnimationPlayer'
 import { navArrows } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
-import type { Lesson } from '../lessons/types'
+import type { Lesson, LessonExample } from '../lessons/types'
 import { useProgress } from '../progress'
 import { hasQuiz } from '../lessons/quiz'
 import { AyahExample } from './AyahExample'
@@ -16,6 +16,8 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const { isLearned, toggle } = useProgress()
   const learned = isLearned(lesson.id)
   const { nextArrow } = navArrows(locale)
+  const renderExamples = (examples: LessonExample[]) =>
+    examples.map((example) => <AyahExample key={example.verseKey} example={example} highlight={lesson.focusRules} />)
 
   return (
     <article className="lesson">
@@ -51,6 +53,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
                   <AnimationPlayer key={section.animation} clip={ANIMATIONS[section.animation]} />
                 </figure>
               )}
+              {section.examples && renderExamples(section.examples)}
             </section>
           ))}
         </div>
@@ -62,11 +65,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         )}
       </div>
 
-      <h3>{t(ui.examples)}</h3>
+      {lesson.examples.length > 0 && <h3>{t(ui.examples)}</h3>}
       {lesson.focusRules.length > 0 && <RuleLegend rules={lesson.focusRules} />}
-      {lesson.examples.map((example) => (
-        <AyahExample key={example.verseKey} example={example} highlight={lesson.focusRules} />
-      ))}
+      {renderExamples(lesson.examples)}
 
       {lesson.mutoon && <MatnPanel refs={lesson.mutoon} />}
 

@@ -28,6 +28,8 @@ export interface LessonSection {
   animation?: AnimationId
   /** A link shown under the section's text, to another page of the app (a hash route, e.g. `#/letters`). */
   link?: { href: `#/${string}`; label: Bilingual }
+  /** The examples of this section's own rule, shown under its text and clip. */
+  examples?: LessonExample[]
 }
 
 /**
@@ -71,6 +73,8 @@ export interface Lesson {
   animation?: AnimationId
   /** Rules colored in this lesson's examples; everything else renders uncolored. */
   focusRules: RuleId[]
+  /** Examples shown after the sections: those no single section owns (may be empty). Use
+   *  `allExamples` (index.ts) for every example of the lesson. */
   examples: LessonExample[]
   /** Set true only after a qualified teacher has checked both languages. */
   reviewed: boolean

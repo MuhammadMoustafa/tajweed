@@ -5,10 +5,11 @@ import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import type { VerseKey } from './types'
 import { UNITS } from './units'
+import { allExamples } from './index'
 
 const lessonOf = (id: string) => LESSONS.find((l) => l.id === id)!
 const colored = (id: string, verseKey: VerseKey) => {
-  const example = lessonOf(id).examples.find((e) => e.verseKey === verseKey)!
+  const example = allExamples(lessonOf(id)).find((e) => e.verseKey === verseKey)!
   const segments = applyMarks(parseTajweed(getVerseMarkup(verseKey)!).segments, example.marks ?? [])
   return segments.filter((s) => s.rule && lessonOf(id).focusRules.includes(s.rule)).map((s) => [s.rule, s.text] as const)
 }

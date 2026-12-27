@@ -4,10 +4,11 @@ import { HEAVY_LETTERS } from '../animations/HeavyLight'
 import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import { heavyLight } from './heavy-light'
+import { allExamples } from './index'
 
 describe('heavy-light lesson', () => {
   it('colors only heavy letters as tafkheem and only light letters as tarqeeq in its examples', () => {
-    for (const example of heavyLight.examples) {
+    for (const example of allExamples(heavyLight)) {
       const segments = applyMarks(parseTajweed(getVerseMarkup(example.verseKey) ?? '').segments, example.marks ?? [])
       const heavy = segments.filter((s) => s.rule === 'tafkheem')
       const light = segments.filter((s) => s.rule === 'tarqeeq')

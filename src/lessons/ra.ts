@@ -23,6 +23,27 @@ export const ra: Lesson = {
         en: 'Look at the ra’s own vowel. A ra with fatha or with damma is heavy; a ra with kasra is light. This is the easiest case.',
       },
       animation: 'ra-vowel',
+      examples: [
+        {
+          verseKey: '1:2',
+          note: {
+            ar: 'الراء في الكلمة الثالثة مفتوحة فهي مفخَّمة.',
+            en: 'The ra in the third word has a fatha, so it is heavy.',
+          },
+          marks: [{ word: 3, letter: 1, rule: 'tafkheem' }],
+        },
+        {
+          verseKey: '1:7',
+          note: {
+            ar: 'الراء في الكلمة الأولى مفتوحة فمفخَّمة (وفي الكلمة نفسها صاد مفخَّمة أيضًا). والراء في الكلمة الخامسة مكسورة فمرقَّقة، ولا يغيّر ذلك الياء الساكنة قبلها.',
+            en: 'The ra in the first word has a fatha, so it is heavy (the same word also has a heavy ṣad). The ra in the fifth word has a kasra, so it is light; the ya sakinah before it does not change that.',
+          },
+          marks: [
+            { word: 1, letter: 2, rule: 'tafkheem' },
+            { word: 5, letter: 3, rule: 'tarqeeq' },
+          ],
+        },
+      ],
     },
     {
       heading: { ar: 'الراء الساكنة', en: 'A ra with a sukun' },
@@ -31,6 +52,51 @@ export const ra: Lesson = {
         en: 'A ra with a sukun follows the vowel before it. After a fatha or a damma it is heavy. After an original kasra in the same word it is light. It has two exceptions where it stays heavy despite the kasra: when a letter of istiʿla follows it in the same word, or when the kasra before it belongs to a hamzat wasl, since that kasra is not original to the word.',
       },
       animation: 'ra-sakinah',
+      examples: [
+        {
+          verseKey: '102:2',
+          note: {
+            ar: 'الراء في الكلمة الثانية ساكنة بعد ضمة، فهي مفخَّمة.',
+            en: 'The ra in the second word has a sukun after a damma, so it is heavy.',
+          },
+          marks: [{ word: 2, letter: 2, rule: 'tafkheem' }],
+        },
+        {
+          verseKey: '105:3',
+          note: {
+            ar: 'الراء في الكلمة الأولى ساكنة بعد فتحة، فهي مفخَّمة.',
+            en: 'The ra in the first word has a sukun after a fatha, so it is heavy.',
+          },
+          marks: [{ word: 1, letter: 3, rule: 'tafkheem' }],
+        },
+        {
+          verseKey: '110:3',
+          note: {
+            ar: 'الراء في الكلمة الرابعة ساكنة بعد كسرة أصلية، وحرف الاستعلاء الغين قبلها لا بعدها، فهي مرقَّقة. والراء في الكلمة الثالثة مفتوحة فمفخَّمة.',
+            en: 'The ra in the fourth word has a sukun after an original kasra, and its istiʿla letter (ghayn) is before it, not after it, so it is light. The ra in the third word has a fatha, so it is heavy.',
+          },
+          marks: [
+            { word: 3, letter: 1, rule: 'tafkheem' },
+            { word: 4, letter: 7, rule: 'tarqeeq' },
+          ],
+        },
+        {
+          verseKey: '78:21',
+          note: {
+            ar: 'الراء في الكلمة الرابعة ساكنة بعد كسرة أصلية، لكن بعدها في الكلمة نفسها حرف استعلاء هو الصاد، فتبقى مفخَّمة.',
+            en: 'The ra in the fourth word has a sukun after an original kasra, but a letter of istiʿla (the ṣad) follows it in the same word, so it stays heavy.',
+          },
+          marks: [{ word: 4, letter: 2, rule: 'tafkheem' }],
+        },
+        {
+          verseKey: '89:28',
+          note: {
+            ar: 'الراء في الكلمة الأولى ساكنة بعد كسرة همزة وصل، وهي كسرة عارضة، فهي مفخَّمة.',
+            en: 'The ra in the first word has a sukun after the kasra of a hamzat wasl, which is not original, so it is heavy.',
+          },
+          marks: [{ word: 1, letter: 2, rule: 'tafkheem' }],
+        },
+      ],
     },
     {
       heading: { ar: 'الوقف على الراء', en: 'Stopping on a ra' },
@@ -39,6 +105,32 @@ export const ra: Lesson = {
         en: 'When you stop on a ra it takes a sukun, and you look at what is before it. After a fatha, a damma, an alif or a waw sakinah it is heavy. After a kasra or a ya sakinah it is light. If a sakin letter other than ya is before it, look at what is before that letter: a kasra means light, a fatha or damma means heavy, and if that sakin letter is a letter of istiʿla it is heavy.',
       },
       animation: 'ra-waqf',
+      examples: [
+        {
+          verseKey: '97:1',
+          note: {
+            ar: 'عند الوقف على آخر الآية تسكن الراء، وقبلها دال ساكنة قبلها فتحة، فهي مفخَّمة.',
+            en: 'Stopping at the end of the ayah, the ra takes a sukun. A sakin dal is before it, with a fatha before that, so it is heavy.',
+          },
+          marks: [{ word: 5, letter: 5, rule: 'tafkheem' }],
+        },
+        {
+          verseKey: '103:1',
+          note: {
+            ar: 'عند الوقف تسكن الراء، وقبلها صاد ساكنة وهي حرف استعلاء، فهي مفخَّمة.',
+            en: 'Stopping here, the ra takes a sukun, and the sakin letter before it is ṣad, a letter of istiʿla, so it is heavy.',
+          },
+          marks: [{ word: 1, letter: 6, rule: 'tafkheem' }],
+        },
+        {
+          verseKey: '100:11',
+          note: {
+            ar: 'عند الوقف على آخر الآية تسكن الراء ويسبقها ياء ساكنة، فهي مرقَّقة، مع أنها في الوصل مضمومة.',
+            en: 'Stopping at the end of the ayah, the ra takes a sukun with a ya sakinah before it, so it is light, even though it carries a damma when you read on.',
+          },
+          marks: [{ word: 5, letter: 5, rule: 'tarqeeq' }],
+        },
+      ],
     },
     {
       heading: { ar: 'مواضع فيها وجهان', en: 'Words that allow either way' },
@@ -49,94 +141,7 @@ export const ra: Lesson = {
     },
   ],
   focusRules: ['tafkheem', 'tarqeeq'],
-  examples: [
-    {
-      verseKey: '1:2',
-      note: {
-        ar: 'الراء في الكلمة الثالثة مفتوحة فهي مفخَّمة.',
-        en: 'The ra in the third word has a fatha, so it is heavy.',
-      },
-      marks: [{ word: 3, letter: 1, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '1:7',
-      note: {
-        ar: 'الراء في الكلمة الأولى مفتوحة فمفخَّمة (وفي الكلمة نفسها صاد مفخَّمة أيضًا). والراء في الكلمة الخامسة مكسورة فمرقَّقة، ولا يغيّر ذلك الياء الساكنة قبلها.',
-        en: 'The ra in the first word has a fatha, so it is heavy (the same word also has a heavy ṣad). The ra in the fifth word has a kasra, so it is light; the ya sakinah before it does not change that.',
-      },
-      marks: [
-        { word: 1, letter: 2, rule: 'tafkheem' },
-        { word: 5, letter: 3, rule: 'tarqeeq' },
-      ],
-    },
-    {
-      verseKey: '102:2',
-      note: {
-        ar: 'الراء في الكلمة الثانية ساكنة بعد ضمة، فهي مفخَّمة.',
-        en: 'The ra in the second word has a sukun after a damma, so it is heavy.',
-      },
-      marks: [{ word: 2, letter: 2, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '105:3',
-      note: {
-        ar: 'الراء في الكلمة الأولى ساكنة بعد فتحة، فهي مفخَّمة.',
-        en: 'The ra in the first word has a sukun after a fatha, so it is heavy.',
-      },
-      marks: [{ word: 1, letter: 3, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '110:3',
-      note: {
-        ar: 'الراء في الكلمة الرابعة ساكنة بعد كسرة أصلية، وحرف الاستعلاء الغين قبلها لا بعدها، فهي مرقَّقة. والراء في الكلمة الثالثة مفتوحة فمفخَّمة.',
-        en: 'The ra in the fourth word has a sukun after an original kasra, and its istiʿla letter (ghayn) is before it, not after it, so it is light. The ra in the third word has a fatha, so it is heavy.',
-      },
-      marks: [
-        { word: 3, letter: 1, rule: 'tafkheem' },
-        { word: 4, letter: 7, rule: 'tarqeeq' },
-      ],
-    },
-    {
-      verseKey: '78:21',
-      note: {
-        ar: 'الراء في الكلمة الرابعة ساكنة بعد كسرة أصلية، لكن بعدها في الكلمة نفسها حرف استعلاء هو الصاد، فتبقى مفخَّمة.',
-        en: 'The ra in the fourth word has a sukun after an original kasra, but a letter of istiʿla (the ṣad) follows it in the same word, so it stays heavy.',
-      },
-      marks: [{ word: 4, letter: 2, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '89:28',
-      note: {
-        ar: 'الراء في الكلمة الأولى ساكنة بعد كسرة همزة وصل، وهي كسرة عارضة، فهي مفخَّمة.',
-        en: 'The ra in the first word has a sukun after the kasra of a hamzat wasl, which is not original, so it is heavy.',
-      },
-      marks: [{ word: 1, letter: 2, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '97:1',
-      note: {
-        ar: 'عند الوقف على آخر الآية تسكن الراء، وقبلها دال ساكنة قبلها فتحة، فهي مفخَّمة.',
-        en: 'Stopping at the end of the ayah, the ra takes a sukun. A sakin dal is before it, with a fatha before that, so it is heavy.',
-      },
-      marks: [{ word: 5, letter: 5, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '103:1',
-      note: {
-        ar: 'عند الوقف تسكن الراء، وقبلها صاد ساكنة وهي حرف استعلاء، فهي مفخَّمة.',
-        en: 'Stopping here, the ra takes a sukun, and the sakin letter before it is ṣad, a letter of istiʿla, so it is heavy.',
-      },
-      marks: [{ word: 1, letter: 6, rule: 'tafkheem' }],
-    },
-    {
-      verseKey: '100:11',
-      note: {
-        ar: 'عند الوقف على آخر الآية تسكن الراء ويسبقها ياء ساكنة، فهي مرقَّقة، مع أنها في الوصل مضمومة.',
-        en: 'Stopping at the end of the ayah, the ra takes a sukun with a ya sakinah before it, so it is light, even though it carries a damma when you read on.',
-      },
-      marks: [{ word: 5, letter: 5, rule: 'tarqeeq' }],
-    },
-  ],
+  examples: [],
   mutoon: {
     tuhfa: 'not-covered',
     jazariyya: [
