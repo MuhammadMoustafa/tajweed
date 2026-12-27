@@ -34,8 +34,8 @@ export const idgham: Lesson = {
     {
       heading: { ar: 'إدغام بلا غنّة: ل ر', en: 'Without ghunnah: ل ر' },
       body: {
-        ar: 'إذا جاء بعد النون الساكنة أو التنوين لامٌ أو راءٌ دخلت النون فيه كاملًا بلا غنّة: يختفي صوت النون تمامًا، ويُنطق اللام أو الراء مشدَّدًا مباشرة. تُلوَّن بالرمادي، فالنون هنا لا تُنطق.',
-        en: 'When a noon sakinah or tanween is followed by lam or ra, the noon enters it completely with no ghunnah: the sound of the noon disappears, and the lam or ra is said at once with a shadda. It is colored gray, because the noon is not pronounced here.',
+        ar: 'إذا جاء بعد النون الساكنة أو التنوين لامٌ أو راءٌ دخلت النون فيه كاملًا بلا غنّة: يختفي صوت النون تمامًا، ويُنطق اللام أو الراء مشدَّدًا مباشرة. وهي ملوَّنة في الأمثلة، فالنون هنا لا تُنطق.',
+        en: 'When a noon sakinah or tanween is followed by lam or ra, the noon enters it completely with no ghunnah: the sound of the noon disappears, and the lam or ra is said at once with a shadda. It is colored, because the noon is not pronounced here.',
       },
       animation: 'idgham-wo-ghunnah',
     },

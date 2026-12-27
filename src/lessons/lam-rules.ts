@@ -46,8 +46,8 @@ export const lamRules: Lesson = {
     {
       verseKey: '1:1',
       note: {
-        ar: 'في الكلمتين الأخيرتين اللام الشمسية الملوَّنة بالرمادي، ولا تُنطق. أما لام اسم الله في الكلمة الثانية فمرقَّقة لأن قبلها كسرة (الميم في الكلمة الأولى).',
-        en: 'In the last two words the gray lam is the sun lam, which is not pronounced. The lam of the name of Allah, in the second word, is light because a kasra comes before it (on the last letter of the first word).',
+        ar: 'في الكلمتين الأخيرتين اللام الشمسية الملوَّنة، ولا تُنطق. أما لام اسم الله في الكلمة الثانية فمرقَّقة لأن قبلها كسرة (الميم في الكلمة الأولى).',
+        en: 'In the last two words the colored lam is the sun lam, which is not pronounced. The lam of the name of Allah, in the second word, is light because a kasra comes before it (on the last letter of the first word).',
       },
       marks: [{ word: 2, letter: 3, rule: 'tarqeeq' }],
     },

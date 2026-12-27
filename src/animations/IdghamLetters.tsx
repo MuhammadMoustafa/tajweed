@@ -166,8 +166,8 @@ export const idghamMithlayn: Clip = idghamClip({
   result: 'بَّ',
   pairLabel: { ar: 'المثلان', en: 'Mithlayn' },
   pairCaption: {
-    ar: 'حرفان متماثلان في المخرج والصفات: هنا باءان. الأول ساكن (بْ) وهو الرمادي، والثاني متحرك (بَ). ومخرجهما واحد: الشفتان.',
-    en: 'Two letters identical in place and qualities: here, two ba. The first (grey) has a sukun, the second carries a vowel, and both come from the same place, the lips.',
+    ar: 'حرفان متماثلان في المخرج والصفات: هنا باءان. الأول ساكن (بْ) وهو الملوَّن، والثاني متحرك (بَ). ومخرجهما واحد: الشفتان.',
+    en: 'Two letters identical in place and qualities: here, two ba. The first (colored) has a sukun, the second carries a vowel, and both come from the same place, the lips.',
   },
   mergeCaption: {
     ar: 'يذهب الحرف الأول ويدخل في الثاني: لا تنطبق الشفتان مرتين، بل مرة واحدة.',
@@ -190,8 +190,8 @@ export const idghamMutajanisayn: Clip = idghamClip({
   result: 'تَّ',
   pairLabel: { ar: 'المتجانسان', en: 'Mutajanisayn' },
   pairCaption: {
-    ar: 'الدال والتاء يخرجان من موضع واحد: طرف اللسان مع أصول الثنايا العليا، لكن صفتهما تختلف. الدال ساكنة (الرمادية) والتاء متحركة.',
-    en: 'Dal and ta come from the same place, the tip of the tongue with the roots of the upper front teeth, but their qualities differ. The dal (grey) has a sukun and the ta carries a vowel.',
+    ar: 'الدال والتاء يخرجان من موضع واحد: طرف اللسان مع أصول الثنايا العليا، لكن صفتهما تختلف. الدال ساكنة (الملوَّنة) والتاء متحركة.',
+    en: 'Dal and ta come from the same place, the tip of the tongue with the roots of the upper front teeth, but their qualities differ. The dal (colored) has a sukun and the ta carries a vowel.',
   },
   mergeCaption: {
     ar: 'تذهب الدال في التاء: يبقى اللسان في موضعه ولا يرجع.',
@@ -218,8 +218,8 @@ export const idghamMutaqaribayn: Clip = idghamClip({
   result: 'رَّ',
   pairLabel: { ar: 'المتقاربان', en: 'Mutaqaribayn' },
   pairCaption: {
-    ar: 'اللام: من حافة اللسان إلى طرفه مع لثة الثنايا العليا. وهي الحرف الساكن هنا (الرمادي).',
-    en: 'Lam: from the side of the tongue to its tip, against the gums of the upper front teeth. It is the letter with a sukun here (grey).',
+    ar: 'اللام: من حافة اللسان إلى طرفه مع لثة الثنايا العليا. وهي الحرف الساكن هنا (الملوَّن).',
+    en: 'Lam: from the side of the tongue to its tip, against the gums of the upper front teeth. It is the letter with a sukun here (colored).',
   },
   secondCaption: {
     ar: 'الراء: من طرف اللسان مع لثة الثنايا العليا. مخرجها قريب جدًّا من مخرج اللام لكنه ليس هو.',
