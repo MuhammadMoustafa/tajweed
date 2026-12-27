@@ -50,7 +50,10 @@ describe.each(Object.entries(PLACED))('examples under each section: %s', (id, pl
         expect(within(section as HTMLElement).getByText(example.note[locale])).toBeInTheDocument()
       }
     })
-    expect(container.querySelector('.legend') === null).toBe(lesson.focusRules.length === 0)
+    const legend = container.querySelector('.legend')
+    expect(legend === null).toBe(lesson.focusRules.length === 0)
+    const first = container.querySelector('.example')!
+    if (legend) expect(legend.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('keeps every example in the lesson’s whole set, and the quiz can ask about each', () => {

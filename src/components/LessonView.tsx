@@ -18,6 +18,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const { nextArrow } = navArrows(locale)
   const renderExamples = (examples: LessonExample[]) =>
     examples.map((example) => <AyahExample key={example.verseKey} example={example} highlight={lesson.focusRules} />)
+  // The legend comes before the first colored ayah: above the sections when they hold examples.
+  const inSections = lesson.sections.some((section) => section.examples)
+  const legend = lesson.focusRules.length > 0 && <RuleLegend rules={lesson.focusRules} />
 
   return (
     <article className="lesson">
@@ -39,6 +42,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       <div className="lesson-body">
         <div className="lesson-text">
           <p className="summary">{t(lesson.summary)}</p>
+          {inSections && legend}
           {lesson.sections.map((section, i) => (
             <section key={i}>
               {section.heading && <h3>{t(section.heading)}</h3>}
@@ -66,7 +70,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       </div>
 
       {lesson.examples.length > 0 && <h3>{t(ui.examples)}</h3>}
-      {lesson.focusRules.length > 0 && <RuleLegend rules={lesson.focusRules} />}
+      {!inSections && legend}
       {renderExamples(lesson.examples)}
 
       {lesson.mutoon && <MatnPanel refs={lesson.mutoon} />}
