@@ -12,8 +12,8 @@ describe('the page keeps clear of the iPhone status bar, cutout and home indicat
     expect(html).toMatch(/<meta name="viewport" content="[^"]*viewport-fit=cover/)
   })
 
-  it('pads the header by the top inset and the footer by the bottom inset', () => {
+  it('pads the header by the top inset and the page by the bottom inset', () => {
     expect(rule('.app-header')).toContain('env(safe-area-inset-top')
-    expect(rule('.app-footer')).toContain('env(safe-area-inset-bottom')
+    expect(rule('body')).toContain('env(safe-area-inset-bottom')
   })
 })

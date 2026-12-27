@@ -71,7 +71,7 @@ describe('App with a page chunk that cannot load', () => {
     const screen = await setup(blocked)
     expect(await screen.findByRole('alert')).toHaveTextContent(ui.pageLoadFailed.en)
     expect(screen.getByRole('banner')).toBeInTheDocument()
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: ui.siteNav.en })).toBeInTheDocument()
     await go('#/progress')
     expect(screen.queryByRole('alert')).toBeNull()
   })

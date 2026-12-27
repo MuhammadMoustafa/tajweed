@@ -34,11 +34,17 @@ describe('letters page routes', () => {
   // and no assertion races the import (a slow CI runner took over findBy's 1 s).
   beforeAll(() => Promise.all([import('./components/LettersPage'), import('./components/LetterView')]))
 
-  it('links the letters page from the header, next to progress', () => {
+  it('links the letters page from the header navigation, next to progress', () => {
     const screen = within(render(<LocaleProvider><App /></LocaleProvider>).container)
     const header = screen.getByRole('banner')
     expect(within(header).getByRole('link', { name: ui.lettersTitle.en })).toHaveAttribute('href', '#/letters')
     expect(within(header).getByRole('link', { name: ui.progressTitle.en })).toBeInTheDocument()
+  })
+
+  it('has no footer on any page', () => {
+    const { container } = render(<LocaleProvider><App /></LocaleProvider>)
+    expect(container.querySelector('footer')).toBeNull()
+    expect(container.querySelector('.app-footer')).toBeNull()
   })
 
   it('opens the letters page and a letter card, lazily, and titles the document', async () => {

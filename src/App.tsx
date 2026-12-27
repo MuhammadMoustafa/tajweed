@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { RouteErrorBoundary } from './components/RouteErrorBoundary'
-import { Footer } from './components/Footer'
 import { LessonList } from './components/LessonList'
+import { SiteHeader } from './components/SiteHeader'
 import { ProgressPage } from './components/ProgressPage'
 import { useLocale } from './i18n/LocaleProvider'
 import { ui } from './i18n/ui'
@@ -33,7 +33,7 @@ const AboutPage = lazy(() =>
 )
 
 export function App() {
-  const { locale, setLocale, t } = useLocale()
+  const { t } = useLocale()
   const route = useHashRoute()
   const lesson = route.page === 'lesson' || route.page === 'quiz' ? findLesson(route.id) : undefined
   const letter = route.page === 'letter' ? letterOfId(route.id) : undefined
@@ -56,28 +56,7 @@ export function App() {
 
   return (
     <>
-      <header className="app-header">
-        <a href="#/" className="brand">
-          <h1>{t(ui.appTitle)}</h1>
-          <span>{t(ui.appTagline)}</span>
-        </a>
-        <div className="header-actions">
-          <a href="#/letters" className="header-link letters-link">
-            {t(ui.lettersTitle)}
-          </a>
-          <a href="#/progress" className="header-link progress-link">
-            {t(ui.progressTitle)}
-          </a>
-          <button
-            type="button"
-            className="lang-toggle"
-            lang={locale === 'ar' ? 'en' : 'ar'}
-            onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}
-          >
-            {t(ui.switchLanguage)}
-          </button>
-        </div>
-      </header>
+      <SiteHeader route={route} />
       <main>
         <UpdateBanner />
         <RouteErrorBoundary key={JSON.stringify(route)}>
@@ -93,7 +72,6 @@ export function App() {
         </Suspense>
         </RouteErrorBoundary>
       </main>
-      <Footer />
     </>
   )
 }

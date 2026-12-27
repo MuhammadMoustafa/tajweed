@@ -23,7 +23,7 @@ interface Props {
 
 /**
  * Catches a routed page that fails to render or whose lazy chunk cannot load (reloadOnFailedImport
- * rethrows a second failure), so the header, update banner and footer stay usable. The parent keys
+ * rethrows a second failure), so the header and update banner stay usable. The parent keys
  * it by route: navigating away mounts a fresh boundary.
  */
 export class RouteErrorBoundary extends Component<Props, { failed: boolean }> {

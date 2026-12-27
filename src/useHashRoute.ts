@@ -9,6 +9,26 @@ export type Route =
   | { page: 'letter'; id: string }
   | { page: 'about' }
 
+/** The header's navigation sections (SiteHeader.tsx). */
+export type NavSection = 'lessons' | 'letters' | 'progress' | 'about'
+
+/** The navigation section a route belongs to: lesson and quiz pages are Lessons, a letter's card is Letters. */
+export function navSectionOf(route: Route): NavSection {
+  switch (route.page) {
+    case 'home':
+    case 'lesson':
+    case 'quiz':
+      return 'lessons'
+    case 'letters':
+    case 'letter':
+      return 'letters'
+    case 'progress':
+      return 'progress'
+    case 'about':
+      return 'about'
+  }
+}
+
 /**
  * Hash routing (#/lesson/<id>, its quiz page #/lesson/<id>/quiz, #/progress, and the letters page
  * #/letters with a card per letter at #/letters/<id>, and #/about) needs no server

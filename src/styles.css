@@ -138,6 +138,8 @@
 
 body {
   margin: 0;
+  /* Clears the iPhone's home indicator (viewport-fit=cover, index.html); 0 where there is none. */
+  padding-block-end: env(safe-area-inset-bottom, 0px);
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui-en);
@@ -168,22 +170,38 @@ button {
   padding-inline: 0.9rem;
 }
 
+/* Two rows at every width (SiteHeader.tsx): the logo, app name and language button, then the
+   navigation. viewport-fit=cover (index.html): the page runs under an iPhone's status bar and camera
+   cutout, so the top row keeps clear of them (the insets are 0 where there is none). */
 .app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  /* viewport-fit=cover (index.html): the page runs under an iPhone's status bar and camera
-     cutout, so the header keeps clear of them (the insets are 0 where there is none). */
-  padding-block: calc(1rem + env(safe-area-inset-top, 0px)) 1rem;
+  display: grid;
+  gap: 0.5rem;
+  padding-block: calc(0.75rem + env(safe-area-inset-top, 0px)) 0;
   padding-inline: max(1rem, calc((100% - 60rem) / 2), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   border-block-end: 1px solid var(--border);
   background: var(--surface);
 }
 
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-inline-size: 0;
   color: inherit;
   text-decoration: none;
+}
+
+.brand-logo {
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
 }
 
 .brand h1 {
@@ -191,9 +209,46 @@ button {
   font-size: 1.4rem;
 }
 
-.brand span {
+/* Four equal columns at every width, so a phone's row never wraps. The current page is bold and
+   underlined as well as accent-colored (color is never the only signal). */
+.site-nav ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.25rem;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* The About tab's dot when the APK knows a newer version (its text is a screen-reader label). */
+.update-dot {
+  display: inline-block;
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 main {
@@ -532,19 +587,6 @@ main {
 .learned-toggle.is-learned {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-.header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-}
-
-.header-link {
-  color: inherit;
-  font-size: 0.9rem;
 }
 
 /* Lesson-card progress states on the home page. Color is never the only signal: `.learned-check`
@@ -1915,21 +1957,23 @@ main {
   color: var(--muted);
 }
 
-/* Footer on every page and the About page's link list: small and quiet, wrapping at phone width. */
-.app-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 1rem;
-  padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-  padding-inline: max(1rem, calc((100% - 60rem) / 2), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-  border-block-start: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.8rem;
+/* The About page: one open card per section (AboutPage.tsx). */
+.about-page .about-card {
+  margin-block-end: 1rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.about-page .about-card h3 {
+  margin-block: 0.25rem 0.5rem;
+}
+
+.about-page .about-card ul {
   overflow-wrap: anywhere;
 }
 
-.app-footer a,
 .about-page .contact-links a {
   color: inherit;
 }

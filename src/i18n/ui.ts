@@ -3,10 +3,6 @@ import { formatNumber, type Bilingual, type Locale } from './bilingual'
 /** Interface strings (not lesson content — that lives in src/lessons). */
 export const ui = {
   appTitle: { ar: 'تجويد', en: 'Tajweed' },
-  appTagline: {
-    ar: 'أحكام التجويد للمبتدئين خطوة بخطوة',
-    en: 'Tajweed rules for beginners, one step at a time',
-  },
   switchLanguage: { ar: 'English', en: 'العربية' },
   lessons: { ar: 'الدروس', en: 'Lessons' },
   backToLessons: { ar: 'العودة إلى الدروس', en: 'Back to lessons' },
@@ -174,14 +170,15 @@ export const ui = {
     ar: 'أخضر: تم التعلّم · حدّ أزرق: الدرس التالي المقترح',
     en: 'Green: learned · Blue border: suggested next lesson',
   },
-  // Footer and About page (#/about; src/components/Footer.tsx, AboutPage.tsx)
+  // Header navigation (src/components/SiteHeader.tsx) and the About page (#/about; AboutPage.tsx)
+  siteNav: { ar: 'التنقّل الرئيسي', en: 'Main navigation' },
+  newerVersionDot: { ar: 'يتوفّر إصدار أحدث', en: 'A newer version is available' },
   aboutTitle: { ar: 'عن التطبيق', en: 'About' },
   reportIssue: { ar: 'الإبلاغ عن مشكلة', en: 'Report an issue' },
   reportByEmail: { ar: 'أو بالبريد', en: 'or by email' },
   contactEmail: { ar: 'البريد', en: 'Email' },
   githubProfile: { ar: 'حسابي على GitHub', en: 'GitHub profile' },
   sourceCode: { ar: 'الشيفرة المصدرية', en: 'Source code' },
-  footerLabel: { ar: 'روابط التطبيق', en: 'App links' },
   aboutWhatTitle: { ar: 'ما هذا التطبيق', en: 'What this app is' },
   aboutWhat: {
     ar: 'دورة مجانية في التجويد للمبتدئين، برواية حفص عن عاصم، بالعربية والإنجليزية.',

@@ -15,7 +15,7 @@ async function answerAll(page: Page) {
 test.describe('progress page', () => {
   test('the header links to it, and a new learner sees the empty state', async ({ page }) => {
     await page.goto('/')
-    await page.locator('.progress-link').click()
+    await page.locator('.site-nav a[href="#/progress"]').click()
     await expect(page).toHaveURL(/#\/progress$/)
     await expect(page.locator('.progress-empty')).toBeVisible()
     await expect(page.locator('.reset-progress')).toHaveCount(0)

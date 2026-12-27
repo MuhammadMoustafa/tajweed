@@ -5,7 +5,8 @@
  * version's banner. Only the APK calls
  * this (src/update/platform.ts): the PWA updates itself through its service worker.
  *
- * Pure apart from its injectable fetch, clock and storage, which tests replace.
+ * Pure apart from its injectable fetch, clock and storage, which tests replace, and the listeners
+ * of the known newer version (rememberNewerVersion), which the About tab's dot reads.
  */
 import { APK_ASSET_NAME, LATEST_RELEASE_API, releaseApkUrl, RELEASES_URL } from './releases'
 import { isNewerVersion, parseVersion } from './version'
@@ -40,6 +41,7 @@ export interface CheckDeps {
 
 const LAST_CHECK_KEY = 'tajweed.update.lastCheck'
 const DISMISSED_KEY = 'tajweed.update.dismissed'
+const KNOWN_KEY = 'tajweed.update.known'
 export const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 
 /** localStorage, or undefined where touching it throws (private mode, blocked site data). */
@@ -112,6 +114,7 @@ export async function checkForUpdate(current: string, deps: CheckDeps = {}): Pro
     const release = releaseFromApi(await response.json())
     if (!release) return { kind: 'failed' }
     const available = isNewerVersion(release.version, current)
+    if (available) rememberNewerVersion(release.version, deps.storage)
     // A waiting update does not start the day's rest: Android 11 restarts the app when installs are
     // allowed, and the next start must offer the update again.
     if (!available || isDismissed(release.version, deps.storage)) {
@@ -121,6 +124,28 @@ export async function checkForUpdate(current: string, deps: CheckDeps = {}): Pro
   } catch {
     return { kind: 'failed' }
   }
+}
+
+const knownListeners = new Set<() => void>()
+
+/**
+ * The newest version any check found (startup, daily or "Check for updates"), kept even after "Later":
+ * the About tab's dot reads it (useNewerVersionKnown). Notifies the subscribed components.
+ */
+export function rememberNewerVersion(version: string, storage: UpdateStorage | undefined) {
+  write(storage, KNOWN_KEY, version)
+  for (const listen of knownListeners) listen()
+}
+
+export function subscribeKnownVersion(listen: () => void): () => void {
+  knownListeners.add(listen)
+  return () => void knownListeners.delete(listen)
+}
+
+/** The version a check found that is newer than `current`, or undefined. */
+export function knownNewerVersion(current: string, storage: UpdateStorage | undefined): string | undefined {
+  const version = read(storage, KNOWN_KEY)
+  return version && isNewerVersion(version, current) ? version : undefined
 }
 
 /** True when no check in the last day ended with nothing to offer (or the clock went backwards). */

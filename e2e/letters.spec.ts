@@ -14,7 +14,7 @@ test.beforeEach(({ page }) => blockReciterAudio(page))
 
 test('the header links to the letters page, which lists every letter as a card link', async ({ page }) => {
   await page.goto('/')
-  await page.locator('.letters-link').click()
+  await page.locator('.site-nav a[href="#/letters"]').click()
   await expect(page).toHaveURL(/#\/letters$/)
   const cards = page.locator('.letter-grid a.letter-card')
   await expect(cards).toHaveCount(letters.length)

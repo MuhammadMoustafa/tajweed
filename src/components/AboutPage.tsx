@@ -16,19 +16,27 @@ const FONTS = [
 ]
 const fontLicenseUrl = (pkg: string) => `https://unpkg.com/@fontsource/${pkg}/LICENSE`
 
-/** About page (#/about): what the app is, its sources, review status, version, and contact links. */
+/**
+ * About page (#/about): one open card per section, in this order: version and updates (the APK's
+ * check, UpdateStatus), what the app is, sources and credits, review status, contact and reporting.
+ */
 export function AboutPage() {
   const { locale, t } = useLocale()
   return (
     <article className="about-page">
       <h2>{t(ui.aboutTitle)}</h2>
 
-      <section>
+      <section className="about-card">
+        <h3>{t(ui.aboutVersionTitle)}</h3>
+        <UpdateStatus />
+      </section>
+
+      <section className="about-card">
         <h3>{t(ui.aboutWhatTitle)}</h3>
         <p>{t(ui.aboutWhat)}</p>
       </section>
 
-      <section>
+      <section className="about-card">
         <h3>{t(ui.aboutSourcesTitle)}</h3>
         <p>
           {formatTemplate(locale, ui.aboutQuranText, { reciter: t(WORD_RECITATION.reciter) })}{' '}
@@ -48,12 +56,13 @@ export function AboutPage() {
             {MUTOON_SOURCE.publisher}
           </a>
         </p>
+        {/* No dir on the items: a list item takes the page's direction, so its bullet stays on the page's own side. */}
         <ul>
           {(['tuhfa', 'jazariyya'] as const).map((id) => {
             const meta = getMatnMeta(id)
             return (
-              <li key={id} lang="ar" dir="rtl">
-                <a href={meta.url} {...EXTERNAL}>
+              <li key={id}>
+                <a href={meta.url} {...EXTERNAL} lang="ar">
                   {meta.title}
                 </a>
               </li>
@@ -63,28 +72,25 @@ export function AboutPage() {
         <p>{t(ui.aboutFonts)}</p>
         <ul>
           {FONTS.map((font) => (
-            <li key={font.pkg} lang="en" dir="ltr">
-              {font.name} (
-              <a href={fontLicenseUrl(font.pkg)} {...EXTERNAL}>
-                {t(ui.aboutFontLicense)}
-              </a>
-              )
+            <li key={font.pkg}>
+              <span lang="en" dir="ltr">
+                {font.name} (
+                <a href={fontLicenseUrl(font.pkg)} {...EXTERNAL}>
+                  {t(ui.aboutFontLicense)}
+                </a>
+                )
+              </span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section>
+      <section className="about-card">
         <h3>{t(ui.aboutReviewTitle)}</h3>
         <p>{t(ui.aboutReview)}</p>
       </section>
 
-      <section data-slot="version">
-        <h3>{t(ui.aboutVersionTitle)}</h3>
-        <UpdateStatus />
-      </section>
-
-      <section>
+      <section className="about-card">
         <h3>{t(ui.aboutContactTitle)}</h3>
         <p>{t(ui.aboutContactHint)}</p>
         <ContactLinks />

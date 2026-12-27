@@ -4,8 +4,8 @@ import { App } from '../App'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { formatTemplate, ui } from '../i18n/ui'
 import { APP_VERSION } from '../update/appVersion'
+import { getMatnMeta } from '../data/mutoon'
 import { AboutPage } from './AboutPage'
-import { Footer } from './Footer'
 
 afterEach(() => {
   localStorage.clear()
@@ -29,41 +29,26 @@ describe('About page: version and updates', () => {
   })
 })
 
-describe('Footer', () => {
+describe('About page: cards', () => {
+  const cardOrder = (locale: 'ar' | 'en') => [
+    ui.aboutVersionTitle[locale],
+    ui.aboutWhatTitle[locale],
+    ui.aboutSourcesTitle[locale],
+    ui.aboutReviewTitle[locale],
+    ui.aboutContactTitle[locale],
+  ]
+
   for (const locale of ['ar', 'en'] as const) {
-    it(`links About, report, email, GitHub and source (${locale})`, () => {
-      const screen = renderIn(locale, <Footer />)
-      const href = (label: string) => screen.getByRole('link', { name: label }).getAttribute('href')
-      expect(href(ui.aboutTitle[locale])).toBe('#/about')
-      const report = screen.getByRole('link', { name: ui.reportIssue[locale] })
-      expect(report.getAttribute('href')).toMatch(/^https:\/\/github\.com\/MuhammadMoustafa\/tajweed\/issues\/new\?title=/)
-      expect(decodeURIComponent(report.getAttribute('href')!)).toContain(`Language: ${locale}`)
-      expect(report.getAttribute('target')).toBe('_blank')
-      expect(report.getAttribute('rel')).toBe('noopener noreferrer')
-      expect(href(ui.reportByEmail[locale])).toMatch(/^mailto:muhammadmoustafa22@gmail\.com\?subject=/)
-      expect(href('muhammadmoustafa22@gmail.com')).toBe('mailto:muhammadmoustafa22@gmail.com')
-      expect(href(ui.githubProfile[locale])).toBe('https://github.com/MuhammadMoustafa')
-      expect(href(ui.sourceCode[locale])).toBe('https://github.com/MuhammadMoustafa/tajweed')
-      for (const label of [ui.githubProfile[locale], ui.sourceCode[locale]]) {
-        expect(screen.getByRole('link', { name: label }).getAttribute('rel')).toBe('noopener noreferrer')
-      }
-      expect(document.documentElement.lang).toBe(locale)
-      expect(document.documentElement.dir).toBe(locale === 'ar' ? 'rtl' : 'ltr')
+    it(`has one open card per section, in order (${locale})`, () => {
+      const screen = renderIn(locale, <AboutPage />)
+      const cards = screen.getByRole('article').querySelectorAll('section.about-card')
+      expect(cards).toHaveLength(5)
+      expect([...cards].map((card) => card.querySelector('h3')?.textContent)).toEqual(cardOrder(locale))
     })
   }
 
-  it('recomputes the report for the current route', () => {
-    window.location.hash = '#/progress'
-    const screen = renderIn('en', <Footer />)
-    const link = screen.getByRole('link', { name: 'Report an issue' }).getAttribute('href')!
-    expect(decodeURIComponent(link)).toContain('Page: /progress')
-    expect(decodeURIComponent(link)).toContain('Platform: web')
-  })
-})
-
-describe('AboutPage', () => {
-  for (const locale of ['ar', 'en'] as const) {
-    it(`renders its sections and source links (${locale})`, () => {
+  it('renders its source links in both languages', () => {
+    for (const locale of ['ar', 'en'] as const) {
       const screen = renderIn(locale, <AboutPage />)
       for (const key of ['aboutWhatTitle', 'aboutSourcesTitle', 'aboutReviewTitle', 'aboutVersionTitle', 'aboutContactTitle'] as const) {
         expect(screen.getByRole('heading', { name: ui[key][locale] })).toBeInTheDocument()
@@ -80,10 +65,43 @@ describe('AboutPage', () => {
       )
       expect(hrefs.filter((h) => h?.includes('/@fontsource/'))).toHaveLength(3)
       expect(screen.getByText(formatTemplate(locale, ui.appVersion, { version: APP_VERSION }))).toHaveClass('app-version')
-    })
-  }
+    }
+  })
 
-  it('is reached from the footer route and titles the page', async () => {
+  it('leaves the poem items to the page direction, so their bullets stay on the page edge', () => {
+    const screen = renderIn('en', <AboutPage />)
+    for (const id of ['tuhfa', 'jazariyya'] as const) {
+      const link = screen.getByRole('link', { name: getMatnMeta(id).title })
+      expect(link).toHaveAttribute('lang', 'ar')
+      expect(link.closest('li')).not.toHaveAttribute('dir')
+    }
+  })
+
+  it('recomputes the report link for the current route, on the About page', () => {
+    window.location.hash = '#/progress'
+    const screen = renderIn('en', <AboutPage />)
+    const link = screen.getByRole('link', { name: 'Report an issue' }).getAttribute('href')!
+    expect(decodeURIComponent(link)).toContain('Page: /progress')
+    expect(decodeURIComponent(link)).toContain('Platform: web')
+  })
+
+  it('has the report and contact links in the last card, in both languages', () => {
+    for (const locale of ['ar', 'en'] as const) {
+      const screen = renderIn(locale, <AboutPage />)
+      const report = screen.getByRole('link', { name: ui.reportIssue[locale] })
+      expect(report.getAttribute('href')).toMatch(/^https:\/\/github\.com\/MuhammadMoustafa\/tajweed\/issues\/new\?title=/)
+      expect(report.getAttribute('target')).toBe('_blank')
+      expect(report.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(screen.getByRole('link', { name: ui.githubProfile[locale] }).getAttribute('href')).toBe(
+        'https://github.com/MuhammadMoustafa',
+      )
+      expect(screen.getByRole('link', { name: ui.sourceCode[locale] }).getAttribute('href')).toBe(
+        'https://github.com/MuhammadMoustafa/tajweed',
+      )
+    }
+  })
+
+  it('is reached from the header and titles the page', async () => {
     const screen = renderIn('en', <App />)
     act(() => {
       window.location.hash = '#/about'

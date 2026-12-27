@@ -9,7 +9,7 @@ import { useHash } from '../useHashRoute'
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 /**
- * The report and contact links (footer and About page share this one component): "Report an issue"
+ * The report and contact links (the About page's last card, the only place they show): "Report an issue"
  * opens a prefilled GitHub issue, with an email fallback carrying the same details, then the
  * maintainer's email, GitHub profile and the source code. Recomputed for the current route.
  */
