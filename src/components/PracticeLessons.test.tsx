@@ -37,7 +37,14 @@ describe.each(PRACTICE.map((l) => [l.id, l] as const))('practice lesson %s (L22)
       if (section.heading) expect(screen.getByRole('heading', { name: section.heading[locale] })).toBeInTheDocument()
     }
     const legend = [...container.querySelectorAll<HTMLElement>('.legend li')].map((li) => li.textContent?.trim())
-    expect(legend).toEqual(lesson.focusRules.map((rule) => ALL_RULES[rule].name[locale]))
+    // One row per color, naming every focus rule on that color (rules sharing a color are grouped).
+    const colors = [...new Set(lesson.focusRules.map((rule) => ALL_RULES[rule].color))]
+    expect(legend).toHaveLength(colors.length)
+    colors.forEach((color, row) => {
+      for (const rule of lesson.focusRules.filter((id) => ALL_RULES[id].color === color)) {
+        expect(legend[row], rule).toContain(ALL_RULES[rule].name[locale])
+      }
+    })
     expect(screen.getByRole('link', { name: new RegExp(ui.testYourself[locale]) })).toHaveAttribute(
       'href',
       `#/lesson/${lesson.id}/quiz`,

@@ -135,7 +135,7 @@ export const idghamLetters: Lesson = {
         to: 51,
         note: {
           ar: 'يأمر بإدغام المثلين والمتجانسين إذا سكن الأول، ثم يذكر مواضع يُظهَر فيها الحرف، منها ما يأتي بعد حرف مد.',
-          en: 'Says to merge mithlayn and mutajanisayn when the first has a sukun, then then names cases where the letter stays clear, including some that follow a madd letter.',
+          en: 'Says to merge mithlayn and mutajanisayn when the first has a sukun, then names cases where the letter stays clear, including some that follow a madd letter.',
         },
       },
     ],
