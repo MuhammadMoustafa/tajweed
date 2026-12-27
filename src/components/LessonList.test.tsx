@@ -178,7 +178,7 @@ describe('LessonList', () => {
   it.each(['en', 'ar'] as const)('labels the unit holding the next lesson (%s)', (locale) => {
     localStorage.setItem('tajweed.locale', locale)
     const { container } = renderList()
-    const framed = () =>
+    const labelled = () =>
       [...container.querySelectorAll('.lesson-unit summary .card-badge.next')].map((badge) => {
         expect(badge).toHaveTextContent(ui.nextLessonBadge[locale])
         return badge.closest('.lesson-unit')!.getAttribute('data-unit')
@@ -190,15 +190,15 @@ describe('LessonList', () => {
     const { core, advanced } = splitByLevel(LESSONS)
     const secondUnit = core.find((l) => l.unit !== core[0].unit)!.unit
 
-    expect(framed()).toEqual([core[0].unit])
+    expect(labelled()).toEqual([core[0].unit])
     learn(core.filter((l) => l.unit === core[0].unit))
-    expect(framed()).toEqual([secondUnit])
+    expect(labelled()).toEqual([secondUnit])
     expect(container.querySelectorAll('summary .card-badge.next')).toHaveLength(1)
     // With the core done, "next" (and its frame) moves to Advanced; with everything done it is gone.
     learn(core)
-    expect(framed()).toEqual([advanced[0].unit])
+    expect(labelled()).toEqual([advanced[0].unit])
     learn(advanced)
-    expect(framed()).toEqual([])
+    expect(labelled()).toEqual([])
     expect(container.querySelector('summary .card-badge.next')).toBeNull()
   })
 
