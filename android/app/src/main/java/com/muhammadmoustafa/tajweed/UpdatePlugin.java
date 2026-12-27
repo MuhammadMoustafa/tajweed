@@ -45,8 +45,9 @@ public class UpdatePlugin extends Plugin {
 
     @Override
     public void load() {
-        // The only folder res/xml/file_paths.xml shares, and only this file is ever in it.
-        apk = new File(new File(getContext().getCacheDir(), "updates"), "tajweed-update.apk");
+        // The only folder res/xml/file_paths.xml shares, and only this file is ever in it. Not the cache:
+        // Android may empty that while the person is in settings, and the install then fails.
+        apk = new File(new File(getContext().getFilesDir(), "updates"), "tajweed-update.apk");
         FILES.execute(() -> {
             // Installed already, or cut short. A complete newer one stays: download() checks it again.
             if (!isNewerApk()) apk.delete();
@@ -145,6 +146,7 @@ public class UpdatePlugin extends Plugin {
                 Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
                 launch(call, installer(uri), "installerClosed", answer -> FILES.execute(() -> finishInstall(answer)));
             } catch (IOException | RuntimeException e) {
+                android.util.Log.w("Update", "install failed", e); // the web side only says it was not installed
                 finishInstall(() -> call.reject("failed: " + e.getMessage()));
             }
         });

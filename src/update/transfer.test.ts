@@ -172,6 +172,6 @@ describe('the native side', () => {
 
   it('shares only the update folder', () => {
     const shared = android('res/xml/file_paths.xml').match(/<[a-z-]+-path [^>]*>/g)
-    expect(shared).toEqual(['<cache-path name="updates" path="updates/" />'])
+    expect(shared).toEqual(['<files-path name="updates" path="updates/" />'])
   })
 })
