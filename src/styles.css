@@ -95,9 +95,9 @@
     --tj-madd-normal: #e8c14a;
     --tj-ghunnah: #4ccf73;
     --tj-qalqalah: #4fb8f0;
-    /* Darker than the light-theme gray so it reads apart from --text: measured 3.7:1 on --text,
-       3.9:1 on --bg, 3.5:1 on --surface and the matn tints (light theme: 4.8:1 on --text, 3.2:1 on --bg). */
-    --tj-silent: #6e757e;
+    /* Bronze, not the mushaf's gray: gray was too close to --text to pick out on the dark
+       background (maintainer, 2026-12-26). The light theme keeps gray. */
+    --tj-silent: #9c7a4f;
 
     --tj-quiz-selected: #b794f4;
     --tj-quiz-correct: #4ccf73;
