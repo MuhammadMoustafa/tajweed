@@ -55,7 +55,7 @@ test.describe('home page units', () => {
   }
 })
 
-// Only the next lesson is marked violet and has a filled button; the unit header fills as a progress bar.
+// Only the next lesson's card is framed violet and has a filled button; a unit header has no frame and shows a progress line.
 test.describe('home page next lesson and unit progress', () => {
   const [first, second] = LESSONS
   const cardFor = (page: Page, id: string) =>
@@ -71,7 +71,9 @@ test.describe('home page next lesson and unit progress', () => {
       const violet = colorScheme === 'light' ? 'rgb(109, 40, 217)' : 'rgb(196, 167, 255)'
       const next = cardFor(page, first.id)
       expect(await styleOf(next, 'borderTopColor')).toBe(violet)
-      expect(await styleOf(page.locator(`.lesson-unit[data-unit="${first.unit}"] summary`), 'borderTopColor')).toBe(violet)
+      // The unit holding the next lesson is not framed: only its Next badge marks it.
+      expect(await page.locator(`.lesson-unit[data-unit="${first.unit}"] summary`).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px')
+      expect(await styleOf(page.locator(`.lesson-unit[data-unit="${first.unit}"] summary .card-badge.next`), 'backgroundColor')).toBe(violet)
       expect(await styleOf(next.locator('.card-badge.next'), 'backgroundColor')).toBe(violet)
       expect(await styleOf(page.locator('.state-swatch.is-next'), 'backgroundColor')).toBe(violet)
       expect(await styleOf(next.locator('.lesson-card-action'), 'backgroundColor')).toBe(violet)
@@ -85,7 +87,7 @@ test.describe('home page next lesson and unit progress', () => {
   }
 
   for (const lang of ['en', 'ar'] as const) {
-    test(`fills the unit header from the inline start at 375px (${lang})`, async ({ page }) => {
+    test(`shows the unit's progress line from the inline start at 375px (${lang})`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 800 })
       await page.addInitScript((value) => localStorage.setItem('tajweed.locale', value), lang)
       await page.goto(`/#/lesson/${first.id}`)
@@ -95,10 +97,11 @@ test.describe('home page next lesson and unit progress', () => {
       const unit = page.locator(`.lesson-unit[data-unit="${first.unit}"]`)
       const bar = unit.getByRole('progressbar', { name: UNITS[first.unit!].title[lang] })
       await expect(bar).toHaveAttribute('aria-valuenow', '1')
-      // The success green of a learned card.
-      expect(await styleOf(bar.locator('.lesson-unit-bar-fill'), 'backgroundColor')).toBe('rgb(191, 228, 202)')
+      // The success green (--success-text, light theme), a solid line 5px high.
+      expect(await styleOf(bar.locator('.lesson-unit-bar-fill'), 'backgroundColor')).toBe('rgb(20, 108, 46)')
       const track = (await bar.boundingBox())!
       const fill = (await bar.locator('.lesson-unit-bar-fill').boundingBox())!
+      expect(fill.height).toBeCloseTo(5, 0)
       expect(fill.width).toBeGreaterThan(0)
       expect(fill.width).toBeLessThan(track.width)
       expect(lang === 'ar' ? track.x + track.width - (fill.x + fill.width) : fill.x - track.x).toBeCloseTo(0, 0)

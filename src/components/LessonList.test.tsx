@@ -175,13 +175,13 @@ describe('LessonList', () => {
     expectProgress(members.length)
   })
 
-  it.each(['en', 'ar'] as const)('frames and labels the unit holding the next lesson (%s)', (locale) => {
+  it.each(['en', 'ar'] as const)('labels the unit holding the next lesson (%s)', (locale) => {
     localStorage.setItem('tajweed.locale', locale)
     const { container } = renderList()
     const framed = () =>
-      [...container.querySelectorAll('.lesson-unit summary.is-next')].map((header) => {
-        expect(header.querySelector('.card-badge.next')).toHaveTextContent(ui.nextLessonBadge[locale])
-        return header.closest('.lesson-unit')!.getAttribute('data-unit')
+      [...container.querySelectorAll('.lesson-unit summary .card-badge.next')].map((badge) => {
+        expect(badge).toHaveTextContent(ui.nextLessonBadge[locale])
+        return badge.closest('.lesson-unit')!.getAttribute('data-unit')
       })
     const learn = (lessons: readonly { id: string }[]) =>
       act(() => {

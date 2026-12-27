@@ -11,8 +11,8 @@
   --accent: #0f766e;
   --notice-bg: #ffdb75;
   --notice-text: #6b4e00;
-  /* The "learned" lesson-card and unit-bar green (src/components/LessonCard.tsx, LessonList.tsx),
-     paired with --accent. Tuned so the tint contrasts with --surface by >= 1.3:1 in both themes
+  /* The "learned" lesson-card tint (src/components/LessonCard.tsx). The unit progress line uses
+     --success-text (the same green, in full). Tuned so the tint contrasts with --surface by >= 1.3:1 in both themes
      (measured: light 1.38:1, dark 1.39:1), while --text on the tint stays well above the 4.5:1
      text-contrast floor. */
   --success-bg: #bfe4ca;
@@ -319,9 +319,9 @@ main {
   gap: 0.75rem;
 }
 
-/* A unit on the home list (src/components/LessonList.tsx): a collapsible group whose header (a
-   filled bar, unlike the lesson cards) shows its number, title and progress; its lessons' cards
-   are indented behind a rule on the inline-start side so they read as nested under it. */
+/* A unit on the home list (src/components/LessonList.tsx): a collapsible group whose header shows
+   its number, title and progress, with a thin progress line along its bottom edge; its lessons'
+   cards are indented behind a rule on the inline-start side so they read as nested under it. */
 .lesson-unit > details > summary {
   display: flex;
   flex-wrap: wrap;
@@ -339,24 +339,21 @@ main {
   isolation: isolate;
 }
 
-/* The unit holding the next lesson is framed like that lesson's card (and says so in its badge). */
-.lesson-unit > details > summary.is-next {
-  border: 2px solid var(--next);
-}
-
-/* The unit's progress, behind the header's text: green up to the learned share, so plain with
-   nothing learned. The edge under the fill keeps it visible where the tint is close to the header. */
+/* The unit's progress: a solid line along the header's bottom edge, as wide as the learned share
+   (none with nothing learned). The header itself is not framed, even when it holds the next lesson;
+   its Next badge says so. */
 .lesson-unit-bar {
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 5px;
   z-index: -1;
 }
 
 .lesson-unit-bar-fill {
   display: block;
   block-size: 100%;
-  background: var(--success-bg);
-  border-block-end: 4px solid var(--success-text);
+  background: var(--success-text);
 }
 
 .lesson-unit > details > summary::-webkit-details-marker {

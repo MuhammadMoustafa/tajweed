@@ -59,8 +59,8 @@ export function LessonList() {
       return (
         <li key={titleId} className="lesson-unit" data-unit={group.unit}>
           <details open={group.unit === initiallyOpen}>
-            <summary className={hasNext ? 'is-next' : undefined}>
-              {/* The header's background is the progress bar; the fill grows from the inline start. */}
+            <summary>
+              {/* A thin progress line along the header's bottom edge; its fill grows from the inline start. */}
               <span
                 className="lesson-unit-bar"
                 role="progressbar"
