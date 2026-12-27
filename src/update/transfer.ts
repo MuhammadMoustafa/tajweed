@@ -106,6 +106,21 @@ export function createTransfer(bridge: UpdateBridge) {
       if (release && (state.phase === 'idle' || state.phase === 'failed')) await download(release)
     },
 
+    /**
+     * The header's Update, on one tap: downloads when needed (never a second download while one runs),
+     * then opens the installer. Each step ends where the banner's steps would, so a step that needs the
+     * person leaves it to them.
+     */
+    async updateNow(found: Installable) {
+      if (state.phase === 'downloading' || state.phase === 'installing') return
+      if (!release || release.version !== found.version || release.apk.sha256 !== found.apk.sha256) {
+        release = found
+        show('idle')
+      }
+      if (state.phase === 'idle' || state.phase === 'failed') await download(found)
+      if (state.phase === 'ready') await install()
+    },
+
     async install() {
       if (state.phase === 'ready') await install()
     },

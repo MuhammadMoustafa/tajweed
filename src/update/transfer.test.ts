@@ -159,6 +159,53 @@ describe('install', () => {
   })
 })
 
+describe('updateNow (the header button: one tap downloads and installs)', () => {
+  const metered = { status: async () => ({ metered: true, canInstall: true }) }
+
+  it('downloads when needed, then opens the installer, on the one tap', async () => {
+    const bridge = fakeBridge(metered)
+    const transfer = createTransfer(bridge)
+    await transfer.updateNow(release)
+    expect(bridge.download).toHaveBeenCalledTimes(1)
+    expect(bridge.install).toHaveBeenCalledTimes(1)
+    expect(transfer.getState().phase).toBe('installing')
+  })
+
+  it('goes straight to the installer when the file is already ready', async () => {
+    const { bridge, transfer } = await readyTransfer()
+    await transfer.updateNow(release)
+    expect(bridge.download).toHaveBeenCalledTimes(1)
+    expect(bridge.install).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not start a second download while one runs', async () => {
+    const bridge = fakeBridge({ ...metered, download: () => new Promise(() => {}) })
+    const transfer = createTransfer(bridge)
+    void transfer.updateNow(release)
+    await vi.waitFor(() => expect(transfer.getState().phase).toBe('downloading'))
+    await transfer.updateNow(release)
+    await transfer.download()
+    expect(bridge.download).toHaveBeenCalledTimes(1)
+    expect(bridge.install).not.toHaveBeenCalled()
+  })
+
+  it('leaves a needs-permission step to the banner: no installer, the phase says why', async () => {
+    const bridge = fakeBridge({ ...metered, status: async () => ({ metered: true, canInstall: false }) })
+    const transfer = createTransfer(bridge)
+    await transfer.updateNow(release)
+    expect(bridge.install).not.toHaveBeenCalled()
+    expect(transfer.getState().phase).toBe('needs-permission')
+  })
+
+  it('a failed download ends in failed, never in the installer', async () => {
+    const bridge = fakeBridge({ ...metered, download: async () => Promise.reject(new Error('size or digest')) })
+    const transfer = createTransfer(bridge)
+    await transfer.updateNow(release)
+    expect(bridge.install).not.toHaveBeenCalled()
+    expect(transfer.getState().phase).toBe('failed')
+  })
+})
+
 describe('the native side', () => {
   const android = (path: string) => readFileSync(new URL(`../../android/app/src/main/${path}`, import.meta.url), 'utf8')
 

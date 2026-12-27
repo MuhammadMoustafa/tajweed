@@ -21,6 +21,8 @@
      "learned" and from every --tj-* rule color. Contrast, light/dark: against --surface (also the
      button and badge text) 6.70/7.65; against --bg 6.43/8.49. */
   --next: #1d4ed8;
+  /* The dot on the header's Update button (src/update/UpdateButton.tsx); the button's text carries the meaning. */
+  --update-dot: #c81e3a;
 
   /* MatnPanel (src/components/MatnPanel.tsx): each poem's block gets its own background tint, but
      the two are told apart by border style too (solid vs dashed), not color alone. */
@@ -89,6 +91,7 @@
     --success-bg: #0f4028;
     --success-text: #4ccf73;
     --next: #7db4ff;
+    --update-dot: #ff6b7f;
 
     --matn-tuhfa-bg: #1a211c;
     --matn-jazariyya-bg: #1a1e29;
@@ -200,13 +203,24 @@ button {
 
 .brand-logo {
   flex: none;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
+  inline-size: 2rem;
+  block-size: 2rem;
 }
 
 .brand h1 {
   margin: 0;
   font-size: 1.4rem;
+}
+
+/* Narrow phones: the logo, the name, the Update button and the language button share one row. */
+@media (max-width: 22rem) {
+  .brand h1 {
+    font-size: 1.2rem;
+  }
+
+  .header-top {
+    gap: 0.5rem;
+  }
 }
 
 /* Four equal columns at every width, so a phone's row never wraps. The current page is bold and
@@ -241,14 +255,41 @@ button {
   text-underline-offset: 0.35em;
 }
 
-/* The About tab's dot when the APK knows a newer version (its text is a screen-reader label). */
-.update-dot {
-  display: inline-block;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+/* The header's Update button (APK only): its text says what it does; the red dot only adds a cue. */
+.update-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.3rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.update-button:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.update-button-dot {
   flex: none;
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--update-dot);
 }
 
 main {

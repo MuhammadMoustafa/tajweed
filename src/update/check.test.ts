@@ -2,10 +2,15 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   CHECK_INTERVAL_MS,
   checkForUpdate,
+  clearDismissal,
   dismissVersion,
+  forgetRelease,
   isCheckDue,
+  rememberRelease,
   releaseFromApi,
+  releaseFromStored,
   startupUpdateCheck,
+  storedRelease,
   type UpdateStorage,
 } from './check'
 import { LATEST_RELEASE_API } from './releases'
@@ -133,33 +138,92 @@ describe('startupUpdateCheck', () => {
     expect(fetch).toHaveBeenCalledTimes(2)
   })
 
-  it('offers a waiting update again at the next start', async () => {
+  it('keeps a waiting update, so it is offered again at the next start', async () => {
     const storage = memoryStorage()
     const fetch = answering(latest())
     const waiting = { version: '0.3.0', downloadUrl: APK_URL }
-    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 })).toEqual(waiting)
-    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + 1000 })).toEqual(waiting)
+    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 })
+    expect(storedRelease('0.2.0', storage)).toEqual(waiting)
+    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + 1000 })
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(storedRelease('0.2.0', storage)).toEqual(waiting)
   })
 
-  it('tries again at the next startup after a failed check', async () => {
+  it('tries again at the next startup after a failed check, and keeps what was stored', async () => {
     const storage = memoryStorage()
-    const failing = answering({}, false)
-    expect(await startupUpdateCheck('0.2.0', { fetch: failing, storage, now: () => T0 })).toBeUndefined()
+    await startupUpdateCheck('0.2.0', { fetch: answering(latest()), storage, now: () => T0 })
+    await startupUpdateCheck('0.2.0', { fetch: answering({}, false), storage, now: () => T0 + DAY })
+    expect(storedRelease('0.2.0', storage)).toEqual({ version: '0.3.0', downloadUrl: APK_URL })
     const fetch = answering(latest())
-    expect(await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + 1000 })).toBeDefined()
+    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY + 1000 })
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 
-  it('hides a version put off with Later, but shows a newer one', async () => {
+  it('a put-off version still counts as the day check: no request until a day has passed', async () => {
     const storage = memoryStorage()
     dismissVersion('0.3.0', storage)
-    expect(await startupUpdateCheck('0.2.0', { fetch: answering(latest()), storage, now: () => T0 })).toBeUndefined()
-    expect(await startupUpdateCheck('0.2.0', { fetch: answering(latest('v0.4.0')), storage, now: () => T0 + DAY })).toEqual({
-      version: '0.4.0',
-      downloadUrl: APK_URL,
-    })
+    const fetch = answering(latest())
+    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 })
+    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY / 2 })
+    expect(fetch).toHaveBeenCalledTimes(1)
+    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY })
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(storedRelease('0.2.0', storage)).toEqual({ version: '0.3.0', downloadUrl: APK_URL })
   })
 
-  it('shows nothing when already on the latest version', async () => {
-    expect(await startupUpdateCheck('0.3.0', { fetch: answering(latest()), storage: memoryStorage(), now: () => T0 })).toBeUndefined()
+  it('forgets the stored release when the latest version is the running one', async () => {
+    const storage = memoryStorage()
+    rememberRelease({ version: '0.3.0', downloadUrl: APK_URL }, storage)
+    await startupUpdateCheck('0.3.0', { fetch: answering(latest()), storage, now: () => T0 })
+    expect(storedRelease('0.2.0', storage)).toBeUndefined()
+  })
+})
+
+describe('the stored release', () => {
+  const apk = { size: 4000, sha256: 'c'.repeat(64) }
+  const withApk = { version: '0.3.0', downloadUrl: APK_URL, apk }
+
+  it('reads back exactly what was stored, through the same checks as a fresh answer', () => {
+    const storage = memoryStorage()
+    rememberRelease(withApk, storage)
+    expect(storedRelease('0.2.0', storage)).toEqual(withApk)
+    expect(storedRelease('0.3.0', storage)).toBeUndefined() // not newer than the running version
+  })
+
+  it('is cleared by forgetRelease and by an empty value', () => {
+    const storage = memoryStorage()
+    rememberRelease(withApk, storage)
+    forgetRelease(storage)
+    expect(storedRelease('0.2.0', storage)).toBeUndefined()
+  })
+
+  it.each([
+    ['not JSON', 'tajweed'],
+    ['another host', JSON.stringify({ tag_name: 'v0.3.0', html_url: 'https://example.invalid/tajweed.apk', assets: [] })],
+    ['a tag that is not a version', JSON.stringify({ tag_name: 'latest', html_url: APK_URL, assets: [] })],
+    ['a value too long to be a release', 'x'.repeat(5000)],
+  ])('refuses %s', (_, text) => {
+    expect(releaseFromStored(text, '0.2.0')).toBeUndefined()
+  })
+
+  // A bad asset never widens what the banner may install: the release keeps only the repo's page
+  // link, with no size or digest, so the app offers the browser link alone.
+  it.each([
+    [
+      'an APK URL outside the release',
+      { browser_download_url: 'https://example.invalid/x.apk', size: 4000, digest: `sha256:${'c'.repeat(64)}` },
+    ],
+    ['a digest that is not SHA-256', { browser_download_url: APK_URL, size: 4000, digest: 'md5:abc' }],
+    ['a size that is not a positive whole number', { browser_download_url: APK_URL, size: -1, digest: `sha256:${'c'.repeat(64)}` }],
+  ])('keeps only the browser link for %s', (_, asset) => {
+    const text = JSON.stringify({ tag_name: 'v0.3.0', html_url: APK_URL, assets: [{ name: 'tajweed.apk', ...asset }] })
+    expect(releaseFromStored(text, '0.2.0')).toEqual({ version: '0.3.0', downloadUrl: APK_URL })
+  })
+
+  it('a dismissal is cleared by clearDismissal, so the banner comes back', () => {
+    const storage = memoryStorage()
+    dismissVersion('0.3.0', storage)
+    clearDismissal(storage)
+    expect(storage.data.get('tajweed.update.dismissed')).toBe('')
   })
 })

@@ -172,7 +172,10 @@ export const ui = {
   },
   // Header navigation (src/components/SiteHeader.tsx) and the About page (#/about; AboutPage.tsx)
   siteNav: { ar: 'التنقّل الرئيسي', en: 'Main navigation' },
-  newerVersionDot: { ar: 'يتوفّر إصدار أحدث', en: 'A newer version is available' },
+  // The header's Update button (src/update/UpdateButton.tsx) while a newer release is put off with Later.
+  updateButton: { ar: 'تحديث', en: 'Update' },
+  updateButtonDownloading: { ar: 'جارٍ التنزيل…', en: 'Downloading…' },
+  updateButtonInstalling: { ar: 'جارٍ التثبيت…', en: 'Installing…' },
   aboutTitle: { ar: 'عن التطبيق', en: 'About' },
   reportIssue: { ar: 'الإبلاغ عن مشكلة', en: 'Report an issue' },
   reportByEmail: { ar: 'أو بالبريد', en: 'or by email' },

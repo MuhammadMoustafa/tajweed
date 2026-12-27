@@ -5,8 +5,8 @@
  * version's banner. Only the APK calls
  * this (src/update/platform.ts): the PWA updates itself through its service worker.
  *
- * Pure apart from its injectable fetch, clock and storage, which tests replace, and the listeners
- * of the known newer version (rememberNewerVersion), which the About tab's dot reads.
+ * Pure apart from its injectable fetch, clock and storage, which tests replace, and the stored
+ * release and dismissal, which every change announces to subscribeUpdate (useUpdatePrompt reads them).
  */
 import { APK_ASSET_NAME, LATEST_RELEASE_API, releaseApkUrl, RELEASES_URL } from './releases'
 import { isNewerVersion, parseVersion } from './version'
@@ -41,7 +41,9 @@ export interface CheckDeps {
 
 const LAST_CHECK_KEY = 'tajweed.update.lastCheck'
 const DISMISSED_KEY = 'tajweed.update.dismissed'
-const KNOWN_KEY = 'tajweed.update.known'
+const RELEASE_KEY = 'tajweed.update.release'
+/** A stored release is about 300 characters; a longer value is refused before it is parsed. */
+const MAX_STORED_RELEASE = 4096
 export const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 
 /** localStorage, or undefined where touching it throws (private mode, blocked site data). */
@@ -114,7 +116,8 @@ export async function checkForUpdate(current: string, deps: CheckDeps = {}): Pro
     const release = releaseFromApi(await response.json())
     if (!release) return { kind: 'failed' }
     const available = isNewerVersion(release.version, current)
-    if (available) rememberNewerVersion(release.version, deps.storage)
+    if (available) rememberRelease(release, deps.storage)
+    else forgetRelease(deps.storage)
     // A waiting update does not start the day's rest: Android 11 restarts the app when installs are
     // allowed, and the next start must offer the update again.
     if (!available || isDismissed(release.version, deps.storage)) {
@@ -126,27 +129,70 @@ export async function checkForUpdate(current: string, deps: CheckDeps = {}): Pro
   }
 }
 
-const knownListeners = new Set<() => void>()
+const updateListeners = new Set<() => void>()
+const updateChanged = () => updateListeners.forEach((listen) => listen())
+
+/** Tells the subscribed components (useUpdatePrompt) that the stored release or its dismissal changed. */
+export function subscribeUpdate(listen: () => void): () => void {
+  updateListeners.add(listen)
+  return () => void updateListeners.delete(listen)
+}
 
 /**
- * The newest version any check found (startup, daily or "Check for updates"), kept even after "Later":
- * the About tab's dot reads it (useNewerVersionKnown). Notifies the subscribed components.
+ * Keeps the newest release a check found, kept even after "Later" so the header button can offer it
+ * after a restart without another request. Stored in the API's own shape, so reading it back runs the
+ * same checks as a fresh answer (releaseFromApi).
  */
-export function rememberNewerVersion(version: string, storage: UpdateStorage | undefined) {
-  write(storage, KNOWN_KEY, version)
-  for (const listen of knownListeners) listen()
+export function rememberRelease(release: Release, storage: UpdateStorage | undefined) {
+  const apk = release.apk
+  write(
+    storage,
+    RELEASE_KEY,
+    JSON.stringify({
+      tag_name: `v${release.version}`,
+      html_url: release.downloadUrl,
+      assets: apk
+        ? [
+            {
+              name: APK_ASSET_NAME,
+              browser_download_url: releaseApkUrl(release.version),
+              size: apk.size,
+              digest: `sha256:${apk.sha256}`,
+            },
+          ]
+        : [],
+    }),
+  )
+  updateChanged()
 }
 
-export function subscribeKnownVersion(listen: () => void): () => void {
-  knownListeners.add(listen)
-  return () => void knownListeners.delete(listen)
+/** Drops the stored release: the last check found nothing newer. */
+export function forgetRelease(storage: UpdateStorage | undefined) {
+  write(storage, RELEASE_KEY, '')
+  updateChanged()
 }
 
-/** The version a check found that is newer than `current`, or undefined. */
-export function knownNewerVersion(current: string, storage: UpdateStorage | undefined): string | undefined {
-  const version = read(storage, KNOWN_KEY)
-  return version && isNewerVersion(version, current) ? version : undefined
+/** The stored release text (empty when none), for useSyncExternalStore; read only in the APK. */
+export const storedReleaseText = (): string => read(browserStorage(), RELEASE_KEY) ?? ''
+
+/**
+ * The stored release, read back through releaseFromApi and kept only while newer than `current`.
+ * Anything else (bad JSON, an unexpected link, a digest or size out of shape, an old version) is refused.
+ */
+export function releaseFromStored(text: string, current: string): Release | undefined {
+  if (!text || text.length > MAX_STORED_RELEASE) return undefined
+  let json: unknown
+  try {
+    json = JSON.parse(text)
+  } catch {
+    return undefined
+  }
+  const release = releaseFromApi(json)
+  return release && isNewerVersion(release.version, current) ? release : undefined
 }
+
+export const storedRelease = (current: string, storage: UpdateStorage | undefined) =>
+  releaseFromStored(read(storage, RELEASE_KEY) ?? '', current)
 
 /** True when no check in the last day ended with nothing to offer (or the clock went backwards). */
 export function isCheckDue(now: number, storage: UpdateStorage | undefined): boolean {
@@ -155,22 +201,30 @@ export function isCheckDue(now: number, storage: UpdateStorage | undefined): boo
   return now - last >= CHECK_INTERVAL_MS || now < last
 }
 
-/** "Later" on a version's banner: that version's banner stays hidden; a newer one shows again. */
+/** "Later" on a version's banner: that version's banner stays hidden and the header button offers it. */
 export function dismissVersion(version: string, storage: UpdateStorage | undefined) {
   write(storage, DISMISSED_KEY, version)
+  updateChanged()
+}
+
+/** The banner comes back for the stored release (the header button asked for it). */
+export function clearDismissal(storage: UpdateStorage | undefined) {
+  write(storage, DISMISSED_KEY, '')
+  updateChanged()
 }
 
 export const isDismissed = (version: string, storage: UpdateStorage | undefined) =>
   read(storage, DISMISSED_KEY) === version
 
+/** The dismissed version's text (empty when none), for useSyncExternalStore; read only in the APK. */
+export const storedDismissalText = (): string => read(browserStorage(), DISMISSED_KEY) ?? ''
+
 /**
- * The startup check: at most once a day unless an update waits, silent on failure, skipping a dismissed version.
- * Resolves with the release for the banner, or undefined for no banner.
+ * The startup check: at most once a day unless an update waits, silent on failure. The banner and the
+ * header button read the stored release (useUpdatePrompt), so this resolves with nothing.
  */
-export async function startupUpdateCheck(current: string, deps: CheckDeps = {}): Promise<Release | undefined> {
+export async function startupUpdateCheck(current: string, deps: CheckDeps = {}): Promise<void> {
   const now = (deps.now ?? Date.now)()
-  if (!isCheckDue(now, deps.storage)) return undefined
-  const result = await checkForUpdate(current, { ...deps, now: () => now })
-  if (result.kind !== 'available' || isDismissed(result.release.version, deps.storage)) return undefined
-  return result.release
+  if (!isCheckDue(now, deps.storage)) return
+  await checkForUpdate(current, { ...deps, now: () => now })
 }
