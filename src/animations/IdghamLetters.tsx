@@ -55,10 +55,12 @@ const MERGED_OPACITY = 0.3
 function roofPictures(kind: Kind, progress: number, firstOnly: boolean): RoofPicture[] {
   const first = makhrajOfLetter(kind.first.letter)
   const second = makhrajOfLetter(kind.second.letter)
-  if (first === second) return [{ makhraj: first }]
+  const firstLetter = { letter: kind.first.letter, colored: true }
+  const secondLetter = { letter: kind.second.letter }
+  if (first === second) return [{ makhraj: first, letters: [firstLetter, secondLetter] }]
   return [
-    { makhraj: second, hidden: firstOnly },
-    { makhraj: first, opacity: 1 - progress + MERGED_OPACITY * progress },
+    { makhraj: second, hidden: firstOnly, letters: [secondLetter] },
+    { makhraj: first, opacity: 1 - progress + MERGED_OPACITY * progress, letters: [firstLetter] },
   ]
 }
 

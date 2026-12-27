@@ -120,6 +120,9 @@ export interface RoofPicture {
   makhraj: Makhraj
   opacity?: number
   hidden?: boolean
+  /** Written under the picture, where the frame shows more than one letter; `colored` marks the one
+   *  that merges away (--tj-silent). */
+  letters?: readonly { letter: string; colored?: boolean }[]
 }
 
 /**
@@ -132,13 +135,22 @@ export function RoofViews({ pictures }: { pictures: readonly RoofPicture[] }) {
   return (
     <figure className="roof-views">
       <div className="roof-row" dir="ltr">
-        {shown.map(({ makhraj, opacity, hidden }) => (
+        {shown.map(({ makhraj, opacity, hidden, letters }) => (
           <div
             key={makhraj.letters[0].letter}
             className="roof-picture"
             style={{ opacity, visibility: hidden ? 'hidden' : undefined }}
           >
             <RoofDiagram makhraj={makhraj} />
+            {letters && (
+              <div className="roof-letters" lang="ar" dir="rtl">
+                {letters.map(({ letter, colored }) => (
+                  <span key={letter} data-colored={colored || undefined}>
+                    {letter}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>

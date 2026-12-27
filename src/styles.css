@@ -1196,6 +1196,19 @@ main {
   min-inline-size: 0;
 }
 
+/* The letter made at the place each picture shows. */
+.roof-letters {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  font-family: var(--font-quran);
+  font-size: 2rem;
+}
+
+.roof-letters [data-colored] {
+  color: var(--tj-silent);
+}
+
 .roof-diagram {
   display: block;
   inline-size: 100%;

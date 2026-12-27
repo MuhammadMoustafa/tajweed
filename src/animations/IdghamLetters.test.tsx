@@ -49,6 +49,15 @@ describe.each([
 })
 
 describe('the roof view in the idgham clips', () => {
+  it('writes each letter under its own picture, the merging one colored', () => {
+    const under = (clip: Clip) =>
+      [...renderStep(clip, clip.steps.length - 2, 0).container.querySelectorAll('.roof-picture')].map((picture) =>
+        [...picture.querySelectorAll('.roof-letters span')].map((el) => el.textContent + (el.hasAttribute('data-colored') ? '*' : '')),
+      )
+    expect(under(idghamMutaqaribayn)).toEqual([['ر'], ['ل*']])
+    expect(under(idghamMutajanisayn)).toEqual([['د*', 'ت']])
+  })
+
   const pictures = (container: HTMLElement) =>
     [...container.querySelectorAll<HTMLElement>('.roof-picture')].map((el) => ({
       letter: el.querySelector('.roof-diagram')!.getAttribute('data-roof'),
