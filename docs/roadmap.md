@@ -101,3 +101,4 @@ in brackets picks the agent.
 | T48 | #80 | [task-easy] Heavy/light lesson: say how isti'la differs from tafkhim. | none | done |
 | T49 | #81 | [task] A review quiz that asks about all the rules, to refresh the memory, reached from the home page. Asked by the maintainer 2026-12-27; mockup first. | mockup approved 2026-12-27: home card, 15 questions, level, all or learned rules, score and topics to review | in-progress |
 | T50 | #82 | [task] The unit 9 practice quizzes (al-Fatiha, al-Ikhlas and al-Falaq, al-Nas, al-Asr and al-Kawthar) ask only about ayahs of their own surahs, not verses from the whole Quran or earlier-lesson reviews. Asked by the maintainer 2026-12-27. | none | done |
+| T51 | #83 | [task] Step-by-step lessons: one idea at a time with Next, earlier ideas stay above, pop-up checks where needed. | mockup approval | blocked |
