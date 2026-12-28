@@ -804,6 +804,16 @@ main {
   align-items: center;
 }
 
+/* The banner's step button and Later share one line, under the step's text and progress. */
+.update-banner-actions > .update-install {
+  display: contents;
+}
+
+.update-banner-actions :is(p, progress) {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .update-download {
   display: inline-block;
   border-radius: 999px;
