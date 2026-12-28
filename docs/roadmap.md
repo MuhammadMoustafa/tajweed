@@ -105,4 +105,4 @@ in brackets picks the agent.
 | T52 | #84 | [task] Scrolled content shows under the phone status bar (clock, battery) in the Android app: keep that strip opaque on every page. Reported by the maintainer with a screenshot 2026-12-27 (0.2.4, imalah lesson); mockup first. | none | done |
 | T53 | #85 | [task] Heavy/light lesson: a section on alif (follows the letter before it), and fix the finer-tafkhim sentence about where alif is taught. Asked by the maintainer 2026-12-27; mockup first. | none | done |
 | T54 | #86 | [task] Home page: the next lesson (badge, frame, Continue and card button) in gold instead of violet; the stepped lesson Next button (T51) is green. Maintainer 2026-12-27; mockup first. | none | done |
-| T55 | #87 | [task] Review every lesson and quiz: no repetitions, no unclear questions; fix what is found. Maintainer 2026-12-27, before 0.2.5. | none | in-progress |
+| T55 | #87 | [task] Review every lesson and quiz: no repetitions, no unclear questions; fix what is found. Maintainer 2026-12-27, before 0.2.5. | none | done |
