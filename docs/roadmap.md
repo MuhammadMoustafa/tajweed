@@ -101,7 +101,7 @@ in brackets picks the agent.
 | T48 | #80 | [task-easy] Heavy/light lesson: say how isti'la differs from tafkhim. | none | done |
 | T49 | #81 | [task] A review quiz that asks about all the rules, to refresh the memory, reached from the home page. Asked by the maintainer 2026-12-27; mockup first. | mockup approved 2026-12-27: home card, 15 questions, level, all or learned rules, score and topics to review | done |
 | T50 | #82 | [task] The unit 9 practice quizzes (al-Fatiha, al-Ikhlas and al-Falaq, al-Nas, al-Asr and al-Kawthar) ask only about ayahs of their own surahs, not verses from the whole Quran or earlier-lesson reviews. Asked by the maintainer 2026-12-27. | none | done |
-| T51 | #83 | [task] Step-by-step lessons: one idea at a time with Next, earlier ideas stay above, pop-up checks where needed. | mockup approval | blocked |
+| T51 | #83 | [task] Step-by-step lessons: one idea at a time with Next, earlier ideas stay above, pop-up checks where needed. | mockup approval | done |
 | T52 | #84 | [task] Scrolled content shows under the phone status bar (clock, battery) in the Android app: keep that strip opaque on every page. Reported by the maintainer with a screenshot 2026-12-27 (0.2.4, imalah lesson); mockup first. | none | done |
 | T53 | #85 | [task] Heavy/light lesson: a section on alif (follows the letter before it), and fix the finer-tafkhim sentence about where alif is taught. Asked by the maintainer 2026-12-27; mockup first. | none | done |
 | T54 | #86 | [task] Home page: the next lesson (badge, frame, Continue and card button) in gold instead of violet; the stepped lesson Next button (T51) is green. Maintainer 2026-12-27; mockup first. | none | done |
