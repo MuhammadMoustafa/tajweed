@@ -10,15 +10,17 @@ test.describe('tajweed rule coloring', () => {
       const quranBlocks = page.locator('.example .quran')
       await expect(quranBlocks).toHaveCount(allExamples(lesson).length)
 
-      // A lesson without focus rules (e.g. makharij) shows its examples uncolored and no legend.
-      if (lesson.focusRules.length === 0) {
-        await expect(page.locator('.example .quran span[title]')).toHaveCount(0)
-        await expect(page.locator('.legend')).toHaveCount(0)
-        return
-      }
+      // A lesson without focus rules (e.g. makharij) has no legend, and shows its examples
+      // uncolored unless their section colors its own rules.
+      if (lesson.focusRules.length === 0) await expect(page.locator('.legend')).toHaveCount(0)
 
-      for (let i = 0; i < allExamples(lesson).length; i++) {
+      for (const [i, example] of allExamples(lesson).entries()) {
         const block = quranBlocks.nth(i)
+        const section = lesson.sections.find((s) => s.examples?.includes(example))
+        if ((section?.highlight ?? lesson.focusRules).length === 0) {
+          await expect(block.locator('span[title]')).toHaveCount(0)
+          continue
+        }
         const ruleSpan = block.locator('span[title]').first()
         // Attached, not visible: a span holding only the small alif written on the letter before it
         // has no box of its own, though its mark is painted.

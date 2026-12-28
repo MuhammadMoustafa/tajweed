@@ -81,10 +81,11 @@ describe('lessons', () => {
         const parsed = parseTajweed(markup!)
         // Throws loudly if a mark's word/letter is out of range for this verse.
         const segments = example.marks?.length ? applyMarks(parsed.segments, example.marks) : parsed.segments
-        // A lesson without focus rules (e.g. makharij) shows its examples uncolored.
-        if (lesson.focusRules.length === 0) return
+        // A section may color its own rules; a lesson with neither (e.g. makharij) shows its examples uncolored.
+        const highlight = lesson.sections.find((s) => s.examples?.includes(example))?.highlight ?? lesson.focusRules
+        if (highlight.length === 0) return
         const rules = segments.map((s) => s.rule)
-        expect(lesson.focusRules.some((r) => rules.includes(r))).toBe(true)
+        expect(highlight.some((r) => rules.includes(r))).toBe(true)
       },
     )
 

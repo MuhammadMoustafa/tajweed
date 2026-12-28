@@ -50,6 +50,7 @@ export function AyahExample({ example, highlight }: Props) {
 
   return (
     <figure className="card example">
+      {example.title && <h4>{t(example.title)}</h4>}
       <TajweedText markup={markup} highlight={highlight} marks={example.marks} />
       <figcaption>
         <button type="button" className="play" onClick={toggle} aria-pressed={playing}>

@@ -16,8 +16,8 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const { isLearned } = useProgress()
   const learned = isLearned(lesson.id)
   const { nextArrow } = navArrows(locale)
-  const renderExamples = (examples: LessonExample[]) =>
-    examples.map((example) => <AyahExample key={example.verseKey} example={example} highlight={lesson.focusRules} />)
+  const renderExamples = (examples: LessonExample[], highlight = lesson.focusRules) =>
+    examples.map((example) => <AyahExample key={example.verseKey} example={example} highlight={highlight} />)
   // The legend comes before the first colored ayah: above the sections when they hold examples.
   const inSections = lesson.sections.some((section) => section.examples)
   const legend = lesson.focusRules.length > 0 && <RuleLegend rules={lesson.focusRules} />
@@ -54,7 +54,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
                   <AnimationPlayer key={section.animation} clip={ANIMATIONS[section.animation]} />
                 </figure>
               )}
-              {section.examples && renderExamples(section.examples)}
+              {section.examples && renderExamples(section.examples, section.highlight)}
             </section>
           ))}
         </div>

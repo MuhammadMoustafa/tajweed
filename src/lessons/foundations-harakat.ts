@@ -30,6 +30,43 @@ export const foundationsHarakat: Lesson = {
       },
       animation: 'foundations-sukun',
     },
+    {
+      heading: { ar: 'الحروف الصغيرة في المصحف', en: 'The small letters of the mushaf' },
+      body: {
+        ar: 'يكتب المصحف بعض الحروف صغيرة فوق السطر أو بعده. هي حروف تُقرأ كغيرها، كُتبت صغيرةً لأن رسم المصحف العثماني لم يُثبتها، فأُضيفت لتعرف أنها تُقرأ.',
+        en: 'The mushaf writes some letters small, above the line or after it. They are read like any other letter: they are small because the Uthmanic spelling did not write them, and they were added so you know to read them.',
+      },
+      highlight: ['small_letter'],
+      examples: [
+        {
+          verseKey: '1:4',
+          title: { ar: 'الألف الصغيرة', en: 'The small alif' },
+          note: {
+            ar: 'فوق الميم في الكلمة الأولى: تُقرأ ألفًا بعد الميم.',
+            en: 'Above the mim in the first word: read it as an alif after the mim.',
+          },
+          marks: [{ word: 1, letter: 1, rule: 'small_letter', smallLetter: true, override: true }],
+        },
+        {
+          verseKey: '112:4',
+          title: { ar: 'الواو الصغيرة', en: 'The small waw' },
+          note: {
+            ar: 'بعد الهاء في الكلمة الثالثة: تُقرأ واوًا عند الوصل، وتُحذف إذا وقفتَ عليها.',
+            en: 'After the ha in the third word: read it as a waw when you continue; drop it when you stop there.',
+          },
+          marks: [{ word: 3, letter: 3, rule: 'small_letter', override: true }],
+        },
+        {
+          verseKey: '3:74',
+          title: { ar: 'الياء الصغيرة', en: 'The small ya' },
+          note: {
+            ar: 'بعد الهاء في الكلمة الثانية: تُقرأ ياءً عند الوصل، وتُحذف عند الوقف.',
+            en: 'After the ha in the second word: read it as a ya when you continue; drop it when you stop there.',
+          },
+          marks: [{ word: 2, letter: 7, rule: 'small_letter', override: true }],
+        },
+      ],
+    },
   ],
   focusRules: [],
   examples: [

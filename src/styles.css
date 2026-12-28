@@ -66,6 +66,7 @@
   --tj-tarqeeq: #0e8f7a;
   --tj-waqf: #46536b;
   --tj-hafs-special: #8a4a12;
+  --tj-small-letter: #967000;
 
   /* Quiz segment states (src/components/Quiz.tsx) — never the rule colors above, so tapping
      doesn't give the answer away before checking. */
@@ -138,6 +139,7 @@
     --tj-tarqeeq: #4fd9bd;
     --tj-waqf: #93a3bf;
     --tj-hafs-special: #e3a56a;
+    --tj-small-letter: #e0b000;
 
     --anat-skin: #5a463b;
     --anat-edge: #c9a58c;
@@ -1654,6 +1656,15 @@ main {
 
 .example {
   margin-block-end: 0.75rem;
+}
+
+.example h4 {
+  margin: 0;
+}
+
+/* A titled example shows a detail of the writing itself: large enough to see a small letter. */
+.example h4 + .quran {
+  font-size: 2.5rem;
 }
 
 .example figcaption {

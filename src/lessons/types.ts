@@ -16,6 +16,8 @@ export type WordKey = `${number}:${number}:${number}`
 
 export interface LessonExample {
   verseKey: VerseKey
+  /** A heading above the ayah, naming what it shows. */
+  title?: Bilingual
   note: Bilingual
   /** Hand-placed highlights for rules the API markup doesn't tag; see src/tajweed/marks.ts. */
   marks?: Mark[]
@@ -30,6 +32,8 @@ export interface LessonSection {
   link?: { href: `#/${string}`; label: Bilingual }
   /** The examples of this section's own rule, shown under its text and clip. */
   examples?: LessonExample[]
+  /** Rules colored in this section's examples, when they are not the lesson's `focusRules`. */
+  highlight?: RuleId[]
 }
 
 /**

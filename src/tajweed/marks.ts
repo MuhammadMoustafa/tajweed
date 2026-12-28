@@ -15,7 +15,8 @@ export interface Mark {
   /** With `letter`: mark only the small letter written on it (the small alif), not the letter itself. */
   smallLetter?: boolean
   /**
-   * Replace an API tag on these letters instead of yielding to it. Only for a place where the API's
+   * Replace an API tag on these letters instead of yielding to it. For `small_letter`, which shows
+   * the letter whatever its rule, and for a place where the API's
    * rule is wrong for the reading taught: e.g. it tags the noon of 75:27 as merged into the ra,
    * but Hafs's sakt there keeps the noon clear.
    */
