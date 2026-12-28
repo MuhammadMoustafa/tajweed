@@ -41,8 +41,8 @@ export const tafkhimLevels: Lesson = {
     {
       heading: { ar: 'ما لا يتغير', en: 'What does not change' },
       body: {
-        ar: 'هذه المراتب في حروف الاستعلاء السبعة. أما الراء واللام في اسم الله والألف فلها أحكام أخرى مرّت في دروسها.',
-        en: 'These levels belong to the seven istiʿla letters. Ra, the lam in the name of Allah and alif follow other rules, taught in their own lessons.',
+        ar: 'هذه المراتب في حروف الاستعلاء السبعة. أما الراء واللام في اسم الله والألف فلها أحكام أخرى، وقد مرّت في الدروس السابقة.',
+        en: 'These levels belong to the seven istiʿla letters. Ra, the lam in the name of Allah and alif follow other rules, which were covered in earlier lessons.',
       },
     },
   ],

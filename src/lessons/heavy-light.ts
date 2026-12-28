@@ -32,6 +32,59 @@ export const heavyLight: Lesson = {
       },
     },
     {
+      heading: { ar: 'تفخيم الألف وترقيقها', en: 'Alif: heavy or light' },
+      body: {
+        ar: 'الألف لا تُوصف وحدها بتفخيم ولا ترقيق، بل تتبع الحرف الذي قبلها: فإن كان مفخَّمًا فُخِّمت، وإن كان مرقَّقًا رُقِّقت.',
+        en: 'Alif is not heavy or light on its own: it follows the letter before it. If that letter is heavy, the alif is heavy; if that letter is light, the alif is light.',
+      },
+      examples: [
+        {
+          verseKey: '1:7',
+          note: {
+            ar: 'الضاد والألف بعدها، وهما الحرفان الثالث والرابع من الكلمة التاسعة (باللون الأزرق): الضاد مفخَّمة، والألف تتبع الضاد فتُفخَّم معها.',
+            en: 'The ḍad and the alif after it, the third and fourth letters of the ninth word (blue): the ḍad is heavy, and the alif follows it, so it is heavy too.',
+          },
+          marks: [
+            { word: 9, letter: 3, rule: 'tafkheem' },
+            { word: 9, letter: 4, rule: 'tafkheem', override: true },
+          ],
+        },
+        {
+          verseKey: '1:7',
+          note: {
+            ar: 'الراء والألف بعدها، وهما الحرفان الثاني والثالث من الكلمة الأولى (باللون الأزرق): الألف تتبع الراء قبلها فتُفخَّم معها.',
+            en: 'The ra and the alif after it, the second and third letters of the first word (blue): the alif follows the ra before it, so it is heavy with it.',
+          },
+          marks: [
+            { word: 1, letter: 2, rule: 'tafkheem' },
+            { word: 1, letter: 3, rule: 'tafkheem', override: true },
+          ],
+        },
+        {
+          verseKey: '1:4',
+          note: {
+            ar: 'الميم والألف بعدها، وهما الحرفان الأول والثاني من الكلمة الأولى (باللون الأخضر المزرق): الميم مرقَّقة، والألف تتبع الميم فتُرقَّق معها.',
+            en: 'The mim and the alif after it, the first and second letters of the first word (blue-green): the mim is light, so the alif after it is light too.',
+          },
+          marks: [
+            { word: 1, letter: 1, rule: 'tarqeeq' },
+            { word: 1, letter: 2, rule: 'tarqeeq', override: true },
+          ],
+        },
+        {
+          verseKey: '1:7',
+          note: {
+            ar: 'اللام والألف بعدها، وهما الحرفان الثاني والثالث من الكلمة الثامنة (باللون الأخضر المزرق): الألف تتبع اللام المرققة قبلها فتُرقَّق.',
+            en: 'The lam and the alif after it, the second and third letters of the eighth word (blue-green): the alif follows the light lam before it, so it is light.',
+          },
+          marks: [
+            { word: 8, letter: 2, rule: 'tarqeeq' },
+            { word: 8, letter: 3, rule: 'tarqeeq' },
+          ],
+        },
+      ],
+    },
+    {
       heading: { ar: 'درجات التفخيم', en: 'Strength of the heaviness' },
       body: {
         ar: 'التفخيم يقوى ويضعف بحسب حركة الحرف: أقواه مع الفتح، ثم الضم، ثم الكسر. وأقوى الحروف المفخَّمة الصاد والضاد والطاء والظاء (المُطبَقة). نكتفي هنا بمعرفة أن الحرف يبقى مفخَّمًا حتى مع الكسرة.',
