@@ -66,6 +66,10 @@ export const ui = {
     ar: 'أسئلة في أحكام هذا الدرس، من أمثلته ومن آيات القرآن، وقد يُضاف إليها سؤال أو سؤالان من دروس سابقة.',
     en: 'Questions on this lesson’s rules, from its examples and from ayat of the Quran, with at most two from earlier lessons.',
   },
+  quizSurahScope: {
+    ar: 'أسئلة في آيات سور هذا الدرس وحدها.',
+    en: 'Questions on the ayat of this lesson’s surahs only.',
+  },
   difficulty: { ar: 'المستوى', en: 'Difficulty' },
   difficultyEasy: { ar: 'سهل', en: 'Easy' },
   difficultyMedium: { ar: 'متوسط', en: 'Medium' },

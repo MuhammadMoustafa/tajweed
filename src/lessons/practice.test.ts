@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import committedPool from '../data/quiz-pool.json'
 import { getVerseMarkup } from '../data/quran'
-import { drawQuiz, taughtRules, type DrawnQuestion } from '../quiz/draw'
+import { drawQuiz, QUIZ_LENGTH, usesPool, type DrawnQuestion } from '../quiz/draw'
 import { DIFFICULTIES, type QuizPool } from '../quiz/pool'
 import { createRng } from '../quiz/random'
 import { parseTajweed } from '../tajweed/parse'
@@ -69,26 +69,34 @@ describe('practice & review unit (L22)', () => {
       for (const rule of lesson.focusRules) expect(earlier, rule).toContain(rule)
     })
 
-    it('quizzes on every rule taught up to it, never on one not yet taught', () => {
-      const taught = taughtRules(lesson)
-      const upToHere = new Set(LESSONS.filter((l) => l.order <= lesson.order).flatMap((l) => l.focusRules))
-      expect(new Set(taught)).toEqual(upToHere)
-
+    // Choice questions name no ayah: each is written about the lesson's own surahs.
+    it('quizzes only on its own surahs and rules, at every difficulty', () => {
+      expect(lesson.quizOnItsSurahs).toBe(true)
+      expect(usesPool(lesson)).toBe(false)
+      const own = new Set<string>(keys)
+      const choicePrompts = (lesson.quiz ?? []).filter((q) => q.kind === 'choice').map((q) => q.prompt)
       const asked = new Set<RuleId>()
-      const offered = new Set<RuleId>()
-      for (let seed = 1; seed <= 40; seed++) {
-        const difficulty = DIFFICULTIES[seed % DIFFICULTIES.length]
-        for (const q of drawQuiz({ lesson, difficulty, pool, rng: createRng(seed) })) {
-          const rule = askedRule(q)
-          if (rule) asked.add(rule)
-          if (q.kind === 'rule') for (const option of q.options) offered.add(option)
+      for (const difficulty of DIFFICULTIES) {
+        for (let seed = 1; seed <= 100; seed++) {
+          const questions = drawQuiz({ lesson, difficulty, pool, rng: createRng(seed) })
+          expect(questions.length).toBeGreaterThan(0)
+          expect(questions.length).toBeLessThanOrEqual(QUIZ_LENGTH)
+          const verses: VerseKey[] = []
+          for (const q of questions) {
+            if (q.kind === 'choice') {
+              expect(choicePrompts).toContain(q.prompt)
+              continue
+            }
+            expect(own, `${difficulty} ${seed}`).toContain(q.verseKey)
+            expect(lesson.focusRules).toContain(askedRule(q))
+            asked.add(askedRule(q)!)
+            verses.push(q.verseKey)
+          }
+          // No ayah is asked about again while another has not been.
+          expect(new Set(verses).size).toBe(Math.min(verses.length, keys.length))
         }
       }
-      for (const rule of [...asked, ...offered]) expect(taught).toContain(rule)
-      // Most of the lesson's own rules come up, and earlier rules are reviewed too.
-      expect(lesson.focusRules.filter((r) => asked.has(r)).length).toBeGreaterThanOrEqual(lesson.focusRules.length - 1)
-      expect([...asked].some((r) => !lesson.focusRules.includes(r))).toBe(true)
-      expect([...offered].some((r) => !lesson.focusRules.includes(r))).toBe(true)
+      expect(lesson.focusRules.filter((r) => !asked.has(r))).toEqual([])
     })
   })
 })

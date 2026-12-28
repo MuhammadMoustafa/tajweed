@@ -4,7 +4,7 @@ import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
 import type { Lesson } from '../lessons/types'
 import { DIFFICULTY_LABEL } from '../quiz/difficultyLabel'
-import { drawQuiz, taughtRules } from '../quiz/draw'
+import { drawQuiz, usesPool } from '../quiz/draw'
 import { DIFFICULTIES, type Difficulty, type QuizPool } from '../quiz/pool'
 import { createRng, randomSeed } from '../quiz/random'
 import { LessonNav } from './LessonNav'
@@ -12,19 +12,19 @@ import { Quiz } from './Quiz'
 
 /**
  * A lesson's quiz page (#/lesson/<id>/quiz). Each attempt is drawn from the lesson's examples,
- * the whole-Quran pool at the chosen difficulty and the lesson's authored questions; `seed`
- * makes an attempt reproducible (tests), otherwise every visit and "New questions" is fresh.
+ * its authored questions and, where the lesson uses it (usesPool), the whole-Quran pool at the
+ * chosen difficulty; `seed` makes an attempt reproducible (tests), otherwise every visit and "New questions" is fresh.
  */
 export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?: number }) {
   const { t } = useLocale()
-  const usesPool = taughtRules(lesson).length > 0
+  const pooled = usesPool(lesson)
   // undefined while loading; null if it couldn't load (offline before the first visit cached it).
   const [pool, setPool] = useState<QuizPool | null>()
   const [difficulty, setDifficulty] = useState<Difficulty>('easy')
   const [seed, setSeed] = useState(() => initialSeed ?? randomSeed())
 
   useEffect(() => {
-    if (!usesPool) return
+    if (!pooled) return
     let live = true
     loadQuizPool().then(
       (loaded) => live && setPool(loaded),
@@ -33,14 +33,14 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
     return () => {
       live = false
     }
-  }, [usesPool])
+  }, [pooled])
 
   const questions = useMemo(
     () =>
-      usesPool && pool === undefined
+      pooled && pool === undefined
         ? undefined
         : drawQuiz({ lesson, difficulty, pool: pool ?? undefined, rng: createRng(seed) }),
-    [lesson, usesPool, pool, difficulty, seed],
+    [lesson, pooled, pool, difficulty, seed],
   )
 
   return (
@@ -49,10 +49,12 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
         {t(ui.backToLesson)}
       </a>
       <h2>{t(lesson.title)}</h2>
-      {usesPool && <p className="summary">{t(ui.quizScope)}</p>}
+      {(pooled || lesson.quizOnItsSurahs) && (
+        <p className="summary">{t(lesson.quizOnItsSurahs ? ui.quizSurahScope : ui.quizScope)}</p>
+      )}
 
       <div className="quiz-controls">
-        {usesPool && (
+        {pooled && (
           <div className="difficulty" role="radiogroup" aria-label={t(ui.difficulty)}>
             <span>{t(ui.difficulty)}:</span>
             {DIFFICULTIES.map((d) => (

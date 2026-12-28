@@ -89,6 +89,10 @@ export function taughtRules(lesson: Lesson, lessons: readonly Lesson[] = LESSONS
   return [...new Set([...lesson.focusRules, ...rules])]
 }
 
+/** Whether a lesson's quiz draws verses from the whole-Quran pool, and so has a difficulty level. */
+export const usesPool = (lesson: Lesson, lessons: readonly Lesson[] = LESSONS): boolean =>
+  !lesson.quizOnItsSurahs && taughtRules(lesson, lessons).length > 0
+
 /**
  * Options for "which rule?" on a `rule` letter: the rule, then its look-alikes (confusableRules)
  * and then other rules, all among `taught` — never a rule the learner hasn't met — up to
@@ -211,7 +215,8 @@ const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${
  * at `difficulty` for its own rules, and more examples and authored ones if the pool has too few.
  * A lesson with MIN_OWN_FOR_EARLIER of its own also reviews up to MAX_EARLIER earlier rules from
  * the pool; no quiz is filled up with other lessons' rules. A lesson without focus rules gets all
- * its authored questions and nothing else. An ayah is asked about twice only when the lesson's
+ * its authored questions and nothing else; one with `quizOnItsSurahs` gets nothing from the pool
+ * (so no review either), and may come up short. An ayah is asked about twice only when the lesson's
  * own material has no other left. All randomness comes from `rng`, so a seed reproduces
  * the attempt.
  */
@@ -224,7 +229,7 @@ export function drawQuiz({
 }: {
   lesson: Lesson
   difficulty: Difficulty
-  /** Not needed (and may still be loading) for a lesson without focus rules. */
+  /** Not needed (and may still be loading) for a lesson that does not use it (usesPool). */
   pool?: QuizPool
   rng: Rng
   lessons?: readonly Lesson[]
@@ -269,11 +274,13 @@ export function drawQuiz({
     }
   }
 
+  const drawPool = usesPool(lesson, lessons) ? pool : undefined
+
   // Rules the pool can ask this learner about, with their verses at this difficulty, shuffled.
   const remaining = new Map(
     taught
-      .filter((rule) => pool && (weightKnown || !WEIGHT_RULES.includes(rule)) && tierKeys(pool, rule, difficulty).length > 0)
-      .map((rule) => [rule, shuffle(tierKeys(pool!, rule, difficulty), rng)]),
+      .filter((rule) => drawPool && (weightKnown || !WEIGHT_RULES.includes(rule)) && tierKeys(drawPool, rule, difficulty).length > 0)
+      .map((rule) => [rule, shuffle(tierKeys(drawPool!, rule, difficulty), rng)]),
   )
   const available = [...remaining.keys()]
   const current = available.filter(
@@ -286,7 +293,7 @@ export function drawQuiz({
       if (candidates.length === 0) return
       const rule = pick(candidates, rng)
       const verseKey = remaining.get(rule)!.shift()!
-      add(out, { verseKey, markup: pool!.verses[verseKey] }, rule)
+      add(out, { verseKey, markup: drawPool!.verses[verseKey] }, rule)
     }
   }
 

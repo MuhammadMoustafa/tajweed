@@ -270,7 +270,7 @@ describe('drawQuiz over every lesson', () => {
     for (const q of taps) expect(q.prompt).toBe(q.rule === 'tafkheem' ? ui.quizHeavyPrompt : ui.quizLightPrompt)
   })
 
-  it.each(['practice-fatiha', 'practice-nas', 'practice-ikhlas-falaq', 'practice-asr-kawthar', 'lam-rules', 'other-madd'].map((id) => [id]))('%s does not ask about an ayah twice', (id) => {
+  it.each(['lam-rules', 'other-madd'].map((id) => [id]))('%s does not ask about an ayah twice', (id) => {
     const lesson = LESSONS.find((l) => l.id === id)!
     expect(lesson).toBeDefined()
     for (const difficulty of DIFFICULTIES) {

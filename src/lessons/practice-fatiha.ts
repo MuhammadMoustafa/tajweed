@@ -25,6 +25,7 @@ export const practiceFatiha: Lesson = {
   id: 'practice-fatiha',
   order: 9,
   unit: 'practice',
+  quizOnItsSurahs: true,
   title: { ar: 'تطبيق: سورة الفاتحة', en: 'Practice: al-Fatiha' },
   summary: {
     ar: 'اقرأ الفاتحة آيةً آية، وسمِّ كل حكم ملوَّن تعلّمته.',

@@ -5,6 +5,7 @@ export const practiceAsrKawthar: Lesson = {
   id: 'practice-asr-kawthar',
   order: 9.3,
   unit: 'practice',
+  quizOnItsSurahs: true,
   title: { ar: 'تطبيق: سورتا العصر والكوثر', en: 'Practice: al-ʿAsr and al-Kawthar' },
   summary: {
     ar: 'سورتان من ثلاث آيات، فيهما ألف لا تُنطق وقلقلة صغرى.',

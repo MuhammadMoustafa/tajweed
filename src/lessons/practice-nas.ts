@@ -5,6 +5,7 @@ export const practiceNas: Lesson = {
   id: 'practice-nas',
   order: 9.2,
   unit: 'practice',
+  quizOnItsSurahs: true,
   title: { ar: 'تطبيق: سورة الناس', en: 'Practice: an-Nas' },
   summary: {
     ar: 'غنّة ومدّ عارض في آخر كل آية.',

@@ -1,6 +1,7 @@
 import { fireEvent, render, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../i18n/LocaleProvider'
+import { ui } from '../i18n/ui'
 import { adjacentLessons, findLesson } from '../lessons'
 import { QUIZ_LENGTH } from '../quiz/draw'
 import { QuizPage } from './QuizPage'
@@ -50,6 +51,13 @@ describe('QuizPage', () => {
   it('shows only the authored questions, and no difficulty, for a lesson without focus rules', () => {
     const { container, screen } = renderPage('makharij')
     expect(container.querySelectorAll('.quiz-question')).toHaveLength(findLesson('makharij')!.quiz!.length)
+    expect(screen.queryByRole('radiogroup', { name: 'Difficulty' })).toBeNull()
+  })
+
+  it('keeps a surah quiz to its surahs, with no difficulty level', () => {
+    const { container, screen } = renderPage('practice-nas')
+    for (const verse of drawnVerses(container)) expect(verse).toMatch(/^114:/)
+    expect(container.querySelector('.summary')).toHaveTextContent(ui.quizSurahScope.en)
     expect(screen.queryByRole('radiogroup', { name: 'Difficulty' })).toBeNull()
   })
 })

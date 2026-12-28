@@ -5,6 +5,7 @@ export const practiceIkhlasFalaq: Lesson = {
   id: 'practice-ikhlas-falaq',
   order: 9.1,
   unit: 'practice',
+  quizOnItsSurahs: true,
   title: { ar: 'تطبيق: سورتا الإخلاص والفلق', en: 'Practice: al-Ikhlas and al-Falaq' },
   summary: {
     ar: 'سورتان قصيرتان تكثر فيهما القلقلة والإخفاء.',
