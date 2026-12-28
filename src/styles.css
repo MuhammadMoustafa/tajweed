@@ -3,6 +3,11 @@
  * between dir="rtl" (Arabic) and dir="ltr" (English).
  */
 :root {
+  /* The status bar's height on the device (viewport-fit=cover: the page runs under it). Capacitor's
+     SystemBars plugin sets --safe-area-inset-top on this element for Android WebViews, where
+     env() reads 0; elsewhere env() is the value. 0 on a desktop browser. Used by the header's
+     padding and by the opaque strip over the status bar (body::before). */
+  --top-inset: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --bg: #fdfaf3;
   --surface: #ffffff;
   --text: #1f2328;
@@ -149,6 +154,20 @@
   box-sizing: border-box;
 }
 
+/* Edge to edge (viewport-fit=cover, Android targetSdk 36): scrolled content would show under the
+   transparent status bar and collide with the clock and battery. This opaque strip, in the page
+   background, covers the top inset on every page and both themes. Nothing shows where the inset is 0. */
+body::before {
+  content: "";
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: var(--top-inset);
+  background: var(--bg);
+  pointer-events: none;
+  z-index: 2;
+}
+
 body {
   margin: 0;
   /* Clears the iPhone's home indicator (viewport-fit=cover, index.html); 0 where there is none. */
@@ -189,7 +208,7 @@ button {
 .app-header {
   display: grid;
   gap: 0.5rem;
-  padding-block: calc(0.75rem + env(safe-area-inset-top, 0px)) 0;
+  padding-block: calc(0.75rem + var(--top-inset)) 0;
   padding-inline: max(1rem, calc((100% - 60rem) / 2), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   border-block-end: 1px solid var(--border);
   background: var(--surface);
