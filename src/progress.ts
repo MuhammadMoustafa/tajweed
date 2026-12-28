@@ -110,11 +110,6 @@ export function setLessonLearned(id: string, learned: boolean): void {
   emit()
 }
 
-/** Flips `id`'s learned state. */
-export function toggleLessonLearned(id: string): void {
-  setLessonLearned(id, !isLessonLearned(id))
-}
-
 // ---- Quiz attempts ----------------------------------------------------------------------------
 
 /**
@@ -233,6 +228,13 @@ export const PASS_RATIO = 0.8
 /** Whether `score` passes the quiz, which marks its lesson learned (recordQuizAttempt). */
 export const passesQuiz = (score: QuizAttempt['score']): boolean => score.correct >= PASS_RATIO * score.total
 
+/** The fewest correct answers of `total` that pass. */
+export const correctToPass = (total: number): number => {
+  let correct = 0
+  while (correct < total && !passesQuiz({ correct, total })) correct++
+  return correct
+}
+
 /** The attempts key of the full review (#/review), which is not a lesson: passing it marks nothing
  *  learned. No lesson may use this id. */
 export const REVIEW_ATTEMPTS_ID = 'review'
@@ -334,7 +336,6 @@ export function resetAllProgress(): void {
 export interface ProgressState {
   learnedIds: ReadonlySet<string>
   isLearned: (id: string) => boolean
-  toggle: (id: string) => void
   count: number
   attemptsFor: (lessonId: string) => readonly QuizAttempt[]
   hasAttempts: (lessonId: string) => boolean
@@ -352,7 +353,6 @@ export function useProgress(): ProgressState {
   return {
     learnedIds,
     isLearned: (id: string) => learnedIds.has(id),
-    toggle: toggleLessonLearned,
     count: learnedIds.size,
     attemptsFor: (id: string) => attempts[id] ?? EMPTY_ATTEMPTS,
     hasAttempts: (id: string) => (attempts[id]?.length ?? 0) > 0,

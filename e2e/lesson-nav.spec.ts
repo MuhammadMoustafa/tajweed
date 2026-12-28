@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { LESSONS } from '../src/lessons'
+import { markLearned } from './learned'
 
 // Iterates LESSONS so a newly added lesson (and its position in the order) is covered
 // automatically, including once there is more than one lesson to navigate between.
@@ -53,24 +54,21 @@ test.describe('lesson prev/next navigation', () => {
   })
 })
 
-test.describe('lesson progress ("mark as learned")', () => {
+test.describe('lesson progress', () => {
   const lesson = LESSONS[0]
 
-  test('toggling learned state persists across reload', async ({ page }) => {
+  test('a learned lesson says so beside its title, and there is no button to mark it', async ({ page }) => {
     await page.goto(`/#/lesson/${lesson.id}`)
-    const toggle = page.locator('.learned-toggle')
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('.lesson-title h2')).toBeVisible()
+    await expect(page.locator('.learned-label')).toHaveCount(0)
 
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-
-    await page.reload()
-    await expect(page.locator('.learned-toggle')).toHaveAttribute('aria-pressed', 'true')
+    await markLearned(page, lesson.id)
+    await expect(page.locator('.learned-label')).toBeVisible()
   })
 
   test('learned lessons show a check in the lesson list', async ({ page }) => {
     await page.goto(`/#/lesson/${lesson.id}`)
-    await page.locator('.learned-toggle').click()
+    await markLearned(page, lesson.id)
 
     await page.goto('/')
     // Its unit starts closed once the next lesson is in another unit: open it first.

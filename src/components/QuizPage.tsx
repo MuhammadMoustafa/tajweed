@@ -30,6 +30,11 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
     [lesson, pooled, pool, difficulty, seed],
   )
 
+  const newAttempt = () => {
+    setSeed(randomSeed())
+    window.scrollTo(0, 0)
+  }
+
   return (
     <article className="lesson quiz-page">
       <a href={`#/lesson/${lesson.id}`} className="back">
@@ -46,7 +51,14 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
       </div>
 
       {questions ? (
-        <Quiz key={`${difficulty}-${seed}`} questions={questions} lessonId={lesson.id} difficulty={difficulty} />
+        <Quiz
+          key={`${difficulty}-${seed}`}
+          questions={questions}
+          lessonId={lesson.id}
+          difficulty={difficulty}
+          // A lesson without focus rules has only its own questions: there is no other set to draw.
+          onNewQuestions={lesson.focusRules.length > 0 ? newAttempt : undefined}
+        />
       ) : (
         <p role="status">{t(ui.loadingQuiz)}</p>
       )}

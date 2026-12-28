@@ -2,6 +2,8 @@ import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Bilingual } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
+import { navArrows } from '../i18n/bilingual'
+import { adjacentLessons } from '../lessons'
 import {
   contextWindow,
   isChoiceAnswerCorrect,
@@ -11,7 +13,7 @@ import {
   verseLetters,
   type SegmentState,
 } from '../lessons/quiz'
-import { passesQuiz, recordQuizAttempt, type QuestionResult } from '../progress'
+import { correctToPass, passesQuiz, useProgress, recordQuizAttempt, type QuestionResult } from '../progress'
 import type { DrawnQuestion, DrawnRuleQuestion, DrawnTapQuestion } from '../quiz/draw'
 import type { Difficulty } from '../quiz/pool'
 import { ALL_RULES, type RuleId } from '../tajweed/rules'
@@ -45,18 +47,21 @@ const ruleOf = (question: DrawnQuestion): RuleId | undefined => {
  * One quiz attempt (see src/quiz/draw.ts): tap-the-letters, "which rule is at the highlighted
  * part?" and bilingual multiple choice. Checking a fully answered attempt records it for
  * `lessonId` (src/progress.ts) so the progress page and home cards can reflect it.
- * `outcome` replaces a lesson's "passed" line under the score, from each question's result.
+ * `outcome` replaces a lesson's result (LessonResult) under the score, from each question's result.
+ * `onNewQuestions` draws another attempt; without it the same questions are asked again.
  */
 export function Quiz({
   questions,
   lessonId,
   difficulty,
   outcome,
+  onNewQuestions,
 }: {
   questions: readonly DrawnQuestion[]
   lessonId: string
   difficulty: Difficulty
   outcome?: (results: readonly boolean[]) => ReactNode
+  onNewQuestions?: () => void
 }) {
   const { t, n } = useLocale()
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map(initialAnswer))
@@ -171,16 +176,44 @@ export function Quiz({
             <p className="quiz-score">
               {t(ui.yourScore)}: {n(score!.correct)} / {n(score!.total)}
             </p>
-            {outcome
-              ? outcome(results!)
-              : passesQuiz(score!) && <p className="quiz-passed">✓ {t(ui.quizPassed)}</p>}
-            <button type="button" onClick={reset}>
-              {t(ui.tryAgain)}
+            {outcome ? outcome(results!) : <LessonResult lessonId={lessonId} score={score!} />}
+            <button type="button" className="quiz-again" onClick={onNewQuestions ?? reset}>
+              {t(onNewQuestions ? ui.testNewQuestions : ui.testAgain)}
             </button>
           </>
         )}
       </div>
     </section>
+  )
+}
+
+/** Under a lesson quiz's score: on to the next lesson after a pass; else what passing takes. */
+function LessonResult({ lessonId, score }: { lessonId: string; score: { correct: number; total: number } }) {
+  const { locale, t, n } = useLocale()
+  const { isLearned } = useProgress()
+  const { next } = adjacentLessons(lessonId)
+  if (passesQuiz(score))
+    return (
+      <>
+        <p className="quiz-passed">✓ {t(ui.quizPassed)}</p>
+        {next && (
+          <a className="quiz-next" href={`#/lesson/${next.id}`}>
+            {t(ui.nextLesson)} {navArrows(locale).nextArrow}
+          </a>
+        )}
+      </>
+    )
+  return (
+    <>
+      {!isLearned(lessonId) && (
+        <p className="quiz-needed">
+          {t(ui.quizNeeded).replace('{needed}', n(correctToPass(score.total))).replace('{total}', n(score.total))}
+        </p>
+      )}
+      <a className="section-link" href={`#/lesson/${lessonId}`}>
+        {t(ui.backToLesson)}
+      </a>
+    </>
   )
 }
 

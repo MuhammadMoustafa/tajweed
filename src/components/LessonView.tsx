@@ -13,7 +13,7 @@ import { RuleLegend } from './RuleLegend'
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
   const { locale, t } = useLocale()
-  const { isLearned, toggle } = useProgress()
+  const { isLearned } = useProgress()
   const learned = isLearned(lesson.id)
   const { nextArrow } = navArrows(locale)
   const renderExamples = (examples: LessonExample[]) =>
@@ -30,17 +30,11 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       <a href="#/" className="back">
         {t(ui.backToLessons)}
       </a>
-      <h2>{t(lesson.title)}</h2>
+      <div className="lesson-title">
+        <h2>{t(lesson.title)}</h2>
+        {learned && <span className="learned-label">✓ {t(ui.markedAsLearned)}</span>}
+      </div>
       {!lesson.reviewed && <p className="notice">{t(ui.notReviewed)}</p>}
-
-      <button
-        type="button"
-        className={`learned-toggle${learned ? ' is-learned' : ''}`}
-        aria-pressed={learned}
-        onClick={() => toggle(lesson.id)}
-      >
-        {learned ? `✓ ${t(ui.markedAsLearned)}` : t(ui.markAsLearned)}
-      </button>
 
       <div className={`lesson-body${sideClip ? '' : ' text-only'}`}>
         <div className="lesson-text">

@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { LESSONS } from '../src/lessons'
 import { UNITS } from '../src/lessons/units'
+import { markLearned } from './learned'
 
 // Iterates LESSONS so a newly added lesson is covered automatically.
 test.describe('home page', () => {
@@ -92,7 +93,7 @@ test.describe('home page next lesson and unit progress', () => {
       await page.setViewportSize({ width: 375, height: 800 })
       await page.addInitScript((value) => localStorage.setItem('tajweed.locale', value), lang)
       await page.goto(`/#/lesson/${first.id}`)
-      await page.locator('.learned-toggle').click()
+      await markLearned(page, first.id)
       await page.goto('/')
       await expect(page.locator('.continue-lesson')).toHaveAttribute('href', `#/lesson/${second.id}`)
       const unit = page.locator(`.lesson-unit[data-unit="${first.unit}"]`)

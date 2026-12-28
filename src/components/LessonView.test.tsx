@@ -1,4 +1,4 @@
-import { fireEvent, render, within } from '@testing-library/react'
+import { act, render, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { LESSONS } from '../lessons'
@@ -17,6 +17,9 @@ const renderLesson = (shown = lesson) => {
   return { container, screen: within(container) }
 }
 
+// Imported after the other modules on purpose: the store has no load-time side effect.
+import { setLessonLearned } from '../progress'
+
 beforeEach(() => {
   localStorage.clear()
 })
@@ -26,26 +29,13 @@ afterEach(() => {
 })
 
 describe('LessonView', () => {
-  it('marks and unmarks the lesson as learned', () => {
-    const { screen } = renderLesson()
-    const toggle = screen.getByRole('button', { name: 'Mark as learned' })
-    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  it('has no button to mark the lesson, and names it learned only once it is', () => {
+    const { container, screen } = renderLesson()
+    expect(screen.queryByRole('button', { name: /learned/i })).toBeNull()
+    expect(container.querySelector('.learned-label')).toBeNull()
 
-    fireEvent.click(toggle)
-    const learnedButton = screen.getByRole('button', { name: /Learned/ })
-    expect(learnedButton).toHaveAttribute('aria-pressed', 'true')
-
-    fireEvent.click(learnedButton)
-    expect(screen.getByRole('button', { name: 'Mark as learned' })).toHaveAttribute('aria-pressed', 'false')
-  })
-
-  it('persists the learned state in localStorage under one key', () => {
-    const { screen } = renderLesson()
-    fireEvent.click(screen.getByRole('button', { name: 'Mark as learned' }))
-
-    const raw = localStorage.getItem('tajweed.progress')
-    expect(raw).not.toBeNull()
-    expect(JSON.parse(raw!)).toContain(lesson.id)
+    act(() => setLessonLearned(lesson.id, true))
+    expect(container.querySelector('.learned-label')).toHaveTextContent('Learned')
   })
 
   it('links only forward from the first lesson and only back from the last', () => {

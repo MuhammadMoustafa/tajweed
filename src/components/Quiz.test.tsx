@@ -110,7 +110,7 @@ describe('Quiz', () => {
     expect(screen.getAllByText(/Correct!/)).toHaveLength(2)
     expect(screen.getByText('Your score: 2 / 2')).toBeInTheDocument()
     // 80% or more passes, which marks the lesson learned and says so.
-    expect(container.querySelector('.quiz-passed')).toHaveTextContent('You passed, so the lesson is marked as learned.')
+    expect(container.querySelector('.quiz-passed')).toHaveTextContent('Well done! You passed.')
   })
 
   it('marks a wrong choice, keeps the correct tap right, and lets the learner retry', () => {
@@ -128,7 +128,7 @@ describe('Quiz', () => {
     expect(container.querySelector('.quiz-option.correct')).toHaveTextContent('✓ B')
     expect(container.querySelector('.quiz-option.wrong')).toHaveTextContent('✗ A')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Test yourself again' }))
     expect(screen.getByRole('button', { name: 'Check answers' })).toBeEnabled()
     expect(screen.queryByText('Your score: 1 / 2')).not.toBeInTheDocument()
   })

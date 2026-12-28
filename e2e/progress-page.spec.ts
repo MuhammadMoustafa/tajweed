@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { LESSONS } from '../src/lessons'
 import { hasQuiz } from '../src/lessons/quiz'
+import { markLearned } from './learned'
 
 /** Taps the first letter of every tap question and picks the first option of every other one. */
 async function answerAll(page: Page) {
@@ -56,8 +57,7 @@ test.describe('progress page', () => {
     await expect(cardFor(first.id)).toHaveClass(/is-next/)
 
     await page.goto(`/#/lesson/${first.id}`)
-    await page.locator('.learned-toggle').click()
-    await expect(page.locator('.learned-toggle')).toHaveAttribute('aria-pressed', 'true')
+    await markLearned(page, first.id)
 
     await page.goto('/')
     await expect(cardFor(first.id)).toHaveClass(/is-learned/)
@@ -98,9 +98,7 @@ test.describe('progress page', () => {
     await expect(page.locator('.quiz-score')).toBeVisible()
     // Whatever the score, mark the lesson learned: only then does the card show the grade.
     await page.goto(`/#/lesson/${lesson.id}`)
-    const toggle = page.locator('.learned-toggle')
-    if ((await toggle.getAttribute('aria-pressed')) === 'false') await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await markLearned(page, lesson.id)
 
     await page.goto('/')
     const card = page.locator('.lesson-card', { has: page.locator(`.lesson-card-main[href="#/lesson/${lesson.id}"]`) })
@@ -118,7 +116,7 @@ test.describe('progress page', () => {
     test.skip(!second, 'needs at least two lessons')
 
     await page.goto(`/#/lesson/${first.id}`)
-    await page.locator('.learned-toggle').click()
+    await markLearned(page, first.id)
 
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
@@ -137,7 +135,7 @@ test.describe('progress page', () => {
   test('reset clears learned lessons and attempts after confirming', async ({ page }) => {
     const lesson = LESSONS[0]
     await page.goto(`/#/lesson/${lesson.id}`)
-    await page.locator('.learned-toggle').click()
+    await markLearned(page, lesson.id)
 
     await page.goto('/#/progress')
     await page.locator('.reset-progress').click()
@@ -147,6 +145,6 @@ test.describe('progress page', () => {
     await expect(page.locator('.progress-empty')).toBeVisible()
 
     await page.goto(`/#/lesson/${lesson.id}`)
-    await expect(page.locator('.learned-toggle')).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('.learned-label')).toHaveCount(0)
   })
 })

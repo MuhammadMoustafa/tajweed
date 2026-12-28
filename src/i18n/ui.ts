@@ -50,15 +50,18 @@ export const ui = {
   checkAnswers: { ar: 'تحقق من الإجابات', en: 'Check answers' },
   answerAllFirst: { ar: 'أجب عن الأسئلة المميَّزة أولًا', en: 'Answer the highlighted questions first' },
   notAnsweredYet: { ar: 'لم تُجب عن هذا السؤال بعد', en: 'Not answered yet' },
-  tryAgain: { ar: 'حاول مرة أخرى', en: 'Try again' },
+  testAgain: { ar: 'اختبر نفسك مرة أخرى', en: 'Test yourself again' },
+  testNewQuestions: { ar: 'اختبر نفسك بأسئلة جديدة', en: 'Test yourself with new questions' },
   quizCorrect: { ar: 'إجابة صحيحة!', en: 'Correct!' },
   quizIncorrect: { ar: 'إجابة غير صحيحة.', en: 'Not quite.' },
   yourScore: { ar: 'نتيجتك', en: 'Your score' },
   /** Under the score of a passing attempt (progress.ts `passesQuiz`), which marks the lesson learned. */
   quizPassed: {
-    ar: 'أحسنت! نجحت في الاختبار، فعُلِّم الدرس بأنه تم تعلّمه.',
-    en: 'Well done! You passed, so the lesson is marked as learned.',
+    ar: 'أحسنت! نجحت في الاختبار.',
+    en: 'Well done! You passed.',
   },
+  /** Template under a failing score of a lesson not yet learned. */
+  quizNeeded: { ar: 'تحتاج إلى {needed} من {total} لإتمام الدرس.', en: 'You need {needed} of {total} to complete the lesson.' },
   correctLetters: { ar: 'الحروف الصحيحة', en: 'Correct letters' },
   testYourself: { ar: 'اختبر نفسك', en: 'Test yourself' },
   backToLesson: { ar: 'العودة إلى الدرس', en: 'Back to the lesson' },
@@ -116,7 +119,6 @@ export const ui = {
   previousLesson: { ar: 'الدرس السابق', en: 'Previous lesson' },
   nextLesson: { ar: 'الدرس التالي', en: 'Next lesson' },
   lessonNavigation: { ar: 'التنقل بين الدروس', en: 'Lesson navigation' },
-  markAsLearned: { ar: 'وضع علامة "تم التعلّم"', en: 'Mark as learned' },
   markedAsLearned: { ar: 'تم التعلّم', en: 'Learned' },
   /** Template for the lesson-list progress summary; `{learned}`/`{total}` are filled by formatLearnedCount. */
   learnedCount: { ar: '{learned} من {total} تم تعلّمها', en: '{learned} of {total} learned' },
@@ -168,7 +170,7 @@ export const ui = {
   resetConfirmYes: { ar: 'نعم، إعادة الضبط', en: 'Yes, reset' },
   cancel: { ar: 'إلغاء', en: 'Cancel' },
   // Lesson-card states on the home page: color is never the only signal (each also gets this text).
-  // The "learned" state reuses ui.markedAsLearned (same meaning as the lesson page's toggle).
+  // The "learned" state reuses ui.markedAsLearned (same meaning as the lesson page's label).
   cardStateNotLearned: { ar: 'لم يُتعلَّم بعد', en: 'Not learned yet' },
   quizNotPassed: { ar: 'لم تُجتَز', en: 'Not passed' },
   nextLessonBadge: { ar: 'التالي', en: 'Next' },

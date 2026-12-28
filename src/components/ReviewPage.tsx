@@ -86,6 +86,10 @@ export function ReviewPage({ seed: initialSeed }: { seed?: number }) {
           lessonId={REVIEW_ATTEMPTS_ID}
           difficulty={difficulty}
           outcome={(results) => <ToGoOver questions={questions} results={results} />}
+          onNewQuestions={() => {
+            setSeed(randomSeed())
+            window.scrollTo(0, 0)
+          }}
         />
       )}
     </article>

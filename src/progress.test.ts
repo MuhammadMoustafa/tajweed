@@ -35,16 +35,6 @@ describe('progress', () => {
     expect(isLessonLearned('qalqalah')).toBe(false)
   })
 
-  it('toggleLessonLearned flips the current state', async () => {
-    const { isLessonLearned, toggleLessonLearned } = await loadProgress()
-
-    toggleLessonLearned('qalqalah')
-    expect(isLessonLearned('qalqalah')).toBe(true)
-
-    toggleLessonLearned('qalqalah')
-    expect(isLessonLearned('qalqalah')).toBe(false)
-  })
-
   it('persists across a fresh module load (simulating a page reload)', async () => {
     const first = await loadProgress()
     first.setLessonLearned('qalqalah', true)
@@ -101,28 +91,13 @@ describe('progress', () => {
     expect(result.current.count).toBe(1)
   })
 
-  it('useProgress().toggle marks and unmarks a lesson', async () => {
-    const { useProgress } = await loadProgress()
-    const { result } = renderHook(() => useProgress())
-
-    act(() => {
-      result.current.toggle('qalqalah')
-    })
-    expect(result.current.isLearned('qalqalah')).toBe(true)
-
-    act(() => {
-      result.current.toggle('qalqalah')
-    })
-    expect(result.current.isLearned('qalqalah')).toBe(false)
-  })
-
   it('keeps two hook instances in sync (list and lesson view sharing state)', async () => {
-    const { useProgress } = await loadProgress()
+    const { useProgress, setLessonLearned } = await loadProgress()
     const a = renderHook(() => useProgress())
     const b = renderHook(() => useProgress())
 
     act(() => {
-      a.result.current.toggle('qalqalah')
+      setLessonLearned('qalqalah', true)
     })
 
     expect(a.result.current.isLearned('qalqalah')).toBe(true)
