@@ -183,6 +183,24 @@ function byWeight(letters: readonly Letter[], rule: Weight): Letter[] | undefine
   return found
 }
 
+/**
+ * Whether the API tagged every letter of the verse that the spelling shows to have `rule`, as a
+ * "tap the letters" answer needs. It leaves untagged: natural madds written with a full letter, a
+ * doubled noon or meem that another rule merged into, the hamzat al-wasl that starts a verse, and
+ * now and then a silent alif or a maddah sign.
+ */
+export function taggedEvery(markup: string, rule: RuleId): boolean {
+  if (rule === 'madda_normal') return false
+  const shows: Partial<Record<RuleId, (l: Letter) => boolean>> = {
+    ghunnah: (l) => 'نم'.includes(l.base) && l.text.includes(SHADDA) && l.api !== rule,
+    ham_wasl: (l) => l.base === 'ٱ' && l.api !== rule,
+    slnt: (l) => l.text.includes('\u06DF') && l.api !== rule,
+    madda_obligatory: (l) => l.text.includes('\u0653') && !l.api?.startsWith('madda'),
+  }
+  const missed = shows[rule]
+  return !missed || !lettersOf(markup).some(missed)
+}
+
 const FIND: Record<DerivedRuleId, (letters: readonly Letter[]) => Letter[] | undefined> = {
   izhar,
   izhar_shafawi: izharShafawi,

@@ -32,7 +32,7 @@ export const foundations: Lesson = {
   quiz: [
     {
       kind: 'choice',
-      prompt: { ar: 'كم حرفًا في الأبجدية العربية؟', en: 'How many letters are in the Arabic alphabet?' },
+      prompt: { ar: 'كم حرفًا في الأبجدية العربية عند علماء التجويد؟', en: 'How many letters do tajweed scholars count in the Arabic alphabet?' },
       options: [
         { ar: 'تسعة وعشرون', en: '29' },
         { ar: 'ثمانية وعشرون', en: '28' },

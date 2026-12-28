@@ -99,6 +99,10 @@ export const ui = {
   loadingQuiz: { ar: 'جارٍ تحميل الأسئلة…', en: 'Loading questions…' },
   /** Template for a generated tap question; `{rule}` is filled by withRuleName. */
   quizTapPrompt: { ar: 'اضغط على كل حرف عليه هذا الحكم: {rule}', en: 'Tap every letter with this rule: {rule}' },
+  quizMergedPrompt: { ar: 'اضغط على كل حرف يُدغم في الحرف الذي بعده: {rule}', en: 'Tap every letter that merges into the letter after it: {rule}' },
+  quizSilentPrompt: { ar: 'اضغط على كل حرف يُكتب ولا يُقرأ أبدًا (غير همزة الوصل واللام الشمسية)', en: 'Tap every letter that is written but never read (not counting connecting hamzas and sun lams)' },
+  quizStopSignPrompt: { ar: 'اضغط على كل حرف فوقه علامة وقف', en: 'Tap every letter that carries a stop sign' },
+  quizSpecialPrompt: { ar: 'اضغط على كل حرف في هذه الآية له قراءة خاصّة تعلّمتَها في الدرس', en: 'Tap every letter in this ayah whose special reading you learned in this lesson' },
   // Heavy and light: the prompt says whether every letter is meant, or only the ra.
   quizHeavyPrompt: { ar: 'اضغط على كل حرف مفخَّم في الآية، من أي الحروف كان', en: 'Tap every heavy letter in the ayah, whichever letter it is' },
   quizLightPrompt: { ar: 'اضغط على كل حرف مرقَّق في الآية، من أي الحروف كان', en: 'Tap every light letter in the ayah, whichever letter it is' },

@@ -14,8 +14,8 @@ export const practiceNas: Lesson = {
   sections: [
     {
       body: {
-        ar: 'تنتهي آيات سورة الناس كلها بصوت واحد: نون مشدّدة تُغنّ بمقدار حركتين، ثم مدّ عارض للسكون عند الوقف. اجعل الغنّة بطول واحد، والمدّ بطول واحد، في كل الآيات.',
-        en: 'Every ayah of an-Nas ends with the same sound: a doubled noon held with a ghunnah for two counts, then a madd ʿarid lis-sukun when you stop. Give the ghunnah one length and the madd one length in every ayah.',
+        ar: 'تنتهي آيات سورة الناس كلها بصوت واحد: نون مشدّدة تُغنّ بمقدار حركتين، ثم مدّ عارض للسكون عند الوقف. اجعل الغنّة بطول واحد في كل الآيات.',
+        en: 'Every ayah of an-Nas ends with the same sound: a doubled noon held with a ghunnah for two counts, then a madd ʿarid lis-sukun when you stop. Give the ghunnah the same length in every ayah.',
       },
     },
     ...PRACTICE_SECTIONS,

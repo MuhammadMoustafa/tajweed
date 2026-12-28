@@ -90,8 +90,8 @@ export const hafsTwoWays: Lesson = {
     {
       kind: 'choice',
       prompt: {
-        ar: 'بدأتَ القراءة بالكلمة الملوّنة في الحجرات ١١. أي الأوجه صحيح؟',
-        en: 'You start reading at the colored word in al-Hujurat 11. Which is correct?',
+        ar: 'بدأتَ القراءة بالكلمة التي فيها همزتا وصل في الحجرات ١١. أي الأوجه صحيح؟',
+        en: 'You start reading at the word with two wasl hamzas in al-Hujurat 11. Which is correct?',
       },
       options: [
         { ar: 'همزة مفتوحة ثم لام مكسورة، أو لام مكسورة مباشرة', en: 'A fatha hamza then a kasra lam, or the kasra lam straight away' },

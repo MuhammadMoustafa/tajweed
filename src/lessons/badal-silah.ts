@@ -18,30 +18,30 @@ export const maddBadalSilah: Lesson = {
   sections: [
     {
       body: {
-        ar: 'تعلّمتَ أن المدّ الطبيعي حركتان، وأن الهمزة بعد حرف المدّ تطيله. في هذا الدرس مدّان آخران: البدل، حين تتقدّم الهمزة على حرف المدّ، والصلة، حين يقع حرف مدّ بعد هاء الضمير. لكلٍّ منهما سبب تتعرّف عليه أولًا، ثم مقدار تعدّه مع المقطع. وفي الأمثلة تدلّك الألوان على ما تلوّنه المصادر منهما، وتدلّك الملاحظات على ما لا تلوّنه.',
-        en: 'You have learned that natural madd is 2 counts, and that a hamza after a madd letter makes it longer. This lesson covers two more madds: badal, when the hamza comes before the madd letter, and silah, when a madd letter follows the pronoun ha. For each one, first spot its cause, then count its length along with the clip. In the examples, color shows the ones our source marks, and the notes point out the ones it leaves uncolored.',
+        ar: 'تعلّمتَ أن المدّ الطبيعي حركتان، وأن الهمزة بعد حرف المدّ تطيله. في هذا الدرس مدّان آخران: البدل، حين تتقدّم الهمزة على حرف المدّ، والصلة، حين يقع حرف مدّ بعد هاء الضمير. لكلٍّ منهما سبب تتعرّف عليه أولًا، ثم مقدار تعدّه مع المقطع. وفي الأمثلة تدلّك الألوان على ما يلوّنه التطبيق منهما، وتدلّك الملاحظات على ما لا يلوّنه.',
+        en: 'You have learned that natural madd is 2 counts, and that a hamza after a madd letter makes it longer. This lesson covers two more madds: badal, when the hamza comes before the madd letter, and silah, when a madd letter follows the pronoun ha. For each one, first spot its cause, then count its length along with the clip. In the examples, color shows the ones the app colors, and the notes point out the ones it leaves uncolored.',
       },
     },
     {
       heading: { ar: '١. مدّ البدل', en: '1. Madd al-badal' },
       body: {
-        ar: 'إذا تقدّمت الهمزة على حرف المدّ، وليس بعده همزة ولا سكون، فهو مدّ البدل. سُمّي بذلك لأن حرف المدّ فيه في الغالب مُبدَل من همزة ثانية ساكنة. ومقداره في رواية حفص حركتان فقط كالمدّ الطبيعي، وإنما عدّه ناظم التحفة من المدّ الجائز لأن بعض القرّاء، كورش، يمدّونه أكثر من ذلك. لا تلوّنه المصادر، فابحث عن همزة قبل حرف المدّ مباشرة.',
-        en: 'When a hamza comes before a madd letter, with no hamza or sukun after it, the madd is madd al-badal. It is named "substitution" because its madd letter usually stands in for a second, sakin hamza. In Hafs it is only 2 counts, like natural madd; the Tuhfa lists it among the permissible madds because some readers, such as Warsh, stretch it longer. Our source does not color it, so look for a hamza right before the madd letter.',
+        ar: 'إذا تقدّمت الهمزة على حرف المدّ، وليس بعده همزة ولا سكون، فهو مدّ البدل. سُمّي بذلك لأن حرف المدّ فيه في الغالب مُبدَل من همزة ثانية ساكنة. ومقداره في رواية حفص حركتان فقط كالمدّ الطبيعي، وإنما عدّه ناظم التحفة من المدّ الجائز لأن بعض القرّاء، كورش، يمدّونه أكثر من ذلك. لا يلوّنه التطبيق، فابحث عن همزة قبل حرف المدّ مباشرة.',
+        en: 'When a hamza comes before a madd letter, with no hamza or sukun after it, the madd is madd al-badal. It is named "substitution" because its madd letter usually stands in for a second, sakin hamza. In Hafs it is only 2 counts, like natural madd; the Tuhfa lists it among the permissible madds because some readers, such as Warsh, stretch it longer. The app does not color it, so look for a hamza right before the madd letter.',
       },
       animation: 'madd-badal',
       examples: [
         {
           verseKey: '106:1',
           note: {
-            ar: 'في الكلمة الأولى همزة بعدها ياء مدّية: مدّ بدل، حركتان، ولا تلوّنه المصادر؛ والألف الصغيرة بعدها مدّ طبيعي.',
-            en: 'In the first word, a hamza followed by a madd ya is madd al-badal, 2 counts, left uncolored by our source; the small alif after it is a natural madd.',
+            ar: 'في الكلمة الأولى همزة بعدها ياء مدّية: مدّ بدل، حركتان، ولا يلوّنه التطبيق؛ والألف الصغيرة بعدها مدّ طبيعي.',
+            en: 'In the first word, a hamza followed by a madd ya is madd al-badal, 2 counts, left uncolored by the app; the small alif after it is a natural madd.',
           },
         },
         {
           verseKey: '106:4',
           note: {
-            ar: 'في الكلمة الخامسة همزة بعدها ألف: مدّ بدل، حركتان في حفص، ولا تلوّنه المصادر. أما الياء الملوّنة في الكلمة الأولى فمدّ منفصل (درس سابق).',
-            en: 'The fifth word has a hamza followed by an alif: madd al-badal, 2 counts in Hafs, left uncolored by our source. The colored ya in the first word is a munfasil madd (an earlier lesson).',
+            ar: 'في الكلمة الخامسة همزة بعدها ألف: مدّ بدل، حركتان في حفص، ولا يلوّنه التطبيق. أما الياء الملوّنة في الكلمة الأولى فمدّ منفصل (درس سابق).',
+            en: 'The fifth word has a hamza followed by an alif: madd al-badal, 2 counts in Hafs, left uncolored by the app. The colored ya in the first word is a munfasil madd (an earlier lesson).',
           },
         },
       ],
@@ -49,8 +49,8 @@ export const maddBadalSilah: Lesson = {
     {
       heading: { ar: '٢. مدّ الصلة', en: '2. Madd al-silah' },
       body: {
-        ar: 'هاء الضمير هي الهاء الزائدة الدالّة على المفرد المذكّر الغائب. إذا وقعت بين حرفين متحرّكين، وُصلت حركتها بحرف مدّ: الضمّة بواو، والكسرة بياء، وتُكتب في المصحف واوًا صغيرة أو ياءً صغيرة بعد الهاء. فإن لم يكن بعدها همزة فهي الصلة الصغرى، حركتان كالمدّ الطبيعي. وإن كان بعدها همزة فهي الصلة الكبرى، تُمدّ كالمنفصل أربع حركات أو خمسًا. ولا صلة إذا وقفتَ على الهاء، ولا إذا كان قبلها أو بعدها ساكن، إلا مواضع قرأها حفص على خلاف ذلك، كالهاء التي وُصلت مع سكون ما قبلها في سورة الفرقان (٢٥:٦٩)، والتي لم توصل مع تحرّك ما حولها في سورة الزمر (٣٩:٧). وتلوّن المصادر الصغرى بلون المدّ الطبيعي، والكبرى بلون المدّ المتصل والمنفصل.',
-        en: 'The pronoun ha is the ha added to a word to mean "him", "his" or "it". When it sits between two moving letters (the letter before it and the one after it both carry a harakah), its vowel is drawn out into a madd letter: a damma into a waw, a kasra into a ya, written in the mushaf as a small waw or small ya after the ha. If the next letter is not a hamza, this is silah sughra: 2 counts, like natural madd. If the next letter is a hamza, it is silah kubra, stretched like munfasil: 4 or 5 counts. There is no silah when you stop on the ha, or when the letter before or after it is sakin, apart from a few places Hafs reads differently, such as the ha lengthened after a sakin letter in Al-Furqan (25:69) and the one read short between moving letters in Az-Zumar (39:7). Our source colors sughra like natural madd, and kubra like muttasil and munfasil.',
+        ar: 'هاء الضمير هي الهاء الزائدة الدالّة على المفرد المذكّر الغائب. إذا وقعت بين حرفين متحرّكين، وُصلت حركتها بحرف مدّ: الضمّة بواو، والكسرة بياء، وتُكتب في المصحف واوًا صغيرة أو ياءً صغيرة بعد الهاء. فإن لم يكن بعدها همزة فهي الصلة الصغرى، حركتان كالمدّ الطبيعي. وإن كان بعدها همزة فهي الصلة الكبرى، تُمدّ كالمنفصل أربع حركات أو خمسًا. ولا صلة إذا وقفتَ على الهاء، ولا إذا كان قبلها أو بعدها ساكن، إلا مواضع قرأها حفص على خلاف ذلك، كالهاء التي وُصلت مع سكون ما قبلها في سورة الفرقان (٢٥:٦٩)، والتي لم توصل مع تحرّك ما حولها في سورة الزمر (٣٩:٧). ويلوّن التطبيق الصغرى بلون المدّ الطبيعي، والكبرى بلون المدّ المتصل والمنفصل.',
+        en: 'The pronoun ha is the ha added to a word to mean "him", "his" or "it". When it sits between two moving letters (the letter before it and the one after it both carry a harakah), its vowel is drawn out into a madd letter: a damma into a waw, a kasra into a ya, written in the mushaf as a small waw or small ya after the ha. If the next letter is not a hamza, this is silah sughra: 2 counts, like natural madd. If the next letter is a hamza, it is silah kubra, stretched like munfasil: 4 or 5 counts. There is no silah when you stop on the ha, or when the letter before or after it is sakin, apart from a few places Hafs reads differently, such as the ha lengthened after a sakin letter in Al-Furqan (25:69) and the one read short between moving letters in Az-Zumar (39:7). The app colors sughra like natural madd, and kubra like muttasil and munfasil.',
       },
       animation: 'madd-silah',
       examples: [

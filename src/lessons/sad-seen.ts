@@ -100,7 +100,7 @@ export const sadSeen: Lesson = {
     },
     {
       kind: 'choice',
-      prompt: { ar: 'كيف يقرأ حفص الكلمة الملوّنة في الغاشية ٢٢؟', en: 'How does Hafs read the colored word in al-Ghashiyah 22?' },
+      prompt: { ar: 'كيف يقرأ حفص الكلمة التي كُتبت بالصاد في الغاشية ٢٢؟', en: 'How does Hafs read the word written with a sad in al-Ghashiyah 22?' },
       options: [
         { ar: 'بالسين فقط', en: 'With seen only' },
         { ar: 'بالصاد فقط', en: 'With sad only' },

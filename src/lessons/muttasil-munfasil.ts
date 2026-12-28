@@ -67,8 +67,8 @@ export const muttasilMunfasil: Lesson = {
     {
       heading: { ar: 'مقدار واحد طوال القراءة', en: 'One length throughout a recitation' },
       body: {
-        ar: 'يجوز في الشاطبية لحفص أن يُمدّ المتصل والمنفصل أربع حركات أو خمسًا، لكن يجب التزام مقدار واحد لهما طوال القراءة، فلا يُمدّ المتصل أربعًا في موضع وخمسًا في موضع آخر من نفس القراءة.',
-        en: 'The Shatibiyyah allows Hafs to lengthen muttasil and munfasil either 4 or 5 counts, but whichever length is chosen must stay the same throughout the whole recitation — never 4 counts in one place and 5 in another within the same reading.',
+        ar: 'اختر أربع حركات أو خمسًا والتزم ما اخترته طوال القراءة، فلا تمدّ أربعًا في موضع وخمسًا في موضع آخر.',
+        en: 'Choose 4 or 5 counts and keep your choice for the whole recitation: never 4 in one place and 5 in another.',
       },
     },
   ],
@@ -156,22 +156,19 @@ export const muttasilMunfasil: Lesson = {
     {
       kind: 'choice',
       prompt: {
-        ar: 'لماذا سُمّي المدّ الجائز منفصلًا؟',
-        en: 'Why is madd jaiz called munfasil (separated)?',
+        ar: 'لماذا سُمّي المدّ المتصل واجبًا؟',
+        en: 'Why is madd muttasil called wajib (obligatory)?',
       },
       options: [
-        { ar: 'لأنه غير موجود في المصحف', en: 'Because it does not appear in the mushaf' },
-        {
-          ar: 'لأن حرف المدّ والهمزة يقعان في كلمتين منفصلتين، لا في كلمة واحدة',
-          en: 'Because the madd letter and the hamza fall in two separate words, not one',
-        },
-        { ar: 'لأنه يُقرأ منفصلًا عن بقية الآية', en: 'Because it is recited apart from the rest of the ayah' },
-        { ar: 'لأنه أقصر من المدّ الطبيعي', en: 'Because it is shorter than natural madd' },
+        { ar: 'لأن كل القرّاء يمدّونه', en: 'Because every reciter lengthens it' },
+        { ar: 'لأنه ست حركات دائمًا', en: 'Because it is always six counts' },
+        { ar: 'لأنه لا يكون إلا عند الوقف', en: 'Because it only happens when you stop' },
+        { ar: 'لأنه يُكتب بحرف خاص', en: 'Because it is written with a special letter' },
       ],
-      correctIndex: 1,
+      correctIndex: 0,
       explanation: {
-        ar: 'الانفصال هنا انفصال الكلمتين: حرف المدّ في آخر كلمة، والهمزة في أول الكلمة التالية.',
-        en: 'The "separation" is between the two words: the madd letter ends one word, and the hamza starts the next.',
+        ar: 'واجب لأن القرّاء متّفقون على مدّه أكثر من حركتين.',
+        en: 'It is obligatory because all the reciters lengthen it beyond two counts.',
       },
     },
   ],

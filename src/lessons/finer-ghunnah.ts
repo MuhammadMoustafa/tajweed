@@ -27,15 +27,8 @@ export const ghunnahLevels: Lesson = {
     {
       heading: { ar: 'كم مقدار الغنة؟', en: 'How long is each?' },
       body: {
-        ar: 'في رواية حفص: الغنة في المشددتين وفي الإدغام بغنة حركتان. وفي الإخفاء والإقلاب نحو حركتين كذلك، لكنها أخف. أما في الإظهار فلا تُمَدّ الغنة؛ تبقى صفة طبيعية في النون والميم. وحركتان هنا هما مقدار حركتي المد الطبيعي نفسهما.',
-        en: 'In Hafs the ghunnah on doubled letters and in idgham with ghunnah is two counts. In ikhfa and iqlab it is also about two counts, but lighter. In izhar the ghunnah is not stretched; it stays only as the natural quality of noon and meem. Two counts here is the same length as two counts of a natural madd.',
-      },
-    },
-    {
-      heading: { ar: 'الإظهار: لا مدّ', en: 'Izhar: no stretching' },
-      body: {
-        ar: 'لا تحذف الغنة في الإظهار، ولا تطل فيها: تُنطق النون بوضوح من مخرجها ثم ينتقل اللسان إلى الحرف الحلقي بعدها.',
-        en: 'Do not drop the ghunnah in izhar, and do not stretch it: the noon is pronounced clearly from its own place, then the tongue moves on to the throat letter after it.',
+        ar: 'في رواية حفص: الغنة في المشددتين وفي الإدغام بغنة حركتان. وفي الإخفاء والإقلاب نحو حركتين كذلك، لكنها أخف. أما في الإظهار فلا تُمَدّ الغنة ولا تُحذف؛ تبقى صفة طبيعية في النون والميم. وحركتان هنا هما مقدار حركتي المد الطبيعي نفسهما.',
+        en: 'In Hafs the ghunnah on doubled letters and in idgham with ghunnah is two counts. In ikhfa and iqlab it is also about two counts, but lighter. In izhar the ghunnah is neither stretched nor dropped; it stays only as the natural quality of noon and meem. Two counts here is the same length as two counts of a natural madd.',
       },
     },
   ],
@@ -95,7 +88,7 @@ export const ghunnahLevels: Lesson = {
         from: 9,
         to: 11,
         note: {
-          ar: 'الإدغام بستة حروف، وقسم منه بغنة (ي ن م و) إلا إذا كان النون وحرف الإدغام في كلمة واحدة فلا إدغام.',
+          ar: 'الإدغام بستة حروف، وقسم منه بغنة (ي ن م و) إلا إذا كانت النون وحرف الإدغام في كلمة واحدة فلا إدغام.',
           en: 'Idgham with six letters, one part of it with ghunnah (ي ن م و), except when the noon and the letter are in one word, where there is no idgham.',
         },
       },

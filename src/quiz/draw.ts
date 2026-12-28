@@ -4,7 +4,7 @@ import { ui, withRuleName } from '../i18n/ui'
 import { allExamples, LESSONS, lessonTeaching, WEIGHT_LESSONS } from '../lessons'
 import { ruleRunLetters, verseLetters } from '../lessons/quiz'
 import type { Lesson, QuizChoiceQuestion, QuizQuestion, VerseKey } from '../lessons/types'
-import { derivedMarks, isDerivedRule } from '../tajweed/derived'
+import { derivedMarks, isDerivedRule, taggedEvery } from '../tajweed/derived'
 import { writesLetter, type ArabicLetter } from '../tajweed/letters'
 import type { Mark } from '../tajweed/marks'
 import { ALL_RULES, confusableRules, type RuleId } from '../tajweed/rules'
@@ -51,6 +51,15 @@ type WeightRule = 'tafkheem' | 'tarqeeq'
 const WEIGHT_RULES: readonly RuleId[] = ['tafkheem', 'tarqeeq'] satisfies WeightRule[]
 const isWeightRule = (rule: RuleId): rule is WeightRule => WEIGHT_RULES.includes(rule)
 
+/** Never a wrong "which rule?" option: a letter can have one of these besides the rule asked about
+ *  (a sun lam is silent too), or it is not a rule to name at all (a Hafs special word). */
+const NEVER_DISTRACTORS: readonly RuleId[] = ['waqf_sign', 'slnt', 'hafs_special']
+/** A merge into noon or meem also leaves a doubled letter with a ghunnah. */
+const DOUBLED_BY_MERGE: readonly RuleId[] = ['idgham_ghunnah', 'idgham_shafawi']
+/** Rules never asked as "which rule?": a letter with a stop sign can have any rule besides, and a
+ *  Hafs special word is not a rule to pick from a list. */
+const TAP_ONLY: readonly RuleId[] = ['waqf_sign', 'hafs_special']
+
 /** Lessons whose heavy/light questions are about one letter only: their marks are hand-placed on it. */
 const ONE_LETTER_LESSONS: Readonly<Record<string, ArabicLetter>> = { ra: 'ر' }
 
@@ -93,15 +102,16 @@ export const usesPool = (lesson: Lesson, lessons: readonly Lesson[] = LESSONS): 
 /**
  * Options for "which rule?" on a `rule` letter: the rule, then its look-alikes (confusableRules)
  * and then other rules, all among `taught` — never a rule the learner hasn't met — up to
- * MAX_OPTIONS, shuffled. Heavy and light are only offered against each other, and neither they nor
- * a stop sign is offered for another rule, since the letter could have both. Empty when there is
- * nothing to choose between.
+ * MAX_OPTIONS, shuffled. Heavy and light are only offered against each other. No rule the letter
+ * could have as well is offered (heavy, light, NEVER_DISTRACTORS; ghunnah beside a merge that
+ * doubles). Empty when there is nothing to choose between.
  */
 export function ruleOptions(rule: RuleId, taught: readonly RuleId[], rng: Rng): RuleId[] {
   const fillers = WEIGHT_RULES.includes(rule)
     ? []
-    : shuffle(taught, rng).filter((r) => !WEIGHT_RULES.includes(r) && r !== 'waqf_sign')
-  const others = [...confusableRules(rule), ...fillers].filter((r) => r !== rule && taught.includes(r))
+    : shuffle(taught, rng).filter((r) => !WEIGHT_RULES.includes(r))
+  const excluded = [rule, ...NEVER_DISTRACTORS, ...(DOUBLED_BY_MERGE.includes(rule) ? (['ghunnah'] as const) : [])]
+  const others = [...confusableRules(rule), ...fillers].filter((r) => !excluded.includes(r) && taught.includes(r))
   const options = [...new Set([rule, ...others])].slice(0, MAX_OPTIONS)
   return options.length < 2 ? [] : shuffle(options, rng)
 }
@@ -128,14 +138,24 @@ const WEIGHT_PROMPTS = {
   ra: { tafkheem: ui.quizHeavyRaPrompt, tarqeeq: ui.quizLightRaPrompt },
 } satisfies Record<string, Record<WeightRule, Bilingual>>
 
+/** Tap prompts that must say more than the rule's name: which of the letters involved to tap. */
+const TAP_PROMPTS: Partial<Record<RuleId, Bilingual>> = {
+  idgham_mithlayn: ui.quizMergedPrompt,
+  idgham_mutajanisayn: ui.quizMergedPrompt,
+  idgham_mutaqaribayn: ui.quizMergedPrompt,
+  slnt: ui.quizSilentPrompt,
+  waqf_sign: ui.quizStopSignPrompt,
+  hafs_special: ui.quizSpecialPrompt,
+}
+
 const tapPrompt = (rule: RuleId, weight: WeightScope): Bilingual =>
   isWeightRule(rule)
     ? WEIGHT_PROMPTS[weight.letter ? 'ra' : 'all'][rule]
-    : withRuleName(ui.quizTapPrompt, ALL_RULES[rule].name)
+    : withRuleName(TAP_PROMPTS[rule] ?? ui.quizTapPrompt, ALL_RULES[rule].name)
 
 /**
  * A question about `rule` on `source`, of the `prefer`red kind when the verse allows it: a tap
- * question needs every letter of the rule, and for an API rule each of its spans to be one letter
+ * question needs every letter of the rule (taggedEvery), and for an API rule each of its spans to be one letter
  * (the API tags some noon rules on the noon and the next letter, which a "tap the letters" answer
  * can't fairly include); a "which rule?" question needs options. `weight` is what may be asked
  * about heavy and light letters. Undefined when the verse can't carry either.
@@ -154,12 +174,11 @@ export function questionFor(
   const { runs, unplaced } = ruleRunLetters(asked.markup, rule, asked.marks)
   if (runs.length === 0 || unplaced > 0) return undefined
   const tap = (): DrawnTapQuestion | undefined =>
-    found.complete && (isDerivedRule(rule) || runs.every((run) => run.length === 1))
+    found.complete && (isDerivedRule(rule) || (runs.every((run) => run.length === 1) && taggedEvery(source.markup, rule)))
       ? { kind: 'tap', prompt: tapPrompt(rule, weight), ...asked, rule }
       : undefined
   const which = (): DrawnRuleQuestion | undefined => {
-    // A letter with a stop sign can have any rule besides.
-    const options = rule === 'waqf_sign' ? [] : ruleOptions(rule, taught, rng)
+    const options = TAP_ONLY.includes(rule) ? [] : ruleOptions(rule, taught, rng)
     if (options.length === 0) return undefined
     // The whole span, so the letter that causes the rule shows too. Heavy and light are each
     // letter's own, and their runs are only neighbours that share it: ask about the first.
@@ -303,7 +322,9 @@ export function drawQuiz({
   addFromPool(fromPool, current, QUIZ_LENGTH - MAX_EARLIER - pickedAuthored.length - fromExamples.length)
   addExamples(QUIZ_LENGTH - MAX_EARLIER - pickedAuthored.length - fromPool.length)
   const own = () => fromExamples.length + fromPool.length + pickedAuthored.length
-  pickedAuthored.push(...shuffled.slice(MAX_AUTHORED, MAX_AUTHORED + Math.max(0, QUIZ_LENGTH - MAX_EARLIER - own())))
+  // An example may have asked a tap question's verse and rule already.
+  const spare = shuffled.slice(MAX_AUTHORED).filter((q) => !asked.has(questionKey(q) ?? ''))
+  pickedAuthored.push(...spare.slice(0, Math.max(0, QUIZ_LENGTH - MAX_EARLIER - own())))
   // Only the lesson's own questions are held back to repeat: review verses are plentiful.
   const addRepeats = (target: number) => {
     while (own() < target && repeats.length > 0) {

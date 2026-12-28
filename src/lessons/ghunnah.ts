@@ -110,35 +110,20 @@ export const ghunnahLesson: Lesson = {
     },
     {
       kind: 'choice',
-      prompt: { ar: 'من أين يخرج صوت الغنة؟', en: 'Where does the sound of the ghunnah come from?' },
-      options: [
-        { ar: 'من الخيشوم (الأنف)', en: 'The khayshum (the nose)' },
-        { ar: 'من الشفتين فقط', en: 'The lips only' },
-        { ar: 'من أقصى الحلق', en: 'The deepest part of the throat' },
-        { ar: 'من وسط اللسان', en: 'The middle of the tongue' },
-      ],
-      correctIndex: 0,
-      explanation: {
-        ar: 'الغنة صوت يخرج من الخيشوم.',
-        en: 'The ghunnah is a sound that comes from the khayshum.',
-      },
-    },
-    {
-      kind: 'choice',
       prompt: {
-        ar: 'أي حرفين يجب إظهار غنتهما إذا كان عليهما شدة؟',
-        en: 'Which two letters must show their ghunnah when they carry a shaddah?',
+        ar: 'وقفتَ على كلمة آخرها نون أو ميم مشدّدة. ماذا يحدث لغنّتها؟',
+        en: 'You stop on a word that ends in a noon or meem with a shaddah. What happens to its ghunnah?',
       },
       options: [
-        { ar: 'النون والميم', en: 'Noon and meem' },
-        { ar: 'الباء والتاء', en: 'Ba and ta' },
-        { ar: 'اللام والراء', en: 'Lam and ra' },
-        { ar: 'القاف والكاف', en: 'Qaf and kaf' },
+        { ar: 'تبقى حركتين', en: 'It is still held for two counts' },
+        { ar: 'تسقط', en: 'It is dropped' },
+        { ar: 'تقصر إلى حركة واحدة', en: 'It is shortened to one count' },
+        { ar: 'تطول إلى ست حركات', en: 'It is stretched to six counts' },
       ],
       correctIndex: 0,
       explanation: {
-        ar: 'النون والميم المشددتان حرفا غنة.',
-        en: 'A doubled noon or meem is a ghunnah letter.',
+        ar: 'الغنة كاملة حركتان، وصلتَ الكلمة أو وقفتَ عليها.',
+        en: 'The full two-count ghunnah stays, whether you continue or stop.',
       },
     },
   ],

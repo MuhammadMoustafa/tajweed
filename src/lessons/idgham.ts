@@ -124,19 +124,19 @@ export const idgham: Lesson = {
     {
       kind: 'choice',
       prompt: {
-        ar: 'أي حرفين يُدغَم فيهما بلا غنّة؟',
-        en: 'Which letters take idgham without ghunnah?',
+        ar: 'تُدغم النون الساكنة في لام أو راء. ماذا يبقى من النون؟',
+        en: 'A noon sakinah merges into a lam or ra. What is left of the noon?',
       },
       options: [
-        { ar: 'ي و', en: 'ي و' },
-        { ar: 'م ن', en: 'م ن' },
-        { ar: 'ل ر', en: 'ل ر' },
-        { ar: 'ق ك', en: 'ق ك' },
+        { ar: 'غنّتها فقط', en: 'Only its ghunnah' },
+        { ar: 'ميم مخفاة', en: 'A hidden meem' },
+        { ar: 'لا شيء', en: 'Nothing' },
+        { ar: 'سكتة قصيرة', en: 'A short pause' },
       ],
       correctIndex: 2,
       explanation: {
-        ar: 'اللام والراء فقط، وفيهما يختفي صوت النون تمامًا.',
-        en: 'Only lam and ra; the sound of the noon disappears completely.',
+        ar: 'في اللام والراء إدغام بلا غنّة: يختفي صوت النون تمامًا، ويُشدَّد الحرف بعدها.',
+        en: 'Into lam and ra there is no ghunnah: the noon disappears completely and the letter after it is doubled.',
       },
     },
     {

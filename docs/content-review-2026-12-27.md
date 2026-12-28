@@ -73,3 +73,41 @@ teacher has read them.
 
 - Quiz drawing (T44): one attempt often asks about the same ayah twice with
   different rules, mostly in the practice lessons, lam-rules and other-madd.
+
+## Second pass (T55 Content review before 0.2.5)
+
+Read every lesson in both languages, drew 300 attempts per lesson per
+difficulty and 1,000 full reviews per difficulty, and checked every verse in
+quran.json and the quiz pool for letters the API leaves untagged.
+
+### Quiz generator (fixed in quiz/draw.ts, with tests)
+
+| Found | Fix |
+| :--- | :--- |
+| "Tap every letter with this rule" marked correct taps wrong: natural madd written with a full letter is never tagged; a doubled noon or meem made by idgham is not tagged ghunnah; a verse-initial hamzat al-wasl, some silent alifs and maddah signs are untagged | No generated tap question on such a verse, and never for natural madd (`taggedEvery`, tajweed/derived.ts) |
+| "Silent letter" offered as a wrong answer for a sun lam or wasl hamza; "Ghunnah" beside idgham into noon or meem | No longer offered |
+| "Which rule?" with the option "A special word in Hafs" | Hafs special words are tapped only |
+| Unclear tap prompts for merges, silent letters, stop signs and Hafs words | Each says which letters to tap |
+| An extra authored tap question could repeat one already asked from an example | Skipped |
+
+### Lessons and authored questions (both languages)
+
+- foundations: the alphabet question now asks for the tajweed count (28 was defensible).
+- ghunnah: two questions that repeated the khayshum lesson replaced by one on stopping.
+- idgham: the mirror-image "without ghunnah" question (each gave the other away) replaced.
+- muttasil-munfasil: the question answered by another's options replaced; the "one length" section shortened.
+- sad-seen, hafs-two-ways: questions said "the colored word" but show no verse.
+- finer-ghunnah: the izhar section repeated the one above it; merged.
+- other-madd, badal-silah: "our source" (unclear) is now "the app".
+- madd-lazim matn note: "this line" for a range of lines. practice-nas: the madd length was said twice. ghunnah-levels matn note: Arabic agreement.
+
+### Reported, not edited (heavy-light was being changed by the alif section's author)
+
+- The heavy-light summary says seven letters are heavy and the rest light, though ra, the lam of Allah and alif vary.
+- heavy-light lists ra, the lam of Allah and alif twice: at the end of "The seven heavy letters" and in "All the other letters".
+
+### For the teacher
+
+- Whether an idgham into noon or meem should also count as a "ghunnah letter" when a learner taps.
+- Natural madd now has only "which rule?" questions from verses; at that lesson some wrong options are unrelated rules.
+- The silent alif after tanween fath is not colored and is not asked about.

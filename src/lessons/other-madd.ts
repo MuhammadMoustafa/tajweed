@@ -20,15 +20,15 @@ export const maddWhenStopping: Lesson = {
   sections: [
     {
       body: {
-        ar: 'تعلّمتَ أن المدّ الطبيعي حركتان، وأن الهمزة أو السكون بعد حرف المدّ يطيلانه. في هذا الدرس ثلاثة مدود لا تكون إلا عند الوقف على الكلمة: لكلٍّ منها سبب تتعرّف عليه أولًا، ثم مقدار تعدّه مع المقطع. وفي الأمثلة تدلّك الألوان على ما تلوّنه المصادر منها، وتدلّك الملاحظات على ما لا تلوّنه.',
-        en: 'You have learned that natural madd is 2 counts, and that a hamza or a sukun after a madd letter makes it longer. This lesson covers three madds that only happen when you stop on a word: for each one, first spot its cause, then count its length along with the clip. In the examples, color shows the ones our source marks, and the notes point out the ones it leaves uncolored.',
+        ar: 'تعلّمتَ أن المدّ الطبيعي حركتان، وأن الهمزة أو السكون بعد حرف المدّ يطيلانه. في هذا الدرس ثلاثة مدود لا تكون إلا عند الوقف على الكلمة: لكلٍّ منها سبب تتعرّف عليه أولًا، ثم مقدار تعدّه مع المقطع. وفي الأمثلة تدلّك الألوان على ما يلوّنه التطبيق منها، وتدلّك الملاحظات على ما لا يلوّنه.',
+        en: 'You have learned that natural madd is 2 counts, and that a hamza or a sukun after a madd letter makes it longer. This lesson covers three madds that only happen when you stop on a word: for each one, first spot its cause, then count its length along with the clip. In the examples, color shows the ones the app colors, and the notes point out the ones it leaves uncolored.',
       },
     },
     {
       heading: { ar: '١. المدّ العارض للسكون', en: '1. Madd ʿarid lis-sukun' },
       body: {
-        ar: 'إذا وقفتَ على كلمة قبل آخرها حرف مدّ، سكن الحرف الأخير لأجل الوقف، فصار بعد حرف المدّ سكون عارض، أي غير أصلي. هذا هو المدّ العارض للسكون، ويجوز فيه ثلاثة أوجه: القصر حركتان، والتوسّط أربع حركات، والطول ستّ حركات. اختر وجهًا واحدًا والتزمه في قراءتك كلّها، فلا تمدّ عند وقفٍ ستًّا وعند الذي يليه حركتين. فإن وصلتَ الكلمة بما بعدها زال السكون، ورجع المدّ طبيعيًا حركتين. تلوّنه المصادر في أواخر الآيات لأنها مواضع الوقف المعتادة، والحكم نفسه في كل موضع تقف فيه.',
-        en: 'When you stop on a word whose last letter comes right after a madd letter, that last letter becomes sakin because of the stop. The madd letter is now followed by a sukun that is only temporary (ʿarid). This is madd ʿarid lis-sukun, and it may be read three ways: qasr, 2 counts; tawassut, 4 counts; or tul, 6 counts. Choose one and keep it for your whole recitation: do not stretch 6 counts at one stop and 2 at the next. If you read on into the next word instead, the sukun goes away and the madd is back to a natural 2 counts. Our source colors it at the end of each ayah, the usual place to stop, but the same rule applies wherever you stop.',
+        ar: 'إذا وقفتَ على كلمة قبل آخرها حرف مدّ، سكن الحرف الأخير لأجل الوقف، فصار بعد حرف المدّ سكون عارض، أي غير أصلي. هذا هو المدّ العارض للسكون، ويجوز فيه ثلاثة أوجه: القصر حركتان، والتوسّط أربع حركات، والطول ستّ حركات. اختر وجهًا واحدًا والتزمه في قراءتك كلّها، فلا تمدّ عند وقفٍ ستًّا وعند الذي يليه حركتين. فإن وصلتَ الكلمة بما بعدها زال السكون، ورجع المدّ طبيعيًا حركتين. يلوّنه التطبيق في أواخر الآيات لأنها مواضع الوقف المعتادة، والحكم نفسه في كل موضع تقف فيه.',
+        en: 'When you stop on a word whose last letter comes right after a madd letter, that last letter becomes sakin because of the stop. The madd letter is now followed by a sukun that is only temporary (ʿarid). This is madd ʿarid lis-sukun, and it may be read three ways: qasr, 2 counts; tawassut, 4 counts; or tul, 6 counts. Choose one and keep it for your whole recitation: do not stretch 6 counts at one stop and 2 at the next. If you read on into the next word instead, the sukun goes away and the madd is back to a natural 2 counts. The app colors it at the end of each ayah, the usual place to stop, but the same rule applies wherever you stop.',
       },
       animation: 'madd-arid',
       examples: [
@@ -44,8 +44,8 @@ export const maddWhenStopping: Lesson = {
     {
       heading: { ar: '٢. مدّ اللين', en: '2. Madd al-leen' },
       body: {
-        ar: 'حرفا اللين هما الواو والياء الساكنتان بعد فتحة. لا مدّ فيهما في الوصل، بل يُنطقان بسهولة ولين من غير إطالة. فإذا وقفتَ على كلمة آخرها بعد حرف لين، سكن الآخر للوقف، فجاز مدّ حرف اللين حركتين أو أربعًا أو ستًّا، كالعارض للسكون. ولا تجعله أطول من المدّ العارض للسكون في قراءتك، لأن حرف المدّ أقوى من حرف اللين. وتلوّنه المصادر بلون العارض للسكون في أواخر الآيات.',
-        en: 'The two leen letters are waw and ya sakinah after a fatha. When you read on, they are not stretched at all, just pronounced smoothly and softly. When you stop on a word whose last letter comes right after a leen letter, that letter becomes sakin, and the leen letter may then be stretched 2, 4 or 6 counts, like ʿarid lis-sukun. Never make it longer than your ʿarid lis-sukun length, since a madd letter is stronger than a leen letter. Our source colors it like ʿarid lis-sukun at the ends of ayahs.',
+        ar: 'حرفا اللين هما الواو والياء الساكنتان بعد فتحة. لا مدّ فيهما في الوصل، بل يُنطقان بسهولة ولين من غير إطالة. فإذا وقفتَ على كلمة آخرها بعد حرف لين، سكن الآخر للوقف، فجاز مدّ حرف اللين حركتين أو أربعًا أو ستًّا، كالعارض للسكون. ولا تجعله أطول من المدّ العارض للسكون في قراءتك، لأن حرف المدّ أقوى من حرف اللين. ويلوّنه التطبيق بلون العارض للسكون في أواخر الآيات.',
+        en: 'The two leen letters are waw and ya sakinah after a fatha. When you read on, they are not stretched at all, just pronounced smoothly and softly. When you stop on a word whose last letter comes right after a leen letter, that letter becomes sakin, and the leen letter may then be stretched 2, 4 or 6 counts, like ʿarid lis-sukun. Never make it longer than your ʿarid lis-sukun length, since a madd letter is stronger than a leen letter. The app colors it like ʿarid lis-sukun at the ends of ayahs.',
       },
       animation: 'madd-leen',
       examples: [
@@ -68,16 +68,16 @@ export const maddWhenStopping: Lesson = {
     {
       heading: { ar: '٣. مدّ العوض', en: '3. Madd al-ʿiwad' },
       body: {
-        ar: 'إذا وقفتَ على كلمة آخرها تنوين فتح، حذفتَ التنوين ونطقتَ مكانه ألفًا تمدّها حركتين، ولذلك سُمّي مدّ العوض: الألف عوض عن التنوين. وفي المصحف تُكتب بعد تنوين الفتح في الغالب ألف لا تُنطق في الوصل، إذ يُنطق التنوين حينئذ نونًا ساكنة. ويُستثنى ما آخره تاء مربوطة، فيُوقف عليه بهاء ساكنة بلا ألف. لا تلوّنه المصادر، فانظر إلى آخر الآية إذا خُتمت بتنوين فتح.',
-        en: 'When you stop on a word ending in tanween fath, drop the tanween and read an alif in its place, held 2 counts. It is called madd al-ʿiwad ("compensation") because the alif makes up for the dropped tanween. In the mushaf, tanween fath is usually followed by a written alif; while you read on, that alif is silent and the tanween sounds as a sakin noon. A word ending in ta marbutah is the exception: you stop on it with a sakin ha and no alif. Our source does not color it, so look at the last word of an ayah that ends in tanween fath.',
+        ar: 'إذا وقفتَ على كلمة آخرها تنوين فتح، حذفتَ التنوين ونطقتَ مكانه ألفًا تمدّها حركتين، ولذلك سُمّي مدّ العوض: الألف عوض عن التنوين. وفي المصحف تُكتب بعد تنوين الفتح في الغالب ألف لا تُنطق في الوصل، إذ يُنطق التنوين حينئذ نونًا ساكنة. ويُستثنى ما آخره تاء مربوطة، فيُوقف عليه بهاء ساكنة بلا ألف. لا يلوّنه التطبيق، فانظر إلى آخر الآية إذا خُتمت بتنوين فتح.',
+        en: 'When you stop on a word ending in tanween fath, drop the tanween and read an alif in its place, held 2 counts. It is called madd al-ʿiwad ("compensation") because the alif makes up for the dropped tanween. In the mushaf, tanween fath is usually followed by a written alif; while you read on, that alif is silent and the tanween sounds as a sakin noon. A word ending in ta marbutah is the exception: you stop on it with a sakin ha and no alif. The app does not color it, so look at the last word of an ayah that ends in tanween fath.',
       },
       animation: 'madd-iwad',
       examples: [
         {
           verseKey: '78:6',
           note: {
-            ar: 'الكلمة الأخيرة آخرها تنوين فتح بعده ألف: إذا وقفتَ عليها حذفتَ التنوين وقرأتَ الألف حركتين، وهو مدّ العوض، ولا تلوّنه المصادر. والألف الصغيرة الملوّنة في الكلمة نفسها مدّ طبيعي.',
-            en: 'The last word ends in tanween fath followed by an alif: when you stop on it, drop the tanween and read the alif for 2 counts. That is madd al-ʿiwad, left uncolored by our source. The small colored alif in the same word is a natural madd.',
+            ar: 'الكلمة الأخيرة آخرها تنوين فتح بعده ألف: إذا وقفتَ عليها حذفتَ التنوين وقرأتَ الألف حركتين، وهو مدّ العوض، ولا يلوّنه التطبيق. والألف الصغيرة الملوّنة في الكلمة نفسها مدّ طبيعي.',
+            en: 'The last word ends in tanween fath followed by an alif: when you stop on it, drop the tanween and read the alif for 2 counts. That is madd al-ʿiwad, left uncolored by the app. The small colored alif in the same word is a natural madd.',
           },
         },
       ],

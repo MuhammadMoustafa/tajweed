@@ -80,8 +80,8 @@ export const maddLazim: Lesson = {
         from: 47,
         to: 57,
         note: {
-          ar: 'يعرّف هذا البيت المدّ اللازم بأنه ما كان السكون بعد حرفه أصليًا ثابتًا وصلًا ووقفًا، ثم تفصّل الأبيات التالية أقسامه الأربعة (كلْمي/حرفي، مثقَّل/مخفَّف) وحروف القسم الحرفي الثمانية.',
-          en: 'This line defines necessary madd as one where the sukun after its letter is original and fixed whether you stop or continue, and the following lines detail its four kinds (kalimi/harfi, muthaqqal/mukhaffaf) and the eight letters of the harfi kind.',
+          ar: 'يعرّف أول هذه الأبيات المدّ اللازم بأنه ما كان السكون بعد حرفه أصليًا ثابتًا وصلًا ووقفًا، ثم تفصّل الأبيات التالية أقسامه الأربعة (كلْمي/حرفي، مثقَّل/مخفَّف) وحروف القسم الحرفي الثمانية.',
+          en: 'The first of these lines defines necessary madd as one where the sukun after its letter is original and fixed whether you stop or continue, and the following lines detail its four kinds (kalimi/harfi, muthaqqal/mukhaffaf) and the eight letters of the harfi kind.',
         },
       },
     ],

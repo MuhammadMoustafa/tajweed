@@ -111,6 +111,41 @@ describe('questionFor', () => {
   })
 })
 
+describe('questions that are not clear are not drawn', () => {
+  const api: RuleId[] = ['madda_normal', 'ghunnah', 'ham_wasl', 'idgham_ghunnah', 'laam_shamsiyah', 'slnt', 'hafs_special']
+
+  it('no tap question where the markup leaves a letter of the rule untagged', () => {
+    const tagged = (markup: string, rule: RuleId) =>
+      questionFor({ verseKey: '1:1', markup }, rule, api, 'tap', createRng(1))?.kind
+    // Natural madd written with a full alif is never tagged.
+    expect(tagged(getVerseMarkup('1:2')!, 'madda_normal')).toBe('rule')
+    // A doubled meem that idgham merged into is tagged idgham, not ghunnah.
+    expect(tagged(getVerseMarkup('2:60')!, 'ghunnah')).not.toBe('tap')
+    // The hamzat al-wasl that starts a verse is not tagged.
+    expect(tagged(getVerseMarkup('1:2')!, 'ham_wasl')).not.toBe('tap')
+    expect(tagged(getVerseMarkup('108:1')!, 'ghunnah')).toBe('tap')
+  })
+
+  it('offers no rule the letter could have as well', () => {
+    for (const seed of SEEDS) {
+      expect(ruleOptions('laam_shamsiyah', api, createRng(seed))).not.toContain('slnt')
+      expect(ruleOptions('idgham_ghunnah', api, createRng(seed))).not.toContain('ghunnah')
+      expect(ruleOptions('madda_normal', api, createRng(seed))).not.toContain('hafs_special')
+    }
+  })
+
+  it('never asks one verse and rule twice, authored questions included', () => {
+    for (const id of ['imalah-tashil-ishmam', 'hafs-two-ways', 'sad-seen', 'saktat']) {
+      for (const seed of SEEDS) {
+        const taps = drawQuiz({ lesson: findLesson(id)!, difficulty: 'easy', pool, rng: createRng(seed) }).flatMap((q) =>
+          q.kind === 'tap' ? [`${q.verseKey}|${q.rule}`] : [],
+        )
+        expect(new Set(taps).size).toBe(taps.length)
+      }
+    }
+  })
+})
+
 describe('drawQuiz', () => {
   it('is reproducible from a seed', () => {
     expect(draw(naturalMadd, 'medium', 7)).toEqual(draw(naturalMadd, 'medium', 7))
@@ -122,10 +157,11 @@ describe('drawQuiz', () => {
   })
 
   it.each(['easy', 'medium', 'hard'] as const)('draws a full %s attempt about taught rules only', (difficulty) => {
-    for (const lesson of [qalqalah, naturalMadd]) {
-      const taught = taughtRules(lesson, LESSONS_HERE)
+    // Natural madd has no tap question, so it needs the earlier rules to choose between.
+    for (const [lesson, lessons] of [[qalqalah, LESSONS_HERE], [naturalMadd, LESSONS]] as const) {
+      const taught = taughtRules(lesson, lessons)
       for (const seed of SEEDS) {
-        const questions = draw(lesson, difficulty, seed)
+        const questions = drawQuiz({ lesson, difficulty, pool, rng: createRng(seed), lessons })
         expect(questions).toHaveLength(QUIZ_LENGTH)
         const asked = new Set<string>()
         for (const q of questions) {
