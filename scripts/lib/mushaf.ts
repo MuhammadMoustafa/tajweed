@@ -28,6 +28,9 @@ const WRITTEN_AS: Readonly<Record<string, string>> = {
  *  and the small alif; never a waqf sign, which is no part of a rule. */
 const LETTER_SIGN = /^[\u064B-\u065F\u0670\u06E1]$/
 const MARK = /^\p{M}$/u
+/** The alignment's table is the product of the two lengths: longer than any ayah (2:282, the
+ *  longest, is well under this) is a broken or hostile response. */
+const MAX_AYAH_CHARS = 4000
 
 interface Char {
   /** The character as written in its own text. */
@@ -108,6 +111,7 @@ export function toMushafMarkup(markup: string, mushaf: string, verseKey: string)
   // The tajweed text, each character with its segment; the zero-width non-joiner is not text.
   const source = segments.flatMap((s, segment) => [...s.text.replace(/\u200C/g, '')].map((c) => ({ c, segment })))
   const chars = [...body]
+  if (Math.max(source.length, chars.length) > MAX_AYAH_CHARS) throw new Error(`${verseKey}: longer than any ayah`)
   const from = align(source.map((s) => s.c), chars)
   /** Each mushaf character's source segment. */
   const segmentOf: (number | undefined)[] = from.map((i) => (i === undefined ? undefined : source[i].segment))

@@ -57,6 +57,11 @@ describe('toMushafMarkup', () => {
     expect(() => move(api, `${MEEM}${MEEM}`)).toThrow(/1:1: rule spans/)
   })
 
+  it('refuses text longer than any ayah before aligning it', () => {
+    const long = '\u0645'.repeat(4001)
+    expect(() => toMushafMarkup(`${long} <span class=end>\u0661</span>`, `${long}\u00A0\u0661`, '1:1')).toThrow(/1:1: longer than any ayah/)
+  })
+
   it('throws when the mushaf text does not end with the same ayah number', () => {
     expect(() => toMushafMarkup(`${BA} ${end}`, BA, '1:1')).toThrow(/1:1: mushaf text does not end with its ayah number/)
     expect(() => toMushafMarkup(`${BA} ${end}`, `${BA}\u00A0\u0662`, '1:1')).toThrow(/1:1: ayah number/)
