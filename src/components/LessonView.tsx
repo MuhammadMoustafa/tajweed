@@ -21,6 +21,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   // The legend comes before the first colored ayah: above the sections when they hold examples.
   const inSections = lesson.sections.some((section) => section.examples)
   const legend = lesson.focusRules.length > 0 && <RuleLegend rules={lesson.focusRules} />
+  // A lesson clip that a section already plays under its own text is shown only there, once.
+  const sectionClips = new Set(lesson.sections.map((section) => section.animation))
+  const sideClip = lesson.animation && !sectionClips.has(lesson.animation) ? lesson.animation : undefined
 
   return (
     <article className="lesson">
@@ -39,7 +42,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         {learned ? `✓ ${t(ui.markedAsLearned)}` : t(ui.markAsLearned)}
       </button>
 
-      <div className="lesson-body">
+      <div className={`lesson-body${sideClip ? '' : ' text-only'}`}>
         <div className="lesson-text">
           <p className="summary">{t(lesson.summary)}</p>
           {inSections && legend}
@@ -62,9 +65,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           ))}
         </div>
 
-        {lesson.animation && (
+        {sideClip && (
           <figure className="card animation">
-            <AnimationPlayer key={lesson.animation} clip={ANIMATIONS[lesson.animation]} />
+            <AnimationPlayer key={sideClip} clip={ANIMATIONS[sideClip]} />
           </figure>
         )}
       </div>

@@ -850,6 +850,11 @@ main {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* No clip beside the text (its clip plays under a section): the text keeps the full width. */
+  .lesson-body.text-only {
+    grid-template-columns: 1fr;
+  }
+
   .animation {
     order: 0;
     position: sticky;
