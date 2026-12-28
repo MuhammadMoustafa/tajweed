@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Bilingual } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
@@ -45,15 +45,18 @@ const ruleOf = (question: DrawnQuestion): RuleId | undefined => {
  * One quiz attempt (see src/quiz/draw.ts): tap-the-letters, "which rule is at the highlighted
  * part?" and bilingual multiple choice. Checking a fully answered attempt records it for
  * `lessonId` (src/progress.ts) so the progress page and home cards can reflect it.
+ * `outcome` replaces a lesson's "passed" line under the score, from each question's result.
  */
 export function Quiz({
   questions,
   lessonId,
   difficulty,
+  outcome,
 }: {
   questions: readonly DrawnQuestion[]
   lessonId: string
   difficulty: Difficulty
+  outcome?: (results: readonly boolean[]) => ReactNode
 }) {
   const { t, n } = useLocale()
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map(initialAnswer))
@@ -168,7 +171,9 @@ export function Quiz({
             <p className="quiz-score">
               {t(ui.yourScore)}: {n(score!.correct)} / {n(score!.total)}
             </p>
-            {passesQuiz(score!) && <p className="quiz-passed">✓ {t(ui.quizPassed)}</p>}
+            {outcome
+              ? outcome(results!)
+              : passesQuiz(score!) && <p className="quiz-passed">✓ {t(ui.quizPassed)}</p>}
             <button type="button" onClick={reset}>
               {t(ui.tryAgain)}
             </button>

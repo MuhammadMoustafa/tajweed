@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { parseHash } from './useHashRoute'
+import { navSectionOf, parseHash } from './useHashRoute'
 
 describe('parseHash', () => {
   it('routes a lesson and its quiz page', () => {
     expect(parseHash('#/lesson/qalqalah')).toEqual({ page: 'lesson', id: 'qalqalah' })
     expect(parseHash('#/lesson/natural-madd/quiz')).toEqual({ page: 'quiz', id: 'natural-madd' })
+  })
+
+  it('routes the full review, a Lessons page', () => {
+    expect(parseHash('#/review')).toEqual({ page: 'review' })
+    expect(navSectionOf(parseHash('#/review'))).toBe('lessons')
   })
 
   it('routes the progress page', () => {

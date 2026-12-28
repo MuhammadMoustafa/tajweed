@@ -22,6 +22,9 @@ const LessonView = lazy(() =>
 const QuizPage = lazy(() =>
   reloadOnFailedImport(() => import('./components/QuizPage')).then((m) => ({ default: m.QuizPage })),
 )
+const ReviewPage = lazy(() =>
+  reloadOnFailedImport(() => import('./components/ReviewPage')).then((m) => ({ default: m.ReviewPage })),
+)
 const LettersPage = lazy(() =>
   reloadOnFailedImport(() => import('./components/LettersPage')).then((m) => ({ default: m.LettersPage })),
 )
@@ -43,6 +46,8 @@ export function App() {
     const parts =
       route.page === 'progress'
         ? [t(ui.progressTitle)]
+        : route.page === 'review'
+          ? [t(ui.reviewTitle)]
         : route.page === 'about'
           ? [t(ui.aboutTitle)]
         : route.page === 'letters' || route.page === 'letter'
@@ -63,6 +68,7 @@ export function App() {
         <Suspense fallback={null}>
         {route.page === 'home' && <LessonList />}
         {route.page === 'progress' && <ProgressPage />}
+        {route.page === 'review' && <ReviewPage />}
         {route.page === 'about' && <AboutPage />}
         {route.page === 'letters' && <LettersPage />}
         {route.page === 'letter' && (letter ? <LetterView key={letter} letter={letter} /> : <p>{t(ui.letterNotFound)}</p>)}

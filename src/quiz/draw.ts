@@ -1,7 +1,7 @@
 import { getVerseMarkup } from '../data/quran'
 import type { Bilingual } from '../i18n/bilingual'
 import { ui, withRuleName } from '../i18n/ui'
-import { allExamples, LESSONS } from '../lessons'
+import { allExamples, LESSONS, lessonTeaching, WEIGHT_LESSONS } from '../lessons'
 import { ruleRunLetters, verseLetters } from '../lessons/quiz'
 import type { Lesson, QuizChoiceQuestion, QuizQuestion, VerseKey } from '../lessons/types'
 import { derivedMarks, isDerivedRule } from '../tajweed/derived'
@@ -47,9 +47,6 @@ export const MAX_EARLIER = 2
 export const MIN_OWN_FOR_EARLIER = 4
 const MAX_OPTIONS = 4
 
-/** The lessons that teach which letters are heavy and which light, letter by letter. Other lessons
- *  with these focus rules (ra, the lam of Allah) teach a case the pool cannot pick verses for. */
-export const WEIGHT_LESSONS: readonly string[] = ['heavy-light', 'tafkhim-levels']
 type WeightRule = 'tafkheem' | 'tarqeeq'
 const WEIGHT_RULES: readonly RuleId[] = ['tafkheem', 'tarqeeq'] satisfies WeightRule[]
 const isWeightRule = (rule: RuleId): rule is WeightRule => WEIGHT_RULES.includes(rule)
@@ -202,9 +199,13 @@ function resolveAuthored(question: QuizQuestion, weight: WeightScope): DrawnQues
 function tierKeys(pool: QuizPool, rule: RuleId, difficulty: Difficulty): VerseKey[] {
   const tiers = isPoolRule(rule) ? pool.rules[rule] : undefined
   if (!tiers) return []
+  return nearestTiers(difficulty).map((d) => tiers[d]).find((keys) => keys.length > 0) ?? []
+}
+
+/** `difficulty`, then the other difficulties from the nearest on. */
+function nearestTiers(difficulty: Difficulty): Difficulty[] {
   const at = DIFFICULTIES.indexOf(difficulty)
-  const nearest = [...DIFFICULTIES].sort((a, b) => Math.abs(DIFFICULTIES.indexOf(a) - at) - Math.abs(DIFFICULTIES.indexOf(b) - at))
-  return nearest.map((d) => tiers[d]).find((keys) => keys.length > 0) ?? []
+  return [...DIFFICULTIES].sort((a, b) => Math.abs(DIFFICULTIES.indexOf(a) - at) - Math.abs(DIFFICULTIES.indexOf(b) - at))
 }
 
 const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${q.verseKey}|${q.kind === 'tap' ? q.rule : q.options[q.correctIndex]}`)
@@ -321,3 +322,93 @@ export function drawQuiz({
 
   return [...fromExamples, ...fromPool, ...review, ...pickedAuthored]
 }
+
+/** Questions in a full review, when there is enough material: about two quizzes' worth, so that
+ *  most rules get one. */
+export const REVIEW_LENGTH = 15
+/** Authored questions a full review takes before the pool's verses: a few, so it stays mostly ayat. */
+export const REVIEW_MAX_AUTHORED = 3
+
+/** A review question, with the lesson to go over if it is answered wrong. */
+export type ReviewQuestion = DrawnQuestion & { lessonId: string }
+
+/**
+ * One full review (#/review): REVIEW_LENGTH questions on the rules of every lesson, or of those in
+ * `learned` only. Up to REVIEW_MAX_AUTHORED authored questions of those lessons, one lesson each
+ * where it can, then verses from `pool`: always for one of the rules asked least so far, so no rule
+ * dominates, and no ayah twice. A rule's verses come from `difficulty`, and from the nearest others
+ * only once those are used up. More authored questions fill what the pool cannot (no pool, or no
+ * rule in scope); the attempt is short if they run out too.
+ */
+export function drawReview({
+  learned,
+  difficulty,
+  pool,
+  rng,
+  lessons = LESSONS,
+}: {
+  learned?: ReadonlySet<string>
+  difficulty: Difficulty
+  pool?: QuizPool
+  rng: Rng
+  lessons?: readonly Lesson[]
+}): ReviewQuestion[] {
+  const scope = learned ? lessons.filter((l) => learned.has(l.id)) : lessons
+  const weight: WeightScope = { taught: scope.some((l) => WEIGHT_LESSONS.includes(l.id)) }
+  const taught = [...new Set(scope.flatMap((l) => l.focusRules))].filter((r) => weight.taught || !isWeightRule(r))
+
+  const verses = new Set<VerseKey>()
+  const asked = new Map<RuleId, number>()
+  const out: ReviewQuestion[] = []
+  const add = (question: DrawnQuestion, lessonId: string) => {
+    if (question.kind !== 'choice') {
+      verses.add(question.verseKey)
+      const rule = question.kind === 'tap' ? question.rule : question.options[question.correctIndex]
+      asked.set(rule, (asked.get(rule) ?? 0) + 1)
+    }
+    out.push({ ...question, lessonId })
+  }
+
+  const authored = shuffle(
+    scope.flatMap((lesson) => (lesson.quiz ?? []).map((q) => ({ lesson, q }))),
+    rng,
+  )
+  const addAuthored = (limit: number, onePerLesson: boolean) => {
+    for (let i = 0; i < authored.length && out.length < limit; ) {
+      const { lesson, q } = authored[i]
+      if (onePerLesson && out.some((o) => o.lessonId === lesson.id)) {
+        i++
+        continue
+      }
+      authored.splice(i, 1)
+      const question = resolveAuthored(q, { taught: weightTaught(lesson, lessons), letter: ONE_LETTER_LESSONS[lesson.id] })
+      if (question && (question.kind === 'choice' || !verses.has(question.verseKey))) add(question, lesson.id)
+    }
+  }
+  addAuthored(REVIEW_MAX_AUTHORED, true)
+
+  // Each askable rule's verses still to try, the chosen difficulty's first.
+  const queues = new Map(
+    taught.filter(isPoolRule).map((rule) => [
+      rule as RuleId,
+      nearestTiers(difficulty).flatMap((d) => shuffle(pool?.rules[rule]?.[d] ?? [], rng)),
+    ]),
+  )
+  let prefer: 'tap' | 'rule' = 'tap'
+  while (out.length < REVIEW_LENGTH) {
+    const open = [...queues.keys()].filter((rule) => queues.get(rule)!.length > 0)
+    if (open.length === 0) break
+    const least = Math.min(...open.map((rule) => asked.get(rule) ?? 0))
+    const rule = pick(open.filter((r) => (asked.get(r) ?? 0) === least), rng)
+    const verseKey = queues.get(rule)!.shift()!
+    if (verses.has(verseKey)) continue
+    const question = questionFor({ verseKey, markup: pool!.verses[verseKey] }, rule, taught, prefer, rng, weight)
+    if (!question) continue
+    add(question, lessonTeaching(rule, scope)!.id)
+    prefer = prefer === 'tap' ? 'rule' : 'tap'
+  }
+  addAuthored(REVIEW_LENGTH, false)
+
+  return shuffle(out, rng)
+}
+

@@ -38,6 +38,7 @@ import { saktat } from './saktat'
 import { imalahTashilIshmam } from './imalah-tashil-ishmam'
 import { sadSeen } from './sad-seen'
 import { hafsTwoWays } from './hafs-two-ways'
+import type { RuleId } from '../tajweed/rules'
 import type { Lesson, LessonExample } from './types'
 
 /** Register new lessons here; they are shown in `order`. */
@@ -46,6 +47,17 @@ export const LESSONS: Lesson[] = [foundations, foundationsBasmala, foundationsHa
 )
 
 export const findLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id)
+
+/** The lessons that teach which letters are heavy and which light, letter by letter. Other lessons
+ *  with these focus rules (ra, the lam of Allah) teach a case the pool cannot pick verses for. */
+export const WEIGHT_LESSONS: readonly string[] = ['heavy-light', 'tafkhim-levels']
+
+/** The lesson to read about `rule`: the first of `lessons` teaching it, a heavy and light lesson
+ *  before one that teaches only a case of heavy or light. Undefined if none of them teaches it. */
+export function lessonTeaching(rule: RuleId, lessons: readonly Lesson[] = LESSONS): Lesson | undefined {
+  const teaching = lessons.filter((l) => l.focusRules.includes(rule))
+  return teaching.find((l) => WEIGHT_LESSONS.includes(l.id)) ?? teaching[0]
+}
 
 /** Every example of a lesson in page order: each section's, then the lesson's own. */
 export const allExamples = (lesson: Pick<Lesson, 'sections' | 'examples'>): LessonExample[] => [

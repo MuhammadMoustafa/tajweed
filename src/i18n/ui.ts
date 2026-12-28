@@ -70,6 +70,27 @@ export const ui = {
     ar: 'أسئلة في آيات سور هذا الدرس وحدها.',
     en: 'Questions on the ayat of this lesson’s surahs only.',
   },
+  // The full review (#/review, src/components/ReviewPage.tsx) and its card on the home page.
+  reviewTitle: { ar: 'مراجعة شاملة', en: 'Full review' },
+  reviewCardText: { ar: 'أسئلة من كل الأحكام لتنشيط ذاكرتك.', en: 'Questions on all the rules, to refresh your memory.' },
+  startReview: { ar: 'ابدأ المراجعة', en: 'Start the review' },
+  reviewIntro: {
+    ar: 'أسئلة من آيات القرآن كله لتنشيط ذاكرتك.',
+    en: 'Questions on ayat from across the Quran, to refresh your memory.',
+  },
+  reviewScope: { ar: 'الأحكام', en: 'Rules' },
+  reviewAll: { ar: 'الكل', en: 'All' },
+  reviewLearned: { ar: 'ما تعلّمته', en: 'Learned' },
+  reviewNothingLearned: {
+    ar: 'لم تتعلّم أي درس بعد، فالمراجعة تشمل كل الأحكام.',
+    en: 'No lesson is marked as learned yet, so the review covers all the rules.',
+  },
+  reviewNoQuestions: {
+    ar: 'لا أسئلة في الدروس التي تعلّمتها بعد. اختر «الكل».',
+    en: 'The lessons you have learned have no questions yet. Choose “All”.',
+  },
+  reviewGoOver: { ar: 'راجع هذه الدروس', en: 'Go over these lessons' },
+  reviewNoneMissed: { ar: 'لم تُخطئ في أي سؤال. أحسنت!', en: 'You missed nothing. Well done!' },
   difficulty: { ar: 'المستوى', en: 'Difficulty' },
   difficultyEasy: { ar: 'سهل', en: 'Easy' },
   difficultyMedium: { ar: 'متوسط', en: 'Medium' },

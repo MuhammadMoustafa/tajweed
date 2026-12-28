@@ -2055,3 +2055,41 @@ main {
 .about-page .contact-links {
   flex-direction: column;
 }
+
+/* The full review: its card on the home list (the start link outlined, so only the next lesson's
+   button is filled), an unavailable scope, and the lessons to go over under the score. */
+.review-card {
+  margin-block-end: 1.5rem;
+}
+
+.review-card h3,
+.review-card p {
+  margin-block: 0 0.5rem;
+}
+
+.review-start {
+  display: inline-block;
+  color: var(--text);
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  text-decoration: none;
+}
+
+.difficulty button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The score's row also holds the list, on a line of its own. */
+.review-page .quiz-actions {
+  flex-wrap: wrap;
+}
+
+.review-topics {
+  flex-basis: 100%;
+}
+
+.review-topics ul {
+  padding-inline-start: 1.25rem;
+}

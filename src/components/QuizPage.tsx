@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
-import { loadQuizPool } from '../data/quizPool'
+import { useMemo, useState } from 'react'
+import { useQuizPool } from '../data/quizPool'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
 import type { Lesson } from '../lessons/types'
-import { DIFFICULTY_LABEL } from '../quiz/difficultyLabel'
 import { drawQuiz, usesPool } from '../quiz/draw'
-import { DIFFICULTIES, type Difficulty, type QuizPool } from '../quiz/pool'
+import type { Difficulty } from '../quiz/pool'
 import { createRng, randomSeed } from '../quiz/random'
 import { LessonNav } from './LessonNav'
 import { Quiz } from './Quiz'
+import { DifficultyChoice, NewQuestionsButton } from './QuizControls'
 
 /**
  * A lesson's quiz page (#/lesson/<id>/quiz). Each attempt is drawn from the lesson's examples,
@@ -18,22 +18,9 @@ import { Quiz } from './Quiz'
 export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?: number }) {
   const { t } = useLocale()
   const pooled = usesPool(lesson)
-  // undefined while loading; null if it couldn't load (offline before the first visit cached it).
-  const [pool, setPool] = useState<QuizPool | null>()
+  const pool = useQuizPool(pooled)
   const [difficulty, setDifficulty] = useState<Difficulty>('easy')
   const [seed, setSeed] = useState(() => initialSeed ?? randomSeed())
-
-  useEffect(() => {
-    if (!pooled) return
-    let live = true
-    loadQuizPool().then(
-      (loaded) => live && setPool(loaded),
-      () => live && setPool(null),
-    )
-    return () => {
-      live = false
-    }
-  }, [pooled])
 
   const questions = useMemo(
     () =>
@@ -54,26 +41,8 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
       )}
 
       <div className="quiz-controls">
-        {pooled && (
-          <div className="difficulty" role="radiogroup" aria-label={t(ui.difficulty)}>
-            <span>{t(ui.difficulty)}:</span>
-            {DIFFICULTIES.map((d) => (
-              <button
-                key={d}
-                type="button"
-                role="radio"
-                aria-checked={difficulty === d}
-                className={difficulty === d ? 'selected' : undefined}
-                onClick={() => setDifficulty(d)}
-              >
-                {t(DIFFICULTY_LABEL[d])}
-              </button>
-            ))}
-          </div>
-        )}
-        <button type="button" className="new-questions" onClick={() => setSeed(randomSeed())}>
-          ↻ {t(ui.newQuestions)}
-        </button>
+        {pooled && <DifficultyChoice value={difficulty} onChange={setDifficulty} />}
+        <NewQuestionsButton onSeed={setSeed} />
       </div>
 
       {questions ? (

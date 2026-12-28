@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { formatDate, type Bilingual, type Locale } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { formatAttemptsCount, formatScore, ui } from '../i18n/ui'
-import { LESSONS } from '../lessons'
-import { bestAttempt, lastAttempt, useProgress, type QuizAttempt } from '../progress'
+import { LESSONS, lessonTeaching } from '../lessons'
+import { bestAttempt, lastAttempt, REVIEW_ATTEMPTS_ID, useProgress, type QuizAttempt } from '../progress'
 import { DIFFICULTY_LABEL } from '../quiz/difficultyLabel'
 import { ALL_RULES } from '../tajweed/rules'
 
@@ -16,7 +16,10 @@ export function ProgressPage() {
   const { isLearned, attemptsFor, ruleStats, reset } = useProgress()
   const [confirmingReset, setConfirmingReset] = useState(false)
 
-  const hasAnyProgress = LESSONS.some((lesson) => isLearned(lesson.id) || attemptsFor(lesson.id).length > 0)
+  // A full review is no lesson: its answers show only in the accuracy by rule.
+  const hasAnyProgress =
+    attemptsFor(REVIEW_ATTEMPTS_ID).length > 0 ||
+    LESSONS.some((lesson) => isLearned(lesson.id) || attemptsFor(lesson.id).length > 0)
 
   const confirmReset = () => {
     reset()
@@ -75,7 +78,7 @@ export function ProgressPage() {
             ) : (
               <ul className="rule-accuracy-list">
                 {ruleStats.map((stat) => {
-                  const teaches = LESSONS.find((lesson) => lesson.focusRules.includes(stat.rule))
+                  const teaches = lessonTeaching(stat.rule)
                   const name = t(ALL_RULES[stat.rule].name)
                   return (
                     <li key={stat.rule} className="rule-accuracy-row">

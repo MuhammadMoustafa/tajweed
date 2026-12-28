@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import type { QuizPool } from '../quiz/pool'
 import { reloadOnFailedImport } from '../reloadOnFailedImport'
 
@@ -9,3 +10,23 @@ import { reloadOnFailedImport } from '../reloadOnFailedImport'
  */
 export const loadQuizPool = (): Promise<QuizPool> =>
   reloadOnFailedImport(() => import('./quiz-pool.json')).then((m) => m.default as QuizPool)
+
+/**
+ * The quiz pool, loaded once `wanted`: undefined while loading (or not wanted), null if it could
+ * not load (offline before the first visit cached it), when a quiz draws what it can without it.
+ */
+export function useQuizPool(wanted: boolean): QuizPool | null | undefined {
+  const [pool, setPool] = useState<QuizPool | null>()
+  useEffect(() => {
+    if (!wanted) return
+    let live = true
+    loadQuizPool().then(
+      (loaded) => live && setPool(loaded),
+      () => live && setPool(null),
+    )
+    return () => {
+      live = false
+    }
+  }, [wanted])
+  return pool
+}

@@ -1,4 +1,4 @@
-import { act, render, within } from '@testing-library/react'
+import { act, cleanup, render, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { formatNumber } from '../i18n/bilingual'
 import { ui } from '../i18n/ui'
@@ -31,6 +31,17 @@ afterEach(() => {
 })
 
 describe('LessonList', () => {
+  it('offers the full review under the Continue button, in both languages', () => {
+    for (const lang of ['en', 'ar'] as const) {
+      localStorage.setItem('tajweed.locale', lang)
+      const { container, screen } = renderList()
+      expect(container.querySelector('.continue-lesson')!.nextElementSibling).toBe(container.querySelector('.review-card'))
+      expect(screen.getByRole('heading', { name: ui.reviewTitle[lang] })).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: ui.startReview[lang] })).toHaveAttribute('href', '#/review')
+      cleanup()
+    }
+  })
+
   it('shows a "0 of N learned" summary with nothing learned yet', () => {
     const { screen } = renderList()
     expect(screen.getByText(`0 of ${splitByLevel(LESSONS).core.length} learned`)).toBeInTheDocument()

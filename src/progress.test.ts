@@ -265,6 +265,17 @@ describe('passing a quiz', () => {
   })
 })
 
+describe('full review attempts', () => {
+  it('records them without marking anything learned, under an id no lesson has', async () => {
+    const progress = await loadProgress()
+    progress.recordQuizAttempt(progress.REVIEW_ATTEMPTS_ID, 'easy', [{ rule: 'qalaqah', correct: true }])
+    expect(progress.attemptsForLesson(progress.REVIEW_ATTEMPTS_ID)).toHaveLength(1)
+    expect(progress.isLessonLearned(progress.REVIEW_ATTEMPTS_ID)).toBe(false)
+    const { findLesson } = await import('./lessons')
+    expect(findLesson(progress.REVIEW_ATTEMPTS_ID)).toBeUndefined()
+  })
+})
+
 describe('per-rule accuracy', () => {
   it('aggregates correct/total across lessons and attempts, only for questions tagged with a rule', async () => {
     const { ruleStatsFromAttempts } = await loadProgress()

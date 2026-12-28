@@ -97,6 +97,13 @@ export function LessonList() {
           {formatTemplate(locale, ui.continueLesson, { title: t(next.title) })}
         </a>
       )}
+      <div className="card review-card">
+        <h3>{t(ui.reviewTitle)}</h3>
+        <p>{t(ui.reviewCardText)}</p>
+        <a href="#/review" className="review-start">
+          {t(ui.startReview)}
+        </a>
+      </div>
       <p className="progress-summary">{formatLearnedCount(locale, learnedIn(core), core.length)}</p>
       <CardStateLegend />
       <ol className="lesson-list">{renderGroups(core)}</ol>

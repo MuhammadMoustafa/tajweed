@@ -9,18 +9,20 @@ import type { Lesson } from '../lessons/types'
 import type { RuleId } from '../tajweed/rules'
 import {
   drawQuiz,
+  drawReview,
+  REVIEW_LENGTH,
+  REVIEW_MAX_AUTHORED,
   MAX_EARLIER,
   MIN_OWN_FOR_EARLIER,
   questionFor,
   QUIZ_LENGTH,
   ruleOptions,
   taughtRules,
-  WEIGHT_LESSONS,
   type DrawnQuestion,
 } from './draw'
 import { DIFFICULTIES, type Difficulty, type QuizPool } from './pool'
 import { createRng } from './random'
-import { allExamples, findLesson, LESSONS } from '../lessons'
+import { allExamples, findLesson, LESSONS, WEIGHT_LESSONS } from '../lessons'
 import { derivedMarks, isDerivedRule } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { writesLetter } from '../tajweed/letters'
@@ -306,5 +308,87 @@ describe('drawQuiz over every lesson', () => {
         expect(drawn.some((q) => q.kind === 'tap' && q.prompt === tap.prompt && q.verseKey === tap.verseKey), `${lesson.id} ${tap.verseKey}`).toBe(true)
       }
     }
+  })
+})
+
+describe('drawReview', () => {
+  const seeds = Array.from({ length: 100 }, (_, i) => i + 1)
+  const review = (seed: number, difficulty: Difficulty = 'easy', learned?: string[]) =>
+    drawReview({ learned: learned && new Set(learned), difficulty, pool, rng: createRng(seed) })
+  const verseKeys = (questions: DrawnQuestion[]) => questions.flatMap((q) => (q.kind === 'choice' ? [] : [q.verseKey]))
+  const isAuthored = (q: DrawnQuestion) => LESSONS.some((l) => (l.quiz ?? []).some((a) => a.prompt === q.prompt))
+
+  it.each(DIFFICULTIES)('spreads a %s review over the rules, with no ayah twice', (difficulty) => {
+    const askable = new Set(LESSONS.flatMap((l) => l.focusRules).filter((r) => r in pool.rules))
+    const seen = new Set<RuleId>()
+    for (const seed of seeds) {
+      const questions = review(seed, difficulty)
+      expect(questions).toHaveLength(REVIEW_LENGTH)
+      const keys = verseKeys(questions)
+      expect(new Set(keys).size, `${seed}`).toBe(keys.length)
+      const counts = new Map<RuleId, number>()
+      for (const q of questions) {
+        const rule = ruleOf(q)
+        if (!rule) continue
+        counts.set(rule, (counts.get(rule) ?? 0) + 1)
+        seen.add(rule)
+      }
+      // Only authored questions can put a second one on a rule while others have none.
+      expect(Math.max(...counts.values()), `${seed}`).toBeLessThanOrEqual(2)
+      expect(counts.size, `${seed}`).toBeGreaterThanOrEqual(REVIEW_LENGTH - REVIEW_MAX_AUTHORED - 1)
+      expect(questions.filter(isAuthored).length).toBeLessThanOrEqual(REVIEW_MAX_AUTHORED)
+    }
+    for (const rule of askable) expect(seen, rule).toContain(rule)
+  })
+
+  it('asks only about the learned lessons, and names one of them for each question', () => {
+    const learned = ['qalqalah', 'natural-madd', 'makharij']
+    for (const seed of seeds) {
+      const questions = review(seed, 'medium', learned)
+      expect(questions).toHaveLength(REVIEW_LENGTH)
+      expect(new Set(verseKeys(questions)).size).toBe(verseKeys(questions).length)
+      for (const q of questions) {
+        expect(learned).toContain(q.lessonId)
+        const rule = ruleOf(q)
+        if (rule) expect(['qalaqah', 'madda_normal']).toContain(rule)
+        if (q.kind === 'rule') expect([...q.options].sort()).toEqual(['madda_normal', 'qalaqah'])
+      }
+      const count = (r: RuleId) => questions.filter((q) => ruleOf(q) === r).length
+      expect(Math.abs(count('qalaqah') - count('madda_normal'))).toBeLessThanOrEqual(1)
+    }
+  })
+
+  it('fills from the other difficulties once a rule has no verse left', () => {
+    for (const seed of seeds) expect(review(seed, 'easy', ['qalqalah'])).toHaveLength(REVIEW_LENGTH)
+  })
+
+  it('asks about heavy and light only once a lesson on every heavy and light letter is in scope', () => {
+    const isWeight = (q: DrawnQuestion) => ruleOf(q) === 'tafkheem' || ruleOf(q) === 'tarqeeq'
+    // Ra and the lam of Allah teach a case: only their authored questions may ask it.
+    for (const seed of seeds) {
+      for (const q of review(seed, 'easy', ['lam-rules']).filter(isWeight)) expect(isAuthored(q)).toBe(true)
+    }
+    expect(seeds.flatMap((seed) => review(seed, 'easy', ['heavy-light'])).filter(isWeight).length).toBeGreaterThan(0)
+    const drawn = seeds.flatMap((seed) => review(seed)).filter((q) => !isAuthored(q) && isWeight(q))
+    expect(drawn.length).toBeGreaterThan(0)
+    for (const q of drawn) {
+      expect(q.lessonId).toBe('heavy-light')
+      if (q.kind === 'tap') expect(q.marks).toEqual(derivedMarks(q.markup, q.rule as 'tafkheem'))
+    }
+  })
+
+  it('has only authored questions for lessons without rules, or without the pool', () => {
+    const only = review(1, 'easy', ['makharij'])
+    expect(only).toHaveLength(makharij.quiz!.length)
+    expect(only.every((q) => q.lessonId === 'makharij')).toBe(true)
+    const offline = drawReview({ difficulty: 'easy', rng: createRng(1) })
+    expect(offline.length).toBeGreaterThan(0)
+    expect(offline.every(isAuthored)).toBe(true)
+  })
+
+  it('is empty when nothing in scope has a question, and reproducible from a seed', () => {
+    expect(review(1, 'easy', [])).toEqual([])
+    expect(review(7)).toEqual(review(7))
+    expect(review(7)).not.toEqual(review(8))
   })
 })

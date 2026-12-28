@@ -28,6 +28,13 @@ describe('ProgressPage', () => {
     expect(screen.queryByRole('button', { name: 'Reset progress' })).toBeNull()
   })
 
+  it('shows the accuracy by rule of a full review alone, linking heavy letters to their lesson', () => {
+    recordQuizAttempt('review', 'easy', [{ rule: 'tafkheem', correct: false }])
+    const { container, screen } = renderPage()
+    expect(container.querySelector('.rule-accuracy-row a')).toHaveAttribute('href', '#/lesson/heavy-light')
+    expect(screen.getByRole('button', { name: 'Reset progress' })).toBeInTheDocument()
+  })
+
   it('shows a lesson\'s attempt count and best/last score once it has attempts', () => {
     recordQuizAttempt('qalqalah', 'easy', [
       { rule: 'qalaqah', correct: true },
