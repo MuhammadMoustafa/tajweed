@@ -6,8 +6,8 @@ export const heavyLight: Lesson = {
   unit: 'heavy-light',
   title: { ar: 'التفخيم والترقيق', en: 'Heavy and light letters (tafkhim and tarqiq)' },
   summary: {
-    ar: 'سبعة حروف تُنطق مفخَّمة دائمًا، وبقية الحروف مرقَّقة.',
-    en: 'Seven letters are always pronounced heavy; the rest are light.',
+    ar: 'سبعة حروف تُنطق مفخَّمة دائمًا، وثلاثة تتغير بحسب موضعها، والباقي مرقَّق.',
+    en: 'Seven letters are always heavy, three vary with where they appear, and the rest are light.',
   },
   sections: [
     {
