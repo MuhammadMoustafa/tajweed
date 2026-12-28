@@ -2,9 +2,20 @@ import { useRef, useState } from 'react'
 import { getVerseMarkup, surahName, verseAudioUrl } from '../data/quran'
 import { useLocale } from '../i18n/LocaleProvider'
 import { formatTemplate, ui } from '../i18n/ui'
-import type { LessonExample } from '../lessons/types'
+import type { LessonExample, VerseKey } from '../lessons/types'
 import type { RuleId } from '../tajweed/rules'
 import { TajweedText } from './TajweedText'
+
+/** The ayah a text is from, by surah name and number, in the reader's language. */
+export function VerseRef({ verseKey }: { verseKey: VerseKey }) {
+  const { locale, t } = useLocale()
+  const [surah, ayah] = verseKey.split(':').map(Number)
+  return (
+    <span className="verse-key" data-verse-key={verseKey}>
+      {formatTemplate(locale, ui.verseRef, { surah: t(surahName(surah)), number: surah, ayah })}
+    </span>
+  )
+}
 
 interface Props {
   example: LessonExample
@@ -12,13 +23,12 @@ interface Props {
 }
 
 export function AyahExample({ example, highlight }: Props) {
-  const { locale, t } = useLocale()
+  const { t } = useLocale()
   const audio = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const markup = getVerseMarkup(example.verseKey)
 
-  const [surah, ayah] = example.verseKey.split(':').map(Number)
   // A missing verse means `npm run fetch-quran` wasn't run after editing a lesson.
   if (!markup) return null
 
@@ -45,9 +55,7 @@ export function AyahExample({ example, highlight }: Props) {
         <button type="button" className="play" onClick={toggle} aria-pressed={playing}>
           {playing ? '⏸ ' + t(ui.pause) : '▶ ' + t(ui.listen)}
         </button>
-        <span className="verse-key" data-verse-key={example.verseKey}>
-          {formatTemplate(locale, ui.verseRef, { surah: t(surahName(surah)), number: surah, ayah })}
-        </span>
+        <VerseRef verseKey={example.verseKey} />
         {failed && (
           <span role="alert" className="audio-error">
             {t(ui.audioFailed)}

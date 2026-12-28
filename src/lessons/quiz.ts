@@ -1,4 +1,4 @@
-import { segmentsToLetters } from '../tajweed/graphemes'
+import { segmentsToLetters, type LetterGrapheme } from '../tajweed/graphemes'
 import { applyMarks, type Mark } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import type { RuleId } from '../tajweed/rules'
@@ -12,6 +12,40 @@ export const hasQuiz = (lesson: Lesson): boolean => (lesson.quiz?.length ?? 0) >
 
 /** Visual state of a tappable letter; drives color only (see TajweedText). */
 export type SegmentState = 'selected' | 'correct' | 'wrong'
+
+/** A verse's letters (one per grapheme, and the spaces), with `marks` applied to the API's rules. */
+export function verseLetters(markup: string, marks?: readonly Mark[]): LetterGrapheme[] {
+  const { segments } = parseTajweed(markup)
+  return segmentsToLetters(marks && marks.length > 0 ? applyMarks(segments, marks) : segments)
+}
+
+/** Words shown before and after the highlighted ones in a "which rule?" excerpt: enough to read
+ *  into the place and past it, a couple of lines on a phone. */
+export const CONTEXT_WORDS_BEFORE = 3
+export const CONTEXT_WORDS_AFTER = 2
+/** An ayah of at most this many words is short enough to show whole. */
+export const WHOLE_AYAH_WORDS = 10
+
+/**
+ * The stretch of `letters` (indices `start` to `end`, excluding `end`) to show around the letters
+ * with the `targets` tapIndexes: whole words only, so nothing is cut inside a word or the target.
+ */
+export function contextWindow(
+  letters: readonly LetterGrapheme[],
+  targets: readonly number[],
+): { start: number; end: number } {
+  // The index in `letters` where each word begins.
+  const starts = [0, ...letters.flatMap((l, i) => (l.isSpace ? [i + 1] : []))]
+  if (starts.length <= WHOLE_AYAH_WORDS) return { start: 0, end: letters.length }
+  const wordOf = (tapIndex: number) => {
+    const at = letters.findIndex((l) => l.tapIndex === tapIndex)
+    return starts.findLastIndex((start) => start <= at)
+  }
+  const from = Math.max(0, wordOf(Math.min(...targets)) - CONTEXT_WORDS_BEFORE)
+  const after = wordOf(Math.max(...targets)) + CONTEXT_WORDS_AFTER + 1
+  // A word's last letter is just before the space that the next word's start follows.
+  return { start: starts[from], end: after < starts.length ? starts[after] - 1 : letters.length }
+}
 
 /**
  * The letters of every run of `rule` in a verse, as `tapIndex` lists in reading order: one list

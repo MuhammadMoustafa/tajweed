@@ -4,7 +4,7 @@ import committedPool from '../data/quiz-pool.json'
 import { makharij } from '../lessons/makharij'
 import { naturalMadd } from '../lessons/natural-madd'
 import { qalqalah } from '../lessons/qalqalah'
-import { hasQuiz, tapCorrectIndices } from '../lessons/quiz'
+import { hasQuiz, ruleRunLetters, tapCorrectIndices } from '../lessons/quiz'
 import type { Lesson } from '../lessons/types'
 import type { RuleId } from '../tajweed/rules'
 import {
@@ -98,7 +98,9 @@ describe('questionFor', () => {
     expect(q?.kind).toBe('rule')
     if (q?.kind !== 'rule') return
     expect(q.options[q.correctIndex]).toBe('ikhafa')
-    expect(tapCorrectIndices(q.markup, 'ikhafa')[0]).toBe(q.letter)
+    // The whole span: the noon and the ta that causes the ikhfa.
+    expect(q.letters).toEqual(ruleRunLetters(q.markup, 'ikhafa').runs[0])
+    expect(q.letters).toHaveLength(2)
   })
 
   it('gives up when neither kind fits', () => {
@@ -136,7 +138,7 @@ describe('drawQuiz', () => {
           if (q.kind === 'tap') expect(tapCorrectIndices(q.markup, q.rule, q.marks).length).toBeGreaterThan(0)
           if (q.kind === 'rule') {
             expect(new Set(q.options).size).toBe(q.options.length)
-            expect(tapCorrectIndices(q.markup, rule, q.marks)).toContain(q.letter)
+            expect(tapCorrectIndices(q.markup, rule, q.marks)).toEqual(expect.arrayContaining(q.letters))
           }
         }
       }
@@ -266,6 +268,34 @@ describe('drawQuiz over every lesson', () => {
       .flatMap((q) => (q.kind === 'tap' && (q.rule === 'tafkheem' || q.rule === 'tarqeeq') ? [q] : []))
     expect(taps.length).toBeGreaterThan(0)
     for (const q of taps) expect(q.prompt).toBe(q.rule === 'tafkheem' ? ui.quizHeavyPrompt : ui.quizLightPrompt)
+  })
+
+  it.each(['practice-fatiha', 'practice-nas', 'practice-ikhlas-falaq', 'practice-asr-kawthar', 'lam-rules', 'other-madd'].map((id) => [id]))('%s does not ask about an ayah twice', (id) => {
+    const lesson = LESSONS.find((l) => l.id === id)!
+    expect(lesson).toBeDefined()
+    for (const difficulty of DIFFICULTIES) {
+      for (let seed = 1; seed <= 200; seed++) {
+        const keys = drawQuiz({ lesson, difficulty, pool, rng: createRng(seed) }).flatMap((q) =>
+          q.kind === 'choice' ? [] : [q.verseKey],
+        )
+        expect(keys, `${difficulty} ${seed}`).toEqual([...new Set(keys)])
+      }
+    }
+  })
+
+  it('repeats an ayah when there is no other to ask about', () => {
+    // 97:1 has both an ikhfa and a qalqalah, and without the pool it is the only verse.
+    const lesson: Lesson = {
+      ...qalqalah,
+      sections: [],
+      examples: [{ ...allExamples(qalqalah)[0], verseKey: '97:1', marks: undefined }],
+      quiz: [],
+      focusRules: ['qalaqah', 'ikhafa'],
+    }
+    const keys = drawQuiz({ lesson, difficulty: 'easy', rng: createRng(1), lessons: [lesson] }).map((q) =>
+      q.kind === 'choice' ? '' : q.verseKey,
+    )
+    expect(keys).toEqual(['97:1', '97:1'])
   })
 
   it('keeps every authored tap question', () => {

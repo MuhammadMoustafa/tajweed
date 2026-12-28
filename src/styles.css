@@ -1875,10 +1875,20 @@ main {
   font-weight: 600;
 }
 
-/* A quiz letter named on its own, outside its word: the Quran font, a little larger. */
-.quiz-letter {
-  font-family: var(--font-quran);
-  font-size: 1.4rem;
+/* Under a "which rule?" question's text: the ayah's name and the full-ayah toggle. */
+.quiz-verse-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.quiz-verse-toggle {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 /* Small caption inside a lam clip frame (heavy/light note under the letters). */

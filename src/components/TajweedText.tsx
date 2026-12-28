@@ -37,17 +37,20 @@ interface Props {
    */
   interactive?: InteractiveProps
   /**
-   * Quiz "which rule?" mode: only the letter with this `tapIndex` is colored, in the neutral
-   * quiz-target color (never its rule's color, which would give the answer away).
+   * Quiz "which rule?" mode: only the letters with these `tapIndex`es (one stretch of the verse)
+   * are colored, in the neutral quiz-target color (never their rule's color, which would give the
+   * answer away).
    */
-  target?: number
+  target?: readonly number[]
+  /** With `target`: show only these letters (whole words, see `contextWindow`), "…" where cut. */
+  excerpt?: { start: number; end: number }
 }
 
 /**
  * Renders Quran text with tajweed coloring. Rule spans and letter-tap spans change ONLY `color` —
  * any font, size, spacing or padding change inside a word breaks Arabic letter joining.
  */
-export function TajweedText({ markup, highlight, marks, interactive, target }: Props) {
+export function TajweedText({ markup, highlight, marks, interactive, target, excerpt }: Props) {
   const { t } = useLocale()
   const parsed = useMemo(() => parseTajweed(markup), [markup])
   const segments = useMemo(
@@ -57,6 +60,28 @@ export function TajweedText({ markup, highlight, marks, interactive, target }: P
   const byLetter = interactive !== undefined || target !== undefined
   const letters = useMemo(() => (byLetter ? segmentsToLetters(segments) : []), [segments, byLetter])
   const { ayahNumber } = parsed
+  const cutBefore = excerpt !== undefined && excerpt.start > 0
+  const cutAfter = excerpt !== undefined && excerpt.end < letters.length
+
+  // One span from the first target letter to the last, so it is never split (nor its joining).
+  const targeted = () => {
+    const shown = letters.slice(excerpt?.start ?? 0, excerpt?.end ?? letters.length)
+    const isTarget = (l: (typeof letters)[number]) => l.tapIndex !== undefined && target!.includes(l.tapIndex)
+    const first = shown.findIndex(isTarget)
+    const end = shown.findLastIndex(isTarget) + 1
+    const text = (from: number, to: number) => shown.slice(from, to).map((l) => l.text).join('')
+    return (
+      <>
+        {cutBefore && '… '}
+        {text(0, first)}
+        <span className="quiz-target" style={{ color: 'var(--tj-quiz-target)' }}>
+          {text(first, end)}
+        </span>
+        {text(end, shown.length)}
+        {cutAfter && ' …'}
+      </>
+    )
+  }
 
   return (
     <p className="quran" lang="ar" dir="rtl">
@@ -85,15 +110,7 @@ export function TajweedText({ markup, highlight, marks, interactive, target }: P
             )
           })
         : target !== undefined
-          ? letters.map((letter, i) =>
-              letter.tapIndex === target ? (
-                <span key={i} className="quiz-target" style={{ color: 'var(--tj-quiz-target)' }}>
-                  {letter.text}
-                </span>
-              ) : (
-                letter.text
-              ),
-            )
+          ? targeted()
           : segments.map((seg, i) => {
               if (!seg.rule || (highlight && !highlight.includes(seg.rule))) return seg.text
               const rule = ALL_RULES[seg.rule]
@@ -103,7 +120,7 @@ export function TajweedText({ markup, highlight, marks, interactive, target }: P
                 </span>
               )
             })}
-      {ayahNumber && <span className="ayah-number"> ﴿{ayahNumber}﴾</span>}
+      {ayahNumber && !cutAfter && <span className="ayah-number"> ﴿{ayahNumber}﴾</span>}
     </p>
   )
 }

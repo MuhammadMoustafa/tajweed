@@ -2,14 +2,20 @@ import { useMemo, useRef, useState } from 'react'
 import type { Bilingual } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
-import { isChoiceAnswerCorrect, isTapAnswerCorrect, scoreQuiz, tapCorrectIndices, type SegmentState } from '../lessons/quiz'
+import {
+  contextWindow,
+  isChoiceAnswerCorrect,
+  isTapAnswerCorrect,
+  scoreQuiz,
+  tapCorrectIndices,
+  verseLetters,
+  type SegmentState,
+} from '../lessons/quiz'
 import { passesQuiz, recordQuizAttempt, type QuestionResult } from '../progress'
 import type { DrawnQuestion, DrawnRuleQuestion, DrawnTapQuestion } from '../quiz/draw'
 import type { Difficulty } from '../quiz/pool'
-import { segmentsToLetters } from '../tajweed/graphemes'
-import { applyMarks } from '../tajweed/marks'
-import { parseTajweed } from '../tajweed/parse'
 import { ALL_RULES, type RuleId } from '../tajweed/rules'
+import { VerseRef } from './AyahExample'
 import { TajweedText } from './TajweedText'
 
 type Answer = { kind: 'tap'; selected: Set<number> } | { kind: 'choice'; index?: number }
@@ -36,8 +42,8 @@ const ruleOf = (question: DrawnQuestion): RuleId | undefined => {
 }
 
 /**
- * One quiz attempt (see src/quiz/draw.ts): tap-the-letters, "which rule is on the highlighted
- * letter?" and bilingual multiple choice. Checking a fully answered attempt records it for
+ * One quiz attempt (see src/quiz/draw.ts): tap-the-letters, "which rule is at the highlighted
+ * part?" and bilingual multiple choice. Checking a fully answered attempt records it for
  * `lessonId` (src/progress.ts) so the progress page and home cards can reflect it.
  */
 export function Quiz({
@@ -174,25 +180,42 @@ export function Quiz({
 }
 
 /**
- * The verse of a "which rule?" question with its letter highlighted, and that letter named again
- * below with its word number: a highlighted harakah-sized letter (a dagger alif) is easy to miss.
+ * The verse of a "which rule?" question with the rule's letters highlighted: only the words around
+ * them, until the reader asks for the full ayah. The highlighted letters and their word are also
+ * named for screen readers, which don't hear color.
  */
 function RuleQuestionVerse({ question }: { question: DrawnRuleQuestion }) {
   const { t, n } = useLocale()
-  const parsedSegments = parseTajweed(question.markup).segments
-  const letters = segmentsToLetters(question.marks?.length ? applyMarks(parsedSegments, question.marks) : parsedSegments)
-  const at = letters.findIndex((l) => l.tapIndex === question.letter)
-  const word = letters.slice(0, at).filter((l) => l.isSpace).length + 1
+  const [full, setFull] = useState(false)
+  const letters = verseLetters(question.markup, question.marks)
+  const around = contextWindow(letters, question.letters)
+  const cut = around.start > 0 || around.end < letters.length
+  const from = letters.findIndex((l) => l.tapIndex === question.letters[0])
+  const to = letters.findIndex((l) => l.tapIndex === question.letters.at(-1))
+  const word = letters.slice(0, from).filter((l) => l.isSpace).length + 1
   return (
-    <div>
-      <TajweedText markup={question.markup} marks={question.marks} target={question.letter} />
-      <p className="quiz-summary">
-        {t(ui.highlightedLetter)}:{' '}
-        <span className="quiz-letter" lang="ar" style={{ color: 'var(--tj-quiz-target)' }}>
-          {letters[at]?.text}
+    <div className="quiz-verse">
+      <TajweedText
+        markup={question.markup}
+        marks={question.marks}
+        target={question.letters}
+        excerpt={full ? undefined : around}
+      />
+      <p className="sr-only">
+        {t(ui.highlightedPart)}:{' '}
+        <span lang="ar">
+          {letters.slice(from, to + 1).map((l) => l.text).join('')}
         </span>{' '}
         ({t(ui.wordNumber)} {n(word)})
       </p>
+      <div className="quiz-verse-footer">
+        <VerseRef verseKey={question.verseKey} />
+        {cut && (
+          <button type="button" className="quiz-verse-toggle" aria-expanded={full} onClick={() => setFull(!full)}>
+            {t(full ? ui.showExcerpt : ui.showFullAyah)}
+          </button>
+        )}
+      </div>
     </div>
   )
 }
@@ -210,9 +233,7 @@ function TapQuestion({
 }) {
   const { t } = useLocale()
   const { markup } = question
-  const parsedSegments = parseTajweed(markup).segments
-  const ruledSegments = question.marks?.length ? applyMarks(parsedSegments, question.marks) : parsedSegments
-  const letters = segmentsToLetters(ruledSegments)
+  const letters = verseLetters(markup, question.marks)
   const correct = tapCorrectIndices(markup, question.rule, question.marks)
   const correctLetters = letters.filter((l) => l.tapIndex !== undefined && correct.includes(l.tapIndex))
 

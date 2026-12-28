@@ -1,9 +1,12 @@
 import { fireEvent, render, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { getVerseMarkup } from '../data/quran'
+import pool from '../data/quiz-pool.json'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { attemptsForLesson } from '../progress'
 import type { DrawnQuestion } from '../quiz/draw'
+import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, verseLetters } from '../lessons/quiz'
+import { ui } from '../i18n/ui'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { parseTajweed } from '../tajweed/parse'
 import { Quiz } from './Quiz'
@@ -130,14 +133,14 @@ describe('Quiz', () => {
     expect(screen.queryByText('Your score: 1 / 2')).not.toBeInTheDocument()
   })
 
-  it('asks which rule is on a highlighted letter, coloring only that letter, and scores the pick', () => {
+  it('asks which rule is at a highlighted part, coloring only it, and scores the pick', () => {
     // 112:3: tapIndex 4 is the first qalqalah dal (see quiz.test.ts).
     const ruleQuestion: DrawnQuestion = {
       kind: 'rule',
       prompt: { ar: 'ما الحكم؟', en: 'Which rule?' },
       verseKey: '112:3',
       markup: getVerseMarkup('112:3')!,
-      letter: 4,
+      letters: [4],
       options: ['madda_normal', 'qalaqah'],
       correctIndex: 1,
     }
@@ -146,15 +149,69 @@ describe('Quiz', () => {
     expect(target).toHaveLength(1)
     expect(target[0].textContent).toBe('دْ')
     expect(target[0]).toHaveStyle({ color: 'var(--tj-quiz-target)' })
-    // Named again below, with its word: 112:3's first dal ends word 2.
-    expect(container.querySelector('.quiz-letter')?.textContent).toBe('دْ')
-    expect(container.querySelector('.quiz-summary')).toHaveTextContent('(word 2)')
+    // Named for screen readers too, with its word: 112:3's first dal ends word 2.
+    expect(container.querySelector('.sr-only [lang="ar"]')?.textContent).toBe('دْ')
+    expect(container.querySelector('.sr-only')).toHaveTextContent('(word 2)')
+    // A short ayah shows whole, named, with nothing to expand.
+    expect(container.querySelector('.quran')?.textContent).not.toContain('…')
+    expect(container.querySelector('.quran .ayah-number')).not.toBeNull()
+    expect(container.querySelector('.verse-key')).toHaveTextContent('Al-Ikhlas (112), ayah 3')
+    expect(container.querySelector('.quiz-verse-toggle')).toBeNull()
     // No rule colors: the highlight must not give the answer away.
     expect(container.querySelectorAll('.quran span[title]')).toHaveLength(0)
 
     fireEvent.click(screen.getByRole('radio', { name: 'Qalqalah (echo)' }))
     fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
     expect(screen.getByText('Your score: 1 / 1')).toBeInTheDocument()
+  })
+
+  it.each([
+    ['en', 'Show the full ayah', 'Show only this part', 'Al-Ahzab (33), ayah 53'],
+    ['ar', 'عرض الآية كاملة', 'عرض الموضع فقط', 'سورة الأحزاب (٣٣)، الآية ٥٣'],
+  ])('shows the whole rule span with a few words around it in a long ayah, and the rest on request (%s)', (locale, show, hide, ref) => {
+    localStorage.setItem('tajweed.locale', locale)
+    const markup = pool.verses['33:53']
+    const whole = verseLetters(markup)
+    // The ikhfa span over two words: the ayn with tanween, its alif and the fa that causes it.
+    const span = ruleRunLetters(markup, 'ikhafa').runs.find((run) =>
+      whole.slice(whole.findIndex((l) => l.tapIndex === run[0]), whole.findIndex((l) => l.tapIndex === run.at(-1))).some((l) => l.isSpace) &&
+      whole.find((l) => l.tapIndex === run[0])!.text.includes('\u064B'),
+    )!
+    expect(span).toHaveLength(3)
+    const { container, screen } = renderQuiz([
+      {
+        kind: 'rule',
+        prompt: ui.quizRulePrompt,
+        verseKey: '33:53',
+        markup,
+        letters: span,
+        options: ['ikhafa', 'iqlab'],
+        correctIndex: 0,
+      },
+    ])
+    const quran = () => container.querySelector('.quran')!
+    expect(quran()).toHaveAttribute('lang', 'ar')
+    expect(quran()).toHaveAttribute('dir', 'rtl')
+    const text = span.map((i) => whole.find((l) => l.tapIndex === i)!.text)
+    const target = `${text[0]}${text[1]} ${text[2]}`
+    expect(container.querySelector('.quiz-target')?.textContent).toBe(target)
+    const shown = quran().textContent!
+    expect(shown.startsWith('… ')).toBe(true)
+    expect(shown.endsWith(' …')).toBe(true)
+    // The two words of the span, and the context limits around them.
+    expect(shown.slice(2, -2).split(' ')).toHaveLength(CONTEXT_WORDS_BEFORE + 2 + CONTEXT_WORDS_AFTER)
+    expect(quran().querySelector('.ayah-number')).toBeNull()
+    expect(container.querySelector('.verse-key')).toHaveTextContent(ref)
+
+    const toggle = screen.getByRole('button', { name: show })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(toggle)
+    expect(quran().textContent).toContain(whole.map((l) => l.text).join(''))
+    expect(quran().textContent).not.toContain('…')
+    expect(quran().querySelector('.ayah-number')).not.toBeNull()
+    expect(container.querySelector('.quiz-target')?.textContent).toBe(target)
+    fireEvent.click(screen.getByRole('button', { name: hide }))
+    expect(quran().textContent).toBe(shown)
   })
 
   it('records an attempt, tagged with the rule each generated question tested, once Check passes', () => {
