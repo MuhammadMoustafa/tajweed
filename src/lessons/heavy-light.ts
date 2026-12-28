@@ -20,8 +20,8 @@ export const heavyLight: Lesson = {
     {
       heading: { ar: 'حروف الاستعلاء', en: 'The seven heavy letters' },
       body: {
-        ar: 'سبعة حروف مفخَّمة دائمًا، أيًّا كانت حركتها: خ ص ض غ ط ق ظ. يجمعها قولهم: «خُصَّ ضَغْطٍ قِظْ» (عبارة للحفظ فقط). وتسمى حروف الاستعلاء لأن اللسان يستعلي، أي يرتفع، عند النطق بها.',
-        en: 'Seven letters are always heavy, whatever vowel they carry: خ ص ض غ ط ق ظ. They are gathered in the memory phrase "khuṣṣa ḍaghṭin qiẓ" (only a mnemonic). They are called the letters of isti\u02bfla because the tongue rises when they are pronounced.',
+        ar: 'سبعة حروف مفخَّمة دائمًا، أيًّا كانت حركتها: خ ص ض غ ط ق ظ. يجمعها قولهم: «خُصَّ ضَغْطٍ قِظْ» (عبارة للحفظ فقط). وتسمى حروف الاستعلاء لأن اللسان يستعلي، أي يرتفع، عند النطق بها. ويختلف الاستعلاء عن التفخيم: الاستعلاء فِعْل اللسان، وهو لهذه الحروف السبعة، والتفخيم هو الصوت الغليظ الناتج. فكل حرف مستعلٍ مفخَّم، وليس كل مفخَّم مستعليًا، كالراء ولام لفظ الجلالة والألف في بعض المواضع.',
+        en: 'Seven letters are always heavy, whatever vowel they carry: خ ص ض غ ط ق ظ. They are gathered in the memory phrase "khuṣṣa ḍaghṭin qiẓ" (only a mnemonic). They are called the letters of isti\u02bfla because the tongue rises when they are pronounced. Isti\u02bfla and tafkhim differ: isti\u02bfla is what the tongue does, and it belongs to these seven letters; tafkhim is the heavy sound you hear. Every isti\u02bfla letter is heavy, but not every heavy letter is an isti\u02bfla letter: ra, the lam of Allah and alif are sometimes heavy too.',
       },
     },
     {
