@@ -18,10 +18,10 @@ describe('the page keeps clear of the iPhone status bar, cutout and home indicat
     expect(rule('body')).toContain('env(safe-area-inset-bottom')
   })
 
-  it('covers the top inset with an opaque strip in the page background (edge to edge)', () => {
+  it('covers the top inset with an opaque strip in the header colour (edge to edge)', () => {
     expect(rule('body::before')).toContain('position: fixed')
     expect(rule('body::before')).toContain('height: var(--top-inset)')
-    expect(rule('body::before')).toContain('background: var(--bg)')
+    expect(rule('body::before')).toContain('background: var(--surface)')
     expect(rule('body::before')).toContain('pointer-events: none')
   })
 })

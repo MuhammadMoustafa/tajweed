@@ -155,15 +155,15 @@
 }
 
 /* Edge to edge (viewport-fit=cover, Android targetSdk 36): scrolled content would show under the
-   transparent status bar and collide with the clock and battery. This opaque strip, in the page
-   background, covers the top inset on every page and both themes. Nothing shows where the inset is 0. */
+   transparent status bar and collide with the clock and battery. This opaque strip, in the header
+   colour, covers the top inset on every page and both themes. Nothing shows where the inset is 0. */
 body::before {
   content: "";
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
   height: var(--top-inset);
-  background: var(--bg);
+  background: var(--surface);
   pointer-events: none;
   z-index: 2;
 }

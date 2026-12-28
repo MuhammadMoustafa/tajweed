@@ -3,7 +3,7 @@ import { LESSONS } from '../src/lessons'
 
 // Edge to edge on Android (Capacitor sets --safe-area-inset-top on the root element): scrolled
 // content must not show under the status bar. Geometry only: the fixed strip (body::before) covers
-// the top inset in the page background, in both themes; no screenshot is compared.
+// the top inset in the header colour, in both themes; no screenshot is compared.
 const INSET_PX = 40
 const lesson = LESSONS[0]
 
@@ -50,7 +50,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
           width: cs.width,
           background: cs.backgroundColor,
           pointerEvents: cs.pointerEvents,
-          pageBackground: getComputedStyle(document.body).backgroundColor,
+          headerBackground: getComputedStyle(document.querySelector('.app-header')!).backgroundColor,
           viewportWidth: window.innerWidth,
         }
       })
@@ -59,7 +59,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(strip.top).toBe('0px')
       expect(strip.height).toBe(`${INSET_PX}px`)
       expect(parseFloat(strip.width)).toBe(strip.viewportWidth)
-      expect(strip.background).toBe(strip.pageBackground)
+      expect(strip.background).toBe(strip.headerBackground)
       expect(strip.pointerEvents).toBe('none')
     })
 
