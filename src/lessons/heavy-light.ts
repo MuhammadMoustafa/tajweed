@@ -52,11 +52,10 @@ export const heavyLight: Lesson = {
         {
           verseKey: '1:7',
           note: {
-            ar: 'الراء والألف بعدها، وهما الحرفان الثاني والثالث من الكلمة الأولى (باللون الأزرق): الألف تتبع الراء قبلها فتُفخَّم معها.',
-            en: 'The ra and the alif after it, the second and third letters of the first word (blue): the alif follows the ra before it, so it is heavy with it.',
+            ar: 'الألف الصغيرة، وهي الحرف الثالث من الكلمة الأولى (باللون الأزرق): تتبع الراء المفخَّمة قبلها فتُفخَّم.',
+            en: 'The small alif, the third letter of the first word (blue): it follows the heavy ra before it, so it is heavy.',
           },
           marks: [
-            { word: 1, letter: 2, rule: 'tafkheem' },
             { word: 1, letter: 3, rule: 'tafkheem', override: true },
           ],
         },

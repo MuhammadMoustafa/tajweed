@@ -29,20 +29,22 @@ describe('heavy-light lesson', () => {
     }
   })
 
-  it('colors each alif section example: the letter before the alif, then the alif, by its weight', () => {
+  it('colors each alif section example by its weight, the ra example on the alif alone', () => {
     const examples = alifSection.examples!
     expect(examples.map((e) => e.verseKey)).toEqual(['1:7', '1:7', '1:4', '1:7'])
-    const expected: { rule: 'tafkheem' | 'tarqeeq'; before: ArabicLetter }[] = [
+    const expected: { rule: 'tafkheem' | 'tarqeeq'; before?: ArabicLetter }[] = [
       { rule: 'tafkheem', before: 'ض' },
-      { rule: 'tafkheem', before: 'ر' },
+      // Ra has its own lesson next, so only the alif is colored.
+      { rule: 'tafkheem' },
       { rule: 'tarqeeq', before: 'م' },
       { rule: 'tarqeeq', before: 'ل' },
     ]
     examples.forEach((example, i) => {
       const colored = coloredLetters(example.verseKey, example.marks)
-      expect(colored.map((l) => l.rule), example.verseKey).toEqual([expected[i].rule, expected[i].rule])
-      expect(writesLetter(colored[0].text, expected[i].before), example.verseKey).toBe(true)
-      expect(/[\u0622\u0627\u0670\u0672]/u.test(colored[1].text), example.verseKey).toBe(true)
+      const { rule, before } = expected[i]
+      expect(colored.map((l) => l.rule), example.verseKey).toEqual(before ? [rule, rule] : [rule])
+      if (before) expect(writesLetter(colored[0].text, before), example.verseKey).toBe(true)
+      expect(/[\u0622\u0627\u0670\u0672]/u.test(colored.at(-1)!.text), example.verseKey).toBe(true)
     })
   })
 
