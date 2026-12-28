@@ -64,6 +64,9 @@ describe.each(Object.entries(PLACED))('examples under each section: %s', (id, pl
         .flat()
         .flatMap((q) => (q.kind === 'choice' ? [] : [q.verseKey])),
     )
-    expect([...asked]).toEqual(expect.arrayContaining(placed.flat()))
+    // Stopping examples that print no stop sign: there is no letter to ask for.
+    const unasked = id === 'waqf' ? ['83:9', '78:6', '101:1'] : []
+    expect([...asked]).toEqual(expect.arrayContaining(placed.flat().filter((key) => !unasked.includes(key))))
+    for (const key of unasked) expect([...asked]).not.toContain(key)
   })
 })

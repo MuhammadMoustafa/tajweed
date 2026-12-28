@@ -28,6 +28,6 @@ describe('confusableRules', () => {
   })
 
   it('has none for a custom rule', () => {
-    expect(confusableRules('izhar')).toEqual([])
+    expect(confusableRules('tafkheem')).toEqual(['tarqeeq'])
   })
 })

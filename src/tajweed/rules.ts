@@ -230,12 +230,12 @@ export function isRuleId(value: string): value is RuleId {
  * muttasil and munfasil (4–5 counts in Hafs), `madda_permissible` is ʿarid lis-sukun and similar,
  * `madda_normal` is natural madd and `madda_necessary` is lazim.
  */
-const CONFUSABLE_GROUPS: readonly (readonly TajweedRuleId[])[] = [
+const CONFUSABLE_GROUPS: readonly (readonly RuleId[])[] = [
   // Noon sakinah / tanween: what the next letter does to the noon.
-  ['ikhafa', 'idgham_ghunnah', 'idgham_wo_ghunnah', 'iqlab'],
+  ['ikhafa', 'idgham_ghunnah', 'idgham_wo_ghunnah', 'iqlab', 'izhar'],
   // Meem sakinah: before ب (ikhfa shafawi) vs before م (idgham shafawi); iqlab also ends in a
   // hidden meem before ب.
-  ['ikhafa_shafawi', 'idgham_shafawi', 'iqlab'],
+  ['ikhafa_shafawi', 'idgham_shafawi', 'iqlab', 'izhar_shafawi'],
   ['ikhafa', 'ikhafa_shafawi'],
   // A nasal held for two counts: doubled noon/meem vs a merge into noon/meem.
   ['ghunnah', 'idgham_shafawi', 'idgham_ghunnah'],
@@ -248,13 +248,16 @@ const CONFUSABLE_GROUPS: readonly (readonly TajweedRuleId[])[] = [
   ['idgham_mutajanisayn', 'idgham_mutaqaribayn', 'idgham_wo_ghunnah'],
   // Written but not pronounced.
   ['ham_wasl', 'laam_shamsiyah', 'slnt'],
+  ['laam_shamsiyah', 'laam_qamariyah'],
+  // How full a letter sounds: its own axis, apart from the rules above (a sakin qaf has both).
+  ['tafkheem', 'tarqeeq'],
 ]
 
-/** Rules easily confused with `rule` (never `rule` itself), in group order; empty for a custom rule. */
-export function confusableRules(rule: RuleId): TajweedRuleId[] {
-  const out = new Set<TajweedRuleId>()
+/** Rules easily confused with `rule` (never `rule` itself), in group order. */
+export function confusableRules(rule: RuleId): RuleId[] {
+  const out = new Set<RuleId>()
   for (const group of CONFUSABLE_GROUPS) {
-    if (!(group as readonly RuleId[]).includes(rule)) continue
+    if (!group.includes(rule)) continue
     for (const other of group) if (other !== rule) out.add(other)
   }
   return [...out]

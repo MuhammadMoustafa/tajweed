@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { compareVerseKeys } from '../data/quran'
 import quran from '../data/quran.json'
 import committedPool from '../data/quiz-pool.json'
-import { isTajweedRuleId } from '../tajweed/rules'
-import { buildQuizPool, DIFFICULTIES, tierOf, verseRuleStats, type QuizPool, type VerseRuleStats } from './pool'
+import type { RuleId } from '../tajweed/rules'
+import { buildQuizPool, DIFFICULTIES, isPoolRule, POOL_DERIVED_RULES, tierOf, verseRuleStats, type PoolRuleId, type QuizPool, type VerseRuleStats } from './pool'
 
 // Fixture: the lesson verses in quran.json — real API markup, never typed by hand.
 const fixture = quran.verses as Record<string, string>
@@ -21,14 +21,14 @@ const stats = (over: Partial<VerseRuleStats>): VerseRuleStats => ({
 /** Every tier entry must name a pool verse that exercises the rule at exactly that tier. */
 function expectConsistent(pool: QuizPool) {
   for (const [rule, tiers] of Object.entries(pool.rules)) {
-    if (!isTajweedRuleId(rule)) throw new Error(`not an API rule: ${rule}`)
+    if (!isPoolRule(rule as RuleId)) throw new Error(`not a pool rule: ${rule}`)
     const seen = new Set<string>()
     for (const d of DIFFICULTIES) {
       for (const key of tiers[d]) {
         const markup = pool.verses[key]
         expect(markup, `${rule} ${d} ${key}`).toBeDefined()
-        const s = verseRuleStats(markup, rule)
-        expect(s && tierOf(s), `${rule} ${key}`).toBe(d)
+        const s = verseRuleStats(markup, rule as PoolRuleId)
+        expect(s && tierOf(s, rule as PoolRuleId), `${rule} ${key}`).toBe(d)
         expect(seen.has(key), `${rule} ${key} is in two tiers`).toBe(false)
         seen.add(key)
       }
@@ -116,7 +116,7 @@ describe('committed src/data/quiz-pool.json', () => {
   })
 
   it('has every tier for the rules the lessons teach so far', () => {
-    for (const rule of ['qalaqah', 'madda_normal'] as const) {
+    for (const rule of ['qalaqah', 'madda_normal', ...POOL_DERIVED_RULES] as const) {
       for (const d of DIFFICULTIES) expect(pool.rules[rule]?.[d].length, `${rule} ${d}`).toBeGreaterThan(0)
     }
   })

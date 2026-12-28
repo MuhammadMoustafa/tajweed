@@ -63,8 +63,8 @@ export const ui = {
   testYourself: { ar: 'اختبر نفسك', en: 'Test yourself' },
   backToLesson: { ar: 'العودة إلى الدرس', en: 'Back to the lesson' },
   quizScope: {
-    ar: 'أسئلة عن أحكام هذا الدرس وما قبله، من أمثلة الدرس ومن آيات في القرآن كله.',
-    en: 'Questions on the rules taught up to this lesson, from its examples and from ayat across the whole Quran.',
+    ar: 'أسئلة في أحكام هذا الدرس، من أمثلته ومن آيات القرآن، وقد يُضاف إليها سؤال أو سؤالان من دروس سابقة.',
+    en: 'Questions on this lesson’s rules, from its examples and from ayat of the Quran, with at most two from earlier lessons.',
   },
   difficulty: { ar: 'المستوى', en: 'Difficulty' },
   difficultyEasy: { ar: 'سهل', en: 'Easy' },
@@ -74,6 +74,11 @@ export const ui = {
   loadingQuiz: { ar: 'جارٍ تحميل الأسئلة…', en: 'Loading questions…' },
   /** Template for a generated tap question; `{rule}` is filled by withRuleName. */
   quizTapPrompt: { ar: 'اضغط على كل حرف عليه هذا الحكم: {rule}', en: 'Tap every letter with this rule: {rule}' },
+  // Heavy and light: the prompt says whether every letter is meant, or only the ra.
+  quizHeavyPrompt: { ar: 'اضغط على كل حرف مفخَّم في الآية، من أي الحروف كان', en: 'Tap every heavy letter in the ayah, whichever letter it is' },
+  quizLightPrompt: { ar: 'اضغط على كل حرف مرقَّق في الآية، من أي الحروف كان', en: 'Tap every light letter in the ayah, whichever letter it is' },
+  quizHeavyRaPrompt: { ar: 'اضغط على كل راء مفخَّمة', en: 'Tap every heavy ra' },
+  quizLightRaPrompt: { ar: 'اضغط على كل راء مرقَّقة', en: 'Tap every light ra' },
   highlightedLetter: { ar: 'الحرف المميَّز', en: 'Highlighted letter' },
   wordNumber: { ar: 'الكلمة', en: 'word' },
   quizRulePrompt: { ar: 'ما الحكم على الحرف المميَّز؟', en: 'Which rule applies to the highlighted letter?' },

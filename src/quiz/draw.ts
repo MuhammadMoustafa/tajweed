@@ -4,9 +4,13 @@ import { ui, withRuleName } from '../i18n/ui'
 import { allExamples, LESSONS } from '../lessons'
 import { ruleRunLetters } from '../lessons/quiz'
 import type { Lesson, QuizChoiceQuestion, QuizQuestion, VerseKey } from '../lessons/types'
-import type { Mark } from '../tajweed/marks'
-import { ALL_RULES, confusableRules, isTajweedRuleId, type RuleId } from '../tajweed/rules'
-import { DIFFICULTIES, type Difficulty, type QuizPool } from './pool'
+import { derivedMarks, isDerivedRule } from '../tajweed/derived'
+import { segmentsToLetters } from '../tajweed/graphemes'
+import { writesLetter, type ArabicLetter } from '../tajweed/letters'
+import { applyMarks, type Mark } from '../tajweed/marks'
+import { parseTajweed } from '../tajweed/parse'
+import { ALL_RULES, confusableRules, type RuleId } from '../tajweed/rules'
+import { DIFFICULTIES, isPoolRule, type Difficulty, type QuizPool } from './pool'
 import { pick, shuffle, type Rng } from './random'
 
 /** A verse a question is asked on, with its markup resolved (from quran.json or the pool). */
@@ -39,7 +43,43 @@ export type DrawnQuestion = DrawnTapQuestion | DrawnRuleQuestion | QuizChoiceQue
 export const QUIZ_LENGTH = 8
 const MAX_AUTHORED = 2
 const MAX_FROM_EXAMPLES = 2
+/** Review questions on earlier lessons' rules, and the own questions a quiz needs before any. */
+export const MAX_EARLIER = 2
+export const MIN_OWN_FOR_EARLIER = 4
 const MAX_OPTIONS = 4
+
+/** The lessons that teach which letters are heavy and which light, letter by letter. Other lessons
+ *  with these focus rules (ra, the lam of Allah) teach a case the pool cannot pick verses for. */
+export const WEIGHT_LESSONS: readonly string[] = ['heavy-light', 'tafkhim-levels']
+type WeightRule = 'tafkheem' | 'tarqeeq'
+const WEIGHT_RULES: readonly RuleId[] = ['tafkheem', 'tarqeeq'] satisfies WeightRule[]
+const isWeightRule = (rule: RuleId): rule is WeightRule => WEIGHT_RULES.includes(rule)
+
+/** Lessons whose heavy/light questions are about one letter only: their marks are hand-placed on it. */
+const ONE_LETTER_LESSONS: Readonly<Record<string, ArabicLetter>> = { ra: 'ر' }
+
+/** What a lesson's learner can be asked about heavy and light letters. */
+export interface WeightScope {
+  /** False before the heavy and light letters are taught: no verse can be asked for all of them. */
+  taught: boolean
+  /** Ask about this letter only. */
+  letter?: ArabicLetter
+}
+const ALL_LETTERS: WeightScope = { taught: true }
+
+/** Whether `marks` say heavy or light for every `letter` in the verse, none of them depending on
+ *  whether the reader stops: a verse ending on the letter sounds it one way stopping, another not. */
+function marksEvery(source: VerseSource, letter: ArabicLetter): boolean {
+  const { segments } = parseTajweed(source.markup)
+  const letters = segmentsToLetters(applyMarks(segments, source.marks ?? []))
+  const last = letters.at(-1)
+  if (last && writesLetter(last.text, letter)) return false
+  return letters.filter((l) => writesLetter(l.text, letter)).every((l) => l.rule !== undefined && isWeightRule(l.rule))
+}
+
+/** Whether the learner of `lesson` has been taught the heavy and light letters. */
+const weightTaught = (lesson: Lesson, lessons: readonly Lesson[]) =>
+  WEIGHT_LESSONS.includes(lesson.id) || lessons.some((l) => WEIGHT_LESSONS.includes(l.id) && l.order < lesson.order)
 
 /**
  * Rules a lesson's quiz may ask about: the focus rules of every lesson up to it in `order`. A
@@ -54,19 +94,52 @@ export function taughtRules(lesson: Lesson, lessons: readonly Lesson[] = LESSONS
 /**
  * Options for "which rule?" on a `rule` letter: the rule, then its look-alikes (confusableRules)
  * and then other rules, all among `taught` — never a rule the learner hasn't met — up to
- * MAX_OPTIONS, shuffled. Empty when there is nothing to choose between.
+ * MAX_OPTIONS, shuffled. Heavy and light are only offered against each other, and neither they nor
+ * a stop sign is offered for another rule, since the letter could have both. Empty when there is
+ * nothing to choose between.
  */
 export function ruleOptions(rule: RuleId, taught: readonly RuleId[], rng: Rng): RuleId[] {
-  const others = [...confusableRules(rule), ...shuffle(taught, rng)].filter((r) => r !== rule && taught.includes(r))
+  const fillers = WEIGHT_RULES.includes(rule)
+    ? []
+    : shuffle(taught, rng).filter((r) => !WEIGHT_RULES.includes(r) && r !== 'waqf_sign')
+  const others = [...confusableRules(rule), ...fillers].filter((r) => r !== rule && taught.includes(r))
   const options = [...new Set([rule, ...others])].slice(0, MAX_OPTIONS)
   return options.length < 2 ? [] : shuffle(options, rng)
 }
 
 /**
+ * The marks a question about `rule` on `source` uses, and whether they name every letter that has
+ * it (what a tap question needs). A derived rule (derived.ts) is read from the verse; where that
+ * refuses the verse, a lesson's hand-placed marks may still point at one letter, except for a stop
+ * sign, which is only where the text prints one. A one-letter lesson's heavy and light are never
+ * derived: its marks are complete when they cover every such letter of the verse.
+ */
+function marksFor(source: VerseSource, rule: RuleId, weight: WeightScope): { marks?: readonly Mark[]; complete: boolean } | undefined {
+  if (!isDerivedRule(rule)) return { marks: source.marks, complete: true }
+  if (isWeightRule(rule) && weight.letter) {
+    return source.marks && { marks: source.marks, complete: marksEvery(source, weight.letter) }
+  }
+  const marks = weight.taught || !isWeightRule(rule) ? derivedMarks(source.markup, rule) : undefined
+  if (marks) return { marks, complete: true }
+  return source.marks && rule !== 'waqf_sign' ? { marks: source.marks, complete: false } : undefined
+}
+
+const WEIGHT_PROMPTS = {
+  all: { tafkheem: ui.quizHeavyPrompt, tarqeeq: ui.quizLightPrompt },
+  ra: { tafkheem: ui.quizHeavyRaPrompt, tarqeeq: ui.quizLightRaPrompt },
+} satisfies Record<string, Record<WeightRule, Bilingual>>
+
+const tapPrompt = (rule: RuleId, weight: WeightScope): Bilingual =>
+  isWeightRule(rule)
+    ? WEIGHT_PROMPTS[weight.letter ? 'ra' : 'all'][rule]
+    : withRuleName(ui.quizTapPrompt, ALL_RULES[rule].name)
+
+/**
  * A question about `rule` on `source`, of the `prefer`red kind when the verse allows it: a tap
- * question needs every span of the rule to be one letter (the API tags some noon rules on the
- * noon and the next letter, which a "tap the letters" answer can't fairly include); a "which
- * rule?" question needs options. Undefined when the verse can't carry either.
+ * question needs every letter of the rule, and for an API rule each of its spans to be one letter
+ * (the API tags some noon rules on the noon and the next letter, which a "tap the letters" answer
+ * can't fairly include); a "which rule?" question needs options. `weight` is what may be asked
+ * about heavy and light letters. Undefined when the verse can't carry either.
  */
 export function questionFor(
   source: VerseSource,
@@ -74,35 +147,44 @@ export function questionFor(
   taught: readonly RuleId[],
   prefer: 'tap' | 'rule',
   rng: Rng,
+  weight: WeightScope = ALL_LETTERS,
 ): DrawnTapQuestion | DrawnRuleQuestion | undefined {
-  const { runs, unplaced } = ruleRunLetters(source.markup, rule, source.marks)
+  const found = marksFor(source, rule, weight)
+  if (!found) return undefined
+  const asked: VerseSource = { ...source, marks: found.marks }
+  const { runs, unplaced } = ruleRunLetters(asked.markup, rule, asked.marks)
   if (runs.length === 0 || unplaced > 0) return undefined
   const tap = (): DrawnTapQuestion | undefined =>
-    runs.every((run) => run.length === 1)
-      ? { kind: 'tap', prompt: withRuleName(ui.quizTapPrompt, ALL_RULES[rule].name), ...source, rule }
+    found.complete && (isDerivedRule(rule) || runs.every((run) => run.length === 1))
+      ? { kind: 'tap', prompt: tapPrompt(rule, weight), ...asked, rule }
       : undefined
   const which = (): DrawnRuleQuestion | undefined => {
-    const options = ruleOptions(rule, taught, rng)
+    // A letter with a stop sign can have any rule besides.
+    const options = rule === 'waqf_sign' ? [] : ruleOptions(rule, taught, rng)
     if (options.length === 0) return undefined
     // The first letter of a span: the noon or meem itself when the API tags the next letter too.
     const letter = pick(runs, rng)[0]
-    return { kind: 'rule', prompt: ui.quizRulePrompt, ...source, letter, options, correctIndex: options.indexOf(rule) }
+    return { kind: 'rule', prompt: ui.quizRulePrompt, ...asked, letter, options, correctIndex: options.indexOf(rule) }
   }
   return prefer === 'tap' ? (tap() ?? which()) : (which() ?? tap())
 }
 
 /** An authored question, with a tap question's markup looked up; undefined if it's missing. */
-function resolveAuthored(question: QuizQuestion): DrawnQuestion | undefined {
+function resolveAuthored(question: QuizQuestion, weight: WeightScope): DrawnQuestion | undefined {
   if (question.kind === 'choice') return question
   const markup = getVerseMarkup(question.verseKey)
   if (!markup) return undefined
-  const { kind, prompt, verseKey, rule, marks } = question
+  const { kind, prompt, verseKey, rule } = question
+  // A tap answer must be every letter of the rule.
+  const found = marksFor({ verseKey, markup, marks: question.marks }, rule, weight)
+  if (!found?.complete) return undefined
+  const { marks } = found
   return { kind, prompt, verseKey, rule, markup, ...(marks ? { marks } : {}) }
 }
 
 /** The pool's verses for `rule` at `difficulty`, or at the nearest difficulty that has some. */
 function tierKeys(pool: QuizPool, rule: RuleId, difficulty: Difficulty): VerseKey[] {
-  const tiers = isTajweedRuleId(rule) ? pool.rules[rule] : undefined
+  const tiers = isPoolRule(rule) ? pool.rules[rule] : undefined
   if (!tiers) return []
   const at = DIFFICULTIES.indexOf(difficulty)
   const nearest = [...DIFFICULTIES].sort((a, b) => Math.abs(DIFFICULTIES.indexOf(a) - at) - Math.abs(DIFFICULTIES.indexOf(b) - at))
@@ -112,11 +194,13 @@ function tierKeys(pool: QuizPool, rule: RuleId, difficulty: Difficulty): VerseKe
 const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${q.verseKey}|${q.kind === 'tap' ? q.rule : q.options[q.correctIndex]}`)
 
 /**
- * One quiz attempt for `lesson`, about QUIZ_LENGTH questions: up to MAX_FROM_EXAMPLES from the
- * lesson's own examples, verses from `pool` at `difficulty` for the rules taught so far (mostly
- * this lesson's; about one in three reviews an earlier lesson's rule), then up to MAX_AUTHORED of
- * the lesson's authored questions. A lesson without focus rules gets all its authored questions
- * and nothing else. All randomness comes from `rng`, so a seed reproduces the attempt.
+ * One quiz attempt for `lesson`, about QUIZ_LENGTH questions. Its own come first: up to
+ * MAX_AUTHORED authored ones, up to MAX_FROM_EXAMPLES from its examples, then verses from `pool`
+ * at `difficulty` for its own rules, and more examples and authored ones if the pool has too few.
+ * A lesson with MIN_OWN_FOR_EARLIER of its own also reviews up to MAX_EARLIER earlier rules from
+ * the pool; no quiz is filled up with other lessons' rules. A lesson without focus rules gets all
+ * its authored questions and nothing else. All randomness comes from `rng`, so a seed reproduces
+ * the attempt.
  */
 export function drawQuiz({
   lesson,
@@ -132,47 +216,71 @@ export function drawQuiz({
   rng: Rng
   lessons?: readonly Lesson[]
 }): DrawnQuestion[] {
-  const authored = (lesson.quiz ?? []).map(resolveAuthored).filter((q) => q !== undefined)
+  const weightKnown = weightTaught(lesson, lessons)
+  const weight: WeightScope = { taught: weightKnown, letter: ONE_LETTER_LESSONS[lesson.id] }
+  const authored = (lesson.quiz ?? []).map((q) => resolveAuthored(q, weight)).filter((q) => q !== undefined)
   const taught = taughtRules(lesson, lessons)
   if (taught.length === 0) return authored
 
-  const pickedAuthored = shuffle(authored, rng).slice(0, MAX_AUTHORED)
+  const shuffled = shuffle(authored, rng)
+  const pickedAuthored = shuffled.slice(0, MAX_AUTHORED)
   const asked = new Set(pickedAuthored.map(questionKey).filter((k) => k !== undefined))
   let prefer: 'tap' | 'rule' = 'tap'
-  const add = (out: DrawnQuestion[], source: VerseSource, rule: RuleId): boolean => {
-    if (asked.has(`${source.verseKey}|${rule}`)) return false
-    const q = questionFor(source, rule, taught, prefer, rng)
-    if (!q) return false
+  const add = (out: DrawnQuestion[], source: VerseSource, rule: RuleId): void => {
+    if (asked.has(`${source.verseKey}|${rule}`)) return
+    const q = questionFor(source, rule, taught, prefer, rng, weight)
+    if (!q) return
     asked.add(`${source.verseKey}|${rule}`)
     out.push(q)
     prefer = prefer === 'tap' ? 'rule' : 'tap'
-    return true
   }
 
   const fromExamples: DrawnQuestion[] = []
-  const exampleItems = allExamples(lesson).flatMap((example) => lesson.focusRules.map((rule) => ({ example, rule })))
-  for (const { example, rule } of shuffle(exampleItems, rng)) {
-    if (fromExamples.length >= MAX_FROM_EXAMPLES) break
-    const markup = getVerseMarkup(example.verseKey)
-    if (markup) add(fromExamples, { verseKey: example.verseKey, markup, marks: example.marks }, rule)
-  }
-
-  const fromPool: DrawnQuestion[] = []
-  if (pool) {
-    const available = taught.filter((rule) => tierKeys(pool, rule, difficulty).length > 0)
-    const current = available.filter((rule) => lesson.focusRules.includes(rule))
-    const earlier = available.filter((rule) => !lesson.focusRules.includes(rule))
-    const wanted = QUIZ_LENGTH - pickedAuthored.length - fromExamples.length
-    const remaining = new Map(available.map((rule) => [rule, shuffle(tierKeys(pool, rule, difficulty), rng)]))
-    for (let slot = 0; fromPool.length < wanted && slot < wanted * 4; slot++) {
-      const useEarlier = earlier.length > 0 && (current.length === 0 || slot % 3 === 2)
-      const candidates = (useEarlier ? earlier : current).filter((rule) => remaining.get(rule)!.length > 0)
-      if (candidates.length === 0) continue
-      const rule = pick(candidates, rng)
-      const verseKey = remaining.get(rule)!.shift()!
-      add(fromPool, { verseKey, markup: pool.verses[verseKey] }, rule)
+  const exampleItems = shuffle(
+    allExamples(lesson).flatMap((example) => lesson.focusRules.map((rule) => ({ example, rule }))),
+    rng,
+  )
+  const addExamples = (limit: number) => {
+    while (fromExamples.length < limit && exampleItems.length > 0) {
+      const { example, rule } = exampleItems.shift()!
+      const markup = getVerseMarkup(example.verseKey)
+      if (markup) add(fromExamples, { verseKey: example.verseKey, markup, marks: example.marks }, rule)
     }
   }
 
-  return [...fromExamples, ...fromPool, ...pickedAuthored]
+  // Rules the pool can ask this learner about, with their verses at this difficulty, shuffled.
+  const remaining = new Map(
+    taught
+      .filter((rule) => pool && (weightKnown || !WEIGHT_RULES.includes(rule)) && tierKeys(pool, rule, difficulty).length > 0)
+      .map((rule) => [rule, shuffle(tierKeys(pool!, rule, difficulty), rng)]),
+  )
+  const available = [...remaining.keys()]
+  const current = available.filter(
+    (rule) => lesson.focusRules.includes(rule) && (!WEIGHT_RULES.includes(rule) || WEIGHT_LESSONS.includes(lesson.id)),
+  )
+  const earlier = available.filter((rule) => !lesson.focusRules.includes(rule))
+  const addFromPool = (out: DrawnQuestion[], rules: readonly RuleId[], limit: number) => {
+    while (out.length < limit) {
+      const candidates = rules.filter((rule) => remaining.get(rule)!.length > 0)
+      if (candidates.length === 0) return
+      const rule = pick(candidates, rng)
+      const verseKey = remaining.get(rule)!.shift()!
+      add(out, { verseKey, markup: pool!.verses[verseKey] }, rule)
+    }
+  }
+
+  addExamples(MAX_FROM_EXAMPLES)
+  const fromPool: DrawnQuestion[] = []
+  addFromPool(fromPool, current, QUIZ_LENGTH - MAX_EARLIER - pickedAuthored.length - fromExamples.length)
+  addExamples(QUIZ_LENGTH - MAX_EARLIER - pickedAuthored.length - fromPool.length)
+  const own = () => fromExamples.length + fromPool.length + pickedAuthored.length
+  pickedAuthored.push(...shuffled.slice(MAX_AUTHORED, MAX_AUTHORED + Math.max(0, QUIZ_LENGTH - MAX_EARLIER - own())))
+
+  const review: DrawnQuestion[] = []
+  if (own() >= MIN_OWN_FOR_EARLIER) addFromPool(review, earlier, MAX_EARLIER)
+  // Room the review did not take goes back to the lesson's own rules.
+  addFromPool(fromPool, current, fromPool.length + QUIZ_LENGTH - own() - review.length)
+  addExamples(fromExamples.length + QUIZ_LENGTH - own() - review.length)
+
+  return [...fromExamples, ...fromPool, ...review, ...pickedAuthored]
 }

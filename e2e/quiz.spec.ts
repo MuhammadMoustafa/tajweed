@@ -42,7 +42,7 @@ test.describe('quiz page', () => {
   })
 
   test('the difficulty selector changes the drawn questions', async ({ page }) => {
-    // The pool is per API rule: the lesson needs one (custom rules like tafkheem have no pool verses).
+    // The pool holds API rules and a few derived ones: an API rule's lesson always has verses.
     const custom: readonly string[] = CUSTOM_RULE_IDS
     const lesson = LESSONS.find((l) => l.focusRules.some((r) => !custom.includes(r)))!
     await page.goto(`/#/lesson/${lesson.id}/quiz`)
