@@ -1,5 +1,5 @@
 import type { Bilingual } from '../i18n/bilingual'
-import { LETTER_NAMES } from '../tajweed/letters'
+import { LETTER_NAMES, SUKUN } from '../tajweed/letters'
 import { letterTourFrame as frame } from './MakharijClips'
 import type { Clip, ClipStep } from './player/clip'
 
@@ -9,7 +9,6 @@ export const RA_STEP_MS = 4500
 const FATHA = 'َ'
 const DAMMA = 'ُ'
 const KASRA = 'ِ'
-const SUKUN = 'ْ'
 const RA = 'ر'
 
 // Placeholder letters (not Quran words) to show what comes before the ra.

@@ -39,6 +39,9 @@ export const LETTER_NAMES = {
 
 export type ArabicLetter = keyof typeof LETTER_NAMES
 
+/** The sukun as the mushaf writes it, the head of kha (its round circle marks a silent letter). */
+export const SUKUN = '\u06E1'
+
 /** Characters that write a letter besides itself: the hamzah on its seats, and the combining hamzah above/below. */
 const ALSO_WRITTEN_AS: Partial<Record<ArabicLetter, string>> = { 'ء': 'أإؤئ\u0654\u0655' }
 

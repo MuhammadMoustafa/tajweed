@@ -22,7 +22,7 @@ describe('tapCorrectIndices', () => {
     // Confirm those indices really do land on the "دْ" letters, not on a whole rule-run span.
     const letters = segmentsToLetters(parseTajweed(markup!).segments)
     const tapped = letters.filter((l) => l.tapIndex !== undefined && indices.includes(l.tapIndex))
-    expect(tapped.map((l) => l.text)).toEqual(['دْ', 'دْ'])
+    expect(tapped.map((l) => l.text)).toEqual(['دۡ', 'دۡ'])
   })
 
   it('returns an empty list when the rule never appears', () => {

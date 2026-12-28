@@ -41,7 +41,7 @@ describe('tafkhim levels', () => {
 
   it('lists the five levels in order: fatha with alif, fatha, damma, sukun, kasra', () => {
     const shown = [0, 1, 2, 3, 4].map((i) => renderStep(tafkhimLevels, i).container.querySelector('.makharij-letter')!.textContent!)
-    expect(shown.map((s) => s.slice(1))).toEqual(['َا', 'َ', 'ُ', 'ْ', 'ِ'])
+    expect(shown.map((s) => s.slice(1))).toEqual(['َا', 'َ', 'ُ', 'ۡ', 'ِ'])
   })
 })
 

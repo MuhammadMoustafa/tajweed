@@ -25,8 +25,8 @@ export const foundationsHarakat: Lesson = {
     {
       heading: { ar: 'السكون', en: 'Sukun' },
       body: {
-        ar: 'السكون (ـْ) علامة على الحرف الذي لا حركة له: يُنطق الحرف وحده متّصلًا بالحركة التي قبله. ولا يبدأ الكلام بحرف ساكن.',
-        en: 'The sukun (ـْ) marks a letter with no vowel of its own: it is said by itself, joined to the vowel before it. A word never begins with a letter that has a sukun.',
+        ar: 'السكون علامة على الحرف الذي لا حركة له: يُنطق الحرف وحده متّصلًا بالحركة التي قبله. ولا يبدأ الكلام بحرف ساكن. ويُكتب السكون في المصحف رأسَ خاءٍ صغيرة (ـۡ)، وفي الكتابة المعتادة دائرة صغيرة؛ أما الدائرة في المصحف فوق الحرف فتعني أنه لا يُقرأ.',
+        en: 'The sukun marks a letter with no vowel of its own: it is said by itself, joined to the vowel before it. A word never begins with a letter that has a sukun. In the mushaf it is written as a small head of the letter kha (ـۡ); everyday writing uses a small circle, but in the mushaf a circle over a letter means the letter is not read.',
       },
       animation: 'foundations-sukun',
     },

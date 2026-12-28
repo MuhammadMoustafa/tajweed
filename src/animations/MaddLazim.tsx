@@ -138,7 +138,7 @@ const CAUSE_STEPS: ClipStep[] = [
       ar: 'مخفَّف: الحرف الساكن بعد حرف المدّ ساكن سكونًا عاديًا، من غير إدغام.',
       en: 'Mukhaffaf: the sakin letter after the madd letter is just plain — no merging.',
     },
-    render: () => causeFrame('جْ', { ar: 'مخفَّف: سكون عادي بعد المدّ', en: 'Mukhaffaf: a plain sukun after the madd' }),
+    render: () => causeFrame('جۡ', { ar: 'مخفَّف: سكون عادي بعد المدّ', en: 'Mukhaffaf: a plain sukun after the madd' }),
   },
 ]
 

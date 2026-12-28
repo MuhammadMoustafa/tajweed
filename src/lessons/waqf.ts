@@ -24,8 +24,8 @@ export const waqf: Lesson = {
     {
       heading: { ar: 'علامات الوقف', en: 'The stop signs' },
       body: {
-        ar: 'في مصحف المدينة علامات صغيرة فوق الكلام: الميم للوقف اللازم، و«لا» للنهي عن الوقف، و«صلى» أي الوصل أولى، و«قلى» أي الوقف أولى، والجيم لجواز الأمرين. وثلاث نقاط تأتي مرتين معًا تسمى المعانقة: تقف عند إحداهما لا عندهما معًا. ونهاية الآية موضع وقف مستحب.',
-        en: 'The Madani mushaf puts small signs above the text: meem for a required stop; lam-alif for do not stop; the sad-lam sign for "continuing is better"; the qaf-lam sign for "stopping is better"; and jeem for "either is fine". Three dots that come twice together are the muʿanaqah pair: stop at one of them, never at both. The end of an ayah is a recommended place to stop.',
+        ar: 'في المصاحف علامات صغيرة فوق الكلام: الميم للوقف اللازم، و«لا» للنهي عن الوقف، و«صلى» أي الوصل أولى، و«قلى» أي الوقف أولى، والجيم لجواز الأمرين. وثلاث نقاط تأتي مرتين معًا تسمى المعانقة: تقف عند إحداهما لا عندهما معًا. ونهاية الآية موضع وقف مستحب. ونص مصحف المدينة المعروض في هذا التطبيق لا يحوي علامة «لا»، فلا مثال لها هنا، وقد تجدها في طبعات أخرى.',
+        en: 'Mushafs put small signs above the text: meem for a required stop; lam-alif for do not stop; the sad-lam sign for "continuing is better"; the qaf-lam sign for "stopping is better"; and jeem for "either is fine". Three dots that come twice together are the muʿanaqah pair: stop at one of them, never at both. The end of an ayah is a recommended place to stop. The text of the Madinah mushaf shown in this app has no lam-alif sign, so there is no ayah example of it here; you may meet it in other printings.',
       },
       animation: 'waqf-signs',
       examples: [
@@ -38,28 +38,20 @@ export const waqf: Lesson = {
           marks: [{ word: 2, letter: 4, rule: 'waqf_sign' }],
         },
         {
-          verseKey: '16:24',
-          note: {
-            ar: 'الحرف الملوَّن عليه علامة «لا»: لا نقف هنا.',
-            en: 'The colored letter carries the lam-alif sign: do not stop here.',
-          },
-          marks: [{ word: 6, letter: 4, rule: 'waqf_sign' }],
-        },
-        {
           verseKey: '89:17',
           note: {
             ar: 'علامة «صلى» على الحرف الملوَّن في أول الآية: الوصل أولى.',
             en: 'The sad-lam sign on the colored letter, in the first word: continuing is better.',
           },
-          marks: [{ word: 1, letter: 3, rule: 'waqf_sign' }],
+          marks: [{ word: 1, letter: 4, rule: 'waqf_sign' }],
         },
         {
-          verseKey: '16:17',
+          verseKey: '3:74',
           note: {
-            ar: 'علامة «قلى» على الحرف الملوَّن في الكلمة الخامسة: الوقف أولى.',
-            en: 'The qaf-lam sign on the colored letter, in the fifth word: stopping is better.',
+            ar: 'علامة «قلى» على الحرف الملوَّن في الكلمة الرابعة: الوقف أولى.',
+            en: 'The qaf-lam sign on the colored letter, in the fourth word: stopping is better.',
           },
-          marks: [{ word: 5, letter: 4, rule: 'waqf_sign' }],
+          marks: [{ word: 4, letter: 4, rule: 'waqf_sign' }],
         },
         {
           verseKey: '110:3',
@@ -104,7 +96,7 @@ export const waqf: Lesson = {
             ar: 'آخر الآية تنوين فتح: عند الوقف يُقرأ ألفًا، والألف هي الحرف الملوَّن.',
             en: 'The end of the ayah has tanween fatha: stopping reads it as an alif, the colored letter.',
           },
-          marks: [{ word: 4, letter: 5, rule: 'waqf_sign' }],
+          marks: [{ word: 4, letter: 4, rule: 'waqf_sign' }],
         },
         {
           verseKey: '101:1',

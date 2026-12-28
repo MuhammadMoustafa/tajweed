@@ -12,14 +12,13 @@ import { allExamples } from './index'
 // letters (never the verse text itself), or the ending being taught for the stopping examples.
 const SIGNS_AT: Record<string, string[]> = {
   '54:6': [WAQF_SIGNS.lazim],
-  '16:24': [WAQF_SIGNS.mamnu],
   '89:17': [WAQF_SIGNS.wasl],
-  '16:17': [WAQF_SIGNS.waqf],
+  '3:74': [WAQF_SIGNS.waqf],
   '110:3': [WAQF_SIGNS.jaiz],
   '2:2': [WAQF_SIGNS.muanaqah, WAQF_SIGNS.muanaqah],
 }
 const ENDINGS_AT: Record<string, RegExp> = {
-  '83:9': /\u064C$/, // tanween damma
+  '83:9': /\u065E$/, // tanween damma, the mushaf's "open" form
   '78:6': /^\u0627$/, // the alif that tanween fatha becomes
   '101:1': /^\u0629\u064F$/, // ta marbuta with its damma
 }

@@ -2,6 +2,7 @@ import { getWord } from '../data/quran'
 import type { Bilingual } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import type { WordKey } from '../lessons/types'
+import { SUKUN } from '../tajweed/letters'
 import type { Clip, ClipStep } from './player/clip'
 import { CLIP_WORDS } from './words'
 
@@ -19,7 +20,6 @@ const POINTER_Y = 135
 
 const ALIF = 'ا'
 const LAM = 'ل'
-const SUKUN = 'ْ'
 const SHADDA = 'ّ'
 
 const X_ALIF = 380

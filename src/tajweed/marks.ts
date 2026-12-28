@@ -1,4 +1,4 @@
-import { splitGraphemes } from './graphemes'
+import { SMALL_LETTER_MARK, splitGraphemes } from './graphemes'
 import type { TajweedSegment } from './parse'
 import type { CustomRuleId, RuleId } from './rules'
 
@@ -12,6 +12,8 @@ export interface Mark {
   /** 1-based grapheme index within the word (via `Intl.Segmenter`, so a letter keeps its harakat). Omit to mark the whole word. */
   letter?: number
   rule: CustomRuleId
+  /** With `letter`: mark only the small letter written on it (the small alif), not the letter itself. */
+  smallLetter?: boolean
   /**
    * Replace an API tag on these letters instead of yielding to it. Only for a place where the API's
    * rule is wrong for the reading taught: e.g. it tags the noon of 75:27 as merged into the ra,
@@ -102,7 +104,10 @@ export function applyMarks(segments: readonly TajweedSegment[], marks: readonly 
             `Mark word ${mark.word} letter ${mark.letter} is out of range: the word has ${graphemes.length} letter(s).`,
           )
         }
-        target = { start: word.start + grapheme.index, end: word.start + grapheme.index + grapheme.segment.length }
+        const from = mark.smallLetter ? grapheme.segment.search(SMALL_LETTER_MARK) : 0
+        if (from < 0) throw new Error(`Mark word ${mark.word} letter ${mark.letter} carries no small letter.`)
+        const start = word.start + grapheme.index
+        target = { start: start + from, end: start + grapheme.segment.length }
       }
 
       parts = applyRangeToParts(parts, target, mark.rule, mark.override)

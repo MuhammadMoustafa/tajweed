@@ -64,7 +64,7 @@ export const tafkhimLevels: Lesson = {
       },
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },
-        { word: 2, letter: 6, rule: 'tafkheem' },
+        { word: 2, letter: 5, rule: 'tafkheem' },
       ],
     },
     {

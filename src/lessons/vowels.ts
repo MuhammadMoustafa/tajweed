@@ -66,7 +66,7 @@ export const vowel = (name: VowelName): Vowel => VOWELS.find((v) => v.name === n
 
 /** The sukun and tanween sounds: an Arabic syllable and its IPA, never a bare Latin spelling. */
 export const SOUNDS = {
-  sukun: { syllable: 'أَبْ', ipa: '/ab/' },
+  sukun: { syllable: 'أَبۡ', ipa: '/ab/' },
   fathatan: { syllable: 'بً', ipa: '/an/' },
   dammatan: { syllable: 'بٌ', ipa: '/un/' },
   kasratan: { syllable: 'بٍ', ipa: '/in/' },

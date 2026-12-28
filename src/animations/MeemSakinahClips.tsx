@@ -5,7 +5,7 @@ import type { Clip, ClipStep } from './player/clip'
 
 // Single letters (not Quran text): a meem with a sukun and the letter after it, drawn apart so each
 // can be pointed at. Reading order is right to left, so the meem sits on the right.
-const MEEM = 'مْ'
+const MEEM = 'مۡ'
 const BA = 'بَ'
 const NEXT_MEEM = 'مَ'
 const MERGED_MEEM = 'مّ'

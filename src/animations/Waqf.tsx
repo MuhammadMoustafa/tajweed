@@ -33,8 +33,8 @@ const SIGNS: SignInfo[] = [
     glyph: WAQF_SIGNS.mamnu,
     label: { ar: 'لا تقف', en: 'Do not stop' },
     caption: {
-      ar: 'علامة «لا»: لا تقف عندها، بل صِل. فإن اضطررتَ لنَفَس فارجع قليلًا وابدأ من موضع يصحّ.',
-      en: 'The lam-alif sign: do not stop here, read on. If you must breathe, go back a little and restart from a place that makes sense.',
+      ar: 'علامة «لا»: لا تقف عندها، بل صِل. فإن اضطررتَ لنَفَس فارجع قليلًا وابدأ من موضع يصحّ. (ليست في نص مصحف المدينة المعروض هنا.)',
+      en: 'The lam-alif sign: do not stop here, read on. If you must breathe, go back a little and restart from a place that makes sense. (The Madinah mushaf text shown here does not have it.)',
     },
   },
   {
@@ -82,7 +82,7 @@ export const waqfSigns: Clip = {
 const CHANGES: StopChange[] = [
   {
     before: 'بُ',
-    after: 'بْ',
+    after: 'بۡ',
     label: { ar: 'الحركة تصير سكونًا', en: 'A vowel becomes sukun' },
     caption: {
       ar: 'إذا وقفتَ على حرف متحرك سكّنتَه: تسقط الحركة ويبقى الحرف ساكنًا.',
@@ -91,7 +91,7 @@ const CHANGES: StopChange[] = [
   },
   {
     before: 'بٌ',
-    after: 'بْ',
+    after: 'بۡ',
     label: { ar: 'تنوين الضم والكسر', en: 'Tanween damma or kasra' },
     caption: {
       ar: 'تنوين الضم والتنوين بالكسر يسقطان عند الوقف ويسكن الحرف.',
@@ -109,7 +109,7 @@ const CHANGES: StopChange[] = [
   },
   {
     before: 'بَة',
-    after: 'بَهْ',
+    after: 'بَهۡ',
     label: { ar: 'التاء المربوطة هاء', en: 'Ta marbuta becomes ha' },
     caption: {
       ar: 'التاء المربوطة في آخر الكلمة تُنطق هاءً ساكنة عند الوقف.',

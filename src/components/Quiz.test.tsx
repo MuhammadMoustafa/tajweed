@@ -7,6 +7,7 @@ import { attemptsForLesson } from '../progress'
 import type { DrawnQuestion } from '../quiz/draw'
 import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, verseLetters } from '../lessons/quiz'
 import { ui } from '../i18n/ui'
+import { TANWEEN } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { parseTajweed } from '../tajweed/parse'
 import { Quiz } from './Quiz'
@@ -147,10 +148,10 @@ describe('Quiz', () => {
     const { container, screen } = renderQuiz([ruleQuestion])
     const target = container.querySelectorAll('.quiz-target')
     expect(target).toHaveLength(1)
-    expect(target[0].textContent).toBe('دْ')
+    expect(target[0].textContent).toBe('دۡ')
     expect(target[0]).toHaveStyle({ color: 'var(--tj-quiz-target)' })
     // Named for screen readers too, with its word: 112:3's first dal ends word 2.
-    expect(container.querySelector('.sr-only [lang="ar"]')?.textContent).toBe('دْ')
+    expect(container.querySelector('.sr-only [lang="ar"]')?.textContent).toBe('دۡ')
     expect(container.querySelector('.sr-only')).toHaveTextContent('(word 2)')
     // A short ayah shows whole, named, with nothing to expand.
     expect(container.querySelector('.quran')?.textContent).not.toContain('…')
@@ -175,7 +176,7 @@ describe('Quiz', () => {
     // The ikhfa span over two words: the ayn with tanween, its alif and the fa that causes it.
     const span = ruleRunLetters(markup, 'ikhafa').runs.find((run) =>
       whole.slice(whole.findIndex((l) => l.tapIndex === run[0]), whole.findIndex((l) => l.tapIndex === run.at(-1))).some((l) => l.isSpace) &&
-      whole.find((l) => l.tapIndex === run[0])!.text.includes('\u064B'),
+      TANWEEN.test(whole.find((l) => l.tapIndex === run[0])!.text),
     )!
     expect(span).toHaveLength(3)
     const { container, screen } = renderQuiz([

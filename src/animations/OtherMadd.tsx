@@ -46,7 +46,7 @@ const choicePasses = (bar: MaddPassBar, stop: Bilingual): ClipStep[] =>
     maddCountingSteps({ counts, bar: { ...bar, label, token: 'madd-permissible' }, ready, stop, label }),
   )
 
-const ARID: MaddPassBar = { before: 'بَ', letter: 'ا', after: 'نْ', cause: 'after', token: 'madd-permissible' }
+const ARID: MaddPassBar = { before: 'بَ', letter: 'ا', after: 'نۡ', cause: 'after', token: 'madd-permissible' }
 
 /** Madd ʿarid lis-sukun: stopping makes the last letter sakin after a madd letter; 2, 4 or 6. */
 export const maddArid: Clip = {
@@ -69,7 +69,7 @@ export const maddArid: Clip = {
 }
 
 // Waw rather than ya: the isolated ya in the Quran font is drawn without its dots, like alif maqsurah.
-const LEEN: MaddPassBar = { before: 'بَ', letter: 'وْ', after: 'تْ', cause: 'after', token: 'madd-permissible' }
+const LEEN: MaddPassBar = { before: 'بَ', letter: 'وۡ', after: 'تۡ', cause: 'after', token: 'madd-permissible' }
 
 /** Madd al-leen: waw/ya sakinah after a fatha, stretched only when stopping; 2, 4 or 6. */
 export const maddLeen: Clip = {

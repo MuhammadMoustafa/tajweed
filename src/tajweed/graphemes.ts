@@ -19,6 +19,18 @@ export function splitGraphemes(text: string): TextGrapheme[] {
   return [...GRAPHEMES.segment(text)]
 }
 
+/** The small letters the mushaf writes as marks on the letter before: alif, high ya and high noon. */
+export const SMALL_LETTER_MARK = /[\u0670\u06E7\u06E8]/
+/** A span's first small letter, when only marks come before it there. */
+const LEADING_SMALL_LETTER = /^(\p{M}*?)(?=[\u0670\u06E7\u06E8])/u
+
+/**
+ * `text` of a coloured span, so that a small letter it starts with takes the colour: a browser
+ * paints a mark in its letter's colour unless an invisible word joiner separates the two (which
+ * changes nothing in the shaping). Only for display: the joiner is never part of the text.
+ */
+export const colorableText = (text: string): string => text.replace(LEADING_SMALL_LETTER, '$1\u2060')
+
 interface RuledSegment {
   text: string
   rule?: RuleId
@@ -43,7 +55,8 @@ export interface LetterGrapheme {
  * grapheme, so each letter — not each rule run — can be its own quiz tap target. Graphemes are
  * taken over the whole verse, not per segment: the API sometimes tags a letter but leaves its
  * harakah in the next segment (112:1 tags د but not its tanween), and splitting per segment would
- * make that lone mark its own target. A letter takes the rule of its base character. Spaces stay
+ * make that lone mark its own target. A letter takes the rule of its base character, or when that
+ * has none, the rule of a small letter written on it (the natural madd of the small alif). Spaces stay
  * in the list, in order, so rendering can reproduce them exactly, but are flagged `isSpace` and
  * never get a `tapIndex`.
  */
@@ -58,13 +71,18 @@ export function segmentsToLetters(segments: readonly RuledSegment[]): LetterGrap
   let tapIndex = 0
   for (const { segment, index } of splitGraphemes(text)) {
     const isSpace = segment === ' '
-    const rule = segments[segmentAt[index]].rule
+    let at = segmentAt[index]
+    if (!segments[at].rule) {
+      const mark = segment.search(SMALL_LETTER_MARK)
+      if (mark > 0 && segments[segmentAt[index + mark]].rule) at = segmentAt[index + mark]
+    }
+    const rule = segments[at].rule
     letters.push({
       text: segment,
       ...(rule ? { rule } : {}),
       isSpace,
       tapIndex: isSpace ? undefined : tapIndex++,
-      segment: segmentAt[index],
+      segment: at,
     })
   }
   return letters

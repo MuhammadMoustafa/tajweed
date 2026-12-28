@@ -7,6 +7,18 @@ const ikhlas1 =
   'قُلْ هُوَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ أَحَ<tajweed class=qalaqah>د</tajweed>ٌ <span class=end>١</span>'
 
 describe('applyMarks', () => {
+  it('marks only the small letter written on a letter when asked, and throws when there is none', () => {
+    // A meem with a fatha and a small alif, then a ba: letters, not Quran text.
+    const segments = [{ text: '\u0645\u064E\u0670\u0628' }]
+    const mark = { word: 1, letter: 1, rule: 'tafkheem', smallLetter: true } as const
+    expect(applyMarks(segments, [mark])).toEqual([
+      { text: '\u0645\u064E' },
+      { text: '\u0670', rule: 'tafkheem' },
+      { text: '\u0628' },
+    ])
+    expect(() => applyMarks(segments, [{ ...mark, letter: 2 }])).toThrow(/carries no small letter/)
+  })
+
   it('marks a whole word when letter is omitted', () => {
     const { segments } = parseTajweed(ikhlas1)
     const marked = applyMarks(segments, [{ word: 1, rule: 'tafkheem' }])

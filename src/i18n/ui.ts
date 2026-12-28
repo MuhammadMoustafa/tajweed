@@ -228,8 +228,8 @@ export const ui = {
   aboutSourcesTitle: { ar: 'المصادر والشكر', en: 'Sources and credits' },
   /** Template filled with `{reciter}` (WORD_RECITATION). */
   aboutQuranText: {
-    ar: 'نص القرآن برواية حفص وأسماء السور، وتلاوة الكلمات في الرسوم بصوت {reciter}، من:',
-    en: 'The Quran text (riwayah of Hafs), the surah names, and the word recitations in the clips by {reciter}, from:',
+    ar: 'نص مصحف المدينة برواية حفص (مجمّع الملك فهد لطباعة المصحف الشريف)، وأحكام التلوين، وأسماء السور، وتلاوة الكلمات في الرسوم بصوت {reciter}، من:',
+    en: 'The text of the Madinah mushaf (riwayah of Hafs, King Fahd Complex), the tajweed coloring, the surah names, and the word recitations in the clips by {reciter}, from:',
   },
   aboutAyahAudio: {
     ar: 'تلاوة الآيات في الأمثلة بصوت الشيخ مشاري العفاسي، من:',
@@ -239,9 +239,13 @@ export const ui = {
     ar: 'المتنان (تحفة الأطفال والمقدمة الجزرية)، من:',
     en: 'The two poems (Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah), from:',
   },
+  aboutQuranFont: {
+    ar: 'خط المصحف: «حفص» العثماني من مجمّع الملك فهد لطباعة المصحف الشريف، ويُوزَّع مجانًا دون تعديل:',
+    en: 'Quran font: KFGQPC Hafs Uthmanic Script by the King Fahd Glorious Quran Printing Complex, distributed free of charge and unmodified:',
+  },
   aboutFonts: {
-    ar: 'الخطوط: أميري قرآن، ونوتو نسخ عربي، ونوتو سانس، وكلها برخصة الخطوط المفتوحة من SIL:',
-    en: 'Fonts: Amiri Quran, Noto Naskh Arabic and Noto Sans, via @fontsource, under the SIL Open Font License:',
+    ar: 'خطوط الواجهة: نوتو نسخ عربي ونوتو سانس، برخصة الخطوط المفتوحة من SIL:',
+    en: 'Interface fonts: Noto Naskh Arabic and Noto Sans, via @fontsource, under the SIL Open Font License:',
   },
   aboutFontLicense: { ar: 'نص الرخصة', en: 'License text' },
   aboutReviewTitle: { ar: 'حالة المراجعة', en: 'Review status' },

@@ -2,7 +2,7 @@ import { LETTER_WORDS } from '../animations/words'
 import type { Bilingual } from '../i18n/bilingual'
 import type { WordKey } from '../lessons/types'
 import { splitGraphemes } from '../tajweed/graphemes'
-import { writesLetter, type ArabicLetter } from '../tajweed/letters'
+import { SUKUN, writesLetter, type ArabicLetter } from '../tajweed/letters'
 import { LETTER_IDS, letterNameOf } from './ids'
 
 /**
@@ -242,8 +242,6 @@ export const letterName = (card: LetterCard): Bilingual => letterNameOf(card.let
 
 /** The Quran word the card plays (LETTER_WORDS). */
 export const letterWord = (card: LetterCard): WordKey => LETTER_WORDS[card.letter]
-
-const SUKUN = 'ْ'
 
 /**
  * `text` (a Quran word from the fetched data) split around `letter`: the first grapheme that

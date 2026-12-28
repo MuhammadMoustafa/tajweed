@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Bilingual } from '../i18n/bilingual'
 import { SOUNDS, soundText, VOWELS, type MouthShape, type Vowel } from '../lessons/vowels'
+import { SUKUN } from '../tajweed/letters'
 import type { Clip, ClipStep } from './player/clip'
 
 /** Combining marks, by Unicode code point (not Quran text): a mark drawn on the bare letter ب. */
@@ -8,7 +9,7 @@ export const MARKS = {
   fatha: '\u064E',
   damma: '\u064F',
   kasra: '\u0650',
-  sukun: '\u0652',
+  sukun: SUKUN,
   shadda: '\u0651',
   fathatan: '\u064B',
   dammatan: '\u064C',
@@ -148,8 +149,8 @@ export const foundationsSukun: Clip = {
   title: { ar: 'السكون', en: 'Sukun' },
   steps: [
     step('sukun', soundText(SOUNDS.sukun), { ar: 'السكون', en: 'Sukun' }, {
-      ar: 'السكون: دائرة صغيرة فوق الحرف، معناها أنه بلا حركة؛ يُنطق الحرف وحده ويلتصق بما قبله، مثل أَبْ /ab/.',
-      en: 'Sukun: a small circle above the letter. It means no vowel: the letter is said on its own, joined to the vowel before it, like /ab/.',
+      ar: 'السكون: رأس خاء صغيرة فوق الحرف (كما يُكتب في المصحف)، معناها أنه بلا حركة؛ يُنطق الحرف وحده ويلتصق بما قبله، مثل أَبْ /ab/.',
+      en: 'Sukun: a small head of the letter kha above the letter, as the mushaf writes it. It means no vowel: the letter is said on its own, joined to the vowel before it, like /ab/.',
     }),
   ],
 }

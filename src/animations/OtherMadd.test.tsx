@@ -21,8 +21,8 @@ const pass = (counts: number) => [MADD_READY_MS, ...Array<number>(counts).fill(C
 const stopSteps = (clip: Clip) => clip.steps.flatMap((s, i) => (s.caption?.en.startsWith('Stop') ? [i] : []))
 
 describe.each([
-  ['madd-arid', maddArid, 'نْ'],
-  ['madd-leen', maddLeen, 'تْ'],
+  ['madd-arid', maddArid, 'نۡ'],
+  ['madd-leen', maddLeen, 'تۡ'],
 ])('%s clip (src/animations/OtherMadd.tsx): the cause, then 2, 4 and 6 as choices', (_id, clip, stopped) => {
   it('points at the stopped letter after the madd letter first, then counts one pass per length', () => {
     expect(clip.steps.map((s) => s.duration)).toEqual([CAUSE_MS, ...pass(2), ...pass(4), ...pass(6)])

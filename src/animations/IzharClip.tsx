@@ -7,7 +7,7 @@ import { CLIP_WORDS } from './words'
 
 /** The six throat letters, in the order the poem lists them (hamza, ha, ain, ha, ghain, kha). */
 const THROAT_LETTERS = ['ء', 'هـ', 'ع', 'ح', 'غ', 'خ']
-const NOON = 'نْ'
+const NOON = 'نۡ'
 /** Audio-timed word: the third word of 1:7 (a lesson example), noon sakinah then ain in one word. */
 const WORD = CLIP_WORDS.izharAnamta
 export const LISTEN_MS = 2400

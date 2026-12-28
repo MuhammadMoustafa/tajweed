@@ -104,7 +104,7 @@ const WASL_STEPS: ClipStep[] = [
       ar: 'إذا ابتدأتَ بالكلمة نطقتَ همزة الوصل: الحرف الذي تحته السهم يُنطق بحركة.',
       en: 'If you start with the word, the wasl hamza is read: the letter under the arrow is pronounced, with a vowel.',
     },
-    render: () => <WordFrame rest="لْقَ" pronounced sound={{ ar: 'تبدأ: أَ …', en: 'You begin: a …' }} />,
+    render: () => <WordFrame rest="لۡقَ" pronounced sound={{ ar: 'تبدأ: أَ …', en: 'You begin: a …' }} />,
   },
   {
     duration: EXPLAIN_MS,
@@ -113,7 +113,7 @@ const WASL_STEPS: ClipStep[] = [
       ar: 'إذا وصلتَ الكلمة بما قبلها سقطت همزة الوصل: لا تُنطق، ويتصل الصوت بالحرف الذي بعدها.',
       en: 'If you join the word to what came before it, the wasl hamza drops: it is not read, and the sound before it runs straight into the letter after it.',
     },
-    render: () => <WordFrame prefix="وَ" rest="لْقَ" pronounced={false} sound={{ ar: 'تصل: وَلْ … (لا أَ)', en: 'You join: wa-l … (no a)' }} />,
+    render: () => <WordFrame prefix="وَ" rest="لۡقَ" pronounced={false} sound={{ ar: 'تصل: وَلْ … (لا أَ)', en: 'You join: wa-l … (no a)' }} />,
   },
   {
     duration: LISTEN_MS,
@@ -146,7 +146,7 @@ const VOWEL_STEPS: ClipStep[] = [
       ar: 'في «أل» التعريف نبدأ بالفتح: أَلْ.',
       en: 'In the article al- we start with a fatha: al-.',
     },
-    render: () => <WordFrame rest="لْقَ" pronounced sound={FATHA_A} />,
+    render: () => <WordFrame rest="لۡقَ" pronounced sound={FATHA_A} />,
   },
   {
     duration: EXPLAIN_MS,
@@ -159,9 +159,9 @@ const VOWEL_STEPS: ClipStep[] = [
       <WordFrame
         rest={
           <>
-            {'فْ'}
+            {'فۡ'}
             <tspan fill="var(--accent)">{'عُ'}</tspan>
-            {'لْ'}
+            {'لۡ'}
           </>
         }
         pronounced
@@ -180,9 +180,9 @@ const VOWEL_STEPS: ClipStep[] = [
       <WordFrame
         rest={
           <>
-            {'فْ'}
+            {'فۡ'}
             <tspan fill="var(--accent)">{'عِ'}</tspan>
-            {'لْ'}
+            {'لۡ'}
           </>
         }
         pronounced

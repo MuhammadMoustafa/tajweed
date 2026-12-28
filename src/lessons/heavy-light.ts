@@ -52,22 +52,21 @@ export const heavyLight: Lesson = {
         {
           verseKey: '1:7',
           note: {
-            ar: 'الألف الصغيرة، وهي الحرف الثالث من الكلمة الأولى (باللون الأزرق): تتبع الراء المفخَّمة قبلها فتُفخَّم.',
-            en: 'The small alif, the third letter of the first word (blue): it follows the heavy ra before it, so it is heavy.',
+            ar: 'الألف الصغيرة فوق الحرف الثاني من الكلمة الأولى (باللون الأزرق): تتبع الراء المفخَّمة قبلها فتُفخَّم.',
+            en: 'The small alif above the second letter of the first word (blue): it follows the heavy ra before it, so it is heavy.',
           },
           marks: [
-            { word: 1, letter: 3, rule: 'tafkheem', override: true },
+            { word: 1, letter: 2, rule: 'tafkheem', override: true, smallLetter: true },
           ],
         },
         {
           verseKey: '1:4',
           note: {
-            ar: 'الميم والألف بعدها، وهما الحرفان الأول والثاني من الكلمة الأولى (باللون الأخضر المزرق): الميم مرقَّقة، والألف تتبع الميم فتُرقَّق معها.',
-            en: 'The mim and the alif after it, the first and second letters of the first word (blue-green): the mim is light, so the alif after it is light too.',
+            ar: 'الميم أول حرف في الكلمة الأولى، وفوقها الألف الصغيرة (باللون الأخضر المزرق): الميم مرقَّقة، والألف تتبع الميم فتُرقَّق معها.',
+            en: 'The mim, the first letter of the first word, with the small alif above it (blue-green): the mim is light, so the alif after it is light too.',
           },
           marks: [
-            { word: 1, letter: 1, rule: 'tarqeeq' },
-            { word: 1, letter: 2, rule: 'tarqeeq', override: true },
+            { word: 1, letter: 1, rule: 'tarqeeq', override: true },
           ],
         },
         {
@@ -102,7 +101,7 @@ export const heavyLight: Lesson = {
       },
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },
-        { word: 2, letter: 6, rule: 'tafkheem' },
+        { word: 2, letter: 5, rule: 'tafkheem' },
         { word: 3, letter: 6, rule: 'tafkheem' },
         { word: 1, letter: 2, rule: 'tarqeeq' },
         { word: 3, letter: 4, rule: 'tarqeeq' },
@@ -117,7 +116,7 @@ export const heavyLight: Lesson = {
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },
         { word: 2, letter: 1, rule: 'tarqeeq' },
-        { word: 2, letter: 7, rule: 'tarqeeq' },
+        { word: 2, letter: 6, rule: 'tarqeeq' },
       ],
     },
     {

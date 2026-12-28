@@ -8,9 +8,10 @@ import { ContactLinks } from './ContactLinks'
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const
 const QURAN_FOUNDATION_URL = 'https://quran.com'
 const EVERYAYAH_URL = 'https://everyayah.com'
+/** The King Fahd Complex's font site; its license is inside the font file the app ships. */
+const QURAN_FONT_URL = 'https://fonts.qurancomplex.gov.sa/'
 /** Licence texts shipped with the @fontsource packages (all SIL Open Font License 1.1). */
 const FONTS = [
-  { name: 'Amiri Quran', pkg: 'amiri-quran' },
   { name: 'Noto Naskh Arabic', pkg: 'noto-naskh-arabic' },
   { name: 'Noto Sans', pkg: 'noto-sans' },
 ]
@@ -70,6 +71,12 @@ export function AboutPage() {
             )
           })}
         </ul>
+        <p>
+          {t(ui.aboutQuranFont)}{' '}
+          <a href={QURAN_FONT_URL} {...EXTERNAL}>
+            <bdi>fonts.qurancomplex.gov.sa</bdi>
+          </a>
+        </p>
         <p>{t(ui.aboutFonts)}</p>
         <ul>
           {FONTS.map((font) => (

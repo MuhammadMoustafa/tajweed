@@ -44,7 +44,7 @@ const LEVELS: { syllable: string; label: Bilingual; caption: Bilingual }[] = [
     },
   },
   {
-    syllable: 'صْ',
+    syllable: 'صۡ',
     label: { ar: '٤. سكون', en: '4. Sukun' },
     caption: {
       ar: 'ثم الساكن: يُنطق الحرف مفخَّمًا بلا حركة، وتتأثر قوته بحركة ما قبله.',
@@ -112,7 +112,7 @@ const GHUNNAH_LEVELS: { letter: string; nasal: number; label: Bilingual; heading
     },
   },
   {
-    letter: 'نْ',
+    letter: 'نۡ',
     nasal: 0.85,
     label: { ar: 'الإدغام بغنة', en: 'Idgham with ghunnah' },
     heading: { ar: 'إدغام بغنة: حركتان', en: 'Idgham with ghunnah: 2 counts' },
@@ -122,7 +122,7 @@ const GHUNNAH_LEVELS: { letter: string; nasal: number; label: Bilingual; heading
     },
   },
   {
-    letter: 'نْ',
+    letter: 'نۡ',
     nasal: 0.7,
     label: { ar: 'الإخفاء والإقلاب', en: 'Ikhfa and iqlab' },
     heading: { ar: 'إخفاء وإقلاب: حركتان أخف', en: 'Ikhfa and iqlab: 2 counts, lighter' },
@@ -159,7 +159,7 @@ export const ghunnahLevels: Clip = {
           nasal: 0.25,
           heading: { ar: 'إظهار: غنة طبيعية دون مدّ', en: 'Izhar: natural ghunnah, no stretching' },
           highlight: ['khayshum'],
-          letters: ['نْ'],
+          letters: ['نۡ'],
           names: LETTER_NAMES['ن'],
         }),
     },
@@ -183,7 +183,7 @@ export const idghamNaqis: Clip = {
           nasal: 0.9,
           heading: { ar: 'تبقى الغنة', en: 'The ghunnah remains' },
           highlight: ['khayshum'],
-          letters: ['نْ', 'ي', 'و'],
+          letters: ['نۡ', 'ي', 'و'],
           names: joinBilingual([LETTER_NAMES['ن'], LETTER_NAMES['ي'], LETTER_NAMES['و']]),
         }),
     },
@@ -216,7 +216,7 @@ export const idghamNaqis: Clip = {
           nasal: 0,
           heading: { ar: 'لا غنة ولا أثر', en: 'No ghunnah, no trace' },
           highlight: ['tongue-tip'],
-          letters: ['نْ', 'ل', 'ر'],
+          letters: ['نۡ', 'ل', 'ر'],
           names: joinBilingual([LETTER_NAMES['ن'], LETTER_NAMES['ل'], LETTER_NAMES['ر']]),
         }),
     },

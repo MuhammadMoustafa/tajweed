@@ -10,8 +10,8 @@ import { CLIP_WORDS } from './words'
 const COUNTS = 2
 /** Isolated letters (not Quran text): the noon or the hidden meem, then the ba that causes it. */
 const BA = 'بَ'
-const NOON = 'نْ'
-const MEEM = 'مْ'
+const NOON = 'نۡ'
+const MEEM = 'مۡ'
 
 /** The lips close lightly and the sound goes through the nose (khayshum): where the hidden meem is. */
 const MEEM_REGIONS: MakhrajRegion[] = ['shafatan', 'khayshum']

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useLocale } from '../i18n/LocaleProvider'
 import type { SegmentState } from '../lessons/quiz'
-import { segmentsToLetters } from '../tajweed/graphemes'
+import { colorableText, segmentsToLetters } from '../tajweed/graphemes'
 import { applyMarks, type Mark } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import { ALL_RULES, type RuleId } from '../tajweed/rules'
@@ -116,11 +116,13 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
               const rule = ALL_RULES[seg.rule]
               return (
                 <span key={i} style={{ color: `var(--tj-${rule.color})` }} title={t(rule.name)}>
-                  {seg.text}
+                  {colorableText(seg.text)}
                 </span>
               )
             })}
-      {ayahNumber && !cutAfter && <span className="ayah-number"> ﴿{ayahNumber}﴾</span>}
+      {/* The mushaf font draws the digits as the ornament that ends an ayah; a no-break space
+          keeps it on the ayah's last line. */}
+      {ayahNumber && !cutAfter && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>}
     </p>
   )
 }

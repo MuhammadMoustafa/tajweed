@@ -1,11 +1,11 @@
 import type { Bilingual } from '../i18n/bilingual'
+import { SUKUN } from '../tajweed/letters'
 import type { ColorToken } from '../tajweed/rules'
 import type { Clip, ClipStep } from './player/clip'
 
 // Single letters, not Quran text. Arabic reads right to left: the noon ends the first word (right)
 // and the idgham letter begins the second word (left).
 const FATHA = 'َ'
-const SUKUN = 'ْ'
 const SHADDA = 'ّ'
 const NOON = 'ن'
 

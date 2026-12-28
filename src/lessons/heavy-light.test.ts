@@ -34,18 +34,23 @@ describe('heavy-light lesson', () => {
     expect(examples.map((e) => e.verseKey)).toEqual(['1:7', '1:7', '1:4', '1:7'])
     const expected: { rule: 'tafkheem' | 'tarqeeq'; before?: ArabicLetter }[] = [
       { rule: 'tafkheem', before: 'ض' },
-      // Ra has its own lesson next, so only the alif is colored.
+      // Ra has its own lesson next, so only the small alif written on it is colored.
       { rule: 'tafkheem' },
+      // The meem and the small alif written on it are one letter.
       { rule: 'tarqeeq', before: 'م' },
       { rule: 'tarqeeq', before: 'ل' },
     ]
+    const lengths = [2, 1, 1, 2]
     examples.forEach((example, i) => {
       const colored = coloredLetters(example.verseKey, example.marks)
       const { rule, before } = expected[i]
-      expect(colored.map((l) => l.rule), example.verseKey).toEqual(before ? [rule, rule] : [rule])
+      expect(colored.map((l) => l.rule), example.verseKey).toEqual(Array(lengths[i]).fill(rule))
       if (before) expect(writesLetter(colored[0].text, before), example.verseKey).toBe(true)
-      expect(/[\u0622\u0627\u0670\u0672]/u.test(colored.at(-1)!.text), example.verseKey).toBe(true)
+      expect(/[\u0627\u0653\u0670]/u.test(colored.at(-1)!.text), example.verseKey).toBe(true)
     })
+    const { segments } = parseTajweed(getVerseMarkup('1:7')!)
+    const onRa = applyMarks(segments, examples[1].marks!).filter((s) => s.rule === 'tafkheem')
+    expect(onRa.map((s) => s.text)).toEqual(['\u0670'])
   })
 
   it('leaves Tuhfa uncovered and cites the Jazariyya', () => {

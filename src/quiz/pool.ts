@@ -1,7 +1,7 @@
 import { compareVerseKeys } from '../data/quran'
 import { ruleRunLetters } from '../lessons/quiz'
 import type { VerseKey } from '../lessons/types'
-import { derivedMarks, isDerivedRule, type DerivedRuleId } from '../tajweed/derived'
+import { derivedMarks, isDerivedRule, TANWEEN, type DerivedRuleId } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { writesLetter, type ArabicLetter } from '../tajweed/letters'
 import { applyMarks } from '../tajweed/marks'
@@ -24,7 +24,7 @@ export const isPoolRule = (rule: RuleId): rule is PoolRuleId =>
  */
 export interface QuizPool {
   source: { name: string; url: string; fetchedAt: string }
-  /** `text_uthmani_tajweed` markup of every verse the tiers below list. */
+  /** The mushaf text with tajweed markup of every verse the tiers below list. */
   verses: Record<string, string>
   /** For each API or derived rule, verse keys (mushaf order) that exercise it, by difficulty. */
   rules: Partial<Record<PoolRuleId, Record<Difficulty, VerseKey[]>>>
@@ -67,7 +67,7 @@ const writesAny = (letter: string, letters: readonly ArabicLetter[]) => letters.
 /** For a derived rule, which letters without it are the likely wrong taps. */
 const DECOYS: Record<(typeof POOL_DERIVED_RULES)[number], (letter: string) => boolean> = {
   // Noons and tanween that have another rule.
-  izhar: (l) => l.startsWith('ن') || /[\u064B-\u064D]/.test(l),
+  izhar: (l) => l.startsWith('ن') || TANWEEN.test(l),
   // Light letters with a heavy twin.
   tafkheem: (l) => writesAny(l, ['س', 'ت', 'د', 'ذ', 'ز', 'ك']),
   tarqeeq: (l) => writesAny(l, ['خ', 'ص', 'ض', 'غ', 'ط', 'ق', 'ظ']),

@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// Self-hosted fonts so the app works offline. Quran script is separate from the UI fonts.
-import '@fontsource/amiri-quran/arabic-400.css'
+// Self-hosted fonts so the app works offline. The Quran-script font (--font-quran, declared in
+// styles.css) is separate from the UI fonts.
 import '@fontsource/noto-naskh-arabic/arabic-400.css'
 import '@fontsource/noto-naskh-arabic/arabic-700.css'
 import '@fontsource/noto-sans/latin-400.css'

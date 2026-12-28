@@ -36,16 +36,16 @@ const COLORED: Record<string, RegExp[]> = {
   // Sakt: the small high seen on the last letter of the word paused on.
   '18:1': [/^اۜ$/],
   '36:52': [/^اۜ/],
-  '75:27': [/^نْۜ$/], // the noon, although the API tags it as merged into the ra
-  '83:14': [/^لْۜ$/],
+  '75:27': [/^نۡۜ$/], // the noon, although the API tags it as merged into the ra
+  '83:14': [/^لۡۜ$/],
   // Imalah: the ra with the low diamond; tas-hil: the second hamza's seat; ishmam: the letter with the diamond.
   '11:41': [/^ر۪$/],
   '41:44': [/^ا/],
-  '12:11': [/۫/],
-  // Sad or seen: small seen above, above, below, none.
+  '12:11': [/\u06EC/],
+  // Sad or seen: small seen above, above, below (the mushaf font draws it under the sad), none.
   '2:245': [/^صۜ/],
   '7:69': [/^صۜ/],
-  '52:37': [/^صۣ/],
+  '52:37': [/^صۜ/],
   '88:22': [/^ص[ً-ْ]*$/],
   // Two ways: the kasra lam, the three dads, the small ya.
   '49:11': [/^لِ$/],

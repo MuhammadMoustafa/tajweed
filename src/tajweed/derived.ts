@@ -7,7 +7,7 @@
  * Not teacher-checked.
  */
 import { splitGraphemes } from './graphemes'
-import { writesLetter } from './letters'
+import { SUKUN, writesLetter } from './letters'
 import type { Mark } from './marks'
 import { parseTajweed } from './parse'
 import type { CustomRuleId, RuleId, TajweedRuleId } from './rules'
@@ -21,17 +21,18 @@ const FATHA = '\u064E'
 const DAMMA = '\u064F'
 const KASRA = '\u0650'
 const SHADDA = '\u0651'
-const SUKUN = '\u0652'
 const DAGGER_ALIF = '\u0670'
-const TANWEEN = /[\u064B-\u064D]/
+/** Tanween: the stacked signs and the mushaf's "open" ones (before letters that hide or merge it). */
+export const TANWEEN = /[\u064B-\u064D\u0656\u0657\u065E]/
+const TANWEEN_FATH = /[\u064B\u0657]/
 /** Any mark that makes a letter pronounced as itself: a vowel, tanween, shadda or sukun. */
-const VOWELLED = /[\u064B-\u0652]/
+const VOWELLED = /[\u064B-\u0651\u0656\u0657\u065E\u06E1]/
 /** Waqf signs (the sakt seen U+06DC is not one). */
-const WAQF_SIGN = /[\u06D6-\u06DB]/
+export const WAQF_SIGN = /[\u06D6-\u06DB]/
 /** A letter read as seen instead of sad, or both ways (2:245, 7:69, 52:37), and sakt. */
 const SMALL_SEEN = /[\u06DC\u06E3]/
-/** The "not pronounced" circles of the Uthmani text. */
-const SILENT_SIGN = /[\u06DF\u06E0]/
+/** The "not pronounced" circles of the mushaf: the round one and the rectangular one. */
+const SILENT_SIGN = /[\u0652\u06E0]/
 /** A letter, or a tatweel carrying a hamza or a dagger alif. */
 const LETTER = /(?!\u0640)\p{L}|\u0640[\u0654\u0655\u0670]/u
 
@@ -83,7 +84,7 @@ function izhar(letters: readonly Letter[]): Letter[] | undefined {
     if (!tanween && !sakinah) continue
     let j = i + 1
     // The silent alif after a double fatha.
-    if (at.text.includes('\u064B') && letters[j] && 'اى'.includes(letters[j].base) && !VOWELLED.test(letters[j].text)) j++
+    if (TANWEEN_FATH.test(at.text) && letters[j] && 'اى'.includes(letters[j].base) && !VOWELLED.test(letters[j].text)) j++
     const next = letters[j]
     if (!next) continue
     const merged = [at, next].some((l) => l.api && NOON_RULES.includes(l.api))
@@ -156,7 +157,7 @@ function weightOf(letters: readonly Letter[], i: number, previous: Weight | unde
     // A madd letter (alif, waw, ya, or their small forms) takes the weight of the letter before it.
     if ('اىوي\u0640\u06E5\u06E6'.includes(base) && (!api || api.startsWith('madda'))) {
       // After a double fatha the alif is only said when stopping at the end of the verse.
-      if (letters[i - 1]?.text.includes('\u064B') && i < letters.length - 1) return SILENT
+      if (TANWEEN_FATH.test(letters[i - 1]?.text ?? '') && i < letters.length - 1) return SILENT
       return previous === 'tarqeeq' ? 'tarqeeq' : undefined
     }
     // A hidden noon or meem takes the weight of the letter after it: only the light case is kept.
@@ -194,7 +195,7 @@ export function taggedEvery(markup: string, rule: RuleId): boolean {
   const shows: Partial<Record<RuleId, (l: Letter) => boolean>> = {
     ghunnah: (l) => 'نم'.includes(l.base) && l.text.includes(SHADDA) && l.api !== rule,
     ham_wasl: (l) => l.base === 'ٱ' && l.api !== rule,
-    slnt: (l) => l.text.includes('\u06DF') && l.api !== rule,
+    slnt: (l) => l.text.includes('\u0652') && l.api !== rule,
     madda_obligatory: (l) => l.text.includes('\u0653') && !l.api?.startsWith('madda'),
   }
   const missed = shows[rule]

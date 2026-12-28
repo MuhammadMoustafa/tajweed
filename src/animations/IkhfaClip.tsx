@@ -43,7 +43,7 @@ const frame = ({ noon, nasal, next, letters, highlight = [] }: FrameProps) => (
         ) : (
           <>
             <span className="makharij-letter" data-current style={{ opacity: 0.25 + 0.75 * noon }}>
-              نْ
+              نۡ
             </span>
             {next && (
               <span className="makharij-letter" data-current>

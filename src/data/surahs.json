@@ -2,7 +2,7 @@
   "source": {
     "name": "Quran Foundation API (quran.com) — chapters: name_arabic and name_simple",
     "url": "https://api.quran.com/api/v4/chapters?language=en",
-    "fetchedAt": "2026-09-29"
+    "fetchedAt": "2026-12-28"
   },
   "names": {
     "1": {

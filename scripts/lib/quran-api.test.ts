@@ -9,7 +9,7 @@ import {
   fetchTajweedVerses,
   fetchVerseWords,
   parseSurahNames,
-  parseTajweedVerses,
+  parseVerseTexts,
   parseVerseWords,
   refreshQuranData,
   SURAH_COUNT,
@@ -17,7 +17,7 @@ import {
   type VerseWordsResponse,
 } from './quran-api.ts'
 
-// A real `/verses/by_key/1:1?words=true&word_fields=text_uthmani&audio=6` response (trimmed to the
+// A real `/verses/by_key/1:1?words=true&word_fields=text_qpc_hafs&audio=6` response (trimmed to the
 // fields parseVerseWords reads) — the Quran text in it comes from the API, never typed here. Every
 // other fixture below uses placeholder strings that are obviously not Quran text.
 const response = fixture as VerseWordsResponse
@@ -40,7 +40,7 @@ describe('parseVerseWords', () => {
     const words = parseVerseWords(response, '1:1')
     const spoken = response.verse.words.filter((w) => w.char_type_name === 'word')
     expect(Object.keys(words).map(Number)).toEqual(spoken.map((w) => w.position))
-    for (const w of spoken) expect(words[w.position].text).toBe(w.text_uthmani)
+    for (const w of spoken) expect(words[w.position].text).toBe(w.text_qpc_hafs)
     expect(words[3].audio).toEqual({
       url: 'https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001001.mp3',
       start: 1190,
@@ -77,8 +77,8 @@ describe('parseVerseWords', () => {
 
   it('R6: rejects a word with empty text or a missing or repeated position', () => {
     const words = response.verse.words
-    const emptyText = words.map((w, i) => (i === 0 ? { ...w, text_uthmani: '' } : w))
-    expect(() => parseVerseWords(withVerse({ words: emptyText }), '1:1')).toThrow(/word 1 text_uthmani/)
+    const emptyText = words.map((w, i) => (i === 0 ? { ...w, text_qpc_hafs: '' } : w))
+    expect(() => parseVerseWords(withVerse({ words: emptyText }), '1:1')).toThrow(/word 1 text_qpc_hafs/)
     const noPosition = words.map((w, i) => (i === 1 ? { ...w, position: undefined } : w))
     expect(() => parseVerseWords(withVerse({ words: noPosition }), '1:1')).toThrow(/words\[1\] has position/)
     const repeated = words.map((w, i) => (i === 2 ? { ...w, position: 2 } : w))
@@ -91,32 +91,35 @@ describe('parseVerseWords', () => {
   })
 })
 
-describe('parseTajweedVerses', () => {
-  it('maps the requested verse key to its markup', () => {
-    expect(parseTajweedVerses({ verses: [{ verse_key: '1:1', text_uthmani_tajweed: 'fixture-markup' }] }, '1:1')).toEqual({
+describe('parseVerseTexts', () => {
+  const field = 'text_uthmani_tajweed'
+  const parse = (body: unknown, key?: string) => parseVerseTexts(body, field, key)
+
+  it('maps the requested verse key to its text', () => {
+    expect(parse({ verses: [{ verse_key: '1:1', text_uthmani_tajweed: 'fixture-markup' }] }, '1:1')).toEqual({
       '1:1': 'fixture-markup',
     })
   })
 
-  it('R6: rejects a requested verse without its text field', async () => {
+  it('R6: rejects a requested verse without its text field, naming the URL', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(ok({ verses: [{ verse_key: '1:1' }] })))
     await expect(fetchTajweedVerses('1:1')).rejects.toThrow(/verse_key=1:1: verse 1:1 text_uthmani_tajweed .*undefined/)
   })
 
   it('R6: rejects empty text, another verse, extra verses and malformed keys', () => {
     const verse = (key: unknown, text: unknown = 'fixture-markup') => ({ verse_key: key, text_uthmani_tajweed: text })
-    expect(() => parseTajweedVerses({ verses: [verse('1:1', ' ')] }, '1:1')).toThrow(/text_uthmani_tajweed/)
-    expect(() => parseTajweedVerses({ verses: [verse('1:2')] }, '1:1')).toThrow(/1:1: expected only that verse/)
-    expect(() => parseTajweedVerses({ verses: [verse('1:1'), verse('1:2')] }, '1:1')).toThrow(/expected only/)
-    expect(() => parseTajweedVerses({ verses: [verse('1-1')] }, '1:1')).toThrow(/not a verse key: "1-1"/)
-    expect(() => parseTajweedVerses({ verses: 'none' }, '1:1')).toThrow(/verses is not an array/)
+    expect(() => parse({ verses: [verse('1:1', ' ')] }, '1:1')).toThrow(/text_uthmani_tajweed/)
+    expect(() => parse({ verses: [verse('1:2')] }, '1:1')).toThrow(/1:1: expected only that verse/)
+    expect(() => parse({ verses: [verse('1:1'), verse('1:2')] }, '1:1')).toThrow(/expected only/)
+    expect(() => parse({ verses: [verse('1-1')] }, '1:1')).toThrow(/not a verse key: "1-1"/)
+    expect(() => parse({ verses: 'none' }, '1:1')).toThrow(/verses is not an array/)
   })
 
   it('R6: the full fetch needs every verse, each key once', () => {
     const all = Array.from({ length: VERSE_COUNT }, (_, i) => ({ verse_key: `1:${i + 1}`, text_uthmani_tajweed: 'fixture-markup' }))
-    expect(Object.keys(parseTajweedVerses({ verses: all }))).toHaveLength(VERSE_COUNT)
-    expect(() => parseTajweedVerses({ verses: all.slice(1) })).toThrow(`expected ${VERSE_COUNT} verses, got ${VERSE_COUNT - 1}`)
-    expect(() => parseTajweedVerses({ verses: [...all.slice(1), all[1]] })).toThrow(/verse 1:2 appears twice/)
+    expect(Object.keys(parse({ verses: all }))).toHaveLength(VERSE_COUNT)
+    expect(() => parse({ verses: all.slice(1) })).toThrow(`expected ${VERSE_COUNT} verses, got ${VERSE_COUNT - 1}`)
+    expect(() => parse({ verses: [...all.slice(1), all[1]] })).toThrow(/verse 1:2 appears twice/)
   })
 })
 
@@ -160,7 +163,8 @@ describe('refreshQuranData (R7)', () => {
   afterEach(() => rm(dir, { recursive: true, force: true }))
 
   const responses = () => [
-    ok({ verses: [{ verse_key: '1:1', text_uthmani_tajweed: 'fixture-markup' }] }),
+    ok({ verses: [{ verse_key: '1:1', text_uthmani_tajweed: 'fixture-markup <span class=end>١</span>' }] }),
+    ok({ verses: [{ verse_key: '1:1', text_qpc_hafs: 'fixture-mushaf ١' }] }),
     ok(response),
     ok({ chapters: chapters() }),
   ]
@@ -174,12 +178,12 @@ describe('refreshQuranData (R7)', () => {
     expect(await run()).toEqual({ verses: 1, words: 2, surahs: SURAH_COUNT })
     const files = await snapshot()
     expect(Object.keys(files)).toEqual(['quran-words.json', 'quran.json', 'surahs.json'])
-    expect(JSON.parse(files['quran.json']).verses).toEqual({ '1:1': 'fixture-markup' })
+    expect(JSON.parse(files['quran.json']).verses).toEqual({ '1:1': 'fixture-mushaf <span class=end>١</span>' })
     expect(Object.keys(JSON.parse(files['quran-words.json']).words)).toEqual(['1:1:1', '1:1:2'])
     expect(JSON.parse(files['surahs.json']).names['1']).toEqual({ ar: 'fixture-ar-1', en: 'fixture-en-1' })
   })
 
-  it.each([1, 2])('leaves every file unchanged when request %i after a successful one fails', async (failing) => {
+  it.each([1, 2, 3])('leaves every file unchanged when request %i after a successful one fails', async (failing) => {
     const fetchStub = vi.fn()
     responses().forEach((r, i) => fetchStub.mockResolvedValueOnce(i === failing ? failed : r))
     vi.stubGlobal('fetch', fetchStub)
@@ -191,7 +195,7 @@ describe('refreshQuranData (R7)', () => {
   it('leaves every file unchanged when the last response is malformed', async () => {
     const fetchStub = vi.fn()
     const all = responses()
-    all[2] = ok({ chapters: chapters(113) })
+    all[3] = ok({ chapters: chapters(113) })
     for (const r of all) fetchStub.mockResolvedValueOnce(r)
     vi.stubGlobal('fetch', fetchStub)
     await expect(run()).rejects.toThrow(/113 chapters/)

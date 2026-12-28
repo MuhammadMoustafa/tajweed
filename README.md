@@ -15,4 +15,4 @@ npm install
 npm run dev
 ```
 
-Quran text: Quran Foundation API (`text_uthmani_tajweed`, Hafs). Recitation audio: EveryAyah (Mishary Alafasy).
+Quran text: the Madinah mushaf text (King Fahd Complex, `text_qpc_hafs`) with the tajweed rules of `text_uthmani_tajweed`, from the Quran Foundation API (Hafs), shown in the KFGQPC Hafs Uthmanic font (src/assets/fonts, with its license). Recitation audio: EveryAyah (Mishary Alafasy).

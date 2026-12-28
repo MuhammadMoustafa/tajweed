@@ -216,7 +216,7 @@ const SAKT_STEPS: ClipStep[] = [
     },
     render: letters(
       [
-        { text: 'نْ', x: 330, color: SPECIAL, role: 'special' },
+        { text: 'نۡ', x: 330, color: SPECIAL, role: 'special' },
         { text: 'رَ', x: 170 },
       ],
       { ar: 'نْ … (سكتة) … رَ', en: 'n … (pause) … ra' },
@@ -232,7 +232,7 @@ const SAKT_STEPS: ClipStep[] = [
     },
     render: letters(
       [
-        { text: 'لْ', x: 330, color: SPECIAL, role: 'special' },
+        { text: 'لۡ', x: 330, color: SPECIAL, role: 'special' },
         { text: 'رَ', x: 170 },
       ],
       { ar: 'لْ … (سكتة) … رَ', en: 'l … (pause) … ra' },

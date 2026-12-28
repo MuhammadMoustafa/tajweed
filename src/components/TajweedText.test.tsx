@@ -27,8 +27,20 @@ describe('TajweedText', () => {
     expect(container.querySelector('.quran')?.textContent).toContain('ٱللَّهُ')
   })
 
+  it('colors a small alif apart from its letter with a word joiner that the text does not hold', () => {
+    const { container } = render(
+      <LocaleProvider>
+        <TajweedText markup={'\u0645\u064E<tajweed class=madda_normal>\u0670</tajweed>'} />
+      </LocaleProvider>,
+    )
+    expect(container.querySelector('.quran span')!.textContent).toBe('\u2060\u0670')
+    expect(container.querySelector('.quran')!.textContent).toBe('\u0645\u064E\u2060\u0670')
+  })
+
   it('shows the ayah number', () => {
     const { container } = renderText()
-    expect(container.querySelector('.ayah-number')).toHaveTextContent('﴿١﴾')
+    expect(container.querySelector('.ayah-number')).toHaveTextContent('١')
+    // The mushaf font draws the ornament around the digits: no brackets of our own.
+    expect(container.querySelector('.ayah-number')!.textContent).toBe('\u00A0١')
   })
 })

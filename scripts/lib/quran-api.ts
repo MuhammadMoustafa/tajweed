@@ -1,7 +1,7 @@
 /**
- * The one place scripts call the Quran Foundation API: tajweed markup (Hafs), shared by
- * fetch-quran (lesson examples) and build-quiz-pool (the whole Quran), and the words clips play
- * (their text and a recitation's per-word timings) and the surah names, for fetch-quran.
+ * The one place scripts call the Quran Foundation API: the mushaf text with tajweed markup (Hafs),
+ * shared by fetch-quran (lesson examples) and build-quiz-pool (the whole Quran), and the words
+ * clips play (their text and a recitation's per-word timings) and the surah names, for fetch-quran.
  *
  * Every response is checked at runtime before it becomes domain data: a missing or empty field, a
  * verse key other than the one requested, a duplicate or missing chapter or a non-finite timing
@@ -12,8 +12,11 @@ import type { QuranWord } from '../../src/data/quran.ts'
 import type { VerseKey, WordKey } from '../../src/lessons/types.ts'
 import { compareVerseKeys, splitWordKey } from '../../src/data/quran.ts'
 import { fetchJson, writeJsonFiles, type StagingFs } from './fetch.ts'
+import { toMushafMarkup } from './mushaf.ts'
 
 export const TAJWEED_API = 'https://api.quran.com/api/v4/quran/verses/uthmani_tajweed'
+/** The King Fahd Complex's mushaf text, which the app shows (with the rules of TAJWEED_API). */
+export const MUSHAF_API = 'https://api.quran.com/api/v4/quran/verses/qpc_hafs'
 
 /** Verses in the whole Quran (Hafs numbering), which a full fetch must return exactly. */
 export const VERSE_COUNT = 6236
@@ -22,8 +25,10 @@ export const SURAH_COUNT = 114
 
 /** Attribution stored alongside every generated JSON file. */
 export const tajweedSource = () => ({
-  name: 'Quran Foundation API (quran.com) — text_uthmani_tajweed, riwayat Hafs',
-  url: TAJWEED_API,
+  name:
+    'Quran Foundation API (quran.com) — text_qpc_hafs (King Fahd Complex mushaf text) with the tajweed ' +
+    'rules of text_uthmani_tajweed, riwayat Hafs',
+  url: MUSHAF_API,
   fetchedAt: new Date().toISOString().slice(0, 10),
 })
 
@@ -60,21 +65,21 @@ function checkVerseKey(value: unknown, what: string): string {
   return value
 }
 
-// --- tajweed markup -------------------------------------------------------------------------
+// --- verses ---------------------------------------------------------------------------------
 
 /**
- * Verse key → `text_uthmani_tajweed` markup from one `/quran/verses/uthmani_tajweed` response.
- * With `verseKey`, the response must hold exactly that verse; without, all VERSE_COUNT verses,
- * each key once. Every verse needs a nonempty markup string.
+ * Verse key → `field` from one `/quran/verses/…` response. With `verseKey`, the response must
+ * hold exactly that verse; without, all VERSE_COUNT verses, each key once. Every verse needs a
+ * nonempty string.
  */
-export function parseTajweedVerses(body: unknown, verseKey?: string): Record<string, string> {
+export function parseVerseTexts(body: unknown, field: 'text_uthmani_tajweed' | 'text_qpc_hafs', verseKey?: string): Record<string, string> {
   const verses = array(record(body, 'response').verses, 'verses')
   const result: Record<string, string> = {}
   verses.forEach((v, i) => {
     const verse = record(v, `verses[${i}]`)
     const key = checkVerseKey(verse.verse_key, `verses[${i}].verse_key`)
     if (key in result) throw new Error(`verse ${key} appears twice`)
-    result[key] = text(verse.text_uthmani_tajweed, `verse ${key} text_uthmani_tajweed`)
+    result[key] = text(verse[field], `verse ${key} ${field}`)
   })
   const keys = Object.keys(result)
   if (verseKey !== undefined) {
@@ -88,12 +93,15 @@ export function parseTajweedVerses(body: unknown, verseKey?: string): Record<str
 }
 
 /**
- * Verse key → `text_uthmani_tajweed` markup. With `verseKey`, just that verse (throws if the API
- * returns anything else); without, all 6,236 verses in one call.
+ * Verse key → the mushaf text in `text_uthmani_tajweed`'s markup (toMushafMarkup). With
+ * `verseKey`, just that verse (throws if the API returns anything else); without, all 6,236
+ * verses in one call per text.
  */
 export async function fetchTajweedVerses(verseKey?: string): Promise<Record<string, string>> {
-  const url = verseKey ? `${TAJWEED_API}?verse_key=${verseKey}` : TAJWEED_API
-  return fetchJson(url, (body) => parseTajweedVerses(body, verseKey))
+  const query = verseKey ? `?verse_key=${verseKey}` : ''
+  const tajweed = await fetchJson(TAJWEED_API + query, (body) => parseVerseTexts(body, 'text_uthmani_tajweed', verseKey))
+  const mushaf = await fetchJson(MUSHAF_API + query, (body) => parseVerseTexts(body, 'text_qpc_hafs', verseKey))
+  return Object.fromEntries(Object.entries(tajweed).map(([key, markup]) => [key, toMushafMarkup(markup, mushaf[key], key)]))
 }
 
 // --- words and their timings ----------------------------------------------------------------
@@ -102,12 +110,12 @@ export async function fetchTajweedVerses(verseKey?: string): Promise<Record<stri
 export const VERSE_BY_KEY_API = 'https://api.quran.com/api/v4/verses/by_key'
 
 const verseWordsUrl = (verseKey: string, recitationId: number) =>
-  `${VERSE_BY_KEY_API}/${verseKey}?words=true&word_fields=text_uthmani&audio=${recitationId}`
+  `${VERSE_BY_KEY_API}/${verseKey}?words=true&word_fields=text_qpc_hafs&audio=${recitationId}`
 
 /** Attribution for src/data/quran-words.json. */
 export const wordsSource = (recitationId: number) => ({
   name:
-    'Quran Foundation API (quran.com) — word text_uthmani, riwayat Hafs; audio: recitation ' +
+    'Quran Foundation API (quran.com) — word text_qpc_hafs (King Fahd Complex mushaf text), riwayat Hafs; audio: recitation ' +
     `${recitationId} (Mahmoud Khalil al-Husary, murattal), per-ayah files with per-word timing segments`,
   url: verseWordsUrl('{verse_key}', recitationId),
   recitationId,
@@ -119,7 +127,7 @@ export interface VerseWordsResponse {
   verse: {
     verse_key: string
     /** Every word of the ayah, then its end marker (`char_type_name: 'end'`). */
-    words: { position: number; char_type_name: string; text_uthmani: string }[]
+    words: { position: number; char_type_name: string; text_qpc_hafs: string }[]
     /**
      * The ayah's audio file (protocol-relative, e.g. `//mirrors.quranicaudio.com/…/001001.mp3`)
      * and one segment per word: `[index, position, startMs, endMs]`, `index` = `position - 1`.
@@ -156,7 +164,7 @@ export function parseVerseWords(body: unknown, expectedKey: string): Record<numb
     if (typeof position !== 'number' || !Number.isInteger(position) || position <= previous) {
       throw new Error(`${key}: words[${i}] has position ${show(position)} after ${previous}`)
     }
-    spoken.push({ position, text: text(word.text_uthmani, `${key}: word ${position} text_uthmani`) })
+    spoken.push({ position, text: text(word.text_qpc_hafs, `${key}: word ${position} text_qpc_hafs`) })
   })
   if (spoken.length === 0) throw new Error(`${key}: no words in API response`)
 

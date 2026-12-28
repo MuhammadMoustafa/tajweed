@@ -58,12 +58,13 @@ describe('About page: cards', () => {
         expect.arrayContaining([
           'https://quran.com',
           'https://everyayah.com',
+          'https://fonts.qurancomplex.gov.sa/',
           'https://www.alukah.net/sharia/0/57837/',
           'https://www.alukah.net/sharia/0/58168/',
           'https://github.com/MuhammadMoustafa/tajweed',
         ]),
       )
-      expect(hrefs.filter((h) => h?.includes('/@fontsource/'))).toHaveLength(3)
+      expect(hrefs.filter((h) => h?.includes('/@fontsource/'))).toHaveLength(2)
       expect(screen.getByText(formatTemplate(locale, ui.appVersion, { version: APP_VERSION }))).toHaveClass('app-version')
     }
   })

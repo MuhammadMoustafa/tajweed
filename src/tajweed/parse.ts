@@ -15,7 +15,8 @@ export interface ParsedAyah {
 const TAG = /<(\/?)(tajweed|span)(?:\s+class=([\w-]+))?>/g
 
 /**
- * Parse the Quran Foundation `text_uthmani_tajweed` markup into plain segments.
+ * Parse the Quran Foundation tajweed markup (`text_uthmani_tajweed`'s tags, over the mushaf text
+ * once fetched) into plain segments.
  * We never render the API string as HTML; this is the only place its markup is interpreted.
  */
 export function parseTajweed(markup: string): ParsedAyah {

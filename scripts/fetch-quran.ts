@@ -1,5 +1,5 @@
 /**
- * Downloads the tajweed-annotated Uthmani text (Hafs) for every verse referenced by a lesson, or
+ * Downloads the mushaf text (Hafs) with tajweed markup for every verse referenced by a lesson, or
  * holding a fetched word, and writes it to src/data/quran.json; and, for every Quran word a clip
  * or the letters page plays (src/animations/words.ts), its text and where the reciter (WORD_RECITATION) says it in the ayah's
  * audio, written to src/data/quran-words.json; and every surah's name (Arabic and English), written
