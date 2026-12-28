@@ -20,9 +20,16 @@ test.describe('tajweed rule coloring', () => {
       for (let i = 0; i < allExamples(lesson).length; i++) {
         const block = quranBlocks.nth(i)
         const ruleSpan = block.locator('span[title]').first()
-        await expect(ruleSpan).toBeVisible()
+        // Attached, not visible: a span holding only the small alif written on the letter before it
+        // has no box of its own, though its mark is painted.
+        await expect(ruleSpan).toBeAttached()
+        await expect(block).toBeVisible()
         const style = await ruleSpan.getAttribute('style')
         expect(style).toMatch(/color:\s*var\(--tj-[\w-]+\)/)
+        // In the mushaf font like the text around it, not the Arabic interface font.
+        const font = await block.evaluate((el) => getComputedStyle(el).fontFamily)
+        await expect(ruleSpan).toHaveCSS('font-family', font)
+        await expect(block.locator('.ayah-number')).toHaveCSS('font-family', font)
       }
     })
   }

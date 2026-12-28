@@ -7,6 +7,20 @@ describe('splitGraphemes', () => {
     const graphemes = splitGraphemes('لَّهُ')
     expect(graphemes.map((g) => g.segment)).toEqual(['لَّ', 'هُ'])
   })
+
+  // Lam, tatweel, hamza above: letters and marks, not Quran text.
+  it('keeps a vowel written on a tatweel with the letter before it', () => {
+    expect(splitGraphemes('\u0644\u0640\u064E\u0645')).toEqual([
+      { segment: '\u0644\u0640\u064E', index: 0 },
+      { segment: '\u0645', index: 3 },
+    ])
+  })
+
+  it('leaves a tatweel that carries a letter of its own apart', () => {
+    for (const carried of ['\u0654\u064E', '\u06E7']) {
+      expect(splitGraphemes(`\u0644\u0640${carried}`).map((g) => g.segment)).toEqual(['\u0644', `\u0640${carried}`])
+    }
+  })
 })
 
 describe('colorableText', () => {

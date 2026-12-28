@@ -1626,6 +1626,19 @@ main {
 }
 
 /* Quran text: font-size/line-height only on the block, never on the colored spans inside it. */
+/* `:lang(ar)` above puts the UI font on every element: the colored parts of Quran text and of a
+   clip's syllables keep the Quran font of the text around them. */
+.quran span,
+.anim-letter tspan,
+.anim-word tspan {
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.quran .ayah-number {
+  font-family: var(--font-quran);
+}
+
 .quran {
   font-family: var(--font-quran);
   font-size: clamp(1.6rem, 5vw, 2.2rem);
@@ -2039,11 +2052,11 @@ main {
 
 .letter-card-glyph {
   font-size: 3rem;
-  /* Amiri Quran's tails (ج ح خ ع غ م ي) reach about 0.55em below the baseline, far past a 1.4 line
-     box, and no letter rises above 0.8em: room below for the tails, the unused top trimmed. */
+  /* In the mushaf font a letter's ink lies between 0.28em and 1.44em down a 1.4 line box (the
+     tails of ج ح خ ع غ م ي reach lowest): room below for the tails, the unused top trimmed. */
   display: block;
-  padding-block-end: 0.55em;
-  margin-block-start: -0.4em;
+  padding-block-end: 0.1em;
+  margin-block-start: -0.2em;
 }
 
 .letter-card .lesson-card-action {

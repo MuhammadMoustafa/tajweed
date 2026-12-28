@@ -9,14 +9,23 @@ export interface TextGrapheme {
   index: number
 }
 
+/** A tatweel holding only the vowel of the letter before it (the mushaf stretches kalla this way). */
+const CARRIED_VOWEL = /^\u0640[\u064B-\u0652\u06E1]+$/
+
 /**
  * Splits `text` into grapheme clusters via `Intl.Segmenter`, so a letter stays joined with any
- * harakat/shadda/sukun it carries as a single unit. The only place this app calls
- * `Intl.Segmenter` — everything that needs grapheme boundaries (hand-placed marks, letter-level
- * quiz targets) goes through this function.
+ * harakat/shadda/sukun it carries as a single unit, including a vowel the mushaf writes on a
+ * tatweel after it. The only place this app calls `Intl.Segmenter` — everything that needs
+ * grapheme boundaries (hand-placed marks, letter-level quiz targets) goes through this function.
  */
 export function splitGraphemes(text: string): TextGrapheme[] {
-  return [...GRAPHEMES.segment(text)]
+  const letters: TextGrapheme[] = []
+  for (const { segment, index } of GRAPHEMES.segment(text)) {
+    const before = letters.at(-1)
+    if (before && CARRIED_VOWEL.test(segment)) before.segment += segment
+    else letters.push({ segment, index })
+  }
+  return letters
 }
 
 /** The small letters the mushaf writes as marks on the letter before: alif, high ya and high noon. */

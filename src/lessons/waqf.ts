@@ -43,7 +43,7 @@ export const waqf: Lesson = {
             ar: 'علامة «صلى» على الحرف الملوَّن في أول الآية: الوصل أولى.',
             en: 'The sad-lam sign on the colored letter, in the first word: continuing is better.',
           },
-          marks: [{ word: 1, letter: 4, rule: 'waqf_sign' }],
+          marks: [{ word: 1, letter: 3, rule: 'waqf_sign' }],
         },
         {
           verseKey: '3:74',
