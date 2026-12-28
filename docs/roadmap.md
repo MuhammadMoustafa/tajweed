@@ -103,3 +103,4 @@ in brackets picks the agent.
 | T50 | #82 | [task] The unit 9 practice quizzes (al-Fatiha, al-Ikhlas and al-Falaq, al-Nas, al-Asr and al-Kawthar) ask only about ayahs of their own surahs, not verses from the whole Quran or earlier-lesson reviews. Asked by the maintainer 2026-12-27. | none | done |
 | T51 | #83 | [task] Step-by-step lessons: one idea at a time with Next, earlier ideas stay above, pop-up checks where needed. | mockup approval | blocked |
 | T52 | #84 | [task] Scrolled content shows under the phone status bar (clock, battery) in the Android app: keep that strip opaque on every page. Reported by the maintainer with a screenshot 2026-12-27 (0.2.4, imalah lesson); mockup first. | mockup approval | blocked |
+| T53 | #85 | [task] Heavy/light lesson: a section on alif (follows the letter before it), and fix the finer-tafkhim sentence about where alif is taught. Asked by the maintainer 2026-12-27; mockup first. | mockup approval | blocked |
