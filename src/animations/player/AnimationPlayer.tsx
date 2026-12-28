@@ -38,7 +38,7 @@ const SOUND_OFF =
 /**
  * Plays a clip like a video the learner controls: paused at step 1 until they press play, with
  * play/pause, replay, step back/forward, a seek bar marked at each step, 0.5×/1× speed and the
- * current step's caption. Space plays or pauses; the arrow keys step (reversed in RTL, where the
+ * current step's caption (a one-step clip has no step count or step buttons). Space plays or pauses; the arrow keys step (reversed in RTL, where the
  * timeline runs right to left). With reduced motion every step shows its end state, untweened.
  * A step with audio (ClipStep.audio) plays it as the step starts playing and holds until it ends;
  * such a clip gets a mute toggle and, on those steps, a line naming the reciter and the word.
@@ -75,7 +75,9 @@ export function AnimationPlayer({ clip, clock = frameClock, audio }: AnimationPl
 
   const index = currentStep(state)
   const step = clip.steps[index]
-  const stepLabel = formatTemplate(locale, ui.stepOf, { step: index + 1, total: clip.steps.length })
+  // A one-step clip has nothing to count or to step through.
+  const stepped = clip.steps.length > 1
+  const stepLabel = stepped ? formatTemplate(locale, ui.stepOf, { step: index + 1, total: clip.steps.length }) : undefined
   const isRtl = dirOf(locale) === 'rtl'
   const atStart = time === 0 && !playing
   const spans = useMemo(() => labelSpans(clip), [clip])
@@ -129,7 +131,7 @@ export function AnimationPlayer({ clip, clock = frameClock, audio }: AnimationPl
       </div>
 
       <p className="player-caption" aria-live="polite">
-        <span className="player-step-count">{stepLabel}</span>
+        {stepLabel && <span className="player-step-count">{stepLabel}</span>}
         {step.caption && <span className="player-caption-text">{t(step.caption)}</span>}
         {step.audio && (
           <span className="player-audio-credit">
@@ -188,14 +190,16 @@ export function AnimationPlayer({ clip, clock = frameClock, audio }: AnimationPl
         <button type="button" aria-label={t(ui.replay)} onClick={() => dispatch({ type: 'replay' })}>
           <Icon d={REPLAY} />
         </button>
-        <button
-          type="button"
-          className="player-directional"
-          aria-label={t(ui.stepBack)}
-          onClick={() => dispatch({ type: 'step', by: -1 })}
-        >
-          <Icon d={STEP_BACK} />
-        </button>
+        {stepped && (
+          <button
+            type="button"
+            className="player-directional"
+            aria-label={t(ui.stepBack)}
+            onClick={() => dispatch({ type: 'step', by: -1 })}
+          >
+            <Icon d={STEP_BACK} />
+          </button>
+        )}
         <button
           type="button"
           className="player-play"
@@ -204,14 +208,16 @@ export function AnimationPlayer({ clip, clock = frameClock, audio }: AnimationPl
         >
           <Icon d={playing ? PAUSE : PLAY} />
         </button>
-        <button
-          type="button"
-          className="player-directional"
-          aria-label={t(ui.stepForward)}
-          onClick={() => dispatch({ type: 'step', by: 1 })}
-        >
-          <Icon d={STEP_FORWARD} />
-        </button>
+        {stepped && (
+          <button
+            type="button"
+            className="player-directional"
+            aria-label={t(ui.stepForward)}
+            onClick={() => dispatch({ type: 'step', by: 1 })}
+          >
+            <Icon d={STEP_FORWARD} />
+          </button>
+        )}
         <div className="player-speed" role="group" aria-label={t(ui.speed)}>
           {SPEEDS.map((option) => (
             <button

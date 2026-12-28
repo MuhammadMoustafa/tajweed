@@ -109,6 +109,14 @@ describe('AnimationPlayer', () => {
     expect(player.querySelector('.player-big-play')).not.toBeNull()
   })
 
+  it('has no step count or step buttons when the clip is one step', () => {
+    const { screen } = renderPlayer('en', { ...clip, steps: clip.steps.slice(0, 1) })
+    expect(screen.queryByText(/^Step /)).toBeNull()
+    expect(screen.queryByRole('button', { name: /step/i })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument()
+    expect(screen.getByRole('slider')).not.toHaveAttribute('aria-valuetext')
+  })
+
   it('plays through steps on its clock, tweening the frame, and pauses', () => {
     const { screen, advance, running } = renderPlayer()
     fireEvent.click(screen.getByRole('button', { name: 'Play' }))
