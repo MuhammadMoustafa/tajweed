@@ -108,4 +108,4 @@ in brackets picks the agent.
 | T55 | #87 | [task] Review every lesson and quiz: no repetitions, no unclear questions; fix what is found. Maintainer 2026-12-27, before 0.2.5. | none | done |
 | T56 | #88 | [task-easy] Android app: check for updates at every start, not once a day (as Laser Pointer does). Maintainer 2026-12-28. | none | done |
 | T57 | #89 | [task-easy] Update banner: the step button and Later on one line under the message. Maintainer 2026-12-28; mockup first. | none | in-progress |
-| T58 | #90 | [task-easy] Android app: the system Back button goes back a page instead of closing the app. Maintainer 2026-12-28. | none | in-progress |
+| T58 | #90 | [task-easy] Android app: the system Back button goes back a page instead of closing the app. Maintainer 2026-12-28. | none | done |
