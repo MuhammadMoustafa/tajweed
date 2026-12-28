@@ -16,8 +16,6 @@ export type WordKey = `${number}:${number}:${number}`
 
 export interface LessonExample {
   verseKey: VerseKey
-  /** A heading above the ayah, naming what it shows. */
-  title?: Bilingual
   note: Bilingual
   /** Hand-placed highlights for rules the API markup doesn't tag; see src/tajweed/marks.ts. */
   marks?: Mark[]
@@ -25,7 +23,7 @@ export interface LessonExample {
 
 export interface LessonSection {
   heading?: Bilingual
-  body: Bilingual
+  body?: Bilingual
   /** A clip played under this section, e.g. one makharij area per section. */
   animation?: AnimationId
   /** A link shown under the section's text, to another page of the app (a hash route, e.g. `#/letters`). */
@@ -34,6 +32,8 @@ export interface LessonSection {
   examples?: LessonExample[]
   /** Rules colored in this section's examples, when they are not the lesson's `focusRules`. */
   highlight?: RuleId[]
+  /** In a stepped lesson: the index in `Lesson.quiz` of a choice question asked under this step. */
+  check?: number
 }
 
 /**
@@ -73,6 +73,8 @@ export interface Lesson {
   title: Bilingual
   summary: Bilingual
   sections: LessonSection[]
+  /** The sections are steps, shown one more at a time with a Next button, one idea each. */
+  stepped?: boolean
   /** The lesson's main clip, shown beside the text (first on phones); sections can add their own. */
   animation?: AnimationId
   /** Rules colored in this lesson's examples; everything else renders uncolored. */

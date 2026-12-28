@@ -21,7 +21,7 @@ describe('foundations lessons', () => {
 
   it('give each visual section its own clip', () => {
     const ids = (l: (typeof UNIT)[number]) => l.sections.flatMap((s) => (s.animation ? [s.animation] : []))
-    expect(ids(foundationsHarakat)).toEqual(['foundations-harakat', 'foundations-sukun'])
+    expect(ids(foundationsHarakat)).toEqual(['foundations-fatha', 'foundations-damma', 'foundations-kasra', 'foundations-sukun'])
     expect(ids(foundationsShaddahTanween)).toEqual(['foundations-shadda', 'foundations-tanween'])
     for (const id of [...ids(foundationsHarakat), ...ids(foundationsShaddahTanween)])
       expect(ANIMATIONS[id as keyof typeof ANIMATIONS].steps.length).toBeGreaterThan(0)
@@ -38,7 +38,7 @@ describe('foundations lessons', () => {
     expect(count).toBe(29)
     expect(Object.keys(LETTER_SIFAT)).toHaveLength(count)
     expect(foundations.summary.en).toContain(String(count))
-    expect(foundations.sections[0].body.en).toContain(`has ${count} letters`)
+    expect(foundations.sections[0].body!.en).toContain(`has ${count} letters`)
     const question = foundations.quiz!.find((q) => q.kind === 'choice' && q.options.some((o) => o.en === String(count)))
     expect(question?.kind === 'choice' && question.options[question.correctIndex].en).toBe(String(count))
   })
@@ -48,11 +48,13 @@ describe('foundations lessons', () => {
   })
 
   it('teaches each short vowel by mouth, syllable, word and IPA, in both languages', () => {
-    const sec = foundationsHarakat.sections[0].body
-    for (const v of VOWELS)
+    VOWELS.forEach((v, i) => {
+      const step = foundationsHarakat.sections[i + 1]
+      expect(step.animation).toBe(`foundations-${v.name}`)
       for (const lang of ['ar', 'en'] as const)
-        for (const part of [v.syllable, v.word, v.ipa, v.mouthDoes[lang]]) expect(sec[lang]).toContain(part)
-    expect(sec.en).toContain('approximate')
+        for (const part of [v.syllable, v.word, v.ipa, v.mouthDoes[lang]]) expect(step.body![lang]).toContain(part)
+      expect(step.body!.en).toContain('approximate')
+    })
   })
 
   it('never gives a vowel as a bare Latin letter: Arabic quiz options carry no Latin letters', () => {

@@ -20,7 +20,7 @@ describe.each(['ar', 'en'] as const)('heavy-light alif section in %s', (locale) 
     const section = container.querySelectorAll('.lesson-text > section')[alifIndex] as HTMLElement
     const alif = heavyLight.sections[alifIndex]
     expect(within(section).getByRole('heading', { level: 3, name: alif.heading![locale] })).toBeInTheDocument()
-    expect(within(section).getByText(alif.body[locale])).toBeInTheDocument()
+    expect(within(section).getByText(alif.body![locale])).toBeInTheDocument()
 
     const examples = section.querySelectorAll('.example')
     expect(examples).toHaveLength(4)

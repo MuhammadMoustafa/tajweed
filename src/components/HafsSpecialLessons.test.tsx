@@ -84,7 +84,7 @@ describe('Hafs special words unit (L23)', () => {
       expect(document.documentElement).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr')
       const screen = within(container)
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(lesson.title[locale])
-      for (const section of lesson.sections) expect(screen.getByText(section.body[locale])).toBeInTheDocument()
+      for (const section of lesson.sections) expect(screen.getByText(section.body![locale])).toBeInTheDocument()
 
       for (const { verseKey, note } of allExamples(lesson)) {
         const card = example(container, verseKey)

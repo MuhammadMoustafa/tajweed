@@ -31,7 +31,8 @@ describe('lessons', () => {
       expectBothLanguages(lesson.summary, `${id}.summary`)
       lesson.sections.forEach((s, i) => {
         if (s.heading) expectBothLanguages(s.heading, `${id}.sections[${i}].heading`)
-        expectBothLanguages(s.body, `${id}.sections[${i}].body`)
+        if (s.body) expectBothLanguages(s.body, `${id}.sections[${i}].body`)
+        if (s.check !== undefined) expect(lesson.quiz?.[s.check]?.kind, `${id}.sections[${i}].check`).toBe('choice')
       })
       allExamples(lesson).forEach((e) => expectBothLanguages(e.note, `${id} example ${e.verseKey}`))
       for (const text of MATN_IDS) {

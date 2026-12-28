@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { LESSONS } from '../src/lessons'
 import { hasQuiz } from '../src/lessons/quiz'
 import { CUSTOM_RULE_IDS } from '../src/tajweed/rules'
+import { showAllSteps } from './steps'
 
 // Iterates LESSONS so a newly added lesson's quiz page is covered automatically.
 test.describe('quiz page', () => {
@@ -11,13 +12,17 @@ test.describe('quiz page', () => {
       // The quiz lives on its own page now, not at the end of the lesson.
       await expect(page.locator('.quiz')).toHaveCount(0)
 
-      await page.locator('.test-yourself').click()
+      // A stepped lesson offers the quiz at its last step.
+      await showAllSteps(page, lesson)
+      const quizLink = page.locator(`a[href="#/lesson/${lesson.id}/quiz"]`)
+      await quizLink.click()
       await expect(page).toHaveURL(new RegExp(`#/lesson/${lesson.id}/quiz$`))
       await expect(page.locator('.quiz-question').first()).toBeVisible()
 
       await page.locator('.quiz-page .back').click()
       await expect(page).toHaveURL(new RegExp(`#/lesson/${lesson.id}$`))
-      await expect(page.locator('.test-yourself')).toBeVisible()
+      await showAllSteps(page, lesson)
+      await expect(quizLink).toBeVisible()
     })
   }
 

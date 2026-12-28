@@ -1,11 +1,13 @@
 import { expect, test } from '@playwright/test'
 import { allExamples, LESSONS } from '../src/lessons'
+import { showAllSteps } from './steps'
 
 // Iterates LESSONS so a newly added lesson is covered automatically.
 test.describe('tajweed rule coloring', () => {
   for (const lesson of LESSONS) {
     test(`${lesson.id} examples render colored rule spans`, async ({ page }) => {
       await page.goto(`/#/lesson/${lesson.id}`)
+      await showAllSteps(page, lesson)
       // Scoped to example cards: quizzes and other sections may render Quran text too.
       const quranBlocks = page.locator('.example .quran')
       await expect(quranBlocks).toHaveCount(allExamples(lesson).length)

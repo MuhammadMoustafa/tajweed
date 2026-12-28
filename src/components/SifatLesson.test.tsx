@@ -57,7 +57,7 @@ describe('sifat lesson (L20)', () => {
     const screen = within(container)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(sifat.title[locale])
     for (const section of sifat.sections) {
-      expect(screen.getByText(section.body[locale])).toBeInTheDocument()
+      expect(screen.getByText(section.body![locale])).toBeInTheDocument()
     }
     expect(container.querySelectorAll('.section-animation .player')).toHaveLength(8)
     const verses = container.querySelectorAll('.quran')

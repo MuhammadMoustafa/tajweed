@@ -33,7 +33,7 @@ describe('sounds are given as an Arabic syllable or word plus IPA, never as Lati
     const [section] = foundationsShaddahTanween.sections.filter((s) => s.heading?.en === 'Tanween')
     const quiz = foundationsShaddahTanween.quiz!.find((q) => q.prompt.en.includes('tanween kasr'))!
     for (const s of [SOUNDS.fathatan, SOUNDS.dammatan, SOUNDS.kasratan]) {
-      for (const text of [section.body.ar, section.body.en]) expect(text).toContain(`${s.syllable} ${s.ipa}`)
+      for (const text of [section.body!.ar, section.body!.en]) expect(text).toContain(`${s.syllable} ${s.ipa}`)
       expect(quiz.kind === 'choice' && quiz.options.some((o) => o.ar.includes(s.syllable) && o.en.includes(s.ipa))).toBe(true)
     }
   })
@@ -41,10 +41,10 @@ describe('sounds are given as an Arabic syllable or word plus IPA, never as Lati
   it("the madd letters' section gives each long vowel as its syllable, IPA and word, in both languages", () => {
     const section = naturalMadd.sections.find((s) => s.heading?.en === 'The madd letters')!
     for (const { long } of VOWELS) {
-      for (const text of [section.body.ar, section.body.en]) {
+      for (const text of [section.body!.ar, section.body!.en]) {
         for (const part of [long.syllable, long.ipa, long.word]) expect(text).toContain(part)
       }
-      expect(section.body.en).toContain(long.englishLike)
+      expect(section.body!.en).toContain(long.englishLike)
     }
   })
 })

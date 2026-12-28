@@ -51,7 +51,7 @@ describe('madd when stopping lesson (L16, L16b)', () => {
     const screen = within(container)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(lesson.title[locale])
     for (const section of lesson.sections.slice(1)) {
-      expect(screen.getByText(section.body[locale])).toBeInTheDocument()
+      expect(screen.getByText(section.body![locale])).toBeInTheDocument()
     }
     expect(container.querySelectorAll('.section-animation .player')).toHaveLength(3)
     for (const quran of container.querySelectorAll('.quran')) {

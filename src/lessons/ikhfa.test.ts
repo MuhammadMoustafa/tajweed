@@ -17,8 +17,8 @@ describe('ikhfa lesson', () => {
 
   it('ends with a summary of the four rules, in both languages', () => {
     const last = lesson.sections[lesson.sections.length - 1]
-    expect(last.body.en).toMatch(/Izhar.*Idgham.*Iqlab.*Ikhfa/)
-    expect(last.body.ar).toMatch(/الإظهار.*الإدغام.*الإقلاب.*الإخفاء/)
+    expect(last.body!.en).toMatch(/Izhar.*Idgham.*Iqlab.*Ikhfa/)
+    expect(last.body!.ar).toMatch(/الإظهار.*الإدغام.*الإقلاب.*الإخفاء/)
   })
 
   it('colors ikhafa in every example', () => {

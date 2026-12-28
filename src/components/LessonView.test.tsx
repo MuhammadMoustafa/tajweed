@@ -4,6 +4,7 @@ import { LocaleProvider } from '../i18n/LocaleProvider'
 import { LESSONS } from '../lessons'
 import { hasQuiz } from '../lessons/quiz'
 import type { Lesson } from '../lessons/types'
+import { showAllSteps } from '../test/steps'
 import { LessonView } from './LessonView'
 
 const lesson = LESSONS[0]
@@ -53,6 +54,7 @@ describe('LessonView', () => {
     'links lesson %s to its quiz page (if it has a quiz) instead of showing the quiz inline',
     (_id, shown) => {
       const { container, screen } = renderLesson(shown)
+      showAllSteps(container)
       expect(container.querySelector('.quiz')).toBeNull()
       const link = screen.queryByRole('link', { name: /Test yourself/ })
       if (hasQuiz(shown)) expect(link).toHaveAttribute('href', `#/lesson/${shown.id}/quiz`)

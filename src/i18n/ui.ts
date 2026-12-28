@@ -64,6 +64,11 @@ export const ui = {
   quizNeeded: { ar: 'تحتاج إلى {needed} من {total} لإتمام الدرس.', en: 'You need {needed} of {total} to complete the lesson.' },
   correctLetters: { ar: 'الحروف الصحيحة', en: 'Correct letters' },
   testYourself: { ar: 'اختبر نفسك', en: 'Test yourself' },
+  stepNext: { ar: 'التالي', en: 'Next' },
+  stepProgress: { ar: 'تقدّمك في الدرس', en: 'Your progress in the lesson' },
+  stepCheck: { ar: 'تحقّق:', en: 'Check:' },
+  stepRight: { ar: 'أحسنت', en: 'Well done' },
+  stepWrong: { ar: 'حاول مرة أخرى', en: 'Try again' },
   backToLesson: { ar: 'العودة إلى الدرس', en: 'Back to the lesson' },
   quizScope: {
     ar: 'أسئلة في أحكام هذا الدرس، من أمثلته ومن آيات القرآن، وقد يُضاف إليها سؤال أو سؤالان من دروس سابقة.',

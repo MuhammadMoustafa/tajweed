@@ -140,10 +140,10 @@ const harakaStep = (v: Vowel): ClipStep => ({
   render: frame(v.name, v.syllable, undefined, { shape: v.mouth, word: v.word, ipa: v.ipa }),
 })
 
-export const foundationsHarakat: Clip = {
-  title: { ar: 'الحركات الثلاث', en: 'The three harakat' },
-  steps: VOWELS.map(harakaStep),
-}
+/** One clip per haraka, for the lesson's step on it. */
+const harakaClip = (v: Vowel): Clip => ({ title: v.label, steps: [harakaStep(v)] })
+
+export const [foundationsFatha, foundationsDamma, foundationsKasra] = VOWELS.map(harakaClip)
 
 export const foundationsSukun: Clip = {
   title: { ar: 'السكون', en: 'Sukun' },

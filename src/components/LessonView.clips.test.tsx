@@ -4,6 +4,7 @@ import { ANIMATIONS } from '../animations'
 import type { Clip } from '../animations/player/clip'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { LESSONS } from '../lessons'
+import { showAllSteps } from '../test/steps'
 import { LessonView } from './LessonView'
 
 // Records which clip each player is given, by its registry id, so the test can count plays per id.
@@ -30,6 +31,7 @@ const renderedClips = (lessonId: string) => {
       <LessonView lesson={lesson} />
     </LocaleProvider>,
   )
+  showAllSteps(container)
   return Array.from(container.querySelectorAll('[data-clip]'), (el) => el.getAttribute('data-clip'))
 }
 

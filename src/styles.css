@@ -940,6 +940,120 @@ main {
   margin-block: 0.75rem;
 }
 
+/* A stepped lesson (LessonSteps.tsx): steps stack up, the button to the next one stays in reach. */
+.lesson.stepped {
+  padding-block-end: 5rem;
+}
+
+.step {
+  scroll-margin-top: calc(var(--top-inset) + 1.5rem);
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.step-progress {
+  position: sticky;
+  top: var(--top-inset);
+  z-index: 1;
+  background: var(--bg);
+  padding-block: 0.5rem;
+}
+
+.step-progress progress {
+  display: block;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 0.3rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.step-progress progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.step-progress progress::-webkit-progress-value {
+  background: var(--success-text);
+}
+
+.step-progress progress::-moz-progress-bar {
+  background: var(--success-text);
+}
+
+.step-next {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 2;
+  padding: 0.75rem 1rem calc(0.75rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  background: var(--bg);
+}
+
+.step-next > * {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  margin-inline: auto;
+  padding: 0.6rem;
+  border: 1px solid var(--success-text);
+  border-radius: 2rem;
+  background: var(--success-text);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.step-check-fold {
+  overflow: hidden;
+}
+
+.step-check {
+  margin-block: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--next);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--next-fill) 18%, var(--surface));
+}
+
+.step-check p {
+  margin: 0.5rem 0 0;
+}
+
+/* One row when the answers are short; long ones wrap and share the rows. */
+.step-check-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+
+.step-check-options button {
+  flex: 1 1 auto;
+  padding: 0.4rem;
+  border: 1px solid var(--muted);
+  border-radius: 2rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.step-check-options button.right {
+  border-color: var(--tj-quiz-correct);
+  color: var(--tj-quiz-correct);
+}
+
+.step-check-options button.wrong {
+  border-color: var(--tj-quiz-wrong);
+  color: var(--tj-quiz-wrong);
+}
+
 /* AnimationPlayer (src/animations/player/AnimationPlayer.tsx) */
 .player {
   display: grid;
@@ -1658,12 +1772,8 @@ main {
   margin-block-end: 0.75rem;
 }
 
-.example h4 {
-  margin: 0;
-}
-
-/* A titled example shows a detail of the writing itself: large enough to see a small letter. */
-.example h4 + .quran {
+/* A section with its own colors shows a detail of the writing: large enough to see a small letter. */
+.writing-detail .quran {
   font-size: 2.5rem;
 }
 

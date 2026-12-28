@@ -1,13 +1,14 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { VOWELS } from '../lessons/vowels'
-import { foundationsHarakat, foundationsShadda, foundationsSukun, foundationsTanween, MARKS } from './FoundationsClips'
+import { foundationsDamma, foundationsFatha, foundationsKasra, foundationsShadda, foundationsSukun, foundationsTanween, MARKS } from './FoundationsClips'
 
-const CLIPS = { foundationsHarakat, foundationsShadda, foundationsSukun, foundationsTanween }
+const HARAKAT = [foundationsFatha, foundationsDamma, foundationsKasra]
+const CLIPS = { foundationsFatha, foundationsDamma, foundationsKasra, foundationsShadda, foundationsSukun, foundationsTanween }
 
 describe('foundations clips (src/animations/FoundationsClips.tsx)', () => {
-  it('has 3 + 1 + 1 + 3 steps, each labelled in both languages', () => {
-    expect(foundationsHarakat.steps).toHaveLength(3)
+  it('has one step per haraka, then 1 + 1 + 3 steps, each labelled in both languages', () => {
+    for (const clip of HARAKAT) expect(clip.steps).toHaveLength(1)
     expect(foundationsSukun.steps).toHaveLength(1)
     expect(foundationsShadda.steps).toHaveLength(1)
     expect(foundationsTanween.steps).toHaveLength(3)
@@ -30,12 +31,12 @@ describe('foundations clips (src/animations/FoundationsClips.tsx)', () => {
   })
 
   it('shows the mark still travelling at the start of a step', () => {
-    const { container } = render(<>{foundationsHarakat.steps[0].render(0)}</>)
+    const { container } = render(<>{foundationsFatha.steps[0].render(0)}</>)
     expect(container.querySelector('[data-landed]')).toBeNull()
   })
 
   it('shows a distinct mouth shape per haraka, with syllable, word and IPA at the end of the step', () => {
-    const shapes = foundationsHarakat.steps.map((s, i) => {
+    const shapes = HARAKAT.flatMap((clip) => clip.steps).map((s, i) => {
       const { container } = render(<>{s.render(1)}</>)
       expect(container.querySelector('[data-landed]')!.textContent).toBe(VOWELS[i].syllable)
       const sound = container.querySelector('[data-sound]')!.textContent!

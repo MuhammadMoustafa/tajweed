@@ -33,7 +33,7 @@ describe.each(PRACTICE.map((l) => [l.id, l] as const))('practice lesson %s (L22)
     const screen = within(container)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(lesson.title[locale])
     for (const section of lesson.sections) {
-      expect(screen.getByText(section.body[locale])).toBeInTheDocument()
+      expect(screen.getByText(section.body![locale])).toBeInTheDocument()
       if (section.heading) expect(screen.getByRole('heading', { name: section.heading[locale] })).toBeInTheDocument()
     }
     const legend = [...container.querySelectorAll<HTMLElement>('.legend li')].map((li) => li.textContent?.trim())
