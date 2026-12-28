@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocale } from '../i18n/LocaleProvider'
 import { formatTemplate, ui } from '../i18n/ui'
 import { APP_VERSION } from './appVersion'
-import { browserStorage, dismissVersion, startupUpdateCheck } from './check'
+import { browserStorage, checkForUpdate, dismissVersion } from './check'
 import { isAndroidApp } from './platform'
 import { updateTransfer, type UpdateTransfer } from './transfer'
 import { UpdateInstall } from './UpdateInstall'
@@ -10,8 +10,8 @@ import { useUpdatePrompt } from './useUpdatePrompt'
 
 /**
  * "A new version is available" with its install (UpdateInstall) and Later, in the Android APK only, while
- * the release is not put off with Later (useUpdatePrompt), or while a step needs the person. The daily
- * check (startupUpdateCheck) finds the release; the header's Update button takes over after Later.
+ * the release is not put off with Later (useUpdatePrompt), or while a step needs the person. The check
+ * at each start finds the release; the header's Update button takes over after Later.
  * Renders nothing in a browser, the PWA or the iOS app, and nothing while offline or on any error.
  */
 export function UpdateBanner({ transfer = updateTransfer }: { transfer?: UpdateTransfer }) {
@@ -20,7 +20,7 @@ export function UpdateBanner({ transfer = updateTransfer }: { transfer?: UpdateT
 
   useEffect(() => {
     if (!isAndroidApp()) return
-    void startupUpdateCheck(APP_VERSION, { storage: browserStorage() })
+    void checkForUpdate(APP_VERSION, { storage: browserStorage() })
   }, [])
 
   if (!release || !showBanner) return null

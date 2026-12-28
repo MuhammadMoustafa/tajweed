@@ -1,15 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
-  CHECK_INTERVAL_MS,
   checkForUpdate,
   clearDismissal,
   dismissVersion,
   forgetRelease,
-  isCheckDue,
   rememberRelease,
   releaseFromApi,
   releaseFromStored,
-  startupUpdateCheck,
   storedRelease,
   type UpdateStorage,
 } from './check'
@@ -34,8 +31,6 @@ function memoryStorage(): UpdateStorage & { data: Map<string, string> } {
 const answering = (body: unknown, ok = true) =>
   vi.fn(async () => ({ ok, json: async () => body }) as Response) as unknown as typeof fetch & ReturnType<typeof vi.fn>
 
-const DAY = CHECK_INTERVAL_MS
-const T0 = Date.UTC(2026, 9, 1, 8)
 
 describe('releaseFromApi', () => {
   it('takes the version without its v and the tajweed.apk asset', () => {
@@ -98,17 +93,34 @@ describe('checkForUpdate', () => {
   })
 })
 
-describe('isCheckDue', () => {
-  it('is due with no record, a day after the last check, or when the clock went back', () => {
+describe('the check at each start', () => {
+  it.each([
+    ['up to date', '0.3.0'],
+    ['the update was put off with Later', '0.2.0'],
+  ])('asks again every time when %s', async (_, current) => {
     const storage = memoryStorage()
-    expect(isCheckDue(T0, storage)).toBe(true)
-    storage.setItem('tajweed.update.lastCheck', String(T0))
-    expect(isCheckDue(T0 + DAY - 1, storage)).toBe(false)
-    expect(isCheckDue(T0 + DAY, storage)).toBe(true)
-    expect(isCheckDue(T0 - 1, storage)).toBe(true)
+    dismissVersion('0.3.0', storage)
+    const fetch = answering(latest())
+    await checkForUpdate(current, { fetch, storage })
+    await checkForUpdate(current, { fetch, storage })
+    expect(fetch).toHaveBeenCalledTimes(2)
   })
 
-  it('is due when storage is missing or throws', () => {
+  it('keeps what was stored after a failed check', async () => {
+    const storage = memoryStorage()
+    await checkForUpdate('0.2.0', { fetch: answering(latest()), storage })
+    await checkForUpdate('0.2.0', { fetch: answering({}, false), storage })
+    expect(storedRelease('0.2.0', storage)).toEqual({ version: '0.3.0', downloadUrl: APK_URL })
+  })
+
+  it('forgets the stored release when the latest version is the running one', async () => {
+    const storage = memoryStorage()
+    rememberRelease({ version: '0.3.0', downloadUrl: APK_URL }, storage)
+    await checkForUpdate('0.3.0', { fetch: answering(latest()), storage })
+    expect(storedRelease('0.2.0', storage)).toBeUndefined()
+  })
+
+  it('does not throw when storage throws', () => {
     const throwing: UpdateStorage = {
       getItem: () => {
         throw new Error('blocked')
@@ -117,65 +129,7 @@ describe('isCheckDue', () => {
         throw new Error('blocked')
       },
     }
-    expect(isCheckDue(T0, undefined)).toBe(true)
-    expect(isCheckDue(T0, throwing)).toBe(true)
     expect(() => dismissVersion('0.3.0', throwing)).not.toThrow()
-  })
-})
-
-describe('startupUpdateCheck', () => {
-  it.each([
-    ['up to date', '0.3.0'],
-    ['the update was put off with Later', '0.2.0'],
-  ])('checks at most once a day when %s', async (_, current) => {
-    const storage = memoryStorage()
-    dismissVersion('0.3.0', storage)
-    const fetch = answering(latest())
-    await startupUpdateCheck(current, { fetch, storage, now: () => T0 })
-    await startupUpdateCheck(current, { fetch, storage, now: () => T0 + DAY / 2 })
-    expect(fetch).toHaveBeenCalledTimes(1)
-    await startupUpdateCheck(current, { fetch, storage, now: () => T0 + DAY })
-    expect(fetch).toHaveBeenCalledTimes(2)
-  })
-
-  it('keeps a waiting update, so it is offered again at the next start', async () => {
-    const storage = memoryStorage()
-    const fetch = answering(latest())
-    const waiting = { version: '0.3.0', downloadUrl: APK_URL }
-    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 })
-    expect(storedRelease('0.2.0', storage)).toEqual(waiting)
-    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + 1000 })
-    expect(fetch).toHaveBeenCalledTimes(2)
-    expect(storedRelease('0.2.0', storage)).toEqual(waiting)
-  })
-
-  it('tries again at the next startup after a failed check, and keeps what was stored', async () => {
-    const storage = memoryStorage()
-    await startupUpdateCheck('0.2.0', { fetch: answering(latest()), storage, now: () => T0 })
-    await startupUpdateCheck('0.2.0', { fetch: answering({}, false), storage, now: () => T0 + DAY })
-    expect(storedRelease('0.2.0', storage)).toEqual({ version: '0.3.0', downloadUrl: APK_URL })
-    const fetch = answering(latest())
-    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY + 1000 })
-    expect(fetch).toHaveBeenCalledTimes(1)
-  })
-
-  it('a put-off version still counts as the day check: no request until a day has passed', async () => {
-    const storage = memoryStorage()
-    dismissVersion('0.3.0', storage)
-    const fetch = answering(latest())
-    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 })
-    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY / 2 })
-    expect(fetch).toHaveBeenCalledTimes(1)
-    await startupUpdateCheck('0.2.0', { fetch, storage, now: () => T0 + DAY })
-    expect(fetch).toHaveBeenCalledTimes(2)
-    expect(storedRelease('0.2.0', storage)).toEqual({ version: '0.3.0', downloadUrl: APK_URL })
-  })
-
-  it('forgets the stored release when the latest version is the running one', async () => {
-    const storage = memoryStorage()
-    rememberRelease({ version: '0.3.0', downloadUrl: APK_URL }, storage)
-    await startupUpdateCheck('0.3.0', { fetch: answering(latest()), storage, now: () => T0 })
-    expect(storedRelease('0.2.0', storage)).toBeUndefined()
   })
 })
 

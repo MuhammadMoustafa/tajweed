@@ -1,11 +1,10 @@
 /**
  * The APK's update check: reads the newest GitHub release (src/update/releases.ts) and compares
- * it with the running version (src/update/version.ts). The startup check runs at most once a day
- * (at every start while an update waits) and stays silent on any failure; "Later" hides that one
- * version's banner. Only the APK calls
+ * it with the running version (src/update/version.ts). The app checks at every start and stays silent
+ * on any failure; "Later" hides that one version's banner. Only the APK calls
  * this (src/update/platform.ts): the PWA updates itself through its service worker.
  *
- * Pure apart from its injectable fetch, clock and storage, which tests replace, and the stored
+ * Pure apart from its injectable fetch and storage, which tests replace, and the stored
  * release and dismissal, which every change announces to subscribeUpdate (useUpdatePrompt reads them).
  */
 import { APK_ASSET_NAME, LATEST_RELEASE_API, releaseApkUrl, RELEASES_URL } from './releases'
@@ -33,18 +32,14 @@ export type UpdateStorage = Pick<Storage, 'getItem' | 'setItem'>
 
 export interface CheckDeps {
   fetch?: typeof fetch
-  /** Milliseconds since the epoch. */
-  now?: () => number
-  /** Undefined when storage is unavailable: then every startup may check. */
+  /** Undefined when storage is unavailable: then nothing is remembered between starts. */
   storage?: UpdateStorage
 }
 
-const LAST_CHECK_KEY = 'tajweed.update.lastCheck'
 const DISMISSED_KEY = 'tajweed.update.dismissed'
 const RELEASE_KEY = 'tajweed.update.release'
 /** A stored release is about 300 characters; a longer value is refused before it is parsed. */
 const MAX_STORED_RELEASE = 4096
-export const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 
 /** localStorage, or undefined where touching it throws (private mode, blocked site data). */
 export function browserStorage(): UpdateStorage | undefined {
@@ -118,11 +113,6 @@ export async function checkForUpdate(current: string, deps: CheckDeps = {}): Pro
     const available = isNewerVersion(release.version, current)
     if (available) rememberRelease(release, deps.storage)
     else forgetRelease(deps.storage)
-    // A waiting update does not start the day's rest: Android 11 restarts the app when installs are
-    // allowed, and the next start must offer the update again.
-    if (!available || isDismissed(release.version, deps.storage)) {
-      write(deps.storage, LAST_CHECK_KEY, String((deps.now ?? Date.now)()))
-    }
     return available ? { kind: 'available', release } : { kind: 'up-to-date' }
   } catch {
     return { kind: 'failed' }
@@ -194,13 +184,6 @@ export function releaseFromStored(text: string, current: string): Release | unde
 export const storedRelease = (current: string, storage: UpdateStorage | undefined) =>
   releaseFromStored(read(storage, RELEASE_KEY) ?? '', current)
 
-/** True when no check in the last day ended with nothing to offer (or the clock went backwards). */
-export function isCheckDue(now: number, storage: UpdateStorage | undefined): boolean {
-  const last = Number(read(storage, LAST_CHECK_KEY))
-  if (!Number.isFinite(last) || last <= 0) return true
-  return now - last >= CHECK_INTERVAL_MS || now < last
-}
-
 /** "Later" on a version's banner: that version's banner stays hidden and the header button offers it. */
 export function dismissVersion(version: string, storage: UpdateStorage | undefined) {
   write(storage, DISMISSED_KEY, version)
@@ -218,13 +201,3 @@ export const isDismissed = (version: string, storage: UpdateStorage | undefined)
 
 /** The dismissed version's text (empty when none), for useSyncExternalStore; read only in the APK. */
 export const storedDismissalText = (): string => read(browserStorage(), DISMISSED_KEY) ?? ''
-
-/**
- * The startup check: at most once a day unless an update waits, silent on failure. The banner and the
- * header button read the stored release (useUpdatePrompt), so this resolves with nothing.
- */
-export async function startupUpdateCheck(current: string, deps: CheckDeps = {}): Promise<void> {
-  const now = (deps.now ?? Date.now)()
-  if (!isCheckDue(now, deps.storage)) return
-  await checkForUpdate(current, { ...deps, now: () => now })
-}

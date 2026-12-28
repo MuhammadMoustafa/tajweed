@@ -16,7 +16,6 @@ vi.mock('@capacitor/core', () => ({
 
 const APK_URL = 'https://github.com/MuhammadMoustafa/tajweed/releases/download/v99.0.0/tajweed.apk'
 const DISMISSED_KEY = 'tajweed.update.dismissed'
-const LAST_CHECK_KEY = 'tajweed.update.lastCheck'
 const RELEASE_KEY = 'tajweed.update.release'
 
 const release = installable('99.0.0')
@@ -28,8 +27,6 @@ const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({}) }))
 /** The banner and the button over one transfer, with a metered network (no download by itself). */
 function renderPrompt(bridge: ReturnType<typeof fakeBridge>, locale: 'ar' | 'en' = 'en') {
   localStorage.setItem('tajweed.locale', locale)
-  // A check made just now: the banner's startup check makes no request in these tests.
-  localStorage.setItem(LAST_CHECK_KEY, String(Date.now()))
   const transfer = createTransfer(bridge)
   const view = render(
     <LocaleProvider>
@@ -81,17 +78,17 @@ describe('the header Update button', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
-  it('still offers a release put off before a restart, with no request, and drops a tampered one', () => {
+  it('still offers a release put off before a restart, when the next check fails, and drops a tampered one', () => {
     rememberRelease(release, localStorage)
     localStorage.setItem(DISMISSED_KEY, '99.0.0')
     const first = renderPrompt(fakeBridge({ status: async () => ({ metered: true, canInstall: true }) }))
     expect(updateButton(first.screen)).toBeInTheDocument()
     first.unmount()
 
-    // The next start: the same stored release, a new transfer, and still no request.
+    // The next start: the same stored release, a new transfer, and a check that fails.
     const restarted = renderPrompt(fakeBridge({ status: async () => ({ metered: true, canInstall: true }) }))
     expect(updateButton(restarted.screen)).toBeInTheDocument()
-    expect(fetchMock).not.toHaveBeenCalled()
+    expect(fetchMock).toHaveBeenCalled()
     restarted.unmount()
 
     localStorage.setItem(RELEASE_KEY, JSON.stringify({ tag_name: 'v99.0.0', html_url: 'https://example.invalid/x', assets: [] }))

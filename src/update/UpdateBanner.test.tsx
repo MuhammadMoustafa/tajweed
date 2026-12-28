@@ -73,7 +73,6 @@ describe('UpdateBanner', () => {
     expect(localStorage.getItem('tajweed.update.dismissed')).toBe('99.0.0')
     unmount()
 
-    localStorage.removeItem('tajweed.update.lastCheck') // as if a day had passed
     const again = await renderBanner('en')
     expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(again.container.querySelector('.update-banner')).toBeNull()

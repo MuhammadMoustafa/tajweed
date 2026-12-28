@@ -8,7 +8,7 @@ import { UpdateInstall } from './UpdateInstall'
 
 /**
  * The app's version ("Version 0.2.0", everywhere) and, in the Android APK only, a "Check for updates"
- * button that ignores the daily limit and says: up to date, a new version with its install (UpdateInstall), or that
+ * button that checks on demand and says: up to date, a new version with its install (UpdateInstall), or that
  * it could not check. Self-contained (no props), so any page can hold it.
  */
 export function UpdateStatus() {

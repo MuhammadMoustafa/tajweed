@@ -66,8 +66,7 @@ describe('UpdateStatus', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('says when the app is up to date, ignoring the daily limit', async () => {
-    localStorage.setItem('tajweed.update.lastCheck', String(Date.now()))
+  it('says when the app is up to date, asking again', async () => {
     fetchMock.mockResolvedValue(release(`v${APP_VERSION}`))
     const { container, screen } = renderStatus()
     await clickCheck(screen)
