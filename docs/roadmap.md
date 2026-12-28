@@ -111,3 +111,4 @@ in brackets picks the agent.
 | T58 | #90 | [task-easy] Android app: the system Back button goes back a page instead of closing the app. Maintainer 2026-12-28. | none | done |
 | T59 | #91 | [task-hard] Quran text must match the mushaf (small alif shown as alif with hamza, and other differences); check every ayah. Maintainer 2026-12-28. | none | done |
 | T60 | #92 | [task] Tidy the quiz result area; only a passed quiz marks a lesson learned (no manual button). Maintainer 2026-12-28; mockup first. | none | done |
+| T61 | #93 | [task] Foundations: a short section on the small alif, waw and ya. Maintainer 2026-12-28; mockup first. | mockup approval | blocked |
