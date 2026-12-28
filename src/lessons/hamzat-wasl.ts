@@ -19,8 +19,8 @@ export const hamzatWasl: Lesson = {
     {
       heading: { ar: 'بأي حركة نبتدئ بها؟', en: 'Which vowel do we start it with?' },
       body: {
-        ar: 'في «أل» التعريف نبتدئ بالفتح. وفي الفعل ننظر إلى الحرف الثالث فيه (والهمزة أول حرف): إن كان مضمومًا ضممنا عند الابتداء، وإن كان مفتوحًا أو مكسورًا كسرنا. وفي الأسماء المعدودة في بيت الجزرية نبتدئ بالكسر.',
-        en: 'In the article al- we start with a fatha. In a verb we look at its third letter (the hamza is the first): if that letter has a damma we start with a damma, and if it has a fatha or a kasra we start with a kasra. In the few nouns the Jazariyyah lists (see the lines below) we start with a kasra.',
+        ar: 'في «أل» التعريف نبتدئ بالفتح. وفي الفعل ننظر إلى الحرف الثالث فيه (والهمزة أول حرف): إن كان مضمومًا ضمًّا أصليًّا ضممنا عند الابتداء، وإن كان مفتوحًا أو مكسورًا كسرنا. وفي الأسماء المعدودة في بيت الجزرية نبتدئ بالكسر.',
+        en: 'In the article al- we start with a fatha. In a verb we look at its third letter (the hamza is the first): if that letter has an original damma we start with a damma, and if it has a fatha or a kasra we start with a kasra. In the few nouns the Jazariyyah lists (see the lines below) we start with a kasra.',
       },
       animation: 'hamzat-wasl-vowel',
     },
@@ -39,8 +39,8 @@ export const hamzatWasl: Lesson = {
     {
       verseKey: '96:1',
       note: {
-        ar: 'الكلمة الأولى تبدأ الآية، فتُنطق همزة الوصل فيها بالكسر لأن حرفها الثالث مفتوح. أما همزة الوصل في الكلمة الرابعة فتسقط لأنها موصولة بما قبلها.',
-        en: 'The first word begins the ayah, so its wasl hamza is read, with a kasra because its third letter has a fatha. The wasl hamza in the fourth word drops, because it is joined to the word before.',
+        ar: 'الكلمة الأولى تبدأ الآية، فتُنطق همزة الوصل فيها بالكسر لأن حرفها الثالث مفتوح. أما همزتا الوصل في الكلمتين الثانية والرابعة فتسقطان لأنهما موصولتان بما قبلهما.',
+        en: 'The first word begins the ayah, so its wasl hamza is read, with a kasra because its third letter has a fatha. The wasl hamzas in the second and fourth words drop, because each is joined to the word before.',
       },
     },
     {
@@ -60,8 +60,8 @@ export const hamzatWasl: Lesson = {
     {
       verseKey: '72:20',
       note: {
-        ar: 'الكلمة الثالثة تنتهي بواو وبعدها ألف مكتوبة لا تُقرأ.',
-        en: 'The third word ends with a waw followed by a written alif that is not read.',
+        ar: 'الواو في آخر الكلمة الثالثة من أصل الفعل، وليست واو الجماعة، ومع ذلك فالألف التي بعدها لا تُقرأ.',
+        en: 'The waw at the end of the third word belongs to the verb itself, not to a plural, yet the alif written after it is still not read.',
       },
     },
     {

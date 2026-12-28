@@ -50,10 +50,10 @@ export const makharijLisan: Lesson = {
   focusRules: [],
   examples: [
     {
-      verseKey: '112:1',
+      verseKey: '113:1',
       note: {
-        ar: 'القاف في أول الآية من أقصى اللسان، واللام بعدها من حافته إلى طرفه، والدال في آخر الآية من طرف اللسان مع أصول الثنايا العليا.',
-        en: 'The qaf at the start of the ayah comes from the back of the tongue, the lam right after it from the side of the tongue to its tip, and the dal at the end of the ayah from the tip of the tongue against the roots of the upper front teeth.',
+        ar: 'القاف في أول الآية وفي آخرها من أقصى اللسان، واللام بعد القاف الأولى من حافته إلى طرفه، والذال في الكلمة الثانية من طرفه مع أطراف الثنايا العليا.',
+        en: 'The qaf at the start and at the end of the ayah comes from the back of the tongue, the lam after the first qaf from the side of the tongue to its tip, and the dhal in the second word from the tip against the edges of the upper front teeth.',
       },
     },
     {
@@ -64,10 +64,10 @@ export const makharijLisan: Lesson = {
       },
     },
     {
-      verseKey: '1:7',
+      verseKey: '1:6',
       note: {
-        ar: 'الصاد في أول الآية من طرف اللسان فوق الثنايا السفلى، والطاء في آخر الكلمة نفسها من طرفه مع أصول الثنايا العليا، والذال في الكلمة الثانية من طرفه مع أطراف الثنايا العليا، والضاد في الكلمة السادسة والأخيرة من حافة اللسان مع الأضراس العليا.',
-        en: 'The ṣad at the start of the ayah comes from the tip of the tongue just above the lower front teeth, the ṭa at the end of that word from the tip against the roots of the upper front teeth, the dhal in the second word from the tip against the edges of the upper front teeth, and the ḍad in the sixth and last words from the side of the tongue against the upper molars.',
+        ar: 'في الكلمة الثانية الصاد من طرف اللسان فوق الثنايا السفلى، والطاء في آخرها من طرفه مع أصول الثنايا العليا. وفي الكلمة الأخيرة السين من مخرج الصاد، والتاء بعدها من مخرج الطاء.',
+        en: 'In the second word, the ṣad comes from the tip of the tongue just above the lower front teeth, and the ṭa at its end from the tip against the roots of the upper front teeth. In the last word, the seen comes from the same point as ṣad, and the ta after it from the same point as ṭa.',
       },
     },
     {

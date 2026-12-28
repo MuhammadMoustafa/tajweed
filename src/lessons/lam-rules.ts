@@ -135,7 +135,7 @@ export const lamRules: Lesson = {
     {
       kind: 'tap',
       prompt: {
-        ar: 'اضغط على اللام القمرية في هذه الآية.',
+        ar: 'اضغط على اللامين القمريتين في هذه الآية.',
         en: 'Tap the moon lams in this ayah.',
       },
       verseKey: '1:2',

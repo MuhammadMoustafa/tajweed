@@ -27,8 +27,8 @@ export const iqlab: Lesson = {
     {
       heading: { ar: 'في المصحف', en: 'In the mushaf' },
       body: {
-        ar: 'توضع ميم صغيرة فوق النون الساكنة أو التنوين علامةً على الإقلاب، فتعلم أن النون لا تُنطق نونًا بل ميمًا مخفاة.',
-        en: 'A small meem is written above the noon sakinah or the tanween as the sign of iqlab. It tells you the noon is not said as a noon but as a hidden meem.',
+        ar: 'توضع ميم صغيرة على النون الساكنة، أو مع حركة التنوين فوق الحرف أو تحته، علامةً على الإقلاب، فتعلم أن النون لا تُنطق نونًا بل ميمًا مخفاة.',
+        en: 'A small meem is written on the noon sakinah, or beside the tanween vowel above or below the letter, as the sign of iqlab. It tells you the noon is not said as a noon but as a hidden meem.',
       },
     },
     {
@@ -59,8 +59,8 @@ export const iqlab: Lesson = {
     {
       verseKey: '69:8',
       note: {
-        ar: 'نون ساكنة في آخر «مِن» قبل الباء في الكلمة التي بعدها.',
-        en: 'A noon sakinah at the end of a short word, before the ba that starts the next.',
+        ar: 'نون ساكنة في آخر الكلمة الرابعة، قبل الباء في الكلمة التي بعدها.',
+        en: 'A noon sakinah ends the fourth word, before the ba that starts the next.',
       },
     },
     {

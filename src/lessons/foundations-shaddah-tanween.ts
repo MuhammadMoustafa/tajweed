@@ -34,8 +34,8 @@ export const foundationsShaddahTanween: Lesson = {
     {
       heading: { ar: 'التنوين', en: 'Tanween' },
       body: {
-        ar: `التنوين نون ساكنة زائدة تلحق آخر الاسم، تُنطق ولا تُكتب حرفًا. وله ثلاث صور: تنوين الفتح (ـً) وصوته ${an}، وتنوين الضم (ـٌ) وصوته ${un}، وتنوين الكسر (ـٍ) وصوته ${inn}. وعند الوقف على الكلمة يُحذف التنوين، إلا تنوين الفتح فيُبدَل ألفًا. وللنون الساكنة والتنوين أحكام سيأتي شرحها في وحدة مستقلة.`,
-        en: `Tanween is an extra noon sakinah added to the end of a noun; it is pronounced but not written as a letter. It has three forms: tanween fath (ـً) gives ${an}, tanween damm (ـٌ) gives ${un}, and tanween kasr (ـٍ) gives ${inn}. When you stop on the word the tanween is dropped, except that tanween fath is turned into a long alif. The noon sakinah and tanween have their own rules, taught in a later unit.`,
+        ar: `التنوين نون ساكنة زائدة تلحق آخر الاسم، تُنطق ولا تُكتب حرفًا. وله ثلاث صور: تنوين الفتح (ـً) وصوته ${an}، وتنوين الضم (ـٌ) وصوته ${un}، وتنوين الكسر (ـٍ) وصوته ${inn}. وعند الوقف على الكلمة يُحذف التنوين، إلا تنوين الفتح فيُبدَل ألفًا (ما لم يكن على تاء مربوطة). وللنون الساكنة والتنوين أحكام سيأتي شرحها في وحدة مستقلة.`,
+        en: `Tanween is an extra noon sakinah added to the end of a noun; it is pronounced but not written as a letter. It has three forms: tanween fath (ـً) gives ${an}, tanween damm (ـٌ) gives ${un}, and tanween kasr (ـٍ) gives ${inn}. When you stop on the word the tanween is dropped, except that tanween fath is turned into a long alif (unless it is on a ta marbutah). The noon sakinah and tanween have their own rules, taught in a later unit.`,
       },
       animation: 'foundations-tanween',
       examples: [

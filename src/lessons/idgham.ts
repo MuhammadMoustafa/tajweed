@@ -100,10 +100,10 @@ export const idgham: Lesson = {
     {
       kind: 'tap',
       prompt: {
-        ar: 'اضغط على الحروف التي فيها إدغام بغنّة في هذه الآية.',
-        en: 'Tap the letters in this ayah that have idgham with ghunnah.',
+        ar: 'اضغط على حرفَي الإدغام بغنّة في هذه الآية: الحرف الذي عليه التنوين، والواو التي يُدغم فيها.',
+        en: 'Tap the two letters of idgham with ghunnah in this ayah: the one carrying the tanween, and the waw it merges into.',
       },
-      verseKey: '99:7',
+      verseKey: '106:4',
       rule: 'idgham_ghunnah',
     },
     {

@@ -12,8 +12,8 @@ export const idghamLetters: Lesson = {
   sections: [
     {
       body: {
-        ar: 'إذا التقى حرفان في كلمتين متجاورتين، وكان الأول ساكنًا والثاني متحركًا، فقد يُدغم الأول في الثاني: يُنطق حرفًا واحدًا مشدَّدًا. وتنقسم هذه الحروف بحسب العلاقة بينها في المخرج والصفات إلى ثلاثة أنواع. الحرف الأول هو الملوَّن في الأمثلة.',
-        en: 'When two letters meet across two neighbouring words, the first with a sukun and the second with a vowel, the first may be merged into the second, so that one doubled letter is pronounced. By how the two relate in place and qualities, there are three kinds. The first letter is the colored one in the examples.',
+        ar: 'إذا التقى حرفان، في كلمتين متجاورتين غالبًا وأحيانًا في كلمة واحدة، وكان الأول ساكنًا والثاني متحركًا، فقد يُدغم الأول في الثاني: يُنطق حرفًا واحدًا مشدَّدًا. وتنقسم هذه الحروف بحسب العلاقة بينها في المخرج والصفات إلى ثلاثة أنواع. الحرف الأول هو الملوَّن في الأمثلة، ويكتب المصحف الحرف الثاني مشدَّدًا حين يُدغم فيه ما قبله إدغامًا كاملًا.',
+        en: 'When two letters meet, usually across two neighbouring words and sometimes inside one word, the first with a sukun and the second with a vowel, the first may be merged into the second, so that one doubled letter is pronounced. By how the two relate in place and qualities, there are three kinds. The first letter is the colored one in the examples, and the Quran text gives the second letter a shaddah when the first is fully merged into it.',
       },
     },
     {
@@ -35,8 +35,8 @@ export const idghamLetters: Lesson = {
         {
           verseKey: '2:60',
           note: {
-            ar: 'مثلان: الباء الأخيرة في الكلمة السابعة تدخل في الباء التي تبدأ بها الكلمة بعدها.',
-            en: 'Mithlayn: the last ba of the seventh word goes into the ba that begins the word after it.',
+            ar: 'مثلان: الباء الملوَّنة تدخل في الباء التي تبدأ بها الكلمة بعدها.',
+            en: 'Mithlayn: the colored ba goes into the ba that begins the next word.',
           },
           marks: [{ word: 7, letter: 4, rule: 'idgham_mithlayn' }],
         },
@@ -61,8 +61,8 @@ export const idghamLetters: Lesson = {
         {
           verseKey: '109:4',
           note: {
-            ar: 'متجانسان: الدال الملوَّنة في آخر الكلمة تدخل في التاء بعدها. وهما من مخرج واحد.',
-            en: 'Mutajanisayn: the colored dal at the end of the word goes into the ta after it. They share one place.',
+            ar: 'متجانسان: الدال الملوَّنة في الكلمة الأخيرة تدخل في التاء التي بعدها في الكلمة نفسها. وهما من مخرج واحد.',
+            en: 'Mutajanisayn: the colored dal in the last word goes into the ta right after it, in the same word. They share one place.',
           },
         },
         {
@@ -104,13 +104,6 @@ export const idghamLetters: Lesson = {
           },
         },
       ],
-    },
-    {
-      heading: { ar: 'ما يدلك في الأمثلة', en: 'What to look for in the examples' },
-      body: {
-        ar: 'في أمثلة المثلين الحرف الملوَّن هو الأول الساكن. والقرآن يكتب الحرف الثاني مشدَّدًا حين يُدغم فيه ما قبله. وفي الأخيرين يظهر اللون نفسه على الحرف الأول.',
-        en: 'In the mithlayn examples the colored letter is the first one, with the sukun. In the Quran text the second letter carries a shaddah when the letter before it is merged into it. In the other two kinds the same color is on the first letter.',
-      },
     },
   ],
   focusRules: ['idgham_mithlayn', 'idgham_mutajanisayn', 'idgham_mutaqaribayn'],

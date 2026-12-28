@@ -152,8 +152,8 @@ const VOWEL_STEPS: ClipStep[] = [
     duration: EXPLAIN_MS,
     label: { ar: 'فعل: الثالث مضموم', en: 'Verb: third letter has damma' },
     caption: {
-      ar: 'في الفعل ننظر إلى حرفه الثالث (الهمزة أول حرف، ثم الفاء، ثم العين): إن كان مضمومًا ضممنا عند الابتداء.',
-      en: 'In a verb, look at its third letter (the alif is the first, then fa, then ʿayn): if that letter has a damma, start with a damma.',
+      ar: 'في الفعل ننظر إلى حرفه الثالث (الهمزة أول حرف، ثم الفاء، ثم العين): إن كان مضمومًا ضمًّا أصليًّا ضممنا عند الابتداء.',
+      en: 'In a verb, look at its third letter (the alif is the first, then fa, then ʿayn): if that letter has an original damma, start with a damma.',
     },
     render: () => (
       <WordFrame

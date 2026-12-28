@@ -183,8 +183,8 @@ export const raWaqf: Clip = {
     raStep({
       label: { ar: 'قبلها ساكن بعد فتحة', en: 'A sakin letter after a fatha' },
       caption: {
-        ar: 'وإن كانت قبله فتحة أو ضمة فُخِّمت. وكذلك إذا كان الحرف الساكن قبلها حرف استعلاء.',
-        en: 'A fatha or damma there makes it heavy. It is heavy too when the sakin letter before it is an istiʿla letter.',
+        ar: 'وإن كانت قبله فتحة أو ضمة فُخِّمت. أما الساكن المستعلي بعد كسرة ففيه وجهان.',
+        en: 'A fatha or damma there makes it heavy. A sakin istiʿla letter after a kasra allows either way.',
       },
       letters: [`${FA}${FATHA}`, `${JEEM}${SUKUN}`, `${RA}${SUKUN}`],
       raIndex: 2,

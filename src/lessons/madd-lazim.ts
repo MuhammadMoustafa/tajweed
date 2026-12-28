@@ -35,7 +35,7 @@ export const maddLazim: Lesson = {
           verseKey: '1:7',
           note: {
             ar: 'مدّ لازم كلْميّ مثقَّل: بعد حرف المدّ الملوَّن يأتي لام مشدَّدة (إدغام) في آخر الآية، داخل كلمة واحدة.',
-            en: 'Kalimi muthaqqal necessary madd: right after the colored madd letter comes a shaddah lam (idgham) in the last ayah\'s last word, within one word.',
+            en: 'Kalimi muthaqqal necessary madd: right after the colored madd letter comes a lam with a shaddah (idgham), in the last word of the ayah, within one word.',
           },
         },
         {
@@ -50,8 +50,8 @@ export const maddLazim: Lesson = {
     {
       heading: { ar: 'المدّ اللازم الحرفي وحروفه', en: 'Harfi necessary madd and its letters' },
       body: {
-        ar: 'ثمانية من حروف الهجاء المقطَّعة أسماؤها على ثلاثة أحرف بحرف مدّ في الوسط، يجمعها قولهم «نقص عسلكم»: ن، ق، ص، ع، س، ل، ك، م. كلّها تُمدّ حركتين حركتين مدًا لازمًا حرفيًا (٦ حركات) إذا وقعت في أوائل السور، إلا العين ففيها للقرّاء وجهان (منهم من يمدّها أربع حركات لا ست)؛ وهذا تفصيل لا يُطال فيه هنا. أما بقية الفواتح (ا، ح، ي، ط، ه، ر) فأسماؤها على حرفين فقط، فلا مدّ لازم فيها.',
-        en: 'Eight of the disjointed letters have three-letter spoken names with a madd letter in the middle, gathered in the phrase «نقص عسلكم» — ن، ق، ص، ع، س، ل، ك، م. Each one is stretched a necessary harfi madd (6 counts) when it opens a surah, except ʿayn (ع), where reciters differ — some give it only four counts instead of six; that detail is not pursued further here. The rest of the opening letters (ا، ح، ي، ط، ه، ر) have two-letter names, so they carry no necessary madd.',
+        ar: 'ثمانية من حروف الهجاء المقطَّعة أسماؤها على ثلاثة أحرف بحرف مدّ في الوسط، يجمعها قولهم «نقص عسلكم»: ن، ق، ص، ع، س، ل، ك، م. كلّها تُمدّ مدًا لازمًا حرفيًا (٦ حركات) إذا وقعت في أوائل السور، إلا العين ففيها للقرّاء وجهان (منهم من يمدّها أربع حركات لا ست)؛ وهذا تفصيل لا يُطال فيه هنا. أما بقية الفواتح فلا مدّ لازم فيها: (ح، ي، ط، ه، ر) أسماؤها على حرفين، والألف اسمها على ثلاثة أحرف ليس في وسطها حرف مدّ.',
+        en: 'Eight of the disjointed letters have three-letter spoken names with a madd letter in the middle, gathered in the phrase «نقص عسلكم» — ن، ق، ص، ع، س، ل، ك، م. Each one is stretched a necessary harfi madd (6 counts) when it opens a surah, except ʿayn (ع), where reciters differ — some give it only four counts instead of six; that detail is not pursued further here. The other opening letters carry no necessary madd: ح، ي، ط، ه، ر have two-letter names, and alif’s name has three letters but no madd letter in the middle.',
       },
       examples: [
         {
@@ -90,8 +90,8 @@ export const maddLazim: Lesson = {
         from: 69,
         to: 70,
         note: {
-          ar: 'يسمّي هذا الموضع اللازم أول أقسام المدّ الأربعة، ثم يعرّفه بأنه ما جاء بعد حرف المدّ فيه سكون في الحالين (الوصل والوقف)، ويُمدّ بالطول (ست حركات).',
-          en: 'This passage names lazim first among the four kinds of madd, then defines it as a sukun coming after the madd letter in both cases (continuing or stopping), stretched fully (six counts).',
+          ar: 'يسمّي هذا الموضع اللازم أول أقسام المدّ الثلاثة، ثم يعرّفه بأنه ما جاء بعد حرف المدّ فيه سكون في الحالين (الوصل والوقف)، ويُمدّ بالطول (ست حركات).',
+          en: 'This passage names lazim first among the three kinds of madd, then defines it as a sukun coming after the madd letter in both cases (continuing or stopping), stretched fully (six counts).',
         },
       },
     ],

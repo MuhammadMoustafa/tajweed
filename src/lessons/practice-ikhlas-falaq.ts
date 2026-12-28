@@ -91,11 +91,11 @@ export const practiceIkhlasFalaq: Lesson = {
     {
       kind: 'tap',
       prompt: {
-        ar: 'اضغط على كل حرف فيه قلقلة في هذه الآية.',
-        en: 'Tap every letter with qalqalah in this ayah.',
+        ar: 'اضغط على حرفَي الإدغام بلا غنّة في هذه الآية.',
+        en: 'Tap the two letters of idgham without ghunnah in this ayah.',
       },
-      verseKey: '112:3',
-      rule: 'qalaqah',
+      verseKey: '112:4',
+      rule: 'idgham_wo_ghunnah',
     },
     {
       kind: 'choice',

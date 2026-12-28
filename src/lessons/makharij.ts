@@ -141,21 +141,6 @@ export const makharij: Lesson = {
     },
     {
       kind: 'choice',
-      prompt: { ar: 'ماذا يخرج من الخيشوم؟', en: 'What comes from the khayshum (the nose)?' },
-      options: [
-        { ar: 'القلقلة', en: 'Qalqalah' },
-        { ar: 'الغنة', en: 'Ghunnah' },
-        { ar: 'المد', en: 'Madd' },
-        { ar: 'الهمزة', en: 'Hamzah' },
-      ],
-      correctIndex: 1,
-      explanation: {
-        ar: 'الغنة صوت يخرج من الخيشوم ويصاحب النون والميم.',
-        en: 'Ghunnah is the humming sound from the nose that goes with noon and meem.',
-      },
-    },
-    {
-      kind: 'choice',
       prompt: { ar: 'كيف تعرف مخرج حرف ما؟', en: "How do you find a letter's makhraj?" },
       options: [
         {

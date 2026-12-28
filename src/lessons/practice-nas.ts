@@ -79,19 +79,17 @@ export const practiceNas: Lesson = {
     {
       kind: 'choice',
       prompt: {
-        ar: 'كم حركة تُغنّ النون المشدّدة؟',
-        en: 'For how many counts is a doubled noon held with ghunnah?',
+        ar: 'اللام في الكلمة الأخيرة من آيات سورة الناس: ما نوعها؟',
+        en: 'What kind of lam is in the last word of the ayat of an-Nas?',
       },
       options: [
-        { ar: 'حركة واحدة', en: '1' },
-        { ar: 'حركتان', en: '2' },
-        { ar: 'أربع حركات', en: '4' },
-        { ar: 'ست حركات', en: '6' },
+        { ar: 'شمسية', en: 'A sun lam' },
+        { ar: 'قمرية', en: 'A moon lam' },
       ],
-      correctIndex: 1,
+      correctIndex: 0,
       explanation: {
-        ar: 'الغنّة في النون والميم المشدّدتين بمقدار حركتين.',
-        en: 'The ghunnah on a doubled noon or meem lasts two counts.',
+        ar: 'لا تُنطق اللام، وتُشدَّد النون التي بعدها.',
+        en: 'The lam is not pronounced, and the noon after it is doubled.',
       },
     },
   ],

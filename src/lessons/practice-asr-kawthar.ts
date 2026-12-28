@@ -70,8 +70,8 @@ export const practiceAsrKawthar: Lesson = {
     {
       kind: 'tap',
       prompt: {
-        ar: 'اضغط على كل حرف يُكتب ولا يُنطق في هذه الآية.',
-        en: 'Tap every letter in this ayah that is written but not pronounced.',
+        ar: 'اضغط على كل ألف بعد واو الجماعة في هذه الآية لا تُنطق.',
+        en: 'Tap every alif after a plural waw in this ayah that is not pronounced.',
       },
       verseKey: '103:3',
       rule: 'slnt',

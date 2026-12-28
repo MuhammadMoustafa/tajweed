@@ -97,8 +97,8 @@ export const idghamNaqis: Lesson = {
         from: 9,
         to: 12,
         note: {
-          ar: 'الإدغام قسمان: بغنة (ي ن م و) وبغير غنة (في اللام والراء). هذا هو الفرق بين الناقص والكامل في النون، وإن لم يذكر النظم اسميهما.',
-          en: 'Idgham is of two kinds: with ghunnah (ي ن م و) and without (into lam and ra). This is the difference between incomplete and complete for the noon, although the poem does not use those two names.',
+          ar: 'الإدغام قسمان: بغنة (ي ن م و) وبغير غنة (في اللام والراء). ولم يذكر النظم اسمَي الناقص والكامل؛ فالإدغام بغنة ناقص في الياء والواو، وكامل في النون والميم، وبغير غنة كامل.',
+          en: 'Idgham is of two kinds: with ghunnah (ي ن م و) and without (into lam and ra). The poem does not use the names incomplete and complete: with ghunnah it is incomplete into ya and waw and complete into noon and meem; without ghunnah it is complete.',
         },
       },
     ],
@@ -114,8 +114,8 @@ export const idghamNaqis: Lesson = {
         from: 66,
         to: 67,
         note: {
-          ar: 'الإدغام في اللام والراء بلا غنة (كامل)، وبغنة في الحروف الأربعة (ناقص)، إلا في كلمة واحدة.',
-          en: 'Idgham into lam and ra without ghunnah (complete), and with ghunnah into the four letters (incomplete), except within one word.',
+          ar: 'الإدغام في اللام والراء بلا غنة (كامل)، وبغنة في الحروف الأربعة (ناقص في الواو والياء، كامل في الميم والنون)، إلا في كلمة واحدة.',
+          en: 'Idgham into lam and ra without ghunnah (complete), and with ghunnah into the four letters (incomplete into waw and ya, complete into meem and noon), except within one word.',
         },
       },
     ],

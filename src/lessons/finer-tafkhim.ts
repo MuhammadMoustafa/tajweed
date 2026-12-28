@@ -51,8 +51,8 @@ export const tafkhimLevels: Lesson = {
     {
       verseKey: '101:1',
       note: {
-        ar: 'القاف في أول الآية: مفتوحة وبعدها ألف، وهي المرتبة الأولى.',
-        en: 'The qaf at the start of the ayah has a fatha with an alif after it: level one.',
+        ar: 'القاف بعد «أل»: مفتوحة وبعدها ألف، وهي المرتبة الأولى.',
+        en: 'The qaf after al- has a fatha with an alif after it: level one.',
       },
       marks: [{ word: 1, letter: 3, rule: 'tafkheem' }],
     },

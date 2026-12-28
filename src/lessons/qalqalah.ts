@@ -49,10 +49,10 @@ export const qalqalah: Lesson = {
       },
     },
     {
-      verseKey: '113:1',
+      verseKey: '96:1',
       note: {
-        ar: 'قلقلة كبرى عند الوقف على آخر الآية.',
-        en: 'A major qalqalah when stopping at the end of the ayah.',
+        ar: 'القاف في الكلمة الأولى ساكنة في وسطها: قلقلة صغرى. والقاف في آخر الآية تسكن عند الوقف: قلقلة كبرى.',
+        en: 'The qaf in the first word has a sukun inside the word: a minor qalqalah. The qaf at the end of the ayah takes a sukun when you stop: a major one.',
       },
     },
   ],
@@ -84,21 +84,6 @@ export const qalqalah: Lesson = {
       },
       verseKey: '112:3',
       rule: 'qalaqah',
-    },
-    {
-      kind: 'choice',
-      prompt: { ar: 'كم عدد حروف القلقلة؟', en: 'How many qalqalah letters are there?' },
-      options: [
-        { ar: '٣', en: '3' },
-        { ar: '٥', en: '5' },
-        { ar: '٧', en: '7' },
-        { ar: '١٠', en: '10' },
-      ],
-      correctIndex: 1,
-      explanation: {
-        ar: 'حروف القلقلة خمسة، يجمعها قولك: «قُطْبُ جَدٍّ».',
-        en: 'There are five: ق ط ب ج د, gathered in the phrase "قُطْبُ جَدٍّ" (qutbu jadd).',
-      },
     },
     {
       kind: 'choice',

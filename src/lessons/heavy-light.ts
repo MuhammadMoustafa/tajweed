@@ -45,8 +45,8 @@ export const heavyLight: Lesson = {
     {
       verseKey: '1:6',
       note: {
-        ar: 'الحرف الأزرق مفخَّم (الصاد والطاء في الكلمة الثانية، والقاف في الكلمة الثالثة)، والأخضر مرقَّق.',
-        en: 'The blue letters are heavy (the ṣad and ṭa in the second word, the qaf in the third); the green ones are light.',
+        ar: 'الحرف الأزرق مفخَّم (الصاد والطاء في الكلمة الثانية، والقاف في الكلمة الثالثة)، والأخضر المزرق مرقَّق.',
+        en: 'The blue letters are heavy (the ṣad and ṭa in the second word, the qaf in the third); the blue-green ones are light.',
       },
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },
@@ -59,8 +59,8 @@ export const heavyLight: Lesson = {
     {
       verseKey: '108:1',
       note: {
-        ar: 'الطاء في الكلمة الثانية مفخَّمة، والحرفان الملوَّنان بالأخضر مرقَّقان.',
-        en: 'The ṭa in the second word is heavy; the two letters colored green are light.',
+        ar: 'الطاء في الكلمة الثانية مفخَّمة، والحروف الملوَّنة بالأخضر المزرق مرقَّقة.',
+        en: 'The ṭa in the second word is heavy; the letters colored blue-green are light.',
       },
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },
@@ -108,21 +108,6 @@ export const heavyLight: Lesson = {
     ],
   },
   quiz: [
-    {
-      kind: 'choice',
-      prompt: { ar: 'كم عدد حروف الاستعلاء؟', en: 'How many letters of isti\u02bfla (always heavy) are there?' },
-      options: [
-        { ar: '٣', en: '3' },
-        { ar: '٥', en: '5' },
-        { ar: '٧', en: '7' },
-        { ar: '١٠', en: '10' },
-      ],
-      correctIndex: 2,
-      explanation: {
-        ar: 'سبعة: خ ص ض غ ط ق ظ.',
-        en: 'Seven: خ ص ض غ ط ق ظ.',
-      },
-    },
     {
       kind: 'choice',
       prompt: {

@@ -40,8 +40,8 @@ export const makharijHalq: Lesson = {
     {
       heading: { ar: 'انتبه', en: 'Watch out' },
       body: {
-        ar: 'لا تخلط العين بالهمزة، ولا الحاء بالهاء: الهمزة والهاء من أقصى الحلق، والعين والحاء من وسطه. وستلقى هذه الحروف الستة مرة أخرى في درس الإظهار، فهي حروف الإظهار الحلقي.',
-        en: 'Don\'t mix up ʿayn with hamzah, or ḥa with ha: hamzah and ha come from the deepest part of the throat, ʿayn and ḥa from its middle. You will meet these six letters again in the izhar lesson: they are the letters of throat izhar.',
+        ar: 'لا تخلط العين بالهمزة، ولا الحاء بالهاء. وستلقى هذه الحروف الستة مرة أخرى في درس الإظهار، فهي حروف الإظهار الحلقي.',
+        en: 'Don\'t mix up ʿayn with hamzah, or ḥa with ha. You will meet these six letters again in the izhar lesson: they are the letters of throat izhar.',
       },
     },
   ],
@@ -50,31 +50,24 @@ export const makharijHalq: Lesson = {
   focusRules: [],
   examples: [
     {
-      verseKey: '112:1',
+      verseKey: '106:4',
       note: {
-        ar: 'الهاء في أول الكلمة الثانية والهمزة في أول الكلمة الأخيرة من أقصى الحلق، والحاء في الكلمة الأخيرة من وسطه.',
-        en: 'The ha at the start of the second word and the hamzah at the start of the last word come from the deepest part of the throat; the ḥa in the last word comes from its middle.',
+        ar: 'في الكلمة الثانية الهمزة في أولها والهاء قبل آخرها من أقصى الحلق، والعين في وسطها من وسطه. والخاء في أول الكلمة الأخيرة من أدنى الحلق.',
+        en: 'In the second word, the hamzah at its start and the ha near its end come from the deepest part of the throat, and the ʿayn between them from its middle. The kha at the start of the last word comes from the nearest part.',
       },
     },
     {
-      verseKey: '1:2',
+      verseKey: '113:5',
       note: {
-        ar: 'الحاء في الكلمة الأولى والعين في الكلمة الأخيرة كلتاهما من وسط الحلق.',
-        en: 'The ḥa in the first word and the ʿayn in the last word both come from the middle of the throat.',
+        ar: 'الحاء في أول الكلمة الثالثة وأول الكلمة الأخيرة من وسط الحلق، والهمزة في أول الكلمة الرابعة من أقصاه.',
+        en: 'The ḥa at the start of the third word and of the last word comes from the middle of the throat, and the hamzah at the start of the fourth word from its deepest part.',
       },
     },
     {
-      verseKey: '1:7',
+      verseKey: '113:3',
       note: {
-        ar: 'الغين في أول الكلمة الخامسة وفي الكلمة السادسة من أدنى الحلق، والعين في أول الكلمة الرابعة والسابعة من وسطه، والهمزة في أول الكلمة الثالثة من أقصاه.',
-        en: 'The ghayn at the start of the fifth word and in the sixth word comes from the nearest part of the throat, the ʿayn at the start of the fourth and seventh words from its middle, and the hamzah at the start of the third word from its deepest part.',
-      },
-    },
-    {
-      verseKey: '114:4',
-      note: {
-        ar: 'الخاء في الكلمة الأخيرة من أدنى الحلق.',
-        en: 'The kha in the last word comes from the nearest part of the throat.',
+        ar: 'الغين في أول الكلمة الثالثة من أدنى الحلق، أقربه إلى الفم.',
+        en: 'The ghayn at the start of the third word comes from the nearest part of the throat, closest to the mouth.',
       },
     },
   ],

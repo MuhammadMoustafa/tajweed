@@ -121,8 +121,8 @@ export const sifat: Lesson = {
     {
       verseKey: '108:1',
       note: {
-        ar: 'الطاء في الكلمة الثانية مطبقة مفخمة. والكاف في آخر الكلمة الثانية وأول الثالثة شديدة مهموسة: ينقطع صوتها ويُسمع معها نفس خفيف. والواو الساكنة بعد فتح في الكلمة الثالثة حرف لين، والثاء بعدها مهموسة رخوة.',
-        en: 'The ṭa in the second word is sealed and heavy. The kaf at the end of the second word and at the start of the third is strong and whispered: its sound stops, with a light breath after it. The waw with a sukun after a fatha in the third word is a lin letter, and the tha after it is whispered and soft.',
+        ar: 'الطاء في الكلمة الثانية مطبقة مفخمة. والكاف في آخر الكلمة الثانية، والكاف بعد «أل» في الثالثة، شديدة مهموسة: ينقطع صوتها ويُسمع معها نفس خفيف. والواو الساكنة بعد فتح في الكلمة الثالثة حرف لين، والثاء بعدها مهموسة رخوة.',
+        en: 'The ṭa in the second word is sealed and heavy. The kaf at the end of the second word, and the kaf after al- in the third, are strong and whispered: its sound stops, with a light breath after it. The waw with a sukun after a fatha in the third word is a lin letter, and the tha after it is whispered and soft.',
       },
     },
     {

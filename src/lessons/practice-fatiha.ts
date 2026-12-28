@@ -52,8 +52,8 @@ export const practiceFatiha: Lesson = {
     {
       verseKey: '1:2',
       note: {
-        ar: 'همزة وصل في أولها، ومدّ طبيعي، ومدّ عارض للسكون في آخرها.',
-        en: 'A connecting hamza at the start, a natural madd, and a madd ʿarid at the end.',
+        ar: 'همزة وصل في الكلمة الأخيرة، ومدّ طبيعي، ومدّ عارض للسكون في آخرها.',
+        en: 'A connecting hamza in the last word, a natural madd, and a madd ʿarid at the end.',
       },
     },
     {
@@ -97,28 +97,28 @@ export const practiceFatiha: Lesson = {
     {
       kind: 'tap',
       prompt: {
-        ar: 'اضغط على الحرف الذي فيه مدّ لازم في هذه الآية.',
-        en: 'Tap the letter in this ayah that has a necessary madd.',
+        ar: 'اضغط على اللام الشمسية في هذه الآية.',
+        en: 'Tap the sun lam in this ayah.',
       },
-      verseKey: '1:7',
-      rule: 'madda_necessary',
+      verseKey: '1:6',
+      rule: 'laam_shamsiyah',
     },
     {
       kind: 'choice',
       prompt: {
-        ar: 'كم حركة يُمدّ المدّ العارض للسكون عند الوقف على آخر الآية؟',
-        en: 'How many counts can a madd ʿarid lis-sukun take when you stop at the end of an ayah?',
+        ar: 'أي آية في الفاتحة فيها مدّ لازم؟',
+        en: 'Which ayah of al-Fatiha has a necessary madd?',
       },
       options: [
-        { ar: 'حركتان فقط', en: '2 only' },
-        { ar: 'حركتان أو أربع أو ست', en: '2, 4 or 6' },
-        { ar: 'أربع أو خمس', en: '4 or 5' },
-        { ar: 'ست فقط', en: '6 only' },
+        { ar: 'الأولى', en: 'The first' },
+        { ar: 'الخامسة', en: 'The fifth' },
+        { ar: 'السادسة', en: 'The sixth' },
+        { ar: 'السابعة', en: 'The seventh' },
       ],
-      correctIndex: 1,
+      correctIndex: 3,
       explanation: {
-        ar: 'يجوز فيه القصر (حركتان) والتوسط (أربع) والطول (ست)، مع التزام طول واحد في القراءة كلها.',
-        en: 'It may be short (2), medium (4) or long (6); keep one length throughout your reading.',
+        ar: 'في الكلمة الأخيرة من الآية السابعة حرف مدّ بعده لام مشدَّدة: مدّ لازم ستّ حركات.',
+        en: 'In the last word of the seventh ayah a madd letter is followed by a lam with a shaddah: a necessary madd of six counts.',
       },
     },
   ],

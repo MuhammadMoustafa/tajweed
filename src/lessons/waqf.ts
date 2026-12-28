@@ -204,24 +204,6 @@ export const waqf: Lesson = {
     {
       kind: 'choice',
       prompt: {
-        ar: 'إذا وقفنا على كلمة آخرها تنوين فتح فماذا نقرأ؟',
-        en: 'If we stop on a word ending in tanween fatha, what do we read?',
-      },
-      options: [
-        { ar: 'نونًا ساكنة', en: 'A sakin noon' },
-        { ar: 'ألفًا', en: 'An alif' },
-        { ar: 'هاءً ساكنة', en: 'A sakin ha' },
-        { ar: 'الحركة كاملة', en: 'The full vowel' },
-      ],
-      correctIndex: 1,
-      explanation: {
-        ar: 'تنوين الفتح يصير ألفًا عند الوقف.',
-        en: 'Tanween fatha turns into an alif when we stop.',
-      },
-    },
-    {
-      kind: 'choice',
-      prompt: {
         ar: 'كيف تُقرأ التاء المربوطة عند الوقف؟',
         en: 'How is a ta marbuta read when we stop?',
       },

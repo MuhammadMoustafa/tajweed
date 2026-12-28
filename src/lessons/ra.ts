@@ -101,8 +101,8 @@ export const ra: Lesson = {
     {
       heading: { ar: 'الوقف على الراء', en: 'Stopping on a ra' },
       body: {
-        ar: 'إذا وقفت على راء فإنها تسكن، ويُنظر إلى الحرف الذي قبلها. إن كان قبلها فتحة أو ضمة أو ألف أو واو ساكنة فُخِّمت. وإن كان قبلها كسرة أو ياء ساكنة رُقِّقت. وإن كان قبلها حرف ساكن غير الياء فانظر إلى ما قبله: كسرة فترقيق، وفتحة أو ضمة فتفخيم، وإن كان الساكن حرف استعلاء فتفخيم.',
-        en: 'When you stop on a ra it takes a sukun, and you look at what is before it. After a fatha, a damma, an alif or a waw sakinah it is heavy. After a kasra or a ya sakinah it is light. If a sakin letter other than ya is before it, look at what is before that letter: a kasra means light, a fatha or damma means heavy, and if that sakin letter is a letter of istiʿla it is heavy.',
+        ar: 'إذا وقفت على راء فإنها تسكن، ويُنظر إلى الحرف الذي قبلها. إن كان قبلها فتحة أو ضمة أو ألف أو واو ساكنة فُخِّمت. وإن كان قبلها كسرة أو ياء ساكنة رُقِّقت. وإن كان قبلها حرف ساكن غير الياء فانظر إلى ما قبله: كسرة فترقيق، وفتحة أو ضمة فتفخيم. أما إذا كان الساكن حرف استعلاء قبله كسرة ففي الراء وجهان، تتعلمهما من معلمك.',
+        en: 'When you stop on a ra it takes a sukun, and you look at what is before it. After a fatha, a damma, an alif or a waw sakinah it is heavy. After a kasra or a ya sakinah it is light. If a sakin letter other than ya is before it, look at what is before that letter: a kasra means light, a fatha or damma means heavy. When that sakin letter is a letter of istiʿla with a kasra before it, the ra may be said either way; learn these words from a teacher.',
       },
       animation: 'ra-waqf',
       examples: [
@@ -117,8 +117,8 @@ export const ra: Lesson = {
         {
           verseKey: '103:1',
           note: {
-            ar: 'عند الوقف تسكن الراء، وقبلها صاد ساكنة وهي حرف استعلاء، فهي مفخَّمة.',
-            en: 'Stopping here, the ra takes a sukun, and the sakin letter before it is ṣad, a letter of istiʿla, so it is heavy.',
+            ar: 'عند الوقف تسكن الراء، وقبلها صاد ساكنة قبلها فتحة، فهي مفخَّمة.',
+            en: 'Stopping here, the ra takes a sukun, with a sakin ṣad before it and a fatha before that, so it is heavy.',
           },
           marks: [{ word: 1, letter: 6, rule: 'tafkheem' }],
         },

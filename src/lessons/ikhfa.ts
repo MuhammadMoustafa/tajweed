@@ -34,8 +34,8 @@ export const ikhfa: Lesson = {
     {
       heading: { ar: 'ملخص أحكام النون الساكنة والتنوين', en: 'The four rules in short' },
       body: {
-        ar: 'الإظهار: عند حروف الحلق الستة، واضحة بلا غنة. الإدغام: عند ي ر م ل و ن، تدخل النون في الحرف التالي. الإقلاب: عند الباء، تُقلب ميمًا مخفاة بغنة. الإخفاء: عند الحروف الخمسة عشر الباقية، تختفي النون مع غنة حركتين.',
-        en: 'Izhar: before the six throat letters, clear, with no ghunnah. Idgham: before ي ر م ل و ن, the noon merges into the next letter. Iqlab: before ب, it turns into a hidden meem with ghunnah. Ikhfa: before the fifteen remaining letters, the noon hides, with a two-count ghunnah.',
+        ar: 'الإظهار: عند حروف الحلق الستة، تُنطق النون واضحة من غير إطالة الغنة. الإدغام: عند ي ر م ل و ن، تدخل النون في الحرف التالي. الإقلاب: عند الباء، تُقلب ميمًا مخفاة بغنة. الإخفاء: عند الحروف الخمسة عشر الباقية، تختفي النون مع غنة حركتين.',
+        en: 'Izhar: before the six throat letters, the noon is clear and its ghunnah is not stretched. Idgham: before ي ر م ل و ن, the noon merges into the next letter. Iqlab: before ب, it turns into a hidden meem with ghunnah. Ikhfa: before the fifteen remaining letters, the noon hides, with a two-count ghunnah.',
       },
     },
   ],
@@ -110,8 +110,8 @@ export const ikhfa: Lesson = {
     {
       kind: 'tap',
       prompt: {
-        ar: 'اضغط على الحرف الذي فيه إخفاء في هذه الآية.',
-        en: 'Tap the letter that carries ikhfa in this ayah.',
+        ar: 'اضغط على حرفَي الإخفاء في هذه الآية: النون والحرف الذي بعدها.',
+        en: 'Tap the two letters of ikhfa in this ayah: the noon and the letter after it.',
       },
       verseKey: '113:2',
       rule: 'ikhafa',

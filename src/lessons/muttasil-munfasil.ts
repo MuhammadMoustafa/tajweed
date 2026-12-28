@@ -51,7 +51,7 @@ export const muttasilMunfasil: Lesson = {
         {
           verseKey: '74:1',
           note: {
-            ar: 'المدّ الملوَّن هنا في آخر الكلمة الأولى، وتليها كلمة تبدأ بهمزة؛ ولا فرق بينهما في رسم المصحف هنا، لكنهما كلمتان مستقلتان، فهو مدّ جائز منفصل.',
+            ar: 'المدّ الملوَّن هنا في آخر الكلمة الأولى، وتليها كلمة تبدأ بهمزة؛ ولا فاصل بينهما في رسم المصحف هنا، لكنهما كلمتان مستقلتان، فهو مدّ جائز منفصل.',
             en: 'The colored madd here ends the first word, and the next word starts with a hamza; the mushaf script shows no visible gap here, but they are still two separate words, so this is madd jaiz munfasil.',
           },
         },
@@ -90,8 +90,8 @@ export const muttasilMunfasil: Lesson = {
         from: 69,
         to: 69,
         note: {
-          ar: 'يذكر هذا البيت أنواع المدّ الأربعة: اللازم والواجب والجائز والقصر.',
-          en: 'This line names the four kinds of madd: lazim, wajib, jaiz, and qasr (shortening).',
+          ar: 'يقسم هذا البيت المدّ إلى لازم وواجب وجائز، ويذكر أن الجائز يثبت فيه المدّ والقصر.',
+          en: 'This line divides madd into lazim, wajib and jaiz, and says that both lengthening and shortening are established for the jaiz kind.',
         },
       },
       {

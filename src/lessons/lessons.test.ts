@@ -153,3 +153,27 @@ describe('hamzat-wasl lesson (L17)', () => {
     expect(lesson.mutoon?.jazariyya).toMatchObject([{ from: 101, to: 103 }])
   })
 })
+
+describe('content review (T46)', () => {
+  const tapQuestions = LESSONS.flatMap((l) => (l.quiz ?? []).filter((q): q is QuizTapQuestion => q.kind === 'tap'))
+
+  it('asks no authored question twice across lessons', () => {
+    const keys = LESSONS.flatMap((l) => l.quiz ?? []).map((q) =>
+      q.kind === 'tap' ? `${q.verseKey} ${q.rule}` : `${q.prompt.ar} ${q.options.map((o) => o.ar).join('|')}`,
+    )
+    expect(keys.filter((k, i) => keys.indexOf(k) !== i)).toEqual([])
+  })
+
+  it('shows no ayah twice across the makharij lessons', () => {
+    const keys = LESSONS.filter((l) => l.unit === 'makharij').flatMap((l) => allExamples(l).map((e) => e.verseKey))
+    expect(keys.filter((k, i) => keys.indexOf(k) !== i)).toEqual([])
+  })
+
+  // A tap question is right only when every letter of the rule is tapped, so a prompt that names
+  // one letter or two must match the verse's count.
+  it.each(tapQuestions.map((q) => [q.verseKey, q] as const))('the tap prompt for %s names as many letters as it needs', (key, q) => {
+    const count = tapCorrectIndices(getVerseMarkup(key)!, q.rule, q.marks).length
+    if (/\btwo\b/.test(q.prompt.en)) expect(count, q.prompt.en).toBe(2)
+    if (/^Tap the (sun lam|moon lam|letter)\b/.test(q.prompt.en)) expect(count, q.prompt.en).toBe(1)
+  })
+})

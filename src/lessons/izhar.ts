@@ -14,7 +14,7 @@ export const izhar: Lesson = {
       heading: { ar: 'ما هما؟', en: 'What are they?' },
       body: {
         ar: 'النون الساكنة هي النون التي عليها سكون وتثبت في الوصل والوقف، مثل نون «مِنْ». والتنوين نون ساكنة زائدة تلحق آخر الاسم في النطق لا في الكتابة، وترمز إليها الفتحتان أو الضمتان أو الكسرتان.',
-        en: 'A noon sakinah is a noon with a sukun, which stays when reading on or stopping. Tanween is an extra silent noon added to the end of a noun in pronunciation, not in writing; the double fatha, double damma or double kasra stands for it.',
+        en: 'A noon sakinah is a noon with a sukun, which stays when reading on or stopping. Tanween is an extra noon sakinah added to the end of a noun in pronunciation, not in writing; the double fatha, double damma or double kasra stands for it.',
       },
     },
     {
@@ -35,7 +35,7 @@ export const izhar: Lesson = {
       heading: { ar: 'حروفه', en: 'Its letters' },
       body: {
         ar: 'حروف الحلق ستة: الهمزة والهاء والعين والحاء والغين والخاء (ء هـ ع ح غ خ). وسُمّي حلقيًا لأن هذه الحروف تخرج من الحلق، وهو بعيد عن مخرج النون، فلا تلتبس بها.',
-        en: 'The throat letters are six: hamza, ha, ain, ha, ghain and kha (ء هـ ع ح غ خ). It is called halqi (of the throat) because these letters are made in the throat, far from the noon’s place, so the two do not blend.',
+        en: 'The throat letters are six: hamzah, ha, ʿayn, ḥa, ghayn and kha (ء هـ ع ح غ خ). It is called halqi (of the throat) because these letters are made in the throat, far from the noon’s place, so the two do not blend.',
       },
     },
     {

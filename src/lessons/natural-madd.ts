@@ -82,8 +82,8 @@ export const naturalMadd: Lesson = {
       {
         from: 69,
         note: {
-          ar: 'يذكر هذا البيت أقسام المدّ الأربعة: لازم وواجب وجائز، و"قصر" — وهو المدّ الطبيعي بلا زيادة؛ أما الأنواع الثلاثة الأخرى فموضوعها دروس لاحقة.',
-          en: 'This line names the four kinds of madd — lazim, wajib, ja’iz, and qasr ("shortening"), which is the natural madd with no extra length; the other three belong to later lessons.',
+          ar: 'يقسم هذا البيت المدّ إلى لازم وواجب وجائز، ويذكر أن الجائز يثبت فيه المدّ والقصر. وليس فيه تعريف للمدّ الطبيعي؛ وموضوع الأقسام الثلاثة دروس لاحقة.',
+          en: 'This line divides madd into lazim, wajib and jaiz, and says that both lengthening and shortening are established for the jaiz kind. It does not define the natural madd; the three kinds belong to later lessons.',
         },
       },
     ],

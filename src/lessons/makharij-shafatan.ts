@@ -43,10 +43,10 @@ export const makharijShafatan: Lesson = {
       },
     },
     {
-      verseKey: '1:2',
+      verseKey: '111:2',
       note: {
-        ar: 'الميم في الكلمة الأولى والباء المشددة في الكلمة الثالثة كلتاهما من بين الشفتين بانطباقهما.',
-        en: 'The meem in the first word and the ba with shaddah in the third word both come from both lips, closed.',
+        ar: 'الميم في أول الكلمة الأولى والرابعة وفي الكلمة الخامسة، والباء في آخر الكلمة الأخيرة، من بين الشفتين بانطباقهما.',
+        en: 'The meem at the start of the first and fourth words and in the fifth word, and the ba at the end of the last word, come from both lips, closed.',
       },
     },
   ],
