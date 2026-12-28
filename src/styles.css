@@ -18,11 +18,15 @@
      text-contrast floor. */
   --success-bg: #bfe4ca;
   --success-text: #146c2e;
-  /* The "next lesson" violet (frame, badge, swatch, its filled button), apart from the green of
-     "learned", the amber of a failed attempt and from every --tj-* rule color (violet sits near
-     --tj-izhar, but that is a letter color on the text, never a card state). Contrast, light/dark:
-     against --surface (also the button and badge text) 7.10/8.19; against --bg 6.82/9.21. */
-  --next: #6d28d9;
+  /* The "next lesson" gold, apart from the green of "learned", the amber of a failed attempt and
+     from every --tj-* rule color. Filled things (Continue button, the next card's button, Next
+     badges, legend swatch) are --next-fill with --next-text on them; the frame and focus outlines
+     are --next, darker in light so the line reads on white. Contrast, light/dark:
+     --next-text on --next-fill 10.79/10.79; --next on --surface 3.92/10.33 and on --bg 3.76/11.61
+     (non-text, 3:1 floor); --next-fill on --surface 1.61 light, so it is a fill, never a text color. */
+  --next: #a87800;
+  --next-fill: #ffc233;
+  --next-text: #1f1a00;
   /* A failed quiz attempt's line on a lesson card ("Not passed", LessonCard.tsx). The text says it
      too, so the amber is not the only cue. Contrast against --surface: 5.43 light, 8.87 dark. */
   --attempt-failed-text: #9a5b00;
@@ -95,7 +99,7 @@
     --notice-text: #f5d98b;
     --success-bg: #0f4028;
     --success-text: #4ccf73;
-    --next: #c4a7ff;
+    --next: #ffc233;
     --attempt-failed-text: #f5b042;
     --update-dot: #ff6b7f;
 
@@ -472,9 +476,9 @@ main {
 
 .lesson-card.is-next .lesson-card-action,
 .continue-lesson {
-  background: var(--next);
-  border: 1px solid var(--next);
-  color: var(--surface) !important;
+  background: var(--next-fill);
+  border: 1px solid var(--next-fill);
+  color: var(--next-text) !important;
 }
 
 .lesson-card:hover .lesson-card-action {
@@ -665,8 +669,8 @@ main {
 }
 
 .card-badge.next {
-  background: var(--next);
-  color: var(--surface);
+  background: var(--next-fill);
+  color: var(--next-text);
 }
 
 .state-swatch {
@@ -678,7 +682,7 @@ main {
 }
 
 .state-swatch.is-next {
-  background: var(--next);
+  background: var(--next-fill);
 }
 
 .progress-page section {

@@ -55,7 +55,7 @@ test.describe('home page units', () => {
   }
 })
 
-// Only the next lesson's card is framed violet and has a filled button; a unit header has no frame and shows a progress line.
+// Only the next lesson's card is framed gold and has a filled button; a unit header has no frame and shows a progress line.
 test.describe('home page next lesson and unit progress', () => {
   const [first, second] = LESSONS
   const cardFor = (page: Page, id: string) =>
@@ -65,19 +65,20 @@ test.describe('home page next lesson and unit progress', () => {
   const TRANSPARENT = 'rgba(0, 0, 0, 0)'
 
   for (const colorScheme of ['light', 'dark'] as const) {
-    test(`fills only the next lesson's button, in the next violet (${colorScheme})`, async ({ page }) => {
+    test(`fills only the next lesson's button, in the next gold (${colorScheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme })
       await page.goto('/')
-      const violet = colorScheme === 'light' ? 'rgb(109, 40, 217)' : 'rgb(196, 167, 255)'
+      const frameGold = colorScheme === 'light' ? 'rgb(168, 120, 0)' : 'rgb(255, 194, 51)'
+      const fillGold = 'rgb(255, 194, 51)'
       const next = cardFor(page, first.id)
-      expect(await styleOf(next, 'borderTopColor')).toBe(violet)
+      expect(await styleOf(next, 'borderTopColor')).toBe(frameGold)
       // The unit holding the next lesson is not framed: only its Next badge marks it.
       expect(await page.locator(`.lesson-unit[data-unit="${first.unit}"] summary`).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px')
-      expect(await styleOf(page.locator(`.lesson-unit[data-unit="${first.unit}"] summary .card-badge.next`), 'backgroundColor')).toBe(violet)
-      expect(await styleOf(next.locator('.card-badge.next'), 'backgroundColor')).toBe(violet)
-      expect(await styleOf(page.locator('.state-swatch.is-next'), 'backgroundColor')).toBe(violet)
-      expect(await styleOf(next.locator('.lesson-card-action'), 'backgroundColor')).toBe(violet)
-      expect(await styleOf(page.locator('.continue-lesson'), 'backgroundColor')).toBe(violet)
+      expect(await styleOf(page.locator(`.lesson-unit[data-unit="${first.unit}"] summary .card-badge.next`), 'backgroundColor')).toBe(fillGold)
+      expect(await styleOf(next.locator('.card-badge.next'), 'backgroundColor')).toBe(fillGold)
+      expect(await styleOf(page.locator('.state-swatch.is-next'), 'backgroundColor')).toBe(fillGold)
+      expect(await styleOf(next.locator('.lesson-card-action'), 'backgroundColor')).toBe(fillGold)
+      expect(await styleOf(page.locator('.continue-lesson'), 'backgroundColor')).toBe(fillGold)
       const other = cardFor(page, second.id)
       expect(await styleOf(other.locator('.lesson-card-action'), 'backgroundColor')).toBe(TRANSPARENT)
       for (const quiz of await page.locator('.lesson-card-quiz-link').all()) {
