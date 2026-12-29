@@ -1,4 +1,4 @@
-import { render, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
@@ -35,6 +35,22 @@ describe('QuizPage', () => {
       expect(quran).toHaveAttribute('lang', 'ar')
       expect(quran).toHaveAttribute('dir', 'rtl')
     }
+  })
+
+  it('asks other verses on "New questions" and on the next visit', async () => {
+    localStorage.clear()
+    const attempt = async (container: HTMLElement) => {
+      await waitFor(() => expect(container.querySelectorAll('.quiz-question')).toHaveLength(QUIZ_LENGTH))
+      return drawnVerses(container)
+    }
+    const first = renderPage('qalqalah')
+    const before = await attempt(first.container)
+    fireEvent.click(first.screen.getByRole('button', { name: /New questions/ }))
+    const second = await attempt(first.container)
+    // The same seed again, as a later visit: what was asked is remembered.
+    const third = await attempt(renderPage('qalqalah').container)
+    expect(second.filter((v) => v !== null && before.includes(v))).toEqual([])
+    expect(third).not.toEqual(before)
   })
 
   it('has no difficulty control on a pooled lesson, only New questions', async () => {

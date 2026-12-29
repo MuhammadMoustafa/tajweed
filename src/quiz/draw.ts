@@ -8,7 +8,7 @@ import { derivedMarks, isDerivedRule, taggedEvery } from '../tajweed/derived'
 import { writesLetter, type ArabicLetter } from '../tajweed/letters'
 import type { Mark } from '../tajweed/marks'
 import { ALL_RULES, confusableRules, type RuleId } from '../tajweed/rules'
-import { isPoolRule, type Difficulty, type QuizPool } from './pool'
+import { isPoolRule, type QuizPool } from './pool'
 import { pick, shuffle, type Rng } from './random'
 
 /** A verse a question is asked on, with its markup resolved (from quran.json or the pool). */
@@ -215,37 +215,44 @@ function resolveAuthored(question: QuizQuestion, weight: WeightScope): DrawnQues
   return { kind, prompt, verseKey, rule, markup, ...(marks ? { marks } : {}) }
 }
 
-/**
- * The pool's tiers in the order the quiz uses them: hard, the only level asked, then the easier
- * ones for a rule that has no hard verse (the nearest tier that has some).
- */
-const TIER_ORDER: readonly Difficulty[] = ['hard', 'medium', 'easy']
+/** The pool's verses for `rule`. */
+const poolKeys = (pool: QuizPool, rule: RuleId): VerseKey[] => (isPoolRule(rule) ? (pool.rules[rule] ?? []) : [])
 
-/** The pool's verses for `rule` from the first tier of TIER_ORDER that has some. */
-function tierKeys(pool: QuizPool, rule: RuleId): VerseKey[] {
-  const tiers = isPoolRule(rule) ? pool.rules[rule] : undefined
-  if (!tiers) return []
-  return TIER_ORDER.map((d) => tiers[d]).find((keys) => keys.length > 0) ?? []
-}
+const spanKey = (verseKey: VerseKey, rule: RuleId) => `${verseKey}|${rule}`
 
-const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${q.verseKey}|${q.kind === 'tap' ? q.rule : q.options[q.correctIndex]}`)
+/** What makes two questions the same one: the verse and rule asked, or an authored choice's prompt.
+ *  The history of asked questions (src/progress.ts) holds these. */
+export const askedKey = (q: DrawnQuestion | QuizQuestion): string =>
+  q.kind === 'choice' ? `choice|${q.prompt.en}` : spanKey(q.verseKey, q.kind === 'tap' ? q.rule : q.options[q.correctIndex])
+
+/** How recently each key was asked (higher is later), from a history listed oldest first. */
+const recency = (history: readonly string[]): ReadonlyMap<string, number> => new Map(history.map((key, i) => [key, i]))
+
+/** Orders by last asked: the never asked first, then the least recently asked. */
+const byRecency =
+  <T>(ranks: ReadonlyMap<string, number>, keyOf: (item: T) => string) =>
+  (a: T, b: T) =>
+    (ranks.get(keyOf(a)) ?? -1) - (ranks.get(keyOf(b)) ?? -1)
 
 /**
  * One quiz attempt for `lesson`: up to QUIZ_LENGTH questions, all its own and no two the same (a
- * verse and rule, or an authored one). First up to MAX_AUTHORED authored ones, up to
+ * verse and rule, or an authored one). Questions in `history` (askedKey, oldest first) are asked
+ * again only when the lesson has not enough others, the least recently asked first. First up to MAX_AUTHORED authored ones, up to
  * MAX_FROM_EXAMPLES from its examples, then verses from `pool` (hard first) for its own rules,
  * and more examples and authored ones if the pool has too few. It comes up short rather than ask
  * about an earlier lesson's rule. A lesson without focus rules gets all its authored questions and
  * nothing else; one with `quizOnItsSurahs` gets nothing from the pool. An ayah is asked about twice
  * (for another rule) only when the lesson has no other left. All randomness comes from `rng`, so a
- * seed reproduces the attempt.
+ * seed and history reproduce the attempt.
  */
 export function drawQuiz({
   lesson,
   pool,
   rng,
+  history = [],
   lessons = LESSONS,
 }: {
+  history?: readonly string[]
   lesson: Lesson
   /** Not needed (and may still be loading) for a lesson that does not use it (usesPool). */
   pool?: QuizPool
@@ -257,21 +264,25 @@ export function drawQuiz({
   const taught = taughtRules(lesson, lessons)
   if (taught.length === 0) return authored
 
-  const unpicked = shuffle(authored, rng)
+  const ranks = recency(history)
+  // Until the questions never asked run out, only those are taken.
+  let onlyNew = true
+  const usable = (key: string) => !onlyNew || !ranks.has(key)
+  const unpicked = shuffle(authored, rng).sort(byRecency(ranks, askedKey))
   const pickedAuthored: DrawnQuestion[] = []
   const asked = new Set<string>()
   const verses = new Set<VerseKey>()
+  const takeAuthored = (q: DrawnQuestion) => {
+    const key = askedKey(q)
+    // An example may have asked a tap question's verse and rule already.
+    if (asked.has(key)) return
+    asked.add(key)
+    if (q.kind !== 'choice') verses.add(q.verseKey)
+    pickedAuthored.push(q)
+  }
   const addAuthored = (limit: number) => {
-    while (pickedAuthored.length < limit && unpicked.length > 0) {
-      const q = unpicked.shift()!
-      const key = questionKey(q)
-      // An example may have asked a tap question's verse and rule already.
-      if (key !== undefined && asked.has(key)) continue
-      if (q.kind !== 'choice') {
-        asked.add(key!)
-        verses.add(q.verseKey)
-      }
-      pickedAuthored.push(q)
+    while (pickedAuthored.length < limit && unpicked.length > 0 && usable(askedKey(unpicked[0]))) {
+      takeAuthored(unpicked.shift()!)
     }
   }
   addAuthored(MAX_AUTHORED)
@@ -279,29 +290,33 @@ export function drawQuiz({
   const repeats: { out: DrawnQuestion[]; source: VerseSource; rule: RuleId }[] = []
   let prefer: 'tap' | 'rule' = 'tap'
   const add = (out: DrawnQuestion[], source: VerseSource, rule: RuleId, repeat = false): void => {
-    if (asked.has(`${source.verseKey}|${rule}`)) return
+    if (asked.has(spanKey(source.verseKey, rule))) return
     if (!repeat && verses.has(source.verseKey)) {
       repeats.push({ out, source, rule })
       return
     }
     const q = questionFor(source, rule, taught, prefer, rng, weight)
     if (!q) return
-    asked.add(`${source.verseKey}|${rule}`)
+    asked.add(spanKey(source.verseKey, rule))
     verses.add(source.verseKey)
     out.push(q)
     prefer = prefer === 'tap' ? 'rule' : 'tap'
   }
 
   const fromExamples: DrawnQuestion[] = []
+  type ExampleItem = { example: ReturnType<typeof allExamples>[number]; rule: RuleId }
+  const exampleKey = ({ example, rule }: ExampleItem) => spanKey(example.verseKey, rule)
   const exampleItems = shuffle(
     allExamples(lesson).flatMap((example) => lesson.focusRules.map((rule) => ({ example, rule }))),
     rng,
-  )
+  ).sort(byRecency(ranks, exampleKey))
+  const takeExample = ({ example, rule }: ExampleItem) => {
+    const markup = getVerseMarkup(example.verseKey)
+    if (markup) add(fromExamples, { verseKey: example.verseKey, markup, marks: example.marks }, rule)
+  }
   const addExamples = (limit: number) => {
-    while (fromExamples.length < limit && exampleItems.length > 0) {
-      const { example, rule } = exampleItems.shift()!
-      const markup = getVerseMarkup(example.verseKey)
-      if (markup) add(fromExamples, { verseKey: example.verseKey, markup, marks: example.marks }, rule)
+    while (fromExamples.length < limit && exampleItems.length > 0 && usable(exampleKey(exampleItems[0]))) {
+      takeExample(exampleItems.shift()!)
     }
   }
 
@@ -310,17 +325,24 @@ export function drawQuiz({
   // The lesson's own rules the pool can ask, with their verses, shuffled.
   const remaining = new Map(
     poolRules(lesson)
-      .filter((rule) => drawPool && tierKeys(drawPool, rule).length > 0)
-      .map((rule) => [rule, shuffle(tierKeys(drawPool!, rule), rng)]),
+      .filter((rule) => drawPool && poolKeys(drawPool, rule).length > 0)
+      .map((rule) => [
+        rule,
+        shuffle(poolKeys(drawPool!, rule), rng).sort(byRecency(ranks, (key) => spanKey(key, rule))),
+      ]),
   )
   const fromPool: DrawnQuestion[] = []
+  const takeFromPool = (verseKey: VerseKey, rule: RuleId) =>
+    add(fromPool, { verseKey, markup: drawPool!.verses[verseKey] }, rule)
   const addFromPool = (limit: number) => {
     while (fromPool.length < limit) {
-      const candidates = [...remaining.keys()].filter((rule) => remaining.get(rule)!.length > 0)
+      const candidates = [...remaining.keys()].filter((rule) => {
+        const next = remaining.get(rule)![0]
+        return next !== undefined && usable(spanKey(next, rule))
+      })
       if (candidates.length === 0) return
       const rule = pick(candidates, rng)
-      const verseKey = remaining.get(rule)!.shift()!
-      add(fromPool, { verseKey, markup: drawPool!.verses[verseKey] }, rule)
+      takeFromPool(remaining.get(rule)!.shift()!, rule)
     }
   }
 
@@ -329,6 +351,21 @@ export function drawQuiz({
   addFromPool(QUIZ_LENGTH - pickedAuthored.length - fromExamples.length)
   addExamples(QUIZ_LENGTH - pickedAuthored.length - fromPool.length)
   addAuthored(QUIZ_LENGTH - fromExamples.length - fromPool.length)
+
+  // Not enough never asked: the rest, whatever its source, least recently asked first.
+  onlyNew = false
+  const older = [
+    ...unpicked.map((q) => ({ key: askedKey(q), take: () => takeAuthored(q) })),
+    ...exampleItems.map((item) => ({ key: exampleKey(item), take: () => takeExample(item) })),
+    ...[...remaining].flatMap(([rule, keys]) =>
+      keys.map((verseKey) => ({ key: spanKey(verseKey, rule), take: () => takeFromPool(verseKey, rule) })),
+    ),
+  ].sort(byRecency(ranks, (item) => item.key))
+  for (const item of older) {
+    if (own() >= QUIZ_LENGTH) break
+    item.take()
+  }
+  repeats.sort(byRecency(ranks, ({ source, rule }) => spanKey(source.verseKey, rule)))
   while (own() < QUIZ_LENGTH && repeats.length > 0) {
     const { out, source, rule } = repeats.shift()!
     add(out, source, rule, true)
@@ -350,16 +387,18 @@ export type ReviewQuestion = DrawnQuestion & { lessonId: string }
  * One full review (#/review): REVIEW_LENGTH questions on the rules of every lesson, or of those in
  * `learned` only. Up to REVIEW_MAX_AUTHORED authored questions of those lessons, one lesson each
  * where it can, then verses from `pool`: always for one of the rules asked least so far, so no rule
- * dominates, and no ayah twice. A rule's verses come from the hard tier, and from the easier tiers
- * only once those are used up. More authored questions fill what the pool cannot (no pool, or no
+ * dominates, and no ayah twice. As in drawQuiz, a question in `history` comes again only when
+ * there is no newer one (for the pool, within the rule), the least recently asked first. More authored questions fill what the pool cannot (no pool, or no
  * rule in scope); the attempt is short if they run out too.
  */
 export function drawReview({
   learned,
   pool,
   rng,
+  history = [],
   lessons = LESSONS,
 }: {
+  history?: readonly string[]
   learned?: ReadonlySet<string>
   pool?: QuizPool
   rng: Rng
@@ -381,14 +420,16 @@ export function drawReview({
     out.push({ ...question, lessonId })
   }
 
+  const ranks = recency(history)
   const authored = shuffle(
     scope.flatMap((lesson) => (lesson.quiz ?? []).map((q) => ({ lesson, q }))),
     rng,
-  )
-  const addAuthored = (limit: number, onePerLesson: boolean) => {
+  ).sort(byRecency(ranks, ({ q }) => askedKey(q)))
+  // The first pass takes one per lesson and only those never asked; the last one, any.
+  const addAuthored = (limit: number, firstPass: boolean) => {
     for (let i = 0; i < authored.length && out.length < limit; ) {
       const { lesson, q } = authored[i]
-      if (onePerLesson && out.some((o) => o.lessonId === lesson.id)) {
+      if (firstPass && (ranks.has(askedKey(q)) || out.some((o) => o.lessonId === lesson.id))) {
         i++
         continue
       }
@@ -399,11 +440,11 @@ export function drawReview({
   }
   addAuthored(REVIEW_MAX_AUTHORED, true)
 
-  // Each askable rule's verses still to try, the hard tier's first.
+  // Each askable rule's verses still to try.
   const queues = new Map(
     taught.filter(isPoolRule).map((rule) => [
       rule as RuleId,
-      TIER_ORDER.flatMap((d) => shuffle(pool?.rules[rule]?.[d] ?? [], rng)),
+      shuffle(pool?.rules[rule] ?? [], rng).sort(byRecency(ranks, (key) => spanKey(key, rule))),
     ]),
   )
   let prefer: 'tap' | 'rule' = 'tap'
@@ -411,7 +452,9 @@ export function drawReview({
     const open = [...queues.keys()].filter((rule) => queues.get(rule)!.length > 0)
     if (open.length === 0) break
     const least = Math.min(...open.map((rule) => asked.get(rule) ?? 0))
-    const rule = pick(open.filter((r) => (asked.get(r) ?? 0) === least), rng)
+    const level = open.filter((r) => (asked.get(r) ?? 0) === least)
+    const unasked = level.filter((r) => !ranks.has(spanKey(queues.get(r)![0], r)))
+    const rule = pick(unasked.length > 0 ? unasked : level, rng)
     const verseKey = queues.get(rule)!.shift()!
     if (verses.has(verseKey)) continue
     const question = questionFor({ verseKey, markup: pool!.verses[verseKey] }, rule, taught, prefer, rng, weight)

@@ -3,7 +3,7 @@ import { compareVerseKeys } from '../data/quran'
 import quran from '../data/quran.json'
 import committedPool from '../data/quiz-pool.json'
 import type { RuleId } from '../tajweed/rules'
-import { buildQuizPool, DIFFICULTIES, isPoolRule, POOL_DERIVED_RULES, tierOf, verseRuleStats, type PoolRuleId, type QuizPool, type VerseRuleStats } from './pool'
+import { buildQuizPool, isPoolRule, POOL_DERIVED_RULES, TIER_ORDER, tierOf, verseRuleStats, type PoolRuleId, type QuizPool, type VerseRuleStats } from './pool'
 
 // Fixture: the lesson verses in quran.json — real API markup, never typed by hand.
 const fixture = quran.verses as Record<string, string>
@@ -18,22 +18,22 @@ const stats = (over: Partial<VerseRuleStats>): VerseRuleStats => ({
   ...over,
 })
 
-/** Every tier entry must name a pool verse that exercises the rule at exactly that tier. */
+/** Every entry must name a pool verse that exercises the rule, all of one tier: hard unless the
+ *  rule has none. */
 function expectConsistent(pool: QuizPool) {
-  for (const [rule, tiers] of Object.entries(pool.rules)) {
+  for (const [rule, keys] of Object.entries(pool.rules)) {
     if (!isPoolRule(rule as RuleId)) throw new Error(`not a pool rule: ${rule}`)
-    const seen = new Set<string>()
-    for (const d of DIFFICULTIES) {
-      for (const key of tiers[d]) {
-        const markup = pool.verses[key]
-        expect(markup, `${rule} ${d} ${key}`).toBeDefined()
-        const s = verseRuleStats(markup, rule as PoolRuleId)
-        expect(s && tierOf(s, rule as PoolRuleId), `${rule} ${key}`).toBe(d)
-        expect(seen.has(key), `${rule} ${key} is in two tiers`).toBe(false)
-        seen.add(key)
-      }
-      expect([...tiers[d]].sort(compareVerseKeys), `${rule} ${d} in mushaf order`).toEqual(tiers[d])
-    }
+    const tiers = keys.map((key) => {
+      const markup = pool.verses[key]
+      expect(markup, `${rule} ${key}`).toBeDefined()
+      const s = verseRuleStats(markup, rule as PoolRuleId)
+      const tier = s && tierOf(s, rule as PoolRuleId)
+      expect(tier, `${rule} ${key}`).toBeDefined()
+      return tier
+    })
+    expect(new Set(tiers).size, rule).toBe(1)
+    expect([...keys].sort(compareVerseKeys), `${rule} in mushaf order`).toEqual(keys)
+    expect(new Set(keys).size, rule).toBe(keys.length)
   }
 }
 
@@ -76,31 +76,45 @@ describe('tierOf', () => {
 })
 
 describe('buildQuizPool (fixture)', () => {
-  const pool = buildQuizPool(fixture, { perTier: 2, source })
+  const pool = buildQuizPool(fixture, { perRule: 2, source })
 
-  it('lists only verses that exercise each rule at that tier, each in one tier, in mushaf order', () => {
+  it('lists only verses that exercise each rule, from one tier, in mushaf order', () => {
     expectConsistent(pool)
   })
 
+  it('takes a rule’s hard verses, and an easier tier only when it has none', () => {
+    const tiersOf = (rule: PoolRuleId) =>
+      new Set(
+        Object.values(fixture).flatMap((markup) => {
+          const s = verseRuleStats(markup, rule)
+          return (s && tierOf(s, rule)) ?? []
+        }),
+      )
+    for (const [rule, keys] of Object.entries(pool.rules) as [PoolRuleId, string[]][]) {
+      const best = TIER_ORDER.find((d) => tiersOf(rule).has(d))
+      const s = verseRuleStats(fixture[keys[0]], rule)!
+      expect(tierOf(s, rule), rule).toBe(best)
+    }
+  })
+
   it('picks lesson verses for the qalqalah rule', () => {
-    const picked = DIFFICULTIES.flatMap((d) => pool.rules.qalaqah?.[d] ?? [])
+    const picked = pool.rules.qalaqah ?? []
     expect(picked.length).toBeGreaterThan(0)
     // Every verse the pool picks for qalqalah must actually contain it; the set grows as lessons
     // add example verses, so check the property rather than a hardcoded list of keys.
     expect(picked.every((key) => /class=qalaqah>/.test(fixture[key]))).toBe(true)
   })
 
-  it('caps each tier', () => {
-    for (const tiers of Object.values(pool.rules)) for (const d of DIFFICULTIES) expect(tiers[d].length).toBeLessThanOrEqual(2)
+  it('caps each rule', () => {
+    for (const keys of Object.values(pool.rules)) expect(keys.length).toBeLessThanOrEqual(2)
   })
 
-  it('keeps only the verses some tier uses', () => {
-    const used = new Set(Object.values(pool.rules).flatMap((tiers) => DIFFICULTIES.flatMap((d) => tiers[d])))
-    expect(new Set(Object.keys(pool.verses))).toEqual(used)
+  it('keeps only the verses some rule uses', () => {
+    expect(new Set(Object.keys(pool.verses))).toEqual(new Set(Object.values(pool.rules).flat()))
   })
 
   it('is deterministic', () => {
-    expect(buildQuizPool(fixture, { perTier: 2, source })).toEqual(pool)
+    expect(buildQuizPool(fixture, { perRule: 2, source })).toEqual(pool)
   })
 })
 
@@ -115,9 +129,10 @@ describe('committed src/data/quiz-pool.json', () => {
     expect(new TextEncoder().encode(JSON.stringify(pool, null, 1)).length).toBeLessThanOrEqual(400 * 1024)
   })
 
-  it('has every tier for the rules the lessons teach so far', () => {
+  it('has many verses for every rule it holds', () => {
     for (const rule of ['qalaqah', 'madda_normal', ...POOL_DERIVED_RULES] as const) {
-      for (const d of DIFFICULTIES) expect(pool.rules[rule]?.[d].length, `${rule} ${d}`).toBeGreaterThan(0)
+      expect(pool.rules[rule]?.length, rule).toBeGreaterThanOrEqual(18)
     }
+    for (const [rule, keys] of Object.entries(pool.rules)) expect(keys.length, rule).toBeGreaterThanOrEqual(11)
   })
 })

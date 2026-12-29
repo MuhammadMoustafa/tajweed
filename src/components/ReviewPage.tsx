@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useQuizPool } from '../data/quizPool'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
 import { LESSONS } from '../lessons'
-import { REVIEW_ATTEMPTS_ID, useProgress } from '../progress'
-import { drawReview, type ReviewQuestion } from '../quiz/draw'
+import { askedQuestions, recordAskedQuestions, REVIEW_ATTEMPTS_ID, useProgress } from '../progress'
+import { askedKey, drawReview, type ReviewQuestion } from '../quiz/draw'
 import { createRng, randomSeed } from '../quiz/random'
 import { Quiz } from './Quiz'
 import { Choice, NewQuestionsButton } from './QuizControls'
@@ -32,7 +32,8 @@ function ToGoOver({ questions, results }: { questions: readonly ReviewQuestion[]
 
 /**
  * The full review (#/review): questions on all the rules, or on those of the learned lessons
- * (drawReview). `seed` makes an attempt reproducible (tests), otherwise every visit is fresh.
+ * (drawReview), passing over what earlier reviews asked (askedQuestions). `seed` makes an attempt
+ * reproducible with the same history (tests), otherwise every visit is fresh.
  */
 export function ReviewPage({ seed: initialSeed }: { seed?: number }) {
   const { t } = useLocale()
@@ -46,9 +47,21 @@ export function ReviewPage({ seed: initialSeed }: { seed?: number }) {
   const learned = scope === 'learned' ? learnedIds : undefined
 
   const questions = useMemo(
-    () => (pool === undefined ? undefined : drawReview({ learned, pool: pool ?? undefined, rng: createRng(seed) })),
+    () =>
+      pool === undefined
+        ? undefined
+        : drawReview({
+            learned,
+            pool: pool ?? undefined,
+            rng: createRng(seed),
+            history: askedQuestions(REVIEW_ATTEMPTS_ID),
+          }),
     [learned, pool, seed],
   )
+
+  useEffect(() => {
+    if (questions) recordAskedQuestions(REVIEW_ATTEMPTS_ID, questions.map(askedKey))
+  }, [questions])
 
   return (
     <article className="lesson quiz-page review-page">

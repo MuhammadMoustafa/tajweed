@@ -11,6 +11,9 @@ import { confusableRules, isTajweedRuleId, TAJWEED_RULE_IDS, type RuleId, type T
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
 export type Difficulty = (typeof DIFFICULTIES)[number]
 
+/** The quiz has one level, hard; a rule no hard verse exercises takes the nearest easier tier. */
+export const TIER_ORDER: readonly Difficulty[] = ['hard', 'medium', 'easy']
+
 /** Rules the pool also holds verses for that the API never tags: derived from the text (derived.ts). */
 export const POOL_DERIVED_RULES = ['izhar', 'tafkheem', 'tarqeeq'] as const satisfies readonly DerivedRuleId[]
 export type PoolRuleId = TajweedRuleId | (typeof POOL_DERIVED_RULES)[number]
@@ -26,8 +29,9 @@ export interface QuizPool {
   source: { name: string; url: string; fetchedAt: string }
   /** The mushaf text with tajweed markup of every verse the tiers below list. */
   verses: Record<string, string>
-  /** For each API or derived rule, verse keys (mushaf order) that exercise it, by difficulty. */
-  rules: Partial<Record<PoolRuleId, Record<Difficulty, VerseKey[]>>>
+  /** For each API or derived rule, verse keys (mushaf order) that exercise it: hard ones, or the
+   *  nearest easier tier's for a rule no hard verse exercises (see `TIER_ORDER`). */
+  rules: Partial<Record<PoolRuleId, VerseKey[]>>
 }
 
 /** How a verse exercises one rule: the numbers a difficulty tier is chosen from. */
@@ -135,14 +139,13 @@ function spread<T>(items: readonly T[], count: number): T[] {
 }
 
 /**
- * Picks up to `perTier` verses per rule and difficulty from `verses` (verse key → markup),
- * spread across the whole Quran rather than bunched in one surah. Each (verse, rule) lands in at
- * most one tier, so a harder setting always draws different verses. Deterministic: the same
- * input gives the same pool.
+ * Picks up to `perRule` verses per rule from `verses` (verse key → markup), from the first tier of
+ * TIER_ORDER that has any, spread across the whole Quran rather than bunched in one surah.
+ * Deterministic: the same input gives the same pool.
  */
 export function buildQuizPool(
   verses: Readonly<Record<string, string>>,
-  { perTier, source }: { perTier: number; source: QuizPool['source'] },
+  { perRule, source }: { perRule: number; source: QuizPool['source'] },
 ): QuizPool {
   const keys = Object.keys(verses).sort(compareVerseKeys) as VerseKey[]
   const rules: QuizPool['rules'] = {}
@@ -154,14 +157,10 @@ export function buildQuizPool(
       const tier = stats && tierOf(stats, rule)
       if (tier) candidates[tier].push(key)
     }
-    const picked = {
-      easy: spread(candidates.easy, perTier),
-      medium: spread(candidates.medium, perTier),
-      hard: spread(candidates.hard, perTier),
-    }
-    if (DIFFICULTIES.every((d) => picked[d].length === 0)) continue
-    rules[rule] = picked
-    for (const d of DIFFICULTIES) for (const key of picked[d]) used.add(key)
+    const best = TIER_ORDER.map((d) => candidates[d]).find((found) => found.length > 0)
+    if (!best) continue
+    rules[rule] = spread(best, perRule)
+    for (const key of rules[rule]) used.add(key)
   }
   const poolVerses = Object.fromEntries(keys.filter((key) => used.has(key)).map((key) => [key, verses[key]]))
   return { source, verses: poolVerses, rules }

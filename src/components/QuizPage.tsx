@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useQuizPool } from '../data/quizPool'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
 import type { Lesson } from '../lessons/types'
-import { drawQuiz, usesPool } from '../quiz/draw'
+import { askedQuestions, recordAskedQuestions } from '../progress'
+import { askedKey, drawQuiz, usesPool } from '../quiz/draw'
 import { createRng, randomSeed } from '../quiz/random'
 import { LessonNav } from './LessonNav'
 import { Quiz } from './Quiz'
@@ -11,7 +12,9 @@ import { NewQuestionsButton } from './QuizControls'
 
 /**
  * A lesson's quiz page (#/lesson/<id>/quiz). Each attempt is drawn from the lesson's examples,
- * its authored questions and, where the lesson uses it (usesPool), the whole-Quran pool; `seed` makes an attempt reproducible (tests), otherwise every visit and "New questions" is fresh.
+ * its authored questions and, where the lesson uses it (usesPool), the whole-Quran pool, passing
+ * over what earlier attempts asked (askedQuestions). `seed` makes an attempt reproducible with the
+ * same history (tests), otherwise every visit and "New questions" is fresh.
  */
 export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?: number }) {
   const { t } = useLocale()
@@ -23,9 +26,13 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
     () =>
       pooled && pool === undefined
         ? undefined
-        : drawQuiz({ lesson, pool: pool ?? undefined, rng: createRng(seed) }),
+        : drawQuiz({ lesson, pool: pool ?? undefined, rng: createRng(seed), history: askedQuestions(lesson.id) }),
     [lesson, pooled, pool, seed],
   )
+
+  useEffect(() => {
+    if (questions) recordAskedQuestions(lesson.id, questions.map(askedKey))
+  }, [lesson.id, questions])
 
   const newAttempt = () => {
     setSeed(randomSeed())

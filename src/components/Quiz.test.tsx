@@ -1,7 +1,6 @@
 import { fireEvent, render, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { getVerseMarkup } from '../data/quran'
-import pool from '../data/quiz-pool.json'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { attemptsForLesson } from '../progress'
 import type { DrawnQuestion } from '../quiz/draw'
@@ -167,13 +166,13 @@ describe('Quiz', () => {
   })
 
   it.each([
-    ['en', 'Show the full ayah', 'Show only this part', 'Al-Ahzab (33), ayah 53'],
-    ['ar', 'عرض الآية كاملة', 'عرض الموضع فقط', 'سورة الأحزاب (٣٣)، الآية ٥٣'],
+    ['en', 'Show the full ayah', 'Show only this part', 'Al-Baqarah (2), ayah 60'],
+    ['ar', 'عرض الآية كاملة', 'عرض الموضع فقط', 'سورة البقرة (٢)، الآية ٦٠'],
   ])('shows the whole rule span with a few words around it in a long ayah, and the rest on request (%s)', (locale, show, hide, ref) => {
     localStorage.setItem('tajweed.locale', locale)
-    const markup = pool.verses['33:53']
+    const markup = getVerseMarkup('2:60')!
     const whole = verseLetters(markup)
-    // The ikhfa span over two words: the ayn with tanween, its alif and the fa that causes it.
+    // The ikhfa span over two words: a letter with tanween, its alif and the letter that causes it.
     const span = ruleRunLetters(markup, 'ikhafa').runs.find((run) =>
       whole.slice(whole.findIndex((l) => l.tapIndex === run[0]), whole.findIndex((l) => l.tapIndex === run.at(-1))).some((l) => l.isSpace) &&
       TANWEEN.test(whole.find((l) => l.tapIndex === run[0])!.text),
@@ -183,7 +182,7 @@ describe('Quiz', () => {
       {
         kind: 'rule',
         prompt: ui.quizRulePrompt,
-        verseKey: '33:53',
+        verseKey: '2:60',
         markup,
         letters: span,
         options: ['ikhafa', 'iqlab'],

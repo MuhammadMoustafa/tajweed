@@ -3,7 +3,8 @@ import { isRuleId, type RuleId } from './tajweed/rules'
 
 /**
  * Per-device learning progress, the only module that reads or writes it: which lessons are marked
- * "learned" and every quiz attempt taken. Two localStorage keys, each wrapped in try/catch so a
+ * "learned", every quiz attempt taken, and which questions quizzes have asked. Three localStorage
+ * keys, each wrapped in try/catch so a
  * page still renders correctly when storage is unavailable (private browsing, restricted
  * WebViews) — changes just stop persisting across reloads and instead only last the session.
  * Everything read back is validated record by record (a hand-edited, stale or corrupt record is
@@ -15,6 +16,11 @@ const ATTEMPTS_KEY = 'tajweed.progress.attempts'
 /** Storage format version for the attempts key, so a future format change can detect and skip
  *  (or migrate) data it doesn't recognize instead of throwing. */
 const ATTEMPTS_VERSION = 1
+const ASKED_KEY = 'tajweed.progress.asked'
+const ASKED_VERSION = 1
+/** The questions remembered per quiz; older ones are forgotten and may come again. Far more than
+ *  an attempt, and more than most lessons can ask. */
+const MAX_ASKED_PER_SCOPE = 500
 /** Oldest attempts are dropped past this, per lesson. */
 const MAX_ATTEMPTS_PER_LESSON = 20
 
@@ -41,21 +47,57 @@ function subscribe(listener: Listener): () => void {
   }
 }
 
-// ---- Learned lessons -------------------------------------------------------------------------
+// ---- Storage ----------------------------------------------------------------------------------
 
-// `cachedRaw` mirrors the last string actually read from (or successfully written to) storage,
-// so `readAll` only re-parses JSON when storage truly changed — required for useSyncExternalStore,
-// which needs a stable snapshot reference across renders when nothing changed.
-let cachedRaw: string | null = null
-let cachedIds: ReadonlySet<string> = new Set()
-
-function readStorage(): string | null {
-  try {
-    return localStorage.getItem(STORAGE_KEY)
-  } catch {
-    return null
+/**
+ * One validated localStorage value. `cachedRaw` mirrors the last string actually read from (or
+ * successfully written to) storage, so `read` only re-parses when storage truly changed — required
+ * for useSyncExternalStore, which needs a stable snapshot across renders when nothing changed.
+ * `parse(null)` is the empty value. Nothing here throws: without storage a write or clear still
+ * applies for this session, and `cachedRaw` stays at what storage really holds, so a later read
+ * doesn't undo it by re-parsing stale content.
+ */
+function storedValue<T>(key: string, parse: (raw: string | null) => T) {
+  let cachedRaw: string | null = null
+  let cached = parse(null)
+  const read = (): T => {
+    let raw: string | null
+    try {
+      raw = localStorage.getItem(key)
+    } catch {
+      raw = null
+    }
+    if (raw !== cachedRaw) {
+      cachedRaw = raw
+      cached = parse(raw)
+    }
+    return cached
+  }
+  return {
+    read,
+    write(next: T, raw: string): void {
+      cached = next
+      try {
+        localStorage.setItem(key, raw)
+        cachedRaw = raw
+      } catch {
+        // Storage unavailable or full.
+      }
+    },
+    clear(): void {
+      read() // the baseline is what storage holds right now
+      cached = parse(null)
+      try {
+        localStorage.removeItem(key)
+        cachedRaw = null
+      } catch {
+        // Storage unavailable: a reload reads the old data again.
+      }
+    },
   }
 }
+
+// ---- Learned lessons -------------------------------------------------------------------------
 
 /** The learned-lesson ids: a JSON array of strings. Anything else (corrupt JSON, a non-array such
  *  as a bare string, which would otherwise spread into its characters) reads as none learned;
@@ -71,14 +113,8 @@ function parseIds(raw: string | null): Set<string> {
   }
 }
 
-function readAll(): ReadonlySet<string> {
-  const raw = readStorage()
-  if (raw !== cachedRaw) {
-    cachedRaw = raw
-    cachedIds = parseIds(raw)
-  }
-  return cachedIds
-}
+const learnedStore = storedValue<ReadonlySet<string>>(STORAGE_KEY, parseIds)
+const readAll = learnedStore.read
 
 /** Whether `id` is currently marked learned. */
 export function isLessonLearned(id: string): boolean {
@@ -93,18 +129,7 @@ export function setLessonLearned(id: string, learned: boolean): void {
   const next = new Set(current)
   if (learned) next.add(id)
   else next.delete(id)
-  cachedIds = next
-
-  try {
-    const raw = JSON.stringify([...next])
-    localStorage.setItem(STORAGE_KEY, raw)
-    // Only remember the write as the new baseline once it actually succeeded — if it threw,
-    // `cachedRaw` is left pointing at the last value storage really holds, so a later successful
-    // read doesn't undo this in-memory change by re-parsing stale, unwritten storage content.
-    cachedRaw = raw
-  } catch {
-    // Storage unavailable or full: the change above still applies for this session.
-  }
+  learnedStore.write(next, JSON.stringify([...next]))
 
   emit()
 }
@@ -155,17 +180,6 @@ function isQuizAttempt(value: unknown): value is QuizAttempt {
   return score.total === a.results.length && score.correct === a.results.filter((r) => r.correct).length
 }
 
-let cachedAttemptsRaw: string | null = null
-let cachedAttempts: Record<string, QuizAttempt[]> = {}
-
-function readAttemptsStorage(): string | null {
-  try {
-    return localStorage.getItem(ATTEMPTS_KEY)
-  } catch {
-    return null
-  }
-}
-
 /** Parses the attempts envelope, discarding anything that isn't recognizably this shape: missing
  *  or mismatched `version` (older or foreign data), corrupt JSON, or an individual attempt that
  *  doesn't validate — so a bad or outdated record never breaks the whole page. */
@@ -189,24 +203,11 @@ function parseAttempts(raw: string | null): Record<string, QuizAttempt[]> {
   }
 }
 
-function readAttempts(): Record<string, QuizAttempt[]> {
-  const raw = readAttemptsStorage()
-  if (raw !== cachedAttemptsRaw) {
-    cachedAttemptsRaw = raw
-    cachedAttempts = parseAttempts(raw)
-  }
-  return cachedAttempts
-}
+const attemptsStore = storedValue(ATTEMPTS_KEY, parseAttempts)
+const readAttempts = attemptsStore.read
 
 function writeAttempts(next: Record<string, QuizAttempt[]>): void {
-  cachedAttempts = next
-  try {
-    const raw = JSON.stringify({ version: ATTEMPTS_VERSION, attempts: next })
-    localStorage.setItem(ATTEMPTS_KEY, raw)
-    cachedAttemptsRaw = raw
-  } catch {
-    // Storage unavailable or full: the change above still applies for this session.
-  }
+  attemptsStore.write(next, JSON.stringify({ version: ATTEMPTS_VERSION, attempts: next }))
   emit()
 }
 
@@ -298,33 +299,54 @@ export function ruleStatsFromAttempts(attemptsByLesson: Readonly<Record<string, 
     .sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total)
 }
 
+// ---- Asked questions --------------------------------------------------------------------------
+
+/** Scope (a lesson id, or REVIEW_ATTEMPTS_ID) to the keys of the questions asked, oldest first. */
+type Asked = Record<string, string[]>
+
+/** `keys` without earlier duplicates, the newest MAX_ASKED_PER_SCOPE. */
+const newestAsked = (keys: readonly string[]): string[] =>
+  [...new Set([...keys].reverse())].slice(0, MAX_ASKED_PER_SCOPE).reverse()
+
+/** Like parseAttempts: anything not this shape is dropped, and in a list anything not a string. */
+function parseAsked(raw: string | null): Asked {
+  if (!raw) return {}
+  try {
+    const parsed = JSON.parse(raw) as { version?: unknown; asked?: unknown } | null
+    if (parsed?.version !== ASKED_VERSION || !parsed.asked || typeof parsed.asked !== 'object') return {}
+    return Object.fromEntries(
+      Object.entries(parsed.asked).flatMap(([scope, keys]) =>
+        Array.isArray(keys) ? [[scope, newestAsked(keys.filter((k): k is string => typeof k === 'string'))]] : [],
+      ),
+    )
+  } catch {
+    return {}
+  }
+}
+
+const askedStore = storedValue(ASKED_KEY, parseAsked)
+
+/** The questions `scope`'s quiz has asked, least recently asked first. */
+export function askedQuestions(scope: string): readonly string[] {
+  return askedStore.read()[scope] ?? []
+}
+
+/** Remembers that `scope`'s quiz has now asked `keys`. Never throws; no subscriber is told, so
+ *  an attempt on screen is not redrawn. */
+export function recordAskedQuestions(scope: string, keys: readonly string[]): void {
+  const next = { ...askedStore.read(), [scope]: newestAsked([...askedQuestions(scope), ...keys]) }
+  askedStore.write(next, JSON.stringify({ version: ASKED_VERSION, asked: next }))
+}
+
 /**
- * Clears every learned lesson and every recorded attempt. Never throws. When storage refuses to
- * remove a key, the reset still applies for this session (the old data never comes back while
- * the page is open) but is not persisted: a reload reads the old data again.
+ * Clears every learned lesson, recorded attempt and asked question. Never throws. When storage
+ * refuses to remove a key, the reset still applies for this session (the old data never comes back
+ * while the page is open) but is not persisted: a reload reads the old data again.
  */
 export function resetAllProgress(): void {
-  // Read first so each baseline is what storage holds right now, then clear the in-memory state.
-  readAll()
-  readAttempts()
-  cachedIds = new Set()
-  cachedAttempts = {}
-  // As in setLessonLearned and writeAttempts, a baseline moves to "no data" only once the removal
-  // succeeded. If it threw, the baseline still matches the old content storage keeps, so the next
-  // read doesn't re-parse that content and undo the reset.
-  try {
-    localStorage.removeItem(STORAGE_KEY)
-    cachedRaw = null
-  } catch {
-    // Storage unavailable: the in-memory reset above still applies for this session.
-  }
-  try {
-    localStorage.removeItem(ATTEMPTS_KEY)
-    cachedAttemptsRaw = null
-  } catch {
-    // Storage unavailable: the in-memory reset above still applies for this session.
-  }
-
+  learnedStore.clear()
+  attemptsStore.clear()
+  askedStore.clear()
   emit()
 }
 

@@ -528,3 +528,51 @@ describe('R3: changes from another tab', () => {
     expect(storageCalls(remove)).toBe(1)
   })
 })
+
+describe('asked questions', () => {
+  it('keeps them per quiz across a reload, least recently asked first, until a reset', async () => {
+    const first = await loadProgress()
+    first.recordAskedQuestions('qalqalah', ['a', 'b'])
+    first.recordAskedQuestions('qalqalah', ['c', 'a'])
+    first.recordAskedQuestions('review', ['b'])
+
+    vi.resetModules()
+    const reloaded = await loadProgress()
+    expect(reloaded.askedQuestions('qalqalah')).toEqual(['b', 'c', 'a'])
+    expect(reloaded.askedQuestions('review')).toEqual(['b'])
+    reloaded.resetAllProgress()
+    expect(reloaded.askedQuestions('qalqalah')).toEqual([])
+    expect(localStorage.getItem('tajweed.progress.asked')).toBeNull()
+  })
+
+  it('remembers them for the visit when storage fails', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('full')
+    })
+    const { askedQuestions, recordAskedQuestions } = await loadProgress()
+    recordAskedQuestions('qalqalah', ['a'])
+    recordAskedQuestions('qalqalah', ['b'])
+    expect(askedQuestions('qalqalah')).toEqual(['a', 'b'])
+  })
+
+  it.each([
+    'not json',
+    'null',
+    JSON.stringify({ version: 2, asked: { qalqalah: ['a'] } }),
+    JSON.stringify({ version: 1, asked: { qalqalah: 'abc' } }),
+  ])('reads nothing from %s', async (stored) => {
+    localStorage.setItem('tajweed.progress.asked', stored)
+    const { askedQuestions } = await loadProgress()
+    expect(askedQuestions('qalqalah')).toEqual([])
+  })
+
+  it('drops what is not a key, and all but the newest', async () => {
+    const many = Array.from({ length: 600 }, (_, i) => `k${i}`)
+    localStorage.setItem('tajweed.progress.asked', JSON.stringify({ version: 1, asked: { qalqalah: [1, null, ...many, 'k0'] } }))
+    const { askedQuestions } = await loadProgress()
+    const kept = askedQuestions('qalqalah')
+    expect(kept).toHaveLength(500)
+    expect(kept.at(-1)).toBe('k0')
+    expect(kept[0]).toBe('k101')
+  })
+})

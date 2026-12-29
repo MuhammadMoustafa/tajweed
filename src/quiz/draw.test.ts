@@ -9,6 +9,7 @@ import type { Lesson } from '../lessons/types'
 import type { RuleId } from '../tajweed/rules'
 import {
   drawQuiz,
+  askedKey,
   drawReview,
   REVIEW_LENGTH,
   REVIEW_MAX_AUTHORED,
@@ -17,9 +18,10 @@ import {
   ruleOptions,
   taughtRules,
   type DrawnQuestion,
+  usesPool,
 } from './draw'
 import type { QuizPool } from './pool'
-import { createRng } from './random'
+import { createRng, type Rng } from './random'
 import { allExamples, findLesson, LESSONS } from '../lessons'
 import { derivedMarks, isDerivedRule } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
@@ -179,15 +181,13 @@ describe('drawQuiz', () => {
     }
   })
 
-  it('takes pool verses from the hard tier, or the nearest easier one that has some, and its examples from the lesson', () => {
+  it('takes its verses from the pool and the lesson’s examples', () => {
     for (const seed of SEEDS) {
       for (const q of draw(naturalMadd, seed)) {
         if (q.kind === 'choice') continue
         const fromExample = allExamples(naturalMadd).some((e) => e.verseKey === q.verseKey)
-        const tiers = pool.rules[ruleOf(q) as 'qalaqah']
-        const tier = (['hard', 'medium', 'easy'] as const).find((d) => (tiers?.[d].length ?? 0) > 0)
-        const inTier = tier !== undefined && tiers![tier].includes(q.verseKey)
-        expect(fromExample || inTier, q.verseKey).toBe(true)
+        const inPool = pool.rules[ruleOf(q) as 'qalaqah']?.includes(q.verseKey)
+        expect(fromExample || inPool, q.verseKey).toBe(true)
       }
     }
   })
@@ -375,7 +375,7 @@ describe('drawReview', () => {
     }
   })
 
-  it('fills from the easier tiers once a rule has no hard verse left', () => {
+  it('fills a review from one rule’s verses', () => {
     for (const seed of seeds) expect(review(seed, ['qalqalah'])).toHaveLength(REVIEW_LENGTH)
   })
 
@@ -407,5 +407,72 @@ describe('drawReview', () => {
     expect(review(1, [])).toEqual([])
     expect(review(7)).toEqual(review(7))
     expect(review(7)).not.toEqual(review(8))
+  })
+})
+
+describe('attempts that follow each other', () => {
+  const generated = (questions: DrawnQuestion[]) => questions.filter((q) => q.kind !== 'choice').map(askedKey)
+  const pooled = LESSONS.filter(usesPool)
+
+  /** `count` attempts of one visit: each given what the earlier ones asked, in the order asked. */
+  const attempts = (count: number, next: (rng: Rng, history: string[]) => DrawnQuestion[]) => {
+    let history: string[] = []
+    return Array.from({ length: count }, (_, i) => {
+      const questions = next(createRng(i + 1), history)
+      const keys = questions.map(askedKey)
+      history = [...history.filter((k) => !keys.includes(k)), ...keys]
+      return questions
+    })
+  }
+
+  it.each(pooled.map((l) => [l.id, l] as const))('%s: shares no generated question with the one before', (_, lesson) => {
+    const drawn = attempts(6, (rng, history) => drawQuiz({ lesson, pool, rng, history }))
+    drawn.slice(1).forEach((questions, i) => {
+      expect(questions.length).toBe(drawn[0].length)
+      const before = new Set(generated(drawn[i]))
+      expect(generated(questions).filter((k) => before.has(k))).toEqual([])
+    })
+  })
+
+  it('shares none between full reviews', () => {
+    const drawn = attempts(10, (rng, history) => drawReview({ pool, rng, history }))
+    drawn.slice(1).forEach((questions, i) => {
+      const before = new Set(generated(drawn[i]))
+      expect(generated(questions).filter((k) => before.has(k)), `${i}`).toEqual([])
+    })
+  })
+
+  it('starts over from the least recently asked once nothing is new', () => {
+    // Two verses of one rule, asked one at a time.
+    const lesson: Lesson = {
+      ...qalqalah,
+      sections: [],
+      examples: ['112:1', '112:3'].map((verseKey) => ({
+        ...allExamples(qalqalah)[0],
+        verseKey: verseKey as '112:1',
+        marks: undefined,
+      })),
+      quiz: [],
+      focusRules: ['qalaqah'],
+    }
+    const lessons = [naturalMadd, lesson]
+    const whole = drawQuiz({ lesson, rng: createRng(1), lessons }).map(askedKey)
+    expect(whole).toHaveLength(2)
+    for (const seed of SEEDS) {
+      // Both asked before: both come again. An authored or generated key alike is just a key.
+      expect(drawQuiz({ lesson, rng: createRng(seed), history: whole, lessons }).map(askedKey).sort()).toEqual(
+        [...whole].sort(),
+      )
+    }
+  })
+
+  it('takes the least recently asked first when there are more than it needs', () => {
+    const lesson: Lesson = { ...qalqalah, sections: [], examples: [], quiz: [] }
+    const all = pool.rules.qalaqah!.map((key) => `${key}|qalaqah`)
+    expect(all.length).toBeGreaterThan(QUIZ_LENGTH)
+    for (const seed of SEEDS) {
+      const asked = drawQuiz({ lesson, pool, rng: createRng(seed), history: all, lessons: LESSONS_HERE }).map(askedKey)
+      expect(asked.sort()).toEqual(all.slice(0, QUIZ_LENGTH).sort())
+    }
   })
 })
