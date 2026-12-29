@@ -1884,6 +1884,79 @@
         ]
       ]
     },
+    "12:81": {
+      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/012081.mp3",
+      "spans": [
+        [
+          2290,
+          4590
+        ],
+        [
+          4600,
+          6270
+        ],
+        [
+          6280,
+          7580
+        ],
+        [
+          7590,
+          9070
+        ],
+        [
+          9080,
+          13380
+        ],
+        [
+          13390,
+          14580
+        ],
+        [
+          14590,
+          15370
+        ],
+        [
+          15380,
+          16300
+        ],
+        [
+          16310,
+          17200
+        ],
+        [
+          17210,
+          19780
+        ],
+        [
+          19790,
+          21170
+        ],
+        [
+          21180,
+          21950
+        ],
+        [
+          21960,
+          24250
+        ],
+        [
+          26800,
+          34750
+        ],
+        [
+          34760,
+          36430
+        ],
+        [
+          36440,
+          37760
+        ],
+        [
+          37770,
+          40920
+        ]
+      ]
+    },
     "18:1": {
       "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/018001.mp3",
       "spans": [
@@ -2692,6 +2765,39 @@
         ]
       ]
     },
+    "67:14": {
+      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/067014.mp3",
+      "spans": [
+        [
+          550,
+          1430
+        ],
+        [
+          1440,
+          2930
+        ],
+        [
+          2940,
+          3420
+        ],
+        [
+          3430,
+          4610
+        ],
+        [
+          4620,
+          5670
+        ],
+        [
+          5680,
+          7650
+        ],
+        [
+          7660,
+          10040
+        ]
+      ]
+    },
     "69:8": {
       "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/069008.mp3",
       "spans": [
@@ -3040,6 +3146,27 @@
         ]
       ]
     },
+    "85:21": {
+      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/085021.mp3",
+      "spans": [
+        [
+          40,
+          680
+        ],
+        [
+          690,
+          1410
+        ],
+        [
+          1420,
+          4180
+        ],
+        [
+          4190,
+          6110
+        ]
+      ]
+    },
     "88:22": {
       "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/088022.mp3",
       "spans": [
@@ -3079,31 +3206,6 @@
         [
           7140,
           9720
-        ]
-      ]
-    },
-    "89:28": {
-      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/089028.mp3",
-      "spans": [
-        [
-          300,
-          2780
-        ],
-        [
-          2790,
-          3820
-        ],
-        [
-          3830,
-          5470
-        ],
-        [
-          5480,
-          8580
-        ],
-        [
-          8590,
-          10720
         ]
       ]
     },
@@ -3330,23 +3432,6 @@
         ]
       ]
     },
-    "102:2": {
-      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/102002.mp3",
-      "spans": [
-        [
-          300,
-          1690
-        ],
-        [
-          1700,
-          3140
-        ],
-        [
-          3150,
-          5200
-        ]
-      ]
-    },
     "102:8": {
       "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/102008.mp3",
       "spans": [
@@ -3524,27 +3609,6 @@
         [
           5000,
           7280
-        ]
-      ]
-    },
-    "105:3": {
-      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/105003.mp3",
-      "spans": [
-        [
-          300,
-          1650
-        ],
-        [
-          1660,
-          3640
-        ],
-        [
-          3650,
-          5370
-        ],
-        [
-          5380,
-          8040
         ]
       ]
     },
