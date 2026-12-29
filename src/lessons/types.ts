@@ -28,6 +28,12 @@ export interface LessonExample {
    */
   excerpt?: { from: number; to: number }
   /**
+   * The API position (1-based) of the word the note is about. It keeps the soft band (`.recited-word`)
+   * while nothing is being recited, so the word meant stands out in the shown words; while the audio
+   * plays, the band follows the recitation as usual (AyahExample).
+   */
+  meantWord?: number
+  /**
    * Why a long ayah is shown whole: the explicit opt-out. A long example with no `excerpt` and no
    * automatic excerpt must have this (lessons.test.ts). Maintainer-facing, not shown.
    */

@@ -7,6 +7,8 @@ import { LESSONS } from '../lessons'
 import type { Lesson } from '../lessons/types'
 import { maddWhenStopping } from '../lessons/other-madd'
 import { maddBadalSilah } from '../lessons/badal-silah'
+import { getVerseMarkup } from '../data/quran'
+import { verseWordTexts } from '../lessons/quiz'
 
 afterEach(() => localStorage.clear())
 
@@ -107,6 +109,23 @@ describe('badal and silah lesson (L16b)', () => {
     expect(ruleTitles(example(container, '110:3'), 'en')).toEqual(['madda_normal'])
     expect(ruleTitles(example(container, '104:3'), 'en')).toEqual(['madda_obligatory'])
     expect(ruleTitles(example(container, '106:4'), 'en')).toEqual(['madda_obligatory'])
+    expect(ruleTitles(example(container, '25:69'), 'en')).toContain('madda_normal')
+  })
+
+  it.each([
+    ['25:69', 6, 7, 8],
+    ['39:7', 12, 13, 14],
+  ] as const)('shows the words of %s around the meant one, with that one in the band', (verseKey, from, meant, to) => {
+    const words = verseWordTexts(getVerseMarkup(verseKey)!)
+    for (const locale of ['ar', 'en'] as const) {
+      const card = example(renderLesson(locale, lesson), verseKey)
+      const shown = card.querySelector('.quran')!.textContent!.replace(/\u2060/g, '')
+      for (let at = from; at <= to; at++) expect(shown).toContain(words[at - 1])
+      expect(shown).not.toContain(words[from - 2])
+      const band = card.querySelectorAll('.recited-word')
+      expect(band).toHaveLength(1)
+      expect(band[0].textContent!.replace(/\u2060/g, '')).toBe(words[meant - 1])
+    }
   })
 
   it('shows both poems: the Tuhfa line on badal, the Jazariyya not covered', () => {

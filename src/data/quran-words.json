@@ -478,6 +478,30 @@
         "end": 13530
       }
     },
+    "25:69:6": {
+      "text": "وَيَخۡلُدۡ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/025069.mp3",
+        "start": 7120,
+        "end": 8790
+      }
+    },
+    "25:69:7": {
+      "text": "فِيهِۦ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/025069.mp3",
+        "start": 8800,
+        "end": 10490
+      }
+    },
+    "25:69:8": {
+      "text": "مُهَانًا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/025069.mp3",
+        "start": 10500,
+        "end": 12120
+      }
+    },
     "27:22:4": {
       "text": "فَقَالَ",
       "audio": {
@@ -564,6 +588,30 @@
         "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/036052.mp3",
         "start": 12150,
         "end": 13300
+      }
+    },
+    "39:7:12": {
+      "text": "تَشۡكُرُواْ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/039007.mp3",
+        "start": 19500,
+        "end": 21070
+      }
+    },
+    "39:7:13": {
+      "text": "يَرۡضَهُ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/039007.mp3",
+        "start": 21080,
+        "end": 22270
+      }
+    },
+    "39:7:14": {
+      "text": "لَكُمۡۗ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/039007.mp3",
+        "start": 22280,
+        "end": 23850
       }
     },
     "41:44:8": {
@@ -2035,6 +2083,43 @@
         ]
       ]
     },
+    "25:69": {
+      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/025069.mp3",
+      "spans": [
+        [
+          150,
+          1650
+        ],
+        [
+          1660,
+          2320
+        ],
+        [
+          2330,
+          4050
+        ],
+        [
+          4060,
+          5040
+        ],
+        [
+          5050,
+          7110
+        ],
+        [
+          7120,
+          8790
+        ],
+        [
+          8800,
+          10490
+        ],
+        [
+          10500,
+          12120
+        ]
+      ]
+    },
     "27:22": {
       "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027022.mp3",
       "spans": [
@@ -2365,6 +2450,135 @@
         [
           18150,
           21460
+        ]
+      ]
+    },
+    "39:7": {
+      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/039007.mp3",
+      "spans": [
+        [
+          450,
+          1420
+        ],
+        [
+          1430,
+          2810
+        ],
+        [
+          2820,
+          4620
+        ],
+        [
+          4630,
+          5740
+        ],
+        [
+          5750,
+          7050
+        ],
+        [
+          7060,
+          9800
+        ],
+        [
+          11250,
+          11980
+        ],
+        [
+          11990,
+          13280
+        ],
+        [
+          13290,
+          15210
+        ],
+        [
+          15220,
+          16650
+        ],
+        [
+          18250,
+          19490
+        ],
+        [
+          19500,
+          21070
+        ],
+        [
+          21080,
+          22270
+        ],
+        [
+          22280,
+          23850
+        ],
+        [
+          24350,
+          25100
+        ],
+        [
+          25110,
+          26170
+        ],
+        [
+          26180,
+          28510
+        ],
+        [
+          28520,
+          29340
+        ],
+        [
+          29350,
+          31550
+        ],
+        [
+          32350,
+          33580
+        ],
+        [
+          33590,
+          34460
+        ],
+        [
+          34470,
+          36510
+        ],
+        [
+          36520,
+          38130
+        ],
+        [
+          38140,
+          41100
+        ],
+        [
+          41110,
+          41910
+        ],
+        [
+          41920,
+          43750
+        ],
+        [
+          43760,
+          47250
+        ],
+        [
+          48000,
+          49920
+        ],
+        [
+          49930,
+          52190
+        ],
+        [
+          52200,
+          53450
+        ],
+        [
+          53460,
+          56200
         ]
       ]
     },

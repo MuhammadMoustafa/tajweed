@@ -126,7 +126,7 @@ export function AyahExample({ example, highlight }: Props) {
         highlight={highlight}
         marks={example.marks}
         excerpt={shortened ? excerpt : undefined}
-        recited={recited}
+        recited={recited ?? (playing ? undefined : example.meantWord)}
       />
       <figcaption>
         <button type="button" className="play" onClick={toggle} aria-pressed={playing}>

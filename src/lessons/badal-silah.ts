@@ -55,6 +55,24 @@ export const maddBadalSilah: Lesson = {
       animation: 'madd-silah',
       examples: [
         {
+          verseKey: '25:69',
+          excerpt: { from: 6, to: 8 },
+          meantWord: 7,
+          note: {
+            ar: 'الكلمة المظلّلة فيها هاء ضمير وُصلت مع أن الحرف قبلها ساكن، وهذا أحد موضعين خالف فيهما حفص القاعدة.',
+            en: 'In the highlighted word the pronoun ha is joined although the letter before it is sakin: one of the two places where Hafs departs from the rule.',
+          },
+        },
+        {
+          verseKey: '39:7',
+          excerpt: { from: 12, to: 14 },
+          meantWord: 13,
+          note: {
+            ar: 'الكلمة المظلّلة فيها هاء ضمير بين متحرّكين، ومع ذلك لا تُوصل في حفص، وهذا هو الموضع الثاني الذي خالف فيه حفص القاعدة.',
+            en: 'In the highlighted word the pronoun ha sits between two moving letters, yet Hafs does not join it: the second place where Hafs departs from the rule.',
+          },
+        },
+        {
           verseKey: '110:3',
           note: {
             ar: 'الواو الصغيرة الملوّنة في {w5} صلة صغرى: هاء الضمير بين متحرّكين، والحرف بعدها ليس همزة، فتُمدّ حركتين. أما الهاء في {w4} فقبلها ساكن، فلا صلة فيها.',
