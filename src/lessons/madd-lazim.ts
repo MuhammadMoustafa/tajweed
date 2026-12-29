@@ -6,7 +6,7 @@ export const maddLazim: Lesson = {
   unit: 'madd',
   title: { ar: 'المدّ اللازم', en: 'Necessary madd (al-madd al-lazim)' },
   summary: {
-    ar: 'مدّ حرفه سكون أصلي ثابت بعده، فيُمدّ دائمًا ست حركات.',
+    ar: 'هو أن يأتي بعد حرف المدّ سكونٌ أصليّ يثبت في الوصل والوقف، فيُمدّ دائمًا ست حركات.',
     en: 'A madd letter followed by a permanent, original sukun — always stretched six counts.',
   },
   sections: [
