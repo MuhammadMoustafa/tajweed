@@ -105,8 +105,8 @@ export const ra: Lesson = {
     {
       heading: { ar: 'الوقف على الراء', en: 'Stopping on a ra' },
       body: {
-        ar: 'إذا وقفت على راء فإنها تسكن، ويُنظر إلى الحرف الذي قبلها. إن كان قبلها فتحة أو ضمة أو ألف أو واو ساكنة فُخِّمت. وإن كان قبلها كسرة أو ياء ساكنة رُقِّقت. وإن كان قبلها حرف ساكن غير الياء فانظر إلى ما قبله: كسرة فترقيق، وفتحة أو ضمة فتفخيم. أما إذا كان الساكن حرف استعلاء قبله كسرة ففي الراء وجهان، تتعلمهما من معلمك.',
-        en: 'When you stop on a ra it takes a sukun, and you look at what is before it. After a fatha, a damma, an alif or a waw sakinah it is heavy. After a kasra or a ya sakinah it is light. If a sakin letter other than ya is before it, look at what is before that letter: a kasra means light, a fatha or damma means heavy. When that sakin letter is a letter of istiʿla with a kasra before it, the ra may be said either way; learn these words from a teacher.',
+        ar: 'إذا وقفت على راء فإنها تسكن، ويُنظر إلى الحرف الذي قبلها. إن كان قبلها فتحة أو ضمة أو ألف أو واو ساكنة فُخِّمت. وإن كان قبلها كسرة أو ياء ساكنة رُقِّقت. وإن كان قبلها حرف صحيح ساكن فانظر إلى ما قبله: كسرة فترقيق، وفتحة أو ضمة فتفخيم. أما إذا كان الساكن حرف استعلاء قبله كسرة ففي الراء وجهان، تتعلمهما من معلمك.',
+        en: 'When you stop on a ra it takes a sukun, and you look at what is before it. After a fatha, a damma, an alif or a waw sakinah it is heavy. After a kasra or a ya sakinah it is light. If a sakin consonant (not alif, waw or ya) is before it, look at what is before that letter: a kasra means light, a fatha or damma means heavy. When that sakin letter is a letter of istiʿla with a kasra before it, the ra may be said either way; learn these words from a teacher.',
       },
       animation: 'ra-waqf',
       examples: [

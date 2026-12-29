@@ -172,8 +172,8 @@ export const raWaqf: Clip = {
     raStep({
       label: { ar: 'قبلها ساكن بعد كسرة', en: 'A sakin letter after a kasra' },
       caption: {
-        ar: 'وإن كان قبلها حرف ساكن غير الياء نظرنا إلى ما قبله: فإن كانت قبله كسرة رُقِّقت.',
-        en: 'If a sakin letter other than ya is before it, look at what is before that letter: a kasra there makes the ra light.',
+        ar: 'وإن كان قبلها حرف صحيح ساكن نظرنا إلى ما قبله: فإن كانت قبله كسرة رُقِّقت.',
+        en: 'If a sakin consonant (not alif, waw or ya) is before it, look at what is before that letter: a kasra there makes the ra light.',
       },
       letters: [`${FA}${KASRA}`, `${KAF}${SUKUN}`, `${RA}${SUKUN}`],
       raIndex: 2,
