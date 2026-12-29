@@ -57,6 +57,7 @@ export const makharij: Lesson = {
     },
     {
       verseKey: '1:7',
+      excerpt: { from: 5, to: 9 },
       note: {
         ar: 'الضاد تأتي مرتين في آخر الآية، ومخرجها حافة اللسان مع الأضراس العليا. والغين تأتي مرتين أيضًا، ومخرجها أدنى الحلق.',
         en: 'The ḍad appears twice near the end of the ayah; it comes from the side of the tongue against the upper molars. The ghayn also appears twice, and it comes from the nearest part of the throat.',

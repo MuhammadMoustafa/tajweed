@@ -3,7 +3,7 @@
     "name": "Quran Foundation API (quran.com) — word text_qpc_hafs (King Fahd Complex mushaf text), riwayat Hafs; audio: recitation 6 (Mahmoud Khalil al-Husary, murattal), per-ayah files with per-word timing segments",
     "url": "https://api.quran.com/api/v4/verses/by_key/{verse_key}?words=true&word_fields=text_qpc_hafs&audio=6",
     "recitationId": 6,
-    "fetchedAt": "2026-12-28"
+    "fetchedAt": "2026-12-29"
   },
   "words": {
     "1:1:1": {
@@ -70,12 +70,36 @@
         "end": 870
       }
     },
+    "1:7:1": {
+      "text": "صِرَٰطَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001007.mp3",
+        "start": 450,
+        "end": 1200
+      }
+    },
+    "1:7:2": {
+      "text": "ٱلَّذِينَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001007.mp3",
+        "start": 1210,
+        "end": 2110
+      }
+    },
     "1:7:3": {
       "text": "أَنۡعَمۡتَ",
       "audio": {
         "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001007.mp3",
         "start": 2120,
         "end": 3070
+      }
+    },
+    "1:7:4": {
+      "text": "عَلَيۡهِمۡ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001007.mp3",
+        "start": 3080,
+        "end": 4220
       }
     },
     "1:7:5": {
@@ -94,12 +118,444 @@
         "end": 6200
       }
     },
+    "1:7:7": {
+      "text": "عَلَيۡهِمۡ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001007.mp3",
+        "start": 6210,
+        "end": 7370
+      }
+    },
+    "1:7:8": {
+      "text": "وَلَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001007.mp3",
+        "start": 7380,
+        "end": 7690
+      }
+    },
+    "1:7:9": {
+      "text": "ٱلضَّآلِّينَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001007.mp3",
+        "start": 7700,
+        "end": 13830
+      }
+    },
+    "2:16:6": {
+      "text": "فَمَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002016.mp3",
+        "start": 10640,
+        "end": 11550
+      }
+    },
+    "2:16:7": {
+      "text": "رَبِحَت",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002016.mp3",
+        "start": 11560,
+        "end": 12770
+      }
+    },
+    "2:16:8": {
+      "text": "تِّجَٰرَتُهُمۡ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002016.mp3",
+        "start": 12780,
+        "end": 14870
+      }
+    },
+    "2:60:5": {
+      "text": "فَقُلۡنَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002060.mp3",
+        "start": 5860,
+        "end": 7000
+      }
+    },
+    "2:60:6": {
+      "text": "ٱضۡرِب",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002060.mp3",
+        "start": 7010,
+        "end": 8070
+      }
+    },
+    "2:60:7": {
+      "text": "بِّعَصَاكَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002060.mp3",
+        "start": 8080,
+        "end": 9680
+      }
+    },
+    "2:245:13": {
+      "text": "يَقۡبِضُ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002245.mp3",
+        "start": 23570,
+        "end": 25070
+      }
+    },
     "2:245:14": {
       "text": "وَيَبۡصُۜطُ",
       "audio": {
         "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002245.mp3",
         "start": 25080,
         "end": 26970
+      }
+    },
+    "2:245:15": {
+      "text": "وَإِلَيۡهِ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002245.mp3",
+        "start": 26980,
+        "end": 28710
+      }
+    },
+    "3:74:1": {
+      "text": "يَخۡتَصُّ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/003074.mp3",
+        "start": 650,
+        "end": 1990
+      }
+    },
+    "3:74:2": {
+      "text": "بِرَحۡمَتِهِۦ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/003074.mp3",
+        "start": 2000,
+        "end": 4310
+      }
+    },
+    "3:74:3": {
+      "text": "مَن",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/003074.mp3",
+        "start": 4320,
+        "end": 5320
+      }
+    },
+    "3:74:4": {
+      "text": "يَشَآءُۗ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/003074.mp3",
+        "start": 5330,
+        "end": 8700
+      }
+    },
+    "3:74:5": {
+      "text": "وَٱللَّهُ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/003074.mp3",
+        "start": 9450,
+        "end": 10950
+      }
+    },
+    "5:28:1": {
+      "text": "لَئِنۢ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/005028.mp3",
+        "start": 850,
+        "end": 2140
+      }
+    },
+    "5:28:2": {
+      "text": "بَسَطتَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/005028.mp3",
+        "start": 2150,
+        "end": 3670
+      }
+    },
+    "5:28:3": {
+      "text": "إِلَيَّ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/005028.mp3",
+        "start": 3680,
+        "end": 4950
+      }
+    },
+    "7:69:21": {
+      "text": "ٱلۡخَلۡقِ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/007069.mp3",
+        "start": 34380,
+        "end": 35800
+      }
+    },
+    "7:69:22": {
+      "text": "بَصۜۡطَةٗۖ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/007069.mp3",
+        "start": 35810,
+        "end": 37700
+      }
+    },
+    "7:69:23": {
+      "text": "فَٱذۡكُرُوٓاْ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/007069.mp3",
+        "start": 40300,
+        "end": 43030
+      }
+    },
+    "10:51:6": {
+      "text": "بِهِۦٓۚ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/010051.mp3",
+        "start": 8160,
+        "end": 9700
+      }
+    },
+    "10:51:7": {
+      "text": "ءَآلۡـَٰٔنَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/010051.mp3",
+        "start": 14810,
+        "end": 15850
+      }
+    },
+    "10:51:8": {
+      "text": "وَقَدۡ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/010051.mp3",
+        "start": 15860,
+        "end": 16690
+      }
+    },
+    "11:41:5": {
+      "text": "ٱللَّهِ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/011041.mp3",
+        "start": 4440,
+        "end": 5350
+      }
+    },
+    "11:41:6": {
+      "text": "مَجۡر۪ىٰهَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/011041.mp3",
+        "start": 5360,
+        "end": 6830
+      }
+    },
+    "11:41:7": {
+      "text": "وَمُرۡسَىٰهَآۚ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/011041.mp3",
+        "start": 6840,
+        "end": 10050
+      }
+    },
+    "11:42:13": {
+      "text": "يَٰبُنَيَّ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/011042.mp3",
+        "start": 12800,
+        "end": 14140
+      }
+    },
+    "11:42:14": {
+      "text": "ٱرۡكَب",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/011042.mp3",
+        "start": 14150,
+        "end": 15140
+      }
+    },
+    "11:42:15": {
+      "text": "مَّعَنَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/011042.mp3",
+        "start": 15150,
+        "end": 16440
+      }
+    },
+    "12:11:5": {
+      "text": "لَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/012011.mp3",
+        "start": 8320,
+        "end": 8840
+      }
+    },
+    "12:11:6": {
+      "text": "تَأۡمَ۬نَّا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/012011.mp3",
+        "start": 8850,
+        "end": 11080
+      }
+    },
+    "12:11:7": {
+      "text": "عَلَىٰ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/012011.mp3",
+        "start": 11090,
+        "end": 12070
+      }
+    },
+    "18:1:10": {
+      "text": "لَّهُۥ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/018001.mp3",
+        "start": 11510,
+        "end": 12260
+      }
+    },
+    "18:1:11": {
+      "text": "عِوَجَاۜ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/018001.mp3",
+        "start": 12270,
+        "end": 13530
+      }
+    },
+    "27:22:4": {
+      "text": "فَقَالَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027022.mp3",
+        "start": 5350,
+        "end": 6850
+      }
+    },
+    "27:22:5": {
+      "text": "أَحَطتُ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027022.mp3",
+        "start": 6860,
+        "end": 8320
+      }
+    },
+    "27:22:6": {
+      "text": "بِمَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027022.mp3",
+        "start": 8330,
+        "end": 9390
+      }
+    },
+    "27:28:1": {
+      "text": "ٱذۡهَب",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027028.mp3",
+        "start": 570,
+        "end": 1480
+      }
+    },
+    "27:28:2": {
+      "text": "بِّكِتَٰبِي",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027028.mp3",
+        "start": 1490,
+        "end": 3980
+      }
+    },
+    "27:36:7": {
+      "text": "فَمَآ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027036.mp3",
+        "start": 14100,
+        "end": 14680
+      }
+    },
+    "27:36:8": {
+      "text": "ءَاتَىٰنِۦَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027036.mp3",
+        "start": 14690,
+        "end": 18490
+      }
+    },
+    "27:36:9": {
+      "text": "ٱللَّهُ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/027036.mp3",
+        "start": 18500,
+        "end": 19970
+      }
+    },
+    "36:52:5": {
+      "text": "مِن",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/036052.mp3",
+        "start": 6410,
+        "end": 7530
+      }
+    },
+    "36:52:6": {
+      "text": "مَّرۡقَدِنَاۜۗ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/036052.mp3",
+        "start": 7540,
+        "end": 10500
+      }
+    },
+    "36:52:7": {
+      "text": "هَٰذَا",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/036052.mp3",
+        "start": 12150,
+        "end": 13300
+      }
+    },
+    "41:44:8": {
+      "text": "ءَايَٰتُهُۥٓۖ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/041044.mp3",
+        "start": 12720,
+        "end": 15350
+      }
+    },
+    "41:44:9": {
+      "text": "ءَا۬عۡجَمِيّٞ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/041044.mp3",
+        "start": 16350,
+        "end": 19460
+      }
+    },
+    "41:44:10": {
+      "text": "وَعَرَبِيّٞۗ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/041044.mp3",
+        "start": 19470,
+        "end": 21750
+      }
+    },
+    "43:39:3": {
+      "text": "ٱلۡيَوۡمَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/043039.mp3",
+        "start": 4830,
+        "end": 6170
+      }
+    },
+    "43:39:4": {
+      "text": "إِذ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/043039.mp3",
+        "start": 6180,
+        "end": 6460
+      }
+    },
+    "43:39:5": {
+      "text": "ظَّلَمۡتُمۡ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/043039.mp3",
+        "start": 6470,
+        "end": 8670
+      }
+    },
+    "49:11:29": {
+      "text": "بِئۡسَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/049011.mp3",
+        "start": 64100,
+        "end": 64990
       }
     },
     "49:11:30": {
@@ -110,12 +566,68 @@
         "end": 66000
       }
     },
+    "49:11:31": {
+      "text": "ٱلۡفُسُوقُ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/049011.mp3",
+        "start": 66010,
+        "end": 67760
+      }
+    },
+    "54:6:1": {
+      "text": "فَتَوَلَّ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/054006.mp3",
+        "start": 1300,
+        "end": 2770
+      }
+    },
+    "54:6:2": {
+      "text": "عَنۡهُمۡۘ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/054006.mp3",
+        "start": 2780,
+        "end": 4750
+      }
+    },
+    "54:6:3": {
+      "text": "يَوۡمَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/054006.mp3",
+        "start": 6800,
+        "end": 7710
+      }
+    },
     "61:7:2": {
       "text": "أَظۡلَمُ",
       "audio": {
         "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/061007.mp3",
         "start": 730,
         "end": 1760
+      }
+    },
+    "72:20:2": {
+      "text": "إِنَّمَآ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/072020.mp3",
+        "start": 730,
+        "end": 2480
+      }
+    },
+    "72:20:3": {
+      "text": "أَدۡعُواْ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/072020.mp3",
+        "start": 2490,
+        "end": 5410
+      }
+    },
+    "72:20:4": {
+      "text": "رَبِّي",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/072020.mp3",
+        "start": 5420,
+        "end": 6830
       }
     },
     "78:1:1": {
@@ -132,6 +644,30 @@
         "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/080027.mp3",
         "start": 30,
         "end": 2330
+      }
+    },
+    "83:14:1": {
+      "text": "كـَلَّاۖ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/083014.mp3",
+        "start": 450,
+        "end": 1750
+      }
+    },
+    "83:14:2": {
+      "text": "بَلۡۜ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/083014.mp3",
+        "start": 1760,
+        "end": 3000
+      }
+    },
+    "83:14:3": {
+      "text": "رَانَ",
+      "audio": {
+        "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/083014.mp3",
+        "start": 3450,
+        "end": 4270
       }
     },
     "83:24:4": {

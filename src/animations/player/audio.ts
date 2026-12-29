@@ -1,4 +1,5 @@
 import { getWord, splitWordKey, type QuranWord } from '../../data/quran'
+import type { WordKey } from '../../lessons/types'
 import type { ClipAudio } from './clip'
 
 /** Part of an audio file to play: `url` from `start` to `end`, in ms. */
@@ -26,6 +27,19 @@ export interface AudioDriver {
 /** The playable span for a step's audio, or undefined if its data is missing (see words.test.ts). */
 export function clipAudioSpan(audio: ClipAudio): AudioSpan | undefined {
   return getWord(audio.word)?.audio
+}
+
+/**
+ * One span over the words `keys` (in ayah order, from one ayah file): from the first word's start to
+ * the last word's end, so only those words play. Undefined if a word has no data or they are not all
+ * in one file.
+ */
+export function wordsAudioSpan(keys: readonly WordKey[]): AudioSpan | undefined {
+  const words = keys.map((key) => getWord(key))
+  const first = words[0]
+  const last = words.at(-1)
+  if (!first || !last || words.some((w) => w?.audio.url !== first.audio.url)) return undefined
+  return { url: first.audio.url, start: first.audio.start, end: last.audio.end }
 }
 
 /** Where a step's audio comes from, for the player's credit line: the word's surah, ayah and position. */

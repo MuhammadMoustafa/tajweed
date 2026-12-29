@@ -10,14 +10,15 @@
  */
 import { FETCHED_WORDS } from '../src/animations/words.ts'
 import { splitWordKey, WORD_RECITATION } from '../src/data/quran.ts'
-import { allExamples, LESSONS } from '../src/lessons/index.ts'
+import { allExamples, excerptWordKeys, LESSONS } from '../src/lessons/index.ts'
 import { refreshQuranData } from './lib/quran-api.ts'
 
 // The lesson examples' verses, plus each fetched word's own verse (words.test.ts checks every word
 // against its verse's text). Everything is downloaded and checked before any file is replaced.
 const counts = await refreshQuranData({
   verseKeys: [...LESSONS.flatMap((l) => allExamples(l).map((e) => e.verseKey)), ...FETCHED_WORDS.map((k) => splitWordKey(k).verseKey)],
-  wordKeys: FETCHED_WORDS,
+  // The clips' and letters' words, and the words each lesson excerpt shows (read from the markup just fetched).
+  wordKeys: (verses) => [...FETCHED_WORDS, ...excerptWordKeys((key) => verses[key])],
   recitationId: WORD_RECITATION.id,
   outputs: {
     quran: new URL('../src/data/quran.json', import.meta.url),

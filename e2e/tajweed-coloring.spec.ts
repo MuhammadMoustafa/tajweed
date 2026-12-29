@@ -33,7 +33,9 @@ test.describe('tajweed rule coloring', () => {
         // In the mushaf font like the text around it, not the Arabic interface font.
         const font = await block.evaluate((el) => getComputedStyle(el).fontFamily)
         await expect(ruleSpan).toHaveCSS('font-family', font)
-        await expect(block.locator('.ayah-number')).toHaveCSS('font-family', font)
+        // An excerpt cut before the ayah's end shows no ayah number (TajweedText).
+        const number = block.locator('.ayah-number')
+        if ((await number.count()) > 0) await expect(number).toHaveCSS('font-family', font)
       }
     })
   }

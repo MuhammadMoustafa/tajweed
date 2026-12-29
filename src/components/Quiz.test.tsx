@@ -157,7 +157,7 @@ describe('Quiz', () => {
     expect(container.querySelector('.quran')?.textContent).not.toContain('…')
     expect(container.querySelector('.quran .ayah-number')).not.toBeNull()
     expect(container.querySelector('.verse-key')).toHaveTextContent('Al-Ikhlas (112), ayah 3')
-    expect(container.querySelector('.quiz-verse-toggle')).toBeNull()
+    expect(container.querySelector('.verse-toggle')).toBeNull()
     // No rule colors: the highlight must not give the answer away.
     expect(container.querySelectorAll('.quran span[title]')).toHaveLength(0)
 

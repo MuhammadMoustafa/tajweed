@@ -251,23 +251,23 @@ export interface QuranOutputs {
 
 /**
  * fetch-quran's refresh: downloads and checks the markup of `verseKeys`, the text and timings of
- * `wordKeys` in `recitationId`'s recitation and the 114 surah names, and only then replaces the
+ * the words `wordKeys` names (given the downloaded markup, so excerpts can be read from it) in `recitationId`'s recitation and the 114 surah names, and only then replaces the
  * three files as one set (writeJsonFiles), so a failed request or write leaves all of them as
  * they were. Returns the counts written.
  */
 export async function refreshQuranData(options: {
   verseKeys: readonly string[]
-  wordKeys: readonly WordKey[]
+  /** The words to fetch, from the markup of the verses just downloaded (verse key → markup). */
+  wordKeys: (verses: Readonly<Record<string, string>>) => readonly WordKey[]
   recitationId: number
   outputs: QuranOutputs
   fs?: StagingFs
 }): Promise<{ verses: number; words: number; surahs: number }> {
   const { recitationId, outputs } = options
   const verseKeys = [...new Set(options.verseKeys)].sort(compareVerseKeys)
-  const wordKeys = [...new Set(options.wordKeys)].sort(compareVerseKeys)
-
   const verses: Record<string, string> = {}
   for (const key of verseKeys) verses[key] = (await fetchTajweedVerses(key))[key]
+  const wordKeys = [...new Set(options.wordKeys(verses))].sort(compareVerseKeys)
 
   const verseWords = new Map<VerseKey, Record<number, QuranWord>>()
   const words: Record<string, QuranWord> = {}

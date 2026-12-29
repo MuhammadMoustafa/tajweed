@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getVerseMarkup, getWord, QURAN_WORDS_SOURCE, splitWordKey, WORD_RECITATION } from '../data/quran'
-import { parseTajweed } from '../tajweed/parse'
+import { verseWordTexts } from '../lessons/quiz'
 import { CLIP_WORDS, LETTER_WORDS } from './words'
 
 /** Every fetched word, named: the clips' and the letters page's. */
@@ -26,11 +26,6 @@ describe('clip words (src/animations/words.ts)', () => {
     const { verseKey, position } = splitWordKey(key)
     const markup = getVerseMarkup(verseKey)
     expect(markup, `${verseKey}: clip word verses are fetched with the lesson verses`).toBeDefined()
-    const verseWords = parseTajweed(markup!)
-      .segments.map((s) => s.text)
-      .join('')
-      .split(/\s+/)
-      .filter(Boolean)
-    expect(verseWords[position - 1]).toBe(getWord(key)!.text)
+    expect(verseWordTexts(markup!)[position - 1]).toBe(getWord(key)!.text)
   })
 })

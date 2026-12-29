@@ -52,6 +52,7 @@ export const hamzatWasl: Lesson = {
     },
     {
       verseKey: '2:208',
+      wholeAyah: 'The colored hamzat al-wasl and silent alifs run through 10 of its 15 words, so no shorter span keeps the pattern.',
       note: {
         ar: 'الكلمة الرابعة فعل حرفه الثالث مضموم، فنبتدئ بهمزتها بالضم. والألف الملوّنة في آخر الكلمات الثالثة والرابعة والتاسعة ألف بعد واو الجماعة: لا تُقرأ.',
         en: 'The fourth word is a verb whose third letter has a damma, so we would start it with a damma. The colored alif at the end of the third, fourth and ninth words follows the waw of the plural: it is not read.',

@@ -42,7 +42,10 @@ interface Props {
    * answer away).
    */
   target?: readonly number[]
-  /** With `target`: show only these letters (whole words, see `contextWindow`), "…" where cut. */
+  /**
+   * Only these letters (whole words, see `contextWindow` and `exampleExcerpt`), "…" where cut: with
+   * `target` (a "which rule?" question), or alone (a lesson example, its rule spans colored as usual).
+   */
   excerpt?: { start: number; end: number }
 }
 
@@ -57,7 +60,7 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
     () => (marks && marks.length > 0 ? applyMarks(parsed.segments, marks) : parsed.segments),
     [parsed.segments, marks],
   )
-  const byLetter = interactive !== undefined || target !== undefined
+  const byLetter = interactive !== undefined || target !== undefined || excerpt !== undefined
   const letters = useMemo(() => (byLetter ? segmentsToLetters(segments) : []), [segments, byLetter])
   const { ayahNumber } = parsed
   const cutBefore = excerpt !== undefined && excerpt.start > 0
@@ -81,6 +84,27 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
         {cutAfter && ' …'}
       </>
     )
+  }
+
+  // A rule span, colored when `highlight` includes its rule; any other text is plain.
+  const ruled = (key: number, text: string, rule: RuleId | undefined) =>
+    !rule || (highlight && !highlight.includes(rule)) ? (
+      text
+    ) : (
+      <span key={key} style={{ color: `var(--tj-${ALL_RULES[rule].color})` }} title={t(ALL_RULES[rule].name)}>
+        {colorableText(text)}
+      </span>
+    )
+
+  // The shown letters of an excerpt, in runs of one rule span each.
+  const excerptRuns = () => {
+    const runs: { segment: number; text: string }[] = []
+    for (const letter of letters.slice(excerpt?.start ?? 0, excerpt?.end ?? letters.length)) {
+      const last = runs.at(-1)
+      if (last && last.segment === letter.segment) last.text += letter.text
+      else runs.push({ segment: letter.segment, text: letter.text })
+    }
+    return runs.map((run, i) => ruled(i, run.text, segments[run.segment].rule))
   }
 
   return (
@@ -111,15 +135,15 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
           })
         : target !== undefined
           ? targeted()
-          : segments.map((seg, i) => {
-              if (!seg.rule || (highlight && !highlight.includes(seg.rule))) return seg.text
-              const rule = ALL_RULES[seg.rule]
-              return (
-                <span key={i} style={{ color: `var(--tj-${rule.color})` }} title={t(rule.name)}>
-                  {colorableText(seg.text)}
-                </span>
+          : excerpt !== undefined
+            ? (
+                <>
+                  {cutBefore && '… '}
+                  {excerptRuns()}
+                  {cutAfter && ' …'}
+                </>
               )
-            })}
+            : segments.map((seg, i) => ruled(i, seg.text, seg.rule))}
       {/* The mushaf font draws the digits as the ornament that ends an ayah; a no-break space
           keeps it on the ayah's last line. */}
       {ayahNumber && !cutAfter && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>}

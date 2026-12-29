@@ -120,6 +120,7 @@ export const ui = {
   wordNumber: { ar: 'الكلمة', en: 'word' },
   quizRulePrompt: { ar: 'ما الحكم عند الموضع الملوَّن؟', en: 'Which rule applies at the highlighted part?' },
   showFullAyah: { ar: 'عرض الآية كاملة', en: 'Show the full ayah' },
+  showLess: { ar: 'عرض أقل', en: 'Show less' },
   showExcerpt: { ar: 'عرض الموضع فقط', en: 'Show only this part' },
   previousLesson: { ar: 'الدرس السابق', en: 'Previous lesson' },
   nextLesson: { ar: 'الدرس التالي', en: 'Next lesson' },
@@ -233,8 +234,8 @@ export const ui = {
   aboutSourcesTitle: { ar: 'المصادر والشكر', en: 'Sources and credits' },
   /** Template filled with `{reciter}` (WORD_RECITATION). */
   aboutQuranText: {
-    ar: 'نص مصحف المدينة برواية حفص (مجمّع الملك فهد لطباعة المصحف الشريف)، وأحكام التلوين، وأسماء السور، وتلاوة الكلمات في الرسوم بصوت {reciter}، من:',
-    en: 'The text of the Madinah mushaf (riwayah of Hafs, King Fahd Complex), the tajweed coloring, the surah names, and the word recitations in the clips by {reciter}, from:',
+    ar: 'نص مصحف المدينة برواية حفص (مجمّع الملك فهد لطباعة المصحف الشريف)، وأحكام التلوين، وأسماء السور، وتلاوة الكلمات في الرسوم والأمثلة المختصرة بصوت {reciter}، من:',
+    en: 'The text of the Madinah mushaf (riwayah of Hafs, King Fahd Complex), the tajweed coloring, the surah names, and the word recitations in the clips and shortened examples by {reciter}, from:',
   },
   aboutAyahAudio: {
     ar: 'تلاوة الآيات في الأمثلة بصوت الشيخ مشاري العفاسي، من:',

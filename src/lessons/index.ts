@@ -39,7 +39,8 @@ import { imalahTashilIshmam } from './imalah-tashil-ishmam'
 import { sadSeen } from './sad-seen'
 import { hafsTwoWays } from './hafs-two-ways'
 import type { RuleId } from '../tajweed/rules'
-import type { Lesson, LessonExample } from './types'
+import { exampleExcerpt } from './quiz'
+import type { Lesson, LessonExample, VerseKey, WordKey } from './types'
 
 /** Register new lessons here; they are shown in `order`. */
 export const LESSONS: Lesson[] = [foundations, foundationsBasmala, foundationsHarakat, foundationsShaddahTanween, heavyLight, ghunnahLesson, ra, maddLazim, izhar, idgham, iqlab, ikhfa, hamzatWasl, idghamLetters, makharij, makharijHalq, makharijJawf, makharijKhayshum, makharijLisan, makharijShafatan, meemSakinah, muttasilMunfasil, naturalMadd, maddWhenStopping, maddBadalSilah, lamRules, qalqalah, waqf, sifat, practiceFatiha, practiceIkhlasFalaq, practiceNas, practiceAsrKawthar, tafkhimLevels, ghunnahLevels, idghamNaqis, saktat, imalahTashilIshmam, sadSeen, hafsTwoWays].sort(
@@ -64,6 +65,33 @@ export const allExamples = (lesson: Pick<Lesson, 'sections' | 'examples'>): Less
   ...lesson.sections.flatMap((section) => section.examples ?? []),
   ...lesson.examples,
 ]
+
+/** Every example with the rules colored in it, in page order: a section's own (its `highlight`, else the lesson's focus rules), then the lesson's. */
+export const examplesWithRules = (lesson: Lesson): { example: LessonExample; highlight: readonly RuleId[] }[] => [
+  ...lesson.sections.flatMap((section) =>
+    (section.examples ?? []).map((example) => ({ example, highlight: section.highlight ?? lesson.focusRules })),
+  ),
+  ...lesson.examples.map((example) => ({ example, highlight: lesson.focusRules })),
+]
+
+/**
+ * The words the lessons' excerpts show, as `surah:ayah:position` keys (unique): what fetch-quran
+ * fetches their text and timings for. `markupOf` gives each example's verse markup, so the words
+ * are read exactly as the page shows them (exampleExcerpt).
+ */
+export function excerptWordKeys(markupOf: (key: VerseKey) => string | undefined, lessons: readonly Lesson[] = LESSONS): WordKey[] {
+  const keys = new Set<WordKey>()
+  for (const lesson of lessons) {
+    for (const { example, highlight } of examplesWithRules(lesson)) {
+      const markup = markupOf(example.verseKey)
+      if (markup === undefined) throw new Error(`${example.verseKey}: no verse markup`)
+      for (const position of exampleExcerpt(markup, highlight, example)?.positions ?? []) {
+        keys.add(`${example.verseKey}:${position}`)
+      }
+    }
+  }
+  return [...keys]
+}
 
 /** The lesson immediately before/after `id` in `lessons` order (default LESSONS); undefined at either end. */
 export function adjacentLessons(

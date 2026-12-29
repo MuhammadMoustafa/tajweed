@@ -2,7 +2,7 @@
   "source": {
     "name": "Quran Foundation API (quran.com) — text_qpc_hafs (King Fahd Complex mushaf text) with the tajweed rules of text_uthmani_tajweed, riwayat Hafs",
     "url": "https://api.quran.com/api/v4/quran/verses/qpc_hafs",
-    "fetchedAt": "2026-12-28"
+    "fetchedAt": "2026-12-29"
   },
   "verses": {
     "1:1": "بِسۡمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحۡمَ<tajweed class=madda_normal>ٰ</tajweed>نِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّح<tajweed class=madda_permissible>ِي</tajweed>مِ <span class=end>١</span>",

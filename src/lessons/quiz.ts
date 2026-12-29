@@ -2,7 +2,7 @@ import { segmentsToLetters, type LetterGrapheme } from '../tajweed/graphemes'
 import { applyMarks, type Mark } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import type { RuleId } from '../tajweed/rules'
-import type { Lesson, QuizChoiceQuestion } from './types'
+import type { Lesson, LessonExample, QuizChoiceQuestion } from './types'
 
 /**
  * Whether a lesson has a quiz page (#/lesson/<id>/quiz): authored questions, or focus rules to
@@ -25,26 +25,136 @@ export const CONTEXT_WORDS_BEFORE = 3
 export const CONTEXT_WORDS_AFTER = 2
 /** An ayah of at most this many words is short enough to show whole. */
 export const WHOLE_AYAH_WORDS = 10
+/** A lesson example whose ayah has at least this many words is long: it is shown as an excerpt
+ *  (see exampleExcerpt), never whole unless it says why (`LessonExample.wholeAyah`). */
+export const LONG_AYAH_WORDS = 8
+/** Colored letters at most this many words apart (first to last, both counted) share one excerpt;
+ *  further apart, the example needs its own `excerpt` range. */
+export const CLOSE_WORDS = 6
+
+/** How an excerpt keeps an ayah around its target words: `before` and `after` words, and an ayah of
+ *  at most `wholeUpTo` words shown whole. */
+export interface ExcerptContext {
+  before: number
+  after: number
+  wholeUpTo: number
+}
+export const QUIZ_CONTEXT: ExcerptContext = { before: CONTEXT_WORDS_BEFORE, after: CONTEXT_WORDS_AFTER, wholeUpTo: WHOLE_AYAH_WORDS }
+export const EXAMPLE_CONTEXT: ExcerptContext = { before: 1, after: 1, wholeUpTo: LONG_AYAH_WORDS - 1 }
+
+/** An Arabic letter (not a harakah or a sign): a space-separated piece holding one is a word. */
+const ARABIC_LETTER = /[\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u06D5]/
+
+/**
+ * A space-separated piece of a verse, as `letters[start..end)`. Only pieces holding a letter are
+ * words: the API numbers its words that way (a hizb or waqf sign standing alone is part of a
+ * neighbouring word there, so it takes no position of its own).
+ */
+interface Piece {
+  start: number
+  end: number
+  text: string
+}
+
+function piecesOf(letters: readonly LetterGrapheme[]): Piece[] {
+  const pieces: Piece[] = []
+  let start = 0
+  const close = (end: number) => {
+    const text = letters
+      .slice(start, end)
+      .map((l) => l.text)
+      .join('')
+    pieces.push({ start, end, text })
+  }
+  letters.forEach((l, i) => {
+    if (!l.isSpace) return
+    close(i)
+    start = i + 1
+  })
+  close(letters.length)
+  return pieces
+}
+
+/** The verse's words (pieces holding a letter), in order; word n (1-based) is the API's position n. */
+function wordsOf(letters: readonly LetterGrapheme[]): Piece[] {
+  return piecesOf(letters).filter((p) => ARABIC_LETTER.test(p.text))
+}
+
+/** The plain text of each of a verse's words, in order (the API's word positions 1, 2, …). */
+export function verseWordTexts(markup: string): string[] {
+  return wordsOf(verseLetters(markup)).map((w) => w.text)
+}
 
 /**
  * The stretch of `letters` (indices `start` to `end`, excluding `end`) to show around the letters
  * with the `targets` tapIndexes: whole words only, so nothing is cut inside a word or the target.
+ * `around` says how many words to keep either side (QUIZ_CONTEXT for a "which rule?" question,
+ * EXAMPLE_CONTEXT for a lesson example).
  */
 export function contextWindow(
   letters: readonly LetterGrapheme[],
   targets: readonly number[],
+  around: ExcerptContext = QUIZ_CONTEXT,
 ): { start: number; end: number } {
-  // The index in `letters` where each word begins.
-  const starts = [0, ...letters.flatMap((l, i) => (l.isSpace ? [i + 1] : []))]
-  if (starts.length <= WHOLE_AYAH_WORDS) return { start: 0, end: letters.length }
+  const words = wordsOf(letters)
+  if (words.length <= around.wholeUpTo) return { start: 0, end: letters.length }
+  // The index in `words` of the word a target letter is in (a sign standing alone belongs to the word before it).
   const wordOf = (tapIndex: number) => {
     const at = letters.findIndex((l) => l.tapIndex === tapIndex)
-    return starts.findLastIndex((start) => start <= at)
+    return Math.max(0, words.findLastIndex((w) => w.start <= at))
   }
-  const from = Math.max(0, wordOf(Math.min(...targets)) - CONTEXT_WORDS_BEFORE)
-  const after = wordOf(Math.max(...targets)) + CONTEXT_WORDS_AFTER + 1
+  const from = Math.max(0, wordOf(Math.min(...targets)) - around.before)
+  const after = wordOf(Math.max(...targets)) + around.after + 1
   // A word's last letter is just before the space that the next word's start follows.
-  return { start: starts[from], end: after < starts.length ? starts[after] - 1 : letters.length }
+  return {
+    start: from === 0 ? 0 : words[from].start,
+    end: after < words.length ? words[after].start - 1 : letters.length,
+  }
+}
+
+/**
+ * The part of a lesson example to show instead of the whole ayah: its letters `start`..`end` (see
+ * contextWindow) and the API positions of the words in it (1-based). Undefined: the whole ayah is
+ * shown.
+ *
+ * - An `excerpt` range given on the example is shown as it is.
+ * - Otherwise a long ayah (LONG_AYAH_WORDS) whose colored letters all sit in words at most
+ *   CLOSE_WORDS apart is shown from one word before the first of them to one after the last.
+ *
+ * Read from the markup and marks exactly as TajweedText colors them.
+ */
+export function exampleExcerpt(
+  markup: string,
+  highlight: readonly RuleId[],
+  example: Pick<LessonExample, 'marks' | 'excerpt'>,
+): { start: number; end: number; positions: number[] } | undefined {
+  const letters = verseLetters(markup, example.marks)
+  const words = wordsOf(letters)
+  let range: { start: number; end: number }
+  if (example.excerpt) {
+    const { from, to } = example.excerpt
+    if (!(from >= 1 && to >= from && to <= words.length)) {
+      throw new Error(`excerpt ${from}-${to} is outside the ayah's ${words.length} words`)
+    }
+    range = { start: words[from - 1].start, end: words[to - 1].end }
+  } else {
+    if (words.length <= EXAMPLE_CONTEXT.wholeUpTo) return undefined
+    const colored = letters.flatMap((l, i) => (!l.isSpace && l.rule && highlight.includes(l.rule) ? [i] : []))
+    if (colored.length === 0) return undefined
+    // The word each colored letter is in; a colored sign standing alone is in no word.
+    const owners = colored.map((at) => words.findIndex((w) => w.start <= at && at < w.end))
+    if (owners.some((word) => word === -1)) return undefined
+    if (Math.max(...owners) - Math.min(...owners) + 1 > CLOSE_WORDS) return undefined
+    range = contextWindow(
+      letters,
+      colored.map((i) => letters[i].tapIndex as number),
+      EXAMPLE_CONTEXT,
+    )
+  }
+  const { start, end } = range
+  if (start === 0 && end === letters.length) return undefined
+  const positions = words.flatMap((w, i) => (w.start >= start && w.end <= end ? [i + 1] : []))
+  return { start, end, positions }
 }
 
 /**

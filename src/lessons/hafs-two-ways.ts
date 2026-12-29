@@ -38,6 +38,7 @@ export const hafsTwoWays: Lesson = {
       examples: [
         {
           verseKey: '30:54',
+          wholeAyah: 'The three colored dads are in words 6, 11 and 18 of 24: no span under 13 words holds them.',
           note: {
             ar: 'الضادات الثلاث الملوّنة: تُقرأ بالفتح كما كُتبت، ويجوز لحفص ضمّها.',
             en: 'The three colored dads: read with a fatha as printed, and Hafs may also read them with a damma.',

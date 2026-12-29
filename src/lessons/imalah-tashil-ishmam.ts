@@ -22,8 +22,8 @@ export const imalahTashilIshmam: Lesson = {
         {
           verseKey: '11:41',
           note: {
-            ar: 'الإمالة على الراء الملوّنة في الكلمة السابعة (بعد علامة الحزب)، والوحيدة في رواية حفص.',
-            en: 'The imalah is on the colored ra in the seventh word (counting the hizb sign), the only one in the Hafs reading.',
+            ar: 'الإمالة على الراء الملوّنة، والوحيدة في رواية حفص.',
+            en: 'The imalah is on the colored ra, the only one in the Hafs reading.',
           },
           marks: [{ word: 7, letter: 3, rule: 'hafs_special' }],
         },
@@ -58,8 +58,8 @@ export const imalahTashilIshmam: Lesson = {
         {
           verseKey: '12:11',
           note: {
-            ar: 'العلامة على الحرف الملوّن في الكلمة السادسة، وبعده النون المشدّدة التي يكون فيها الإشمام أو الروم.',
-            en: 'The sign sits on the colored letter in the sixth word; right after it comes the doubled noon, read with ishmam or rawm.',
+            ar: 'العلامة على الحرف الملوّن، وبعده مباشرة النون المشدّدة التي يكون فيها الإشمام أو الروم.',
+            en: 'The sign sits on the colored letter; right after it comes the doubled noon, read with ishmam or rawm.',
           },
           marks: [{ word: 6, letter: 3, rule: 'hafs_special' }],
         },

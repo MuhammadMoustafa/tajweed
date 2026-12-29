@@ -113,9 +113,10 @@ export const sifat: Lesson = {
     },
     {
       verseKey: '1:7',
+      excerpt: { from: 6, to: 9 },
       note: {
-        ar: 'في الكلمة السادسة غين ساكنة مستعلية، بعدها ضاد. والضاد المشددة في الكلمة الأخيرة: اسمع الاستطالة، يمتد صوتها على حافة اللسان.',
-        en: 'In the sixth word, a raised ghayn with a sukun comes before a ḍad. In the last word, listen to the ḍad with shaddah: its sound stretches along the side of the tongue (istitalah).',
+        ar: 'في أول الكلمات المعروضة غين ساكنة مستعلية، بعدها ضاد. والضاد المشددة في آخر الكلمات المعروضة: اسمع الاستطالة، يمتد صوتها على حافة اللسان.',
+        en: 'In the first word shown, a raised ghayn with a sukun comes before a ḍad. In the last word shown, listen to the ḍad with shaddah: its sound stretches along the side of the tongue (istitalah).',
       },
     },
     {

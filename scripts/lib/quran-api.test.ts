@@ -169,7 +169,7 @@ describe('refreshQuranData (R7)', () => {
     ok({ chapters: chapters() }),
   ]
   const run = (fs?: Parameters<typeof refreshQuranData>[0]['fs']) =>
-    refreshQuranData({ verseKeys: ['1:1', '1:1'], wordKeys: ['1:1:2', '1:1:1'], recitationId: 6, outputs: outputs(), fs })
+    refreshQuranData({ verseKeys: ['1:1', '1:1'], wordKeys: () => ['1:1:2', '1:1:1'], recitationId: 6, outputs: outputs(), fs })
 
   it('writes all three datasets once everything downloads', async () => {
     const fetchStub = vi.fn()

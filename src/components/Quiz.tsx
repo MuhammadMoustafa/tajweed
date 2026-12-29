@@ -249,7 +249,7 @@ function RuleQuestionVerse({ question }: { question: DrawnRuleQuestion }) {
       <div className="quiz-verse-footer">
         <VerseRef verseKey={question.verseKey} />
         {cut && (
-          <button type="button" className="quiz-verse-toggle" aria-expanded={full} onClick={() => setFull(!full)}>
+          <button type="button" className="verse-toggle" aria-expanded={full} onClick={() => setFull(!full)}>
             {t(full ? ui.showExcerpt : ui.showFullAyah)}
           </button>
         )}

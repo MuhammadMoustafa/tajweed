@@ -2074,12 +2074,19 @@ main {
   gap: 0.25rem 1rem;
 }
 
-.quiz-verse-toggle {
+.verse-toggle {
   border: none;
   background: none;
   padding: 0;
   color: var(--accent);
   text-decoration: underline;
+}
+
+/* The reciter of an excerpt's Listen, under the excerpt's figcaption. */
+.audio-credit {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 /* Small caption inside a lam clip frame (heavy/light note under the letters). */
