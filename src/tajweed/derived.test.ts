@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { getVerseMarkup } from '../data/quran'
+import committedPool from '../data/quiz-pool.json'
 import { allExamples, LESSONS } from '../lessons'
-import { derivedMarks, isDerivedRule, type DerivedRuleId } from './derived'
+import { ruleRunLetters, verseLetters } from '../lessons/quiz'
+import type { QuizPool } from '../quiz/pool'
+import { derivedMarks, isDerivedRule, maddKind, type DerivedRuleId } from './derived'
 import { segmentsToLetters, splitGraphemes } from './graphemes'
 import { applyMarks } from './marks'
 import { parseTajweed } from './parse'
@@ -89,5 +92,43 @@ describe('lesson marks against the derived rules', () => {
     const marks = derivedMarks(markup, 'tarqeeq')!
     const ruled = segmentsToLetters(applyMarks(parseTajweed(markup).segments, marks))
     expect(ruled.filter((l) => l.rule === 'tarqeeq')).toHaveLength(marks.length)
+  })
+})
+
+describe('maddKind', () => {
+  const kinds = (markup: string) => ruleRunLetters(markup, 'madda_obligatory').runs.map((run) => maddKind(verseLetters(markup), run))
+  const lesson = (key: `${number}:${number}`) => kinds(getVerseMarkup(key)!)
+  const fromPool = (key: string) => kinds((committedPool as QuizPool).verses[key])
+
+  it('reads muttasil from a hamza in the same word', () => {
+    expect(lesson('110:1')).toEqual(['madd_muttasil'])
+    expect(lesson('85:1')).toEqual(['madd_muttasil'])
+  })
+
+  it('reads munfasil from a hamza starting the next word, also past the silent alif of a plural', () => {
+    expect(lesson('97:1')).toEqual(['madd_munfasil'])
+    expect(fromPool('2:76')).toContain('madd_munfasil')
+  })
+
+  it('reads the joined vocative and attention particles as munfasil, and the rest of that word as it is', () => {
+    expect(lesson('74:1')).toEqual(['madd_munfasil'])
+    // The attention ha (munfasil), then the hamza of the same word (muttasil).
+    expect(fromPool('4:78').join(' ')).toContain('madd_munfasil madd_muttasil')
+  })
+
+  it('reads silah kubra from the small waw or ya of the pronoun ha', () => {
+    expect(lesson('104:3')).toEqual(['silah_kubra'])
+    expect(fromPool('2:93')).toContain('silah_kubra')
+  })
+
+  it('decides every span of the lessons and the quiz pool', () => {
+    const lessonKeys = LESSONS.flatMap((l) => allExamples(l).map((e) => e.verseKey))
+    const markups = [...lessonKeys.map((key) => getVerseMarkup(key)!), ...Object.values((committedPool as QuizPool).verses)]
+    expect(markups.flatMap(kinds).filter((kind) => kind === undefined)).toEqual([])
+  })
+
+  it('decides nothing where no hamza follows', () => {
+    const markup = getVerseMarkup('112:1')!.replace('\u064F', '\u064F\u0653')
+    expect(maddKind(verseLetters(markup), verseLetters(markup).flatMap((l) => l.tapIndex ?? []))).toBeUndefined()
   })
 })

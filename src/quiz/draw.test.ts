@@ -6,7 +6,7 @@ import { naturalMadd } from '../lessons/natural-madd'
 import { qalqalah } from '../lessons/qalqalah'
 import { hasQuiz, ruleRunLetters, tapCorrectIndices } from '../lessons/quiz'
 import type { Lesson } from '../lessons/types'
-import type { RuleId } from '../tajweed/rules'
+import { answerRule, MADD_KIND_IDS, type AnswerId, type RuleId } from '../tajweed/rules'
 import {
   drawQuiz,
   askedKey,
@@ -36,7 +36,7 @@ const LESSONS_HERE: Lesson[] = [makharij, qalqalah, naturalMadd]
 
 /** The rule a generated question asks about. */
 const ruleOf = (q: DrawnQuestion): RuleId | undefined =>
-  q.kind === 'tap' ? q.rule : q.kind === 'rule' ? q.options[q.correctIndex] : undefined
+  q.kind === 'choice' ? undefined : q.rule
 
 const draw = (lesson: Lesson, seed: number) => drawQuiz({ lesson, pool, rng: createRng(seed), lessons: LESSONS_HERE })
 
@@ -68,7 +68,8 @@ describe('ruleOptions', () => {
       const options = ruleOptions('madda_normal', taught, createRng(seed))
       expect(options).toContain('madda_normal')
       expect(new Set(options).size).toBe(options.length)
-      expect(options.every((o) => taught.includes(o))).toBe(true)
+      expect(options.every((o) => taught.includes(answerRule(o)))).toBe(true)
+      expect(options).not.toContain('madda_obligatory')
       expect(options.length).toBeGreaterThanOrEqual(2)
       expect(options.length).toBeLessThanOrEqual(4)
     }
@@ -76,7 +77,17 @@ describe('ruleOptions', () => {
 
   it('prefers look-alike rules as distractors', () => {
     const options = ruleOptions('madda_normal', taught, createRng(1))
-    expect(options).toEqual(expect.arrayContaining(['madda_obligatory', 'madda_permissible']))
+    expect(options).toContain('madda_permissible')
+    expect(options.filter((o: AnswerId) => answerRule(o) === 'madda_obligatory')).toHaveLength(1)
+  })
+
+  it('offers muttasil, munfasil and silah kubra apart', () => {
+    for (const seed of SEEDS) {
+      const options = ruleOptions('madd_munfasil', taught, createRng(seed))
+      expect(options).toEqual(expect.arrayContaining([...MADD_KIND_IDS]))
+      expect(options).toHaveLength(4)
+      expect(options).not.toContain('madda_obligatory')
+    }
   })
 
   it('is empty when only one rule has been taught', () => {
@@ -92,6 +103,17 @@ describe('questionFor', () => {
     expect(q).toMatchObject({ kind: 'tap', rule: 'qalaqah', verseKey: '112:3' })
     expect(q?.prompt.en).toContain('Qalqalah')
     expect(q?.prompt.ar.trim()).not.toBe('')
+  })
+
+  it.each([
+    ['110:1', 'madd_muttasil'],
+    ['97:1', 'madd_munfasil'],
+    ['104:3', 'silah_kubra'],
+  ] as const)('answers "which rule?" on the madd of %s with its kind, stored as the same rule', (verseKey, kind) => {
+    const q = questionFor({ verseKey, markup: getVerseMarkup(verseKey)! }, 'madda_obligatory', ['madda_obligatory'], 'rule', createRng(1))
+    if (q?.kind !== 'rule') throw new Error('not a "which rule?" question')
+    expect(q.options[q.correctIndex]).toBe(kind)
+    expect(askedKey(q)).toBe(`${verseKey}|madda_obligatory`)
   })
 
   it('asks "which rule?" on the noon of an ikhfa span that also covers the next letter (97:1)', () => {
@@ -325,7 +347,8 @@ describe('drawQuiz over every lesson', () => {
         expect(drawn.some((q) => q.kind === 'tap' && q.prompt === tap.prompt && q.verseKey === tap.verseKey), `${lesson.id} ${tap.verseKey}`).toBe(true)
       }
     }
-  })
+    // A safety limit only: 100 attempts of every lesson take close to the default 5 s.
+  }, 60_000)
 })
 
 describe('drawReview', () => {

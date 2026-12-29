@@ -6,6 +6,7 @@ import { attemptsForLesson } from '../progress'
 import type { DrawnQuestion } from '../quiz/draw'
 import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, tapCorrectIndices, verseLetters, verseWordTexts } from '../lessons/quiz'
 import { ui } from '../i18n/ui'
+import { answerName } from '../tajweed/rules'
 import { TANWEEN } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { parseTajweed } from '../tajweed/parse'
@@ -141,6 +142,7 @@ describe('Quiz', () => {
       verseKey: '112:3',
       markup: getVerseMarkup('112:3')!,
       letters: [4],
+      rule: 'qalaqah',
       options: ['madda_normal', 'qalaqah'],
       correctIndex: 1,
     }
@@ -185,6 +187,7 @@ describe('Quiz', () => {
         verseKey: '2:60',
         markup,
         letters: span,
+        rule: 'ikhafa',
         options: ['ikhafa', 'iqlab'],
         correctIndex: 0,
       },
@@ -294,5 +297,25 @@ describe('Quiz feedback for a tap question', () => {
     expect(groups).toHaveLength(1)
     expect(groups[0].querySelector('.quiz-group-label')).toHaveTextContent('✓ found (2)')
     expect(groups[0].querySelector('.quran')!.textContent).toBe('يَلِدۡ يُولَدۡ')
+  })
+})
+
+describe('madd "which rule?" answers', () => {
+  it.each(['en', 'ar'] as const)('names muttasil, munfasil and silah kubra apart (%s)', (locale) => {
+    localStorage.setItem('tajweed.locale', locale)
+    const options = ['madd_muttasil', 'madd_munfasil', 'silah_kubra'] as const
+    const { screen } = renderQuiz([
+      {
+        kind: 'rule',
+        prompt: ui.quizRulePrompt,
+        verseKey: '104:3',
+        markup: getVerseMarkup('104:3')!,
+        rule: 'madda_obligatory',
+        letters: ruleRunLetters(getVerseMarkup('104:3')!, 'madda_obligatory').runs[0],
+        options: [...options],
+        correctIndex: 2,
+      },
+    ])
+    for (const id of options) expect(screen.getByRole('radio', { name: answerName(id)[locale] })).toBeInTheDocument()
   })
 })

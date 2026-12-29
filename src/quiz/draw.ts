@@ -4,10 +4,10 @@ import { ui, withRuleName } from '../i18n/ui'
 import { allExamples, LESSONS, lessonTeaching, WEIGHT_LESSONS } from '../lessons'
 import { ruleRunLetters, verseLetters } from '../lessons/quiz'
 import type { Lesson, QuizChoiceQuestion, QuizQuestion, VerseKey } from '../lessons/types'
-import { derivedMarks, isDerivedRule, taggedEvery } from '../tajweed/derived'
+import { derivedMarks, isDerivedRule, maddKind, taggedEvery } from '../tajweed/derived'
 import { writesLetter, type ArabicLetter } from '../tajweed/letters'
 import type { Mark } from '../tajweed/marks'
-import { ALL_RULES, confusableRules, type RuleId } from '../tajweed/rules'
+import { ALL_RULES, answerRule, confusableRules, MADD_KIND_IDS, type AnswerId, type RuleId } from '../tajweed/rules'
 import { isPoolRule, type QuizPool } from './pool'
 import { pick, shuffle, type Rng } from './random'
 
@@ -26,12 +26,14 @@ export interface DrawnTapQuestion extends VerseSource {
 }
 
 /** "Which rule is at the highlighted part?" — `letters` are the tapIndexes of one whole span of the
- *  rule (a single letter for heavy and light, which belong to each letter), `options` rule ids. */
+ *  `rule` (a single letter for heavy and light, which belong to each letter), `options` rules, with
+ *  the kinds of madd named apart (AnswerId). */
 export interface DrawnRuleQuestion extends VerseSource {
   kind: 'rule'
   prompt: Bilingual
+  rule: RuleId
   letters: number[]
-  options: RuleId[]
+  options: AnswerId[]
   correctIndex: number
 }
 
@@ -101,19 +103,24 @@ const poolRules = (lesson: Lesson): RuleId[] =>
 export const usesPool = (lesson: Lesson): boolean => !lesson.quizOnItsSurahs && poolRules(lesson).length > 0
 
 /**
- * Options for "which rule?" on a `rule` letter: the rule, then its look-alikes (confusableRules)
+ * Options for "which rule?" answered by `answer`: the answer, then its look-alikes (confusableRules)
  * and then other rules, all among `taught` — never a rule the learner hasn't met — up to
  * MAX_OPTIONS, shuffled. Heavy and light are only offered against each other. No rule the letter
  * could have as well is offered (heavy, light, NEVER_DISTRACTORS; ghunnah beside a merge that
- * doubles). Empty when there is nothing to choose between.
+ * doubles). `madda_obligatory` is never offered under its combined name: a kind of it is offered
+ * beside the other kinds, and as a wrong answer to another rule it is one kind of the three.
+ * Empty when there is nothing to choose between.
  */
-export function ruleOptions(rule: RuleId, taught: readonly RuleId[], rng: Rng): RuleId[] {
+export function ruleOptions(answer: AnswerId, taught: readonly RuleId[], rng: Rng): AnswerId[] {
+  const rule = answerRule(answer)
   const fillers = WEIGHT_RULES.includes(rule)
     ? []
     : shuffle(taught, rng).filter((r) => !WEIGHT_RULES.includes(r))
   const excluded = [rule, ...NEVER_DISTRACTORS, ...(DOUBLED_BY_MERGE.includes(rule) ? (['ghunnah'] as const) : [])]
   const others = [...confusableRules(rule), ...fillers].filter((r) => !excluded.includes(r) && taught.includes(r))
-  const options = [...new Set([rule, ...others])].slice(0, MAX_OPTIONS)
+  const otherKinds = answer === rule ? [] : MADD_KIND_IDS.filter((kind) => kind !== answer)
+  const named = [...new Set(others)].map((r): AnswerId => (r === 'madda_obligatory' ? pick(MADD_KIND_IDS, rng) : r))
+  const options = [answer, ...otherKinds, ...named].slice(0, MAX_OPTIONS)
   return options.length < 2 ? [] : shuffle(options, rng)
 }
 
@@ -179,13 +186,21 @@ export function questionFor(
       ? { kind: 'tap', prompt: tapPrompt(rule, weight), ...asked, rule }
       : undefined
   const which = (): DrawnRuleQuestion | undefined => {
-    const options = TAP_ONLY.includes(rule) ? [] : ruleOptions(rule, taught, rng)
-    if (options.length === 0) return undefined
+    if (TAP_ONLY.includes(rule)) return undefined
     // The whole span, so the letter that causes the rule shows too. Heavy and light are each
     // letter's own, and their runs are only neighbours that share it: ask about the first.
-    const span = pick(rule === 'izhar' ? joinTouching(runs) : runs, rng)
-    const letters = isWeightRule(rule) ? span.slice(0, 1) : span
-    return { kind: 'rule', prompt: ui.quizRulePrompt, ...asked, letters, options, correctIndex: options.indexOf(rule) }
+    // A madd whose kind the text does not decide is not asked.
+    const read = rule === 'madda_obligatory' ? verseLetters(asked.markup) : []
+    const spans = (rule === 'izhar' ? joinTouching(runs) : runs).flatMap((run) => {
+      const answer = rule === 'madda_obligatory' ? maddKind(read, run) : rule
+      return answer ? [{ run, answer }] : []
+    })
+    if (spans.length === 0) return undefined
+    const { run, answer } = pick(spans, rng)
+    const options = ruleOptions(answer, taught, rng)
+    if (options.length === 0) return undefined
+    const letters = isWeightRule(rule) ? run.slice(0, 1) : run
+    return { kind: 'rule', prompt: ui.quizRulePrompt, ...asked, rule, letters, options, correctIndex: options.indexOf(answer) }
   }
   return prefer === 'tap' ? (tap() ?? which()) : (which() ?? tap())
 }
@@ -223,7 +238,7 @@ const spanKey = (verseKey: VerseKey, rule: RuleId) => `${verseKey}|${rule}`
 /** What makes two questions the same one: the verse and rule asked, or an authored choice's prompt.
  *  The history of asked questions (src/progress.ts) holds these. */
 export const askedKey = (q: DrawnQuestion | QuizQuestion): string =>
-  q.kind === 'choice' ? `choice|${q.prompt.en}` : spanKey(q.verseKey, q.kind === 'tap' ? q.rule : q.options[q.correctIndex])
+  q.kind === 'choice' ? `choice|${q.prompt.en}` : spanKey(q.verseKey, q.rule)
 
 /** How recently each key was asked (higher is later), from a history listed oldest first. */
 const recency = (history: readonly string[]): ReadonlyMap<string, number> => new Map(history.map((key, i) => [key, i]))
@@ -414,8 +429,7 @@ export function drawReview({
   const add = (question: DrawnQuestion, lessonId: string) => {
     if (question.kind !== 'choice') {
       verses.add(question.verseKey)
-      const rule = question.kind === 'tap' ? question.rule : question.options[question.correctIndex]
-      asked.set(rule, (asked.get(rule) ?? 0) + 1)
+      asked.set(question.rule, (asked.get(question.rule) ?? 0) + 1)
     }
     out.push({ ...question, lessonId })
   }

@@ -34,7 +34,7 @@ const rulesIn = (keys: readonly VerseKey[]): RuleId[] => {
 
 /** The rule a drawn question asks about (its answer), if it asks about one. */
 const askedRule = (q: DrawnQuestion): RuleId | undefined =>
-  q.kind === 'tap' ? q.rule : q.kind === 'rule' ? q.options[q.correctIndex] : undefined
+  q.kind === 'choice' ? undefined : q.rule
 
 describe('practice & review unit (L22)', () => {
   it('is unit 9, before sifat (now unit 10), with al-Fatiha then the Juz ʿAmma lessons', () => {

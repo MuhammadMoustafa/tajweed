@@ -6,11 +6,11 @@
  * madd letter after a heavy letter, a merge this module cannot judge) the whole verse is refused.
  * Not teacher-checked.
  */
-import { splitGraphemes } from './graphemes'
+import { splitGraphemes, type LetterGrapheme } from './graphemes'
 import { SUKUN, writesLetter } from './letters'
 import type { Mark } from './marks'
 import { parseTajweed } from './parse'
-import type { CustomRuleId, RuleId, TajweedRuleId } from './rules'
+import type { CustomRuleId, MaddKind, RuleId, TajweedRuleId } from './rules'
 
 export const DERIVED_RULE_IDS = ['izhar', 'izhar_shafawi', 'waqf_sign', 'tafkheem', 'tarqeeq'] as const satisfies readonly CustomRuleId[]
 export type DerivedRuleId = (typeof DERIVED_RULE_IDS)[number]
@@ -22,6 +22,13 @@ const DAMMA = '\u064F'
 const KASRA = '\u0650'
 const SHADDA = '\u0651'
 const DAGGER_ALIF = '\u0670'
+const MADDAH = '\u0653'
+/** The small waw and ya, which write the madd of the pronoun ha's silah. */
+const SMALL_WAW_YA = /^[\u06E5\u06E6]/
+/** The vocative ya or the attention ha, written joined to the next word: at the start of the
+ *  written word, or after a one-letter prefix, its alif small. */
+const JOINED_PARTICLE = /^[يه]\u064E\u0670\u0653/
+const PARTICLE_PREFIXES = ['و', 'ف', 'أ']
 /** Tanween: the stacked signs and the mushaf's "open" ones (before letters that hide or merge it). */
 export const TANWEEN = /[\u064B-\u064D\u0656\u0657\u065E]/
 const TANWEEN_FATH = /[\u064B\u0657]/
@@ -182,6 +189,31 @@ function byWeight(letters: readonly Letter[], rule: Weight): Letter[] | undefine
     if (weight === rule) found.push(letters[i])
   }
   return found
+}
+
+/**
+ * Which madd the `madda_obligatory` span on the letters `run` (tapIndexes) is, read from where the
+ * hamza after it falls: in the same word muttasil (but munfasil after a joined vocative or
+ * attention particle), starting the next word munfasil, or silah kubra when the madd letter is the
+ * small waw or ya of a pronoun ha. Undefined when the text shows none of these. Not teacher-checked.
+ */
+export function maddKind(letters: readonly LetterGrapheme[], run: readonly number[]): MaddKind | undefined {
+  const at = letters.findIndex((l) => l.tapIndex !== undefined && run.includes(l.tapIndex) && l.text.includes(MADDAH))
+  if (at === -1) return undefined
+  const start = letters.slice(0, at).findLastIndex((l) => l.isSpace) + 1
+  const before = letters.slice(start, at).filter((l) => LETTER.test(l.text))
+  const madd = letters[at].text
+  let nextWord = false
+  for (const { text, isSpace } of letters.slice(at + 1)) {
+    if (isSpace) nextWord = true
+    // A sign standing alone, or a silent alif (after the waw of a plural).
+    if (isSpace || !LETTER.test(text) || (/^[اى]/.test(text) && !VOWELLED.test(text) && !writesLetter(text, 'ء'))) continue
+    if (!writesLetter(text, 'ء') && !text.startsWith('آ')) return undefined
+    if (nextWord) return SMALL_WAW_YA.test(madd) && before.at(-1)?.text.startsWith('ه') ? 'silah_kubra' : 'madd_munfasil'
+    const particle = JOINED_PARTICLE.test(madd) && before.every((l) => PARTICLE_PREFIXES.includes(l.text[0]))
+    return particle ? 'madd_munfasil' : 'madd_muttasil'
+  }
+  return undefined
 }
 
 /**

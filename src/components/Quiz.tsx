@@ -15,7 +15,7 @@ import {
 } from '../lessons/quiz'
 import { correctToPass, passesQuiz, useProgress, recordQuizAttempt, type QuestionResult } from '../progress'
 import type { DrawnQuestion, DrawnRuleQuestion, DrawnTapQuestion } from '../quiz/draw'
-import { ALL_RULES, type RuleId } from '../tajweed/rules'
+import { answerName, type RuleId } from '../tajweed/rules'
 import { VerseRef } from './AyahExample'
 import { TajweedText } from './TajweedText'
 import { WordedText } from './WordedText'
@@ -37,11 +37,7 @@ const evaluate = (question: DrawnQuestion, answer: Answer): boolean => {
 
 /** The rule a question tested, for recording an attempt (src/progress.ts): a generated "tap" or
  *  "which rule?" question always has one; an authored multiple-choice question never does. */
-const ruleOf = (question: DrawnQuestion): RuleId | undefined => {
-  if (question.kind === 'tap') return question.rule
-  if (question.kind === 'rule') return question.options[question.correctIndex]
-  return undefined
-}
+const ruleOf = (question: DrawnQuestion): RuleId | undefined => (question.kind === 'choice' ? undefined : question.rule)
 
 /**
  * One quiz attempt (see src/quiz/draw.ts): tap-the-letters, "which rule is at the highlighted
@@ -143,7 +139,7 @@ export function Quiz({
             {question.kind === 'rule' && <RuleQuestionVerse question={question} />}
             {question.kind !== 'tap' && answer.kind === 'choice' && (
               <ChoiceQuestion
-                options={question.kind === 'rule' ? question.options.map((id) => ALL_RULES[id].name) : question.options}
+                options={question.kind === 'rule' ? question.options.map(answerName) : question.options}
                 correctIndex={question.correctIndex}
                 selectedIndex={answer.index}
                 checked={checked}

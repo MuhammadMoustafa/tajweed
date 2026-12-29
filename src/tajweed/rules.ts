@@ -230,6 +230,30 @@ export function isRuleId(value: string): value is RuleId {
 }
 
 /**
+ * The kinds of madd the API tags alike as `madda_obligatory`, named apart in "which rule?" answers
+ * (which one a place is: `maddKind` in derived.ts). Not rule ids: color, taps, legends and stored
+ * stats stay `madda_obligatory`.
+ */
+export const MADD_KIND_IDS = ['madd_muttasil', 'madd_munfasil', 'silah_kubra'] as const
+export type MaddKind = (typeof MADD_KIND_IDS)[number]
+
+const MADD_KIND_NAMES: Record<MaddKind, Bilingual> = {
+  madd_muttasil: { ar: 'مد متصل (٤–٥ حركات)', en: 'Connected madd, muttasil (4–5 counts)' },
+  madd_munfasil: { ar: 'مد منفصل (٤–٥ حركات)', en: 'Separated madd, munfasil (4–5 counts)' },
+  silah_kubra: { ar: 'صلة كبرى (٤–٥ حركات)', en: 'Greater silah, silah kubra (4–5 counts)' },
+}
+
+/** What a "which rule?" option can be. */
+export type AnswerId = RuleId | MaddKind
+
+const isMaddKind = (id: AnswerId): id is MaddKind => (MADD_KIND_IDS as readonly AnswerId[]).includes(id)
+
+/** The rule an answer belongs to. */
+export const answerRule = (id: AnswerId): RuleId => (isMaddKind(id) ? 'madda_obligatory' : id)
+
+export const answerName = (id: AnswerId): Bilingual => (isMaddKind(id) ? MADD_KIND_NAMES[id] : ALL_RULES[id].name)
+
+/**
  * Groups of API rules a learner easily mixes up, used for the "which rule is on this letter?"
  * quiz options (and to pick hard quiz verses, where a look-alike rule sits near the target). A
  * rule's confusables are every other member of the groups it belongs to, so the relation is
