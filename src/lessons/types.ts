@@ -1,6 +1,6 @@
 import type { Bilingual, Locale } from '../i18n/bilingual'
 import type { Mark } from '../tajweed/marks'
-import type { RuleId } from '../tajweed/rules'
+import type { ColorToken, RuleId } from '../tajweed/rules'
 import type { AnimationId } from '../animations/ids'
 import type { MatnId } from '../mutoon/types'
 import type { UnitId } from './units'
@@ -74,6 +74,20 @@ export interface DecisionTree {
   }
 }
 
+/** One case of a summary tree: its name, how long it is held, and its rule's color. */
+export interface SummaryLeaf {
+  name: Bilingual
+  note?: Bilingual
+  counts: Bilingual
+  color: ColorToken
+}
+
+/** Cases shown all at once under the branches they fall in (SummaryTreeView); nothing to answer. */
+export interface SummaryTree {
+  title: Bilingual
+  branches: { heading: Bilingual; groups: { heading?: Bilingual; leaves: SummaryLeaf[] }[] }[]
+}
+
 /** A disjointed letter's spoken name, spelled out one box per letter (LetterSpellings). */
 export interface LetterSpelling {
   name: Bilingual
@@ -93,6 +107,8 @@ export interface LessonSection {
   animation?: AnimationId
   /** A decision tree shown under the section's text, as a summary and as a walk-through quiz. */
   tree?: DecisionTree
+  /** A summary tree shown under the section's text. */
+  summaryTree?: SummaryTree
   /** A link shown under the section's text, to another page of the app (a hash route, e.g. `#/letters`). */
   link?: { href: `#/${string}`; label: Bilingual }
   /** The examples of this section's own rule, shown under its text and clip. */

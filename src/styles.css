@@ -2564,3 +2564,60 @@ main {
 .example.shortened .quran {
   text-align: center;
 }
+
+/* A lesson's summary tree (SummaryTreeView.tsx). Each case's rule color edges it; its name and counts
+   say the same in words. */
+.summary-tree h3 {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.summary-branch h4 {
+  margin-block: 1rem 0.4rem;
+}
+
+.summary-cases {
+  display: grid;
+  gap: 0.4rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid var(--muted);
+}
+
+.summary-group h5 {
+  margin-block: 0.25rem 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary-group ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-group li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-inline-start-width: 5px;
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.summary-group small {
+  display: block;
+  color: var(--muted);
+}
+
+.summary-counts {
+  white-space: nowrap;
+}

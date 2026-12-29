@@ -1,3 +1,4 @@
+import { maddTree } from './madd-tree'
 import type { Lesson } from './types'
 
 // How the Quran Foundation API tags these kinds (checked over all 6,236 verses): silah sughra is
@@ -95,6 +96,7 @@ export const maddBadalSilah: Lesson = {
         en: 'A hamza before the madd letter makes badal, 2 counts in Hafs; a pronoun ha between two moving letters is joined to a waw or ya: silah sughra for 2 counts, or silah kubra for 4 or 5 counts when a hamza follows.',
       },
     },
+    { summaryTree: maddTree },
   ],
   // What the API actually tags for these kinds (see the comment above): silah sughra, silah kubra; the natural madd beside badal.
   focusRules: ['madda_normal', 'madda_obligatory'],

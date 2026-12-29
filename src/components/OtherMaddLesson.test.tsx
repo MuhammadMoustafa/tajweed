@@ -93,7 +93,7 @@ describe('badal and silah lesson (L16b)', () => {
 
   it('gives badal and silah each a section clip', () => {
     expect(lesson.animation).toBeUndefined()
-    expect(lesson.sections.map((s) => s.animation)).toEqual([undefined, 'madd-badal', 'madd-silah', undefined])
+    expect(lesson.sections.map((s) => s.animation)).toEqual([undefined, 'madd-badal', 'madd-silah', undefined, undefined])
   })
 
   it.each(['ar', 'en'] as const)('renders in %s with the page direction set and both clips', (locale) => {

@@ -13,6 +13,7 @@ import { LessonNav } from './LessonNav'
 import { LetterSpellings } from './LetterSpellings'
 import { MatnPanel } from './MatnPanel'
 import { StepCheck } from './StepCheck'
+import { SummaryTreeView } from './SummaryTreeView'
 import { RuleLegend } from './RuleLegend'
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
@@ -71,6 +72,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
               {section.body && <p>{t(section.body)}</p>}
               {section.spellings && <LetterSpellings spellings={section.spellings} />}
               {section.tree && <DecisionTreeWidget tree={section.tree} />}
+              {section.summaryTree && <SummaryTreeView tree={section.summaryTree} />}
               {section.link && (
                 <a href={section.link.href} className="section-link">
                   {t(section.link.label)} {nextArrow}
