@@ -113,3 +113,4 @@ in brackets picks the agent.
 | T60 | #92 | [task] Tidy the quiz result area; only a passed quiz marks a lesson learned (no manual button). Maintainer 2026-12-28; mockup first. | none | done |
 | T61 | #93 | [task] Foundations: a short section on the small alif, waw and ya. Maintainer 2026-12-28; mockup first. | mockup approval | done |
 | T62 | #94 | [task-easy] One-step animations show no step count or step buttons. Maintainer 2026-12-28. | none | done |
+| T63 | #95 | [task] A long example ayah whose rule is in one word shows that word with a word before and after. Maintainer 2026-12-28; mockup first. | mockup approval | blocked |
