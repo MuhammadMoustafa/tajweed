@@ -55,15 +55,15 @@ export const naturalMadd: Lesson = {
     {
       verseKey: '1:2',
       note: {
-        ar: 'ألف صغيرة (ـٰ) بعد فتحة في الكلمة الأخيرة: مدّ طبيعي بمقدار حركتين.',
-        en: 'A small alif (ـٰ) after a fatha in the last word: a natural madd of two counts.',
+        ar: 'ألف صغيرة (ـٰ) بعد فتحة في {last}: مدّ طبيعي بمقدار حركتين.',
+        en: 'A small alif (ـٰ) after a fatha in {last}: a natural madd of two counts.',
       },
     },
     {
       verseKey: '97:1',
       note: {
-        ar: 'المدّ الطبيعي في الكلمة الثانية. أما الكلمة الأولى فمدّها أطول لأن بعده همزة (درس لاحق).',
-        en: 'The natural madd is in the second word. The first word has a longer madd because a hamza follows it (a later lesson).',
+        ar: 'المدّ الطبيعي في {w2}. أما {w1} فمدّها أطول لأن بعده همزة (درس لاحق).',
+        en: 'The natural madd is in {w2}. {w1} has a longer madd because a hamza follows it (a later lesson).',
       },
     },
   ],

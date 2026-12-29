@@ -34,8 +34,8 @@ export const maddLazim: Lesson = {
         {
           verseKey: '1:7',
           note: {
-            ar: 'مدّ لازم كلْميّ مثقَّل: بعد حرف المدّ الملوَّن يأتي لام مشدَّدة (إدغام) في آخر الآية، داخل كلمة واحدة.',
-            en: 'Kalimi muthaqqal necessary madd: right after the colored madd letter comes a lam with a shaddah (idgham), in the last word of the ayah, within one word.',
+            ar: 'مدّ لازم كلْميّ مثقَّل: بعد حرف المدّ الملوَّن يأتي لام مشدَّدة (إدغام) في {last} آخر الآية، داخل كلمة واحدة.',
+            en: 'Kalimi muthaqqal necessary madd: right after the colored madd letter comes a lam with a shaddah (idgham), in {last}, which ends the ayah, within one word.',
           },
         },
         {

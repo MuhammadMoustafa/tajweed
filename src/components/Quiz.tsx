@@ -19,6 +19,7 @@ import type { DrawnQuestion, DrawnRuleQuestion, DrawnTapQuestion } from '../quiz
 import { ALL_RULES, type RuleId } from '../tajweed/rules'
 import { VerseRef } from './AyahExample'
 import { TajweedText } from './TajweedText'
+import { WordedText } from './WordedText'
 
 type Answer = { kind: 'tap'; selected: Set<number> } | { kind: 'choice'; index?: number }
 
@@ -133,7 +134,9 @@ export function Quiz({
               cards.current[i] = el
             }}
           >
-            <p className="quiz-prompt">{t(question.prompt)}</p>
+            <p className="quiz-prompt">
+              <WordedText text={t(question.prompt)} />
+            </p>
             {isMissing && <p className="quiz-missing">{t(ui.notAnsweredYet)}</p>}
             {question.kind === 'tap' && answer.kind === 'tap' && (
               <TapQuestion question={question} selected={answer.selected} checked={checked} onToggle={(seg) => toggleTap(i, seg)} />
@@ -151,7 +154,12 @@ export function Quiz({
             {checked && (
               <p className={`quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`}>
                 {isCorrect ? t(ui.quizCorrect) : t(ui.quizIncorrect)}
-                {question.kind === 'choice' && question.explanation ? ` ${t(question.explanation)}` : ''}
+                {question.kind === 'choice' && question.explanation && (
+                  <>
+                    {' '}
+                    <WordedText text={t(question.explanation)} />
+                  </>
+                )}
               </p>
             )}
           </div>

@@ -43,8 +43,8 @@ export const idghamLetters: Lesson = {
         {
           verseKey: '27:28',
           note: {
-            ar: 'مثلان: باء ساكنة في آخر الكلمة الأولى وباء متحركة بعدها.',
-            en: 'Mithlayn: a ba with a sukun ends the first word, and a ba with a vowel follows it.',
+            ar: 'مثلان: باء ساكنة في آخر {w1} وباء متحركة بعدها.',
+            en: 'Mithlayn: a ba with a sukun ends {w1}, and a ba with a vowel follows it.',
           },
           marks: [{ word: 1, letter: 4, rule: 'idgham_mithlayn' }],
         },
@@ -61,8 +61,8 @@ export const idghamLetters: Lesson = {
         {
           verseKey: '109:4',
           note: {
-            ar: 'متجانسان: الدال الملوَّنة في الكلمة الأخيرة تدخل في التاء التي بعدها في الكلمة نفسها. وهما من مخرج واحد.',
-            en: 'Mutajanisayn: the colored dal in the last word goes into the ta right after it, in the same word. They share one place.',
+            ar: 'متجانسان: الدال الملوَّنة في {last} تدخل في التاء التي بعدها في الكلمة نفسها. وهما من مخرج واحد.',
+            en: 'Mutajanisayn: the colored dal in {last} goes into the ta right after it, in the same word. They share one place.',
           },
         },
         {

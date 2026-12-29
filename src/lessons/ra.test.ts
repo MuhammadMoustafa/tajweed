@@ -28,17 +28,11 @@ describe('ra lesson', () => {
   })
 
   it('explains the ras of a verse in the order they come, in both languages', () => {
-    const ORDINALS = {
-      en: ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'],
-      ar: ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة'],
-    }
-    const PATTERNS = { en: /(\w+) word/g, ar: /الكلمة ([\u0621-\u064A]+)/g }
-    // Only ordinals count: "the same word" names no position.
     for (const example of allExamples(ra).filter((e) => e.marks!.length > 1)) {
       const words = example.marks!.map((m) => m.word)
       expect(words, example.verseKey).toEqual([...words].sort((a, b) => a - b))
       for (const locale of ['en', 'ar'] as const) {
-        const named = [...example.note[locale].matchAll(PATTERNS[locale])].map((m) => ORDINALS[locale].indexOf(m[1]) + 1).filter((n) => n > 0)
+        const named = [...example.note[locale].matchAll(/\{w(\d+)\}/g)].map((m) => Number(m[1]))
         expect(named, `${example.verseKey} ${locale}`).toEqual(words)
       }
     }

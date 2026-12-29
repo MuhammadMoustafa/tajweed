@@ -39,23 +39,23 @@ export const hamzatWasl: Lesson = {
     {
       verseKey: '96:1',
       note: {
-        ar: 'الكلمة الأولى تبدأ الآية، فتُنطق همزة الوصل فيها بالكسر لأن حرفها الثالث مفتوح. أما همزتا الوصل في الكلمتين الثانية والرابعة فتسقطان لأنهما موصولتان بما قبلهما.',
-        en: 'The first word begins the ayah, so its wasl hamza is read, with a kasra because its third letter has a fatha. The wasl hamzas in the second and fourth words drop, because each is joined to the word before.',
+        ar: '{w1} تبدأ الآية، فتُنطق همزة الوصل فيها بالكسر لأن حرفها الثالث مفتوح. أما همزتا الوصل في {w2} و{w4} فتسقطان لأنهما موصولتان بما قبلهما.',
+        en: '{w1} begins the ayah, so its wasl hamza is read, with a kasra because its third letter has a fatha. The wasl hamzas in {w2} and {w4} drop, because each is joined to the word before.',
       },
     },
     {
       verseKey: '1:1',
       note: {
-        ar: 'في الكلمات الثانية والثالثة والرابعة همزة وصل ملوّنة: تسقط كلها هنا لاتصالها بما قبلها. ولو ابتدأنا بإحداها لنطقناها بالفتح لأنها «أل».',
-        en: 'The second, third and fourth words each have a colored wasl hamza; all of them drop here because they are joined to what comes before. If we started with one, we would read it with a fatha, since it is the article al-.',
+        ar: 'في {w2} و{w3} و{w4} همزة وصل ملوّنة: تسقط كلها هنا لاتصالها بما قبلها. ولو ابتدأنا بإحداها لنطقناها بالفتح لأنها «أل».',
+        en: '{w2}, {w3} and {w4} each have a colored wasl hamza; all of them drop here because they are joined to what comes before. If we started with one, we would read it with a fatha, since it is the article al-.',
       },
     },
     {
       verseKey: '2:208',
       wholeAyah: 'The colored hamzat al-wasl and silent alifs run through 10 of its 15 words, so no shorter span keeps the pattern.',
       note: {
-        ar: 'الكلمة الرابعة فعل حرفه الثالث مضموم، فنبتدئ بهمزتها بالضم. والألف الملوّنة في آخر الكلمات الثالثة والرابعة والتاسعة ألف بعد واو الجماعة: لا تُقرأ.',
-        en: 'The fourth word is a verb whose third letter has a damma, so we would start it with a damma. The colored alif at the end of the third, fourth and ninth words follows the waw of the plural: it is not read.',
+        ar: '{w4} فعل حرفه الثالث مضموم، فنبتدئ بهمزتها بالضم. والألف الملوّنة في آخر {w3} و{w4} و{w9} ألف بعد واو الجماعة: لا تُقرأ.',
+        en: '{w4} is a verb whose third letter has a damma, so we would start it with a damma. The colored alif at the end of {w3}, {w4} and {w9} follows the waw of the plural: it is not read.',
       },
     },
     {
@@ -68,8 +68,8 @@ export const hamzatWasl: Lesson = {
     {
       verseKey: '83:30',
       note: {
-        ar: 'الكلمة الثانية تنتهي بواو وبعدها ألف مكتوبة لا تُقرأ.',
-        en: 'The second word ends with a waw followed by a written alif that is not read.',
+        ar: '{w2} تنتهي بواو وبعدها ألف مكتوبة لا تُقرأ.',
+        en: '{w2} ends with a waw followed by a written alif that is not read.',
       },
     },
   ],

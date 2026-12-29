@@ -5,6 +5,7 @@ import { allExamples, findLesson } from '../lessons'
 import { createRng } from '../quiz/random'
 import { drawQuiz } from '../quiz/draw'
 import { LocaleProvider } from '../i18n/LocaleProvider'
+import { noteShown } from '../test/notes'
 import { LessonView } from './LessonView'
 
 // Per lesson, the ayat under each section (in section order). These are the whole set of the
@@ -47,7 +48,7 @@ describe.each(Object.entries(PLACED))('examples under each section: %s', (id, pl
     expect(within(container).queryByRole('heading', { name: ui.examples[locale] })).toBeNull()
     sections.forEach((section, i) => {
       for (const example of lesson.sections[i].examples ?? []) {
-        expect(within(section as HTMLElement).getByText(example.note[locale])).toBeInTheDocument()
+        expect(within(section as HTMLElement).getByText(noteShown(example, locale))).toBeInTheDocument()
       }
     })
     const legend = container.querySelector('.legend')

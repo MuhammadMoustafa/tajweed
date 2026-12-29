@@ -67,8 +67,8 @@ export const izhar: Lesson = {
         { word: 4, letter: 1, rule: 'izhar' },
       ],
       note: {
-        ar: 'نون ساكنة في آخر الكلمة الثالثة، وحرف الحلق في أول الكلمة الرابعة.',
-        en: 'A noon sakinah ends the third word and a throat letter begins the fourth.',
+        ar: 'نون ساكنة في آخر {w3}، وحرف الحلق في أول {w4}.',
+        en: 'A noon sakinah ends {w3} and a throat letter begins {w4}.',
       },
     },
     {
@@ -78,8 +78,8 @@ export const izhar: Lesson = {
         { word: 7, letter: 1, rule: 'izhar' },
       ],
       note: {
-        ar: 'إظهار بين الكلمتين السادسة والسابعة. أما النون في الكلمة الثالثة فبعدها حرف آخر، وسيأتي حكمها في درس لاحق.',
-        en: 'Izhar between the sixth and seventh words. The noon in the third word is followed by a different letter; its rule comes in a later lesson.',
+        ar: 'إظهار بين {w6} و{w7}. أما النون في {w3} فبعدها حرف آخر، وسيأتي حكمها في درس لاحق.',
+        en: 'Izhar between {w6} and {w7}. The noon in {w3} is followed by a different letter; its rule comes in a later lesson.',
       },
     },
     {

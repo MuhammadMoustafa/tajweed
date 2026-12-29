@@ -89,8 +89,8 @@ const STEPS: ClipStep[] = [
     duration: LISTEN_MS,
     label: { ar: 'استمع', en: 'Listen' },
     caption: {
-      ar: 'استمع: في الكلمة الثالثة من الآية السابعة من الفاتحة نون ساكنة ثم عين. النون واضحة.',
-      en: 'Listen: the third word of the seventh ayah of al-Fatiha has a noon sakinah then an ain. The noon is clear.',
+      ar: 'استمع: في {w3@1:7} من الآية السابعة من الفاتحة نون ساكنة ثم عين. النون واضحة.',
+      en: 'Listen: {w3@1:7} in the seventh ayah of al-Fatiha has a noon sakinah then an ain. The noon is clear.',
     },
     audio: { word: WORD },
     render: () => frame({ highlight: ['tongue-tip', 'gums', 'halq-middle'], letters: [NOON, 'ع'], word: getWord(WORD)?.text }),

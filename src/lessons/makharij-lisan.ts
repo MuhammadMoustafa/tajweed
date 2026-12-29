@@ -52,36 +52,36 @@ export const makharijLisan: Lesson = {
     {
       verseKey: '113:1',
       note: {
-        ar: 'القاف في أول الآية وفي آخرها من أقصى اللسان، واللام بعد القاف الأولى من حافته إلى طرفه، والذال في الكلمة الثانية من طرفه مع أطراف الثنايا العليا.',
-        en: 'The qaf at the start and at the end of the ayah comes from the back of the tongue, the lam after the first qaf from the side of the tongue to its tip, and the dhal in the second word from the tip against the edges of the upper front teeth.',
+        ar: 'القاف في أول الآية وفي آخرها من أقصى اللسان، واللام بعد القاف الأولى من حافته إلى طرفه، والذال في {w2} من طرفه مع أطراف الثنايا العليا.',
+        en: 'The qaf at the start and at the end of the ayah comes from the back of the tongue, the lam after the first qaf from the side of the tongue to its tip, and the dhal in {w2} from the tip against the edges of the upper front teeth.',
       },
     },
     {
       verseKey: '108:1',
       note: {
-        ar: 'الكاف في آخر الكلمة الثانية وفي الكلمة الأخيرة من أقصى اللسان أسفل مخرج القاف، والطاء في الكلمة الثانية من طرف اللسان مع أصول الثنايا، والثاء في الكلمة الأخيرة من طرف اللسان مع أطراف الثنايا العليا.',
-        en: 'The kaf at the end of the second word and in the last word comes from the back of the tongue, just below qaf\'s point; the ṭa in the second word from the tip of the tongue against the roots of the upper front teeth; and the tha in the last word from the tip of the tongue against the edges of the upper front teeth.',
+        ar: 'الكاف في آخر {w2} وفي {last} من أقصى اللسان أسفل مخرج القاف، والطاء في {w2} من طرف اللسان مع أصول الثنايا، والثاء في {last} من طرف اللسان مع أطراف الثنايا العليا.',
+        en: 'The kaf at the end of {w2} and in {last} comes from the back of the tongue, just below qaf\'s point; the ṭa in {w2} from the tip of the tongue against the roots of the upper front teeth; and the tha in {last} from the tip of the tongue against the edges of the upper front teeth.',
       },
     },
     {
       verseKey: '1:6',
       note: {
-        ar: 'في الكلمة الثانية الصاد من طرف اللسان فوق الثنايا السفلى، والطاء في آخرها من طرفه مع أصول الثنايا العليا. وفي الكلمة الأخيرة السين من مخرج الصاد، والتاء بعدها من مخرج الطاء.',
-        en: 'In the second word, the ṣad comes from the tip of the tongue just above the lower front teeth, and the ṭa at its end from the tip against the roots of the upper front teeth. In the last word, the seen comes from the same point as ṣad, and the ta after it from the same point as ṭa.',
+        ar: 'في {w2} الصاد من طرف اللسان فوق الثنايا السفلى، والطاء في آخرها من طرفه مع أصول الثنايا العليا. وفي {last} السين من مخرج الصاد، والتاء بعدها من مخرج الطاء.',
+        en: 'In {w2}, the ṣad comes from the tip of the tongue just above the lower front teeth, and the ṭa at its end from the tip against the roots of the upper front teeth. In {last}, the seen comes from the same point as ṣad, and the ta after it from the same point as ṭa.',
       },
     },
     {
       verseKey: '94:3',
       note: {
-        ar: 'الظاء في أول الكلمة الأخيرة من طرف اللسان مع أطراف الثنايا العليا، والضاد في آخر الكلمة التي قبلها من حافة اللسان مع الأضراس العليا: فرّق بين مخرجيهما.',
-        en: 'The ẓa at the start of the last word comes from the tip of the tongue against the edges of the upper front teeth, and the ḍad at the end of the word before it from the side of the tongue against the upper molars: keep their two points apart.',
+        ar: 'الظاء في أول {last} من طرف اللسان مع أطراف الثنايا العليا، والضاد في آخر {w2} من حافة اللسان مع الأضراس العليا: فرّق بين مخرجيهما.',
+        en: 'The ẓa at the start of {last} comes from the tip of the tongue against the edges of the upper front teeth, and the ḍad at the end of {w2} from the side of the tongue against the upper molars: keep their two points apart.',
       },
     },
     {
       verseKey: '114:4',
       note: {
-        ar: 'الشين في الكلمة الثانية من وسط اللسان، والراء بعدها قريبة من مخرج النون، والسين في الكلمتين الأخيرتين من طرف اللسان فوق الثنايا السفلى، والنون المشددة في الكلمة الأخيرة من طرف اللسان مع لثة الثنايا العليا.',
-        en: 'The sheen in the second word comes from the middle of the tongue, the ra after it from close to noon\'s point, the seen in the last two words from the tip of the tongue just above the lower front teeth, and the noon with shaddah in the last word from the tip of the tongue against the gums of the upper front teeth.',
+        ar: 'الشين في {w2} من وسط اللسان، والراء بعدها قريبة من مخرج النون، والسين في {w3} و{w4} من طرف اللسان فوق الثنايا السفلى، والنون المشددة في {last} من طرف اللسان مع لثة الثنايا العليا.',
+        en: 'The sheen in {w2} comes from the middle of the tongue, the ra after it from close to noon\'s point, the seen in {w3} and {w4} from the tip of the tongue just above the lower front teeth, and the noon with shaddah in {last} from the tip of the tongue against the gums of the upper front teeth.',
       },
     },
   ],

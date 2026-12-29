@@ -33,8 +33,8 @@ export const practiceIkhlasFalaq: Lesson = {
     {
       verseKey: '112:2',
       note: {
-        ar: 'همزة وصل ولام شمسية في الكلمة الثانية، وقلقلة كبرى عند الوقف.',
-        en: 'A connecting hamza and a sun lam in the second word, and a major qalqalah when you stop.',
+        ar: 'همزة وصل ولام شمسية في {w2}، وقلقلة كبرى عند الوقف.',
+        en: 'A connecting hamza and a sun lam in {w2}, and a major qalqalah when you stop.',
       },
     },
     {
@@ -75,8 +75,8 @@ export const practiceIkhlasFalaq: Lesson = {
     {
       verseKey: '113:4',
       note: {
-        ar: 'إخفاء في أولها، ثم كلمة فيها همزة وصل ولام شمسية ونون مشدّدة بغنّة ومدّان طبيعيان، ثم همزة وصل وقلقلة كبرى في الكلمة الأخيرة.',
-        en: 'Ikhfa at the start; then one word with a connecting hamza, a sun lam, a doubled noon with ghunnah and two natural madds; then a connecting hamza and a major qalqalah in the last word.',
+        ar: 'إخفاء في أولها، ثم كلمة فيها همزة وصل ولام شمسية ونون مشدّدة بغنّة ومدّان طبيعيان، ثم همزة وصل وقلقلة كبرى في {last}.',
+        en: 'Ikhfa at the start; then one word with a connecting hamza, a sun lam, a doubled noon with ghunnah and two natural madds; then a connecting hamza and a major qalqalah in {last}.',
       },
     },
     {

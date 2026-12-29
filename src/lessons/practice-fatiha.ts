@@ -53,8 +53,8 @@ export const practiceFatiha: Lesson = {
     {
       verseKey: '1:2',
       note: {
-        ar: 'همزة وصل في الكلمة الأخيرة، ومدّ طبيعي، ومدّ عارض للسكون في آخرها.',
-        en: 'A connecting hamza in the last word, a natural madd, and a madd ʿarid at the end.',
+        ar: 'همزة وصل في {last}، ومدّ طبيعي، ومدّ عارض للسكون في آخرها.',
+        en: 'A connecting hamza in {last}, a natural madd, and a madd ʿarid at the end.',
       },
     },
     {
@@ -67,8 +67,8 @@ export const practiceFatiha: Lesson = {
     {
       verseKey: '1:4',
       note: {
-        ar: 'مدّ طبيعي في الكلمة الأولى، وهمزة وصل ولام شمسية في الكلمة الأخيرة، ثم مدّ عارض عند الوقف.',
-        en: 'A natural madd in the first word; a connecting hamza and a sun lam in the last word, then a madd ʿarid when you stop.',
+        ar: 'مدّ طبيعي في {w1}، وهمزة وصل ولام شمسية في {last}، ثم مدّ عارض عند الوقف.',
+        en: 'A natural madd in {w1}; a connecting hamza and a sun lam in {last}, then a madd ʿarid when you stop.',
       },
     },
     {
@@ -81,15 +81,15 @@ export const practiceFatiha: Lesson = {
     {
       verseKey: '1:6',
       note: {
-        ar: 'همزتا وصل، ولام شمسية في الكلمة الثانية، ومدّ طبيعي، ومدّ عارض في آخرها. أما لام الكلمة الأخيرة فقمرية تُنطق.',
-        en: 'Two connecting hamzas, a sun lam in the second word, a natural madd, and a madd ʿarid at the end. The lam of the last word is a moon lam, so it is pronounced.',
+        ar: 'همزتا وصل، ولام شمسية في {w2}، ومدّ طبيعي، ومدّ عارض في آخرها. أما لام {last} فقمرية تُنطق.',
+        en: 'Two connecting hamzas, a sun lam in {w2}, a natural madd, and a madd ʿarid at the end. The lam of {last} is a moon lam, so it is pronounced.',
       },
     },
     {
       verseKey: '1:7',
       note: {
-        ar: 'في الكلمة الأخيرة: همزة وصل، ولام شمسية، ومدّ لازم ستّ حركات، ومدّ عارض عند الوقف. وقبلها مدّ طبيعي وهمزتا وصل.',
-        en: 'In the last word: a connecting hamza, a sun lam, a necessary madd of six counts, and a madd ʿarid when you stop. Earlier in the ayah: a natural madd and two connecting hamzas.',
+        ar: 'في {last}: همزة وصل، ولام شمسية، ومدّ لازم ستّ حركات، ومدّ عارض عند الوقف. وقبلها مدّ طبيعي وهمزتا وصل.',
+        en: 'In {last}: a connecting hamza, a sun lam, a necessary madd of six counts, and a madd ʿarid when you stop. Earlier in the ayah: a natural madd and two connecting hamzas.',
       },
     },
   ],
@@ -118,8 +118,8 @@ export const practiceFatiha: Lesson = {
       ],
       correctIndex: 3,
       explanation: {
-        ar: 'في الكلمة الأخيرة من الآية السابعة حرف مدّ بعده لام مشدَّدة: مدّ لازم ستّ حركات.',
-        en: 'In the last word of the seventh ayah a madd letter is followed by a lam with a shaddah: a necessary madd of six counts.',
+        ar: 'في {last@1:7} من الآية السابعة حرف مدّ بعده لام مشدَّدة: مدّ لازم ستّ حركات.',
+        en: 'In {last@1:7}, at the end of the seventh ayah, a madd letter is followed by a lam with a shaddah: a necessary madd of six counts.',
       },
     },
   ],

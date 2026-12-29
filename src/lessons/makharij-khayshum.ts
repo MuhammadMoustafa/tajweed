@@ -38,15 +38,15 @@ export const makharijKhayshum: Lesson = {
     {
       verseKey: '94:5',
       note: {
-        ar: 'النون المشددة في الكلمة الأولى: غنتها من الخيشوم.',
-        en: 'The noon with shaddah in the first word: its ghunnah comes from the khayshum.',
+        ar: 'النون المشددة في {w1}: غنتها من الخيشوم.',
+        en: 'The noon with shaddah in {w1}: its ghunnah comes from the khayshum.',
       },
     },
     {
       verseKey: '102:8',
       note: {
-        ar: 'الميم المشددة في الكلمة الأولى، والنون المشددة في الكلمة الثانية وفي الكلمة الأخيرة: غنتها كلها من الخيشوم.',
-        en: 'The meem with shaddah in the first word, and the noon with shaddah in the second word and in the last: all their ghunnah comes from the khayshum.',
+        ar: 'الميم المشددة في {w1}، والنون المشددة في {w2} وفي {last}: غنتها كلها من الخيشوم.',
+        en: 'The meem with shaddah in {w1}, and the noon with shaddah in {w2} and in {last}: all their ghunnah comes from the khayshum.',
       },
     },
   ],

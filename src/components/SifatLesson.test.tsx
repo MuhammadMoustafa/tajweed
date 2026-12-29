@@ -2,6 +2,7 @@ import { render, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { LessonView } from './LessonView'
 import { LocaleProvider } from '../i18n/LocaleProvider'
+import { noteShown } from '../test/notes'
 import { allExamples, LESSONS } from '../lessons'
 import { hasQuiz } from '../lessons/quiz'
 import { sifat } from '../lessons/sifat'
@@ -68,7 +69,7 @@ describe('sifat lesson (L20)', () => {
       expect(quran.querySelectorAll('span[title]')).toHaveLength(0)
     }
     for (const example of allExamples(sifat)) {
-      expect(screen.getByText(example.note[locale])).toBeInTheDocument()
+      expect(screen.getByText(noteShown(example, locale))).toBeInTheDocument()
     }
   })
 

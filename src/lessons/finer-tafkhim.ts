@@ -59,8 +59,8 @@ export const tafkhimLevels: Lesson = {
     {
       verseKey: '1:6',
       note: {
-        ar: 'في الكلمة الثانية حرفان مفخَّمان من حروف الإطباق: الطاء في آخرها مفتوحة (المرتبة الثانية)، والصاد مكسورة (المرتبة الخامسة) وتبقى مفخَّمة.',
-        en: 'The second word has two itbaq letters: the ṭa at its end has a fatha (level two), and the ṣad has a kasra (level five) and stays heavy.',
+        ar: 'في {w2} حرفان مفخَّمان من حروف الإطباق: الطاء في آخرها مفتوحة (المرتبة الثانية)، والصاد مكسورة (المرتبة الخامسة) وتبقى مفخَّمة.',
+        en: '{w2} has two itbaq letters: the ṭa at its end has a fatha (level two), and the ṣad has a kasra (level five) and stays heavy.',
       },
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },
@@ -78,8 +78,8 @@ export const tafkhimLevels: Lesson = {
     {
       verseKey: '105:2',
       note: {
-        ar: 'الضاد في الكلمة الخامسة ساكنة: المرتبة الرابعة.',
-        en: 'The ḍad in the fifth word has a sukun: level four.',
+        ar: 'الضاد في {w5} ساكنة: المرتبة الرابعة.',
+        en: 'The ḍad in {w5} has a sukun: level four.',
       },
       marks: [{ word: 5, letter: 2, rule: 'tafkheem' }],
     },

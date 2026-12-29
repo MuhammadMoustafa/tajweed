@@ -1952,6 +1952,18 @@ main {
   font-size: 0.8em;
 }
 
+/* A word a note or caption names (WordedText): the Quran font on the same soft band, inline. */
+.named-word {
+  font-family: var(--font-quran);
+  font-size: 1.35em;
+  /* Tight, so the tall font does not push the sentence's lines apart. */
+  line-height: 1.7;
+  white-space: nowrap;
+  padding: 0 0.25em;
+  background: var(--recited-band);
+  border-radius: 8px;
+}
+
 /* The word being recited in a lesson example: a band behind the whole word, background only. */
 .quran .recited-word {
   background: var(--recited-band);

@@ -54,8 +54,8 @@ const STEPS: ClipStep[] = [
     duration: LISTEN_MS,
     label: { ar: 'استمع', en: 'Listen' },
     caption: {
-      ar: 'استمع إلى المدّ نفسه في القرآن: الألف الصغيرة بعد الفتحة في الكلمة الثالثة من البسملة، حركتان كما عددت.',
-      en: 'Hear the same madd in the Quran: the small alif after a fatha in the third word of the basmala, two counts, just as you counted.',
+      ar: 'استمع إلى المدّ نفسه في القرآن: الألف الصغيرة بعد الفتحة في {w3@1:1} من البسملة، حركتان كما عددت.',
+      en: 'Hear the same madd in the Quran: the small alif after a fatha in {w3@1:1} in the basmala, two counts, just as you counted.',
     },
     audio: { word: WORD },
     render: listenFrame,

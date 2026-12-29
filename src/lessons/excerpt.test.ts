@@ -43,16 +43,6 @@ describe('lesson example excerpts (src/lessons/quiz.ts exampleExcerpt)', () => {
     },
   )
 
-  it.each(EXAMPLES.map((e) => [`${e.lesson} ${e.example.verseKey}`, e] as const))(
-    '%s: the note of an excerpt that starts later in the ayah counts no words from its start',
-    (_name, { example, highlight }) => {
-      const excerpt = exampleExcerpt(markupOf(example.verseKey)!, highlight, example)
-      if (!excerpt || excerpt.positions[0] === 1) return
-      expect(example.note.en).not.toMatch(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|\w+(teen|tie)th|tenth) word\b(?! shown)/i)
-      expect(example.note.ar).not.toMatch(/الكلمة (الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|الثلاثين)/)
-    },
-  )
-
   it('fetches exactly the words the excerpts show', () => {
     const keys = excerptWordKeys(markupOf)
     expect(keys.length).toBeGreaterThan(0)

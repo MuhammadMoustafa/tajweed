@@ -52,8 +52,8 @@ export const heavyLight: Lesson = {
         {
           verseKey: '1:7',
           note: {
-            ar: 'الألف الصغيرة فوق الحرف الثاني من الكلمة الأولى (باللون الأزرق): تتبع الراء المفخَّمة قبلها فتُفخَّم.',
-            en: 'The small alif above the second letter of the first word (blue): it follows the heavy ra before it, so it is heavy.',
+            ar: 'الألف الصغيرة فوق الحرف الثاني من {w1} (باللون الأزرق): تتبع الراء المفخَّمة قبلها فتُفخَّم.',
+            en: 'The small alif above the second letter of {w1} (blue): it follows the heavy ra before it, so it is heavy.',
           },
           marks: [
             { word: 1, letter: 2, rule: 'tafkheem', override: true, smallLetter: true },
@@ -62,8 +62,8 @@ export const heavyLight: Lesson = {
         {
           verseKey: '1:4',
           note: {
-            ar: 'الميم أول حرف في الكلمة الأولى، وفوقها الألف الصغيرة (باللون الأخضر المزرق): الميم مرقَّقة، والألف تتبع الميم فتُرقَّق معها.',
-            en: 'The mim, the first letter of the first word, with the small alif above it (blue-green): the mim is light, so the alif after it is light too.',
+            ar: 'الميم أول حرف في {w1}، وفوقها الألف الصغيرة (باللون الأخضر المزرق): الميم مرقَّقة، والألف تتبع الميم فتُرقَّق معها.',
+            en: 'The mim, the first letter of {w1}, with the small alif above it (blue-green): the mim is light, so the alif after it is light too.',
           },
           marks: [
             { word: 1, letter: 1, rule: 'tarqeeq', override: true },
@@ -96,8 +96,8 @@ export const heavyLight: Lesson = {
     {
       verseKey: '1:6',
       note: {
-        ar: 'الحرف الأزرق مفخَّم (الصاد والطاء في الكلمة الثانية، والقاف في الكلمة الثالثة)، والأخضر المزرق مرقَّق.',
-        en: 'The blue letters are heavy (the ṣad and ṭa in the second word, the qaf in the third); the blue-green ones are light.',
+        ar: 'الحرف الأزرق مفخَّم (الصاد والطاء في {w2}، والقاف في {w3})، والأخضر المزرق مرقَّق.',
+        en: 'The blue letters are heavy (the ṣad and ṭa in {w2}, the qaf in {w3}); the blue-green ones are light.',
       },
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },
@@ -110,8 +110,8 @@ export const heavyLight: Lesson = {
     {
       verseKey: '108:1',
       note: {
-        ar: 'الطاء في الكلمة الثانية مفخَّمة، والحروف الملوَّنة بالأخضر المزرق مرقَّقة.',
-        en: 'The ṭa in the second word is heavy; the letters colored blue-green are light.',
+        ar: 'الطاء في {w2} مفخَّمة، والحروف الملوَّنة بالأخضر المزرق مرقَّقة.',
+        en: 'The ṭa in {w2} is heavy; the letters colored blue-green are light.',
       },
       marks: [
         { word: 2, letter: 3, rule: 'tafkheem' },

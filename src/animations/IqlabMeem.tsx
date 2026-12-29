@@ -92,8 +92,8 @@ const STEPS: ClipStep[] = [
     duration: LISTEN_MS,
     label: { ar: 'استمع', en: 'Listen' },
     caption: {
-      ar: 'استمع إلى الإقلاب في القرآن: النون الساكنة قبل الباء في أول كلمة من الآية، غنة بمقدار حركتين.',
-      en: 'Hear iqlab in the Quran: the noon sakinah before the ba in the first word of the ayah, with a ghunnah of two counts.',
+      ar: 'استمع إلى الإقلاب في القرآن: النون الساكنة قبل الباء في {w1@80:27} أول الآية، غنة بمقدار حركتين.',
+      en: 'Hear iqlab in the Quran: the noon sakinah before the ba in {w1@80:27} at the start of the ayah, with a ghunnah of two counts.',
     },
     audio: { word: WORD },
     render: () =>

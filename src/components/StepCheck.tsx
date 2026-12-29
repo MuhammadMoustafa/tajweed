@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
 import type { QuizChoiceQuestion } from '../lessons/types'
+import { WordedText } from './WordedText'
 
 /** How long a right answer stays on screen before the check folds away: time to read "well done". */
 const DONE_MS = 900
@@ -32,7 +33,7 @@ export function StepCheck({ question }: { question: QuizChoiceQuestion }) {
         <motion.div className="step-check-fold" exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : FOLD_S }}>
           <div className="step-check">
             <strong>
-              {t(ui.stepCheck)} {t(question.prompt)}
+              {t(ui.stepCheck)} <WordedText text={t(question.prompt)} />
             </strong>
             <div className="step-check-options">
               {question.options.map((option, i) => (

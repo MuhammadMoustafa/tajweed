@@ -58,8 +58,8 @@ export const foundationsHarakat: Lesson = {
         {
           verseKey: '1:5',
           note: {
-            ar: 'في الكلمة الثانية سكون على العين، فتُنطق وحدها متّصلة بالحركة التي قبلها، وفيها فتحة وضمة.',
-            en: 'In the second word the ʿayn carries a sukun, so it is said on its own, joined to the vowel before it; the word also has a fatha and a damma.',
+            ar: 'في {w2} سكون على العين، فتُنطق وحدها متّصلة بالحركة التي قبلها، وفيها فتحة وضمة.',
+            en: 'In {w2} the ʿayn carries a sukun, so it is said on its own, joined to the vowel before it; the word also has a fatha and a damma.',
           },
         },
       ],
@@ -77,8 +77,8 @@ export const foundationsHarakat: Lesson = {
       {
         verseKey: '1:4',
         note: {
-          ar: 'فوق الميم في الكلمة الأولى: تُقرأ ألفًا بعد الميم.',
-          en: 'Above the mim in the first word: read it as an alif after the mim.',
+          ar: 'فوق الميم في {w1}: تُقرأ ألفًا بعد الميم.',
+          en: 'Above the mim in {w1}: read it as an alif after the mim.',
         },
         marks: [{ word: 1, letter: 1, rule: 'small_letter', smallLetter: true, override: true }],
       },
@@ -88,8 +88,8 @@ export const foundationsHarakat: Lesson = {
       {
         verseKey: '112:4',
         note: {
-          ar: 'بعد الهاء في الكلمة الثالثة: تُقرأ واوًا عند الوصل، وتُحذف إذا وقفتَ عليها.',
-          en: 'After the ha in the third word: read it as a waw when you continue; drop it when you stop there.',
+          ar: 'بعد الهاء في {w3}: تُقرأ واوًا عند الوصل، وتُحذف إذا وقفتَ عليها.',
+          en: 'After the ha in {w3}: read it as a waw when you continue; drop it when you stop there.',
         },
         marks: [{ word: 3, letter: 3, rule: 'small_letter', override: true }],
       },
@@ -99,8 +99,8 @@ export const foundationsHarakat: Lesson = {
       {
         verseKey: '3:74',
         note: {
-          ar: 'بعد الهاء في الكلمة الثانية: تُقرأ ياءً عند الوصل، وتُحذف عند الوقف.',
-          en: 'After the ha in the second word: read it as a ya when you continue; drop it when you stop there.',
+          ar: 'بعد الهاء في {w2}: تُقرأ ياءً عند الوصل، وتُحذف عند الوقف.',
+          en: 'After the ha in {w2}: read it as a ya when you continue; drop it when you stop there.',
         },
         marks: [{ word: 2, letter: 7, rule: 'small_letter', override: true }],
       },

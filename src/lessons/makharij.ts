@@ -44,15 +44,15 @@ export const makharij: Lesson = {
     {
       verseKey: '1:2',
       note: {
-        ar: 'الحاء في الكلمة الأولى والعين في الكلمة الأخيرة كلاهما من وسط الحلق، والميم والباء من الشفتين، والياء المدية في الكلمة الأخيرة من الجوف.',
-        en: 'The ḥa in the first word and the ʿayn in the last word both come from the middle of the throat; the meem and the ba come from the lips; the madd ya in the last word comes from the jawf.',
+        ar: 'الحاء في {w1} والعين في {last} كلاهما من وسط الحلق، والميم والباء من الشفتين، والياء المدية في {last} من الجوف.',
+        en: 'The ḥa in {w1} and the ʿayn in {last} both come from the middle of the throat; the meem and the ba come from the lips; the madd ya in {last} comes from the jawf.',
       },
     },
     {
       verseKey: '112:1',
       note: {
-        ar: 'القاف في أول الآية من أقصى اللسان، والهاء من أقصى الحلق، والواو من الشفتين. وفي الكلمة الأخيرة: الهمزة من أقصى الحلق، والحاء من وسطه، والدال من طرف اللسان.',
-        en: 'The qaf at the start comes from the back of the tongue, the ha from the deepest part of the throat, and the waw from the lips. In the last word, the hamzah comes from the deepest part of the throat, the ḥa from its middle, and the dal from the tip of the tongue.',
+        ar: 'القاف في أول الآية من أقصى اللسان، والهاء من أقصى الحلق، والواو من الشفتين. وفي {last}: الهمزة من أقصى الحلق، والحاء من وسطه، والدال من طرف اللسان.',
+        en: 'The qaf at the start comes from the back of the tongue, the ha from the deepest part of the throat, and the waw from the lips. In {last}, the hamzah comes from the deepest part of the throat, the ḥa from its middle, and the dal from the tip of the tongue.',
       },
     },
     {

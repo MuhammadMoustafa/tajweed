@@ -34,8 +34,8 @@ export const idghamNaqis: Lesson = {
         {
           verseKey: '104:2',
           note: {
-            ar: 'إدغام ناقص في الواو: التنوين في آخر الكلمة الثالثة ثم واو في أول الكلمة بعدها.',
-            en: 'Incomplete into waw: the tanween ends the third word and a waw starts the next.',
+            ar: 'إدغام ناقص في الواو: التنوين في آخر {w3} ثم واو في أول الكلمة بعدها.',
+            en: 'Incomplete into waw: the tanween ends {w3} and a waw starts the next.',
           },
         },
       ],
@@ -60,8 +60,8 @@ export const idghamNaqis: Lesson = {
           verseKey: '5:28',
           excerpt: { from: 1, to: 3 },
           note: {
-            ar: 'مثال ثانٍ للطاء والتاء: الطاء الملوّنة بالأزرق في الكلمة الثانية، ويبقى إطباقها.',
-            en: 'A second ṭa and ta: the ṭa colored blue in the second word keeps its itbaq.',
+            ar: 'مثال ثانٍ للطاء والتاء: الطاء الملوّنة بالأزرق في {w2}، ويبقى إطباقها.',
+            en: 'A second ṭa and ta: the ṭa colored blue in {w2} keeps its itbaq.',
           },
           marks: [{ word: 2, letter: 3, rule: 'tafkheem' }],
         },
@@ -77,15 +77,15 @@ export const idghamNaqis: Lesson = {
         {
           verseKey: '100:11',
           note: {
-            ar: 'إدغام كامل في اللام: تنوين في آخر الكلمة الرابعة، ولا غنة.',
-            en: 'Complete into lam: a tanween ending the fourth word, with no ghunnah.',
+            ar: 'إدغام كامل في اللام: تنوين في آخر {w4}، ولا غنة.',
+            en: 'Complete into lam: a tanween ending {w4}, with no ghunnah.',
           },
         },
         {
           verseKey: '81:25',
           note: {
-            ar: 'إدغام كامل في الراء: تنوين في آخر الكلمة الرابعة، ولا غنة.',
-            en: 'Complete into ra: a tanween ending the fourth word, with no ghunnah.',
+            ar: 'إدغام كامل في الراء: تنوين في آخر {w4}، ولا غنة.',
+            en: 'Complete into ra: a tanween ending {w4}, with no ghunnah.',
           },
         },
       ],

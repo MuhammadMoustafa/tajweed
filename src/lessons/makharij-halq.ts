@@ -52,22 +52,22 @@ export const makharijHalq: Lesson = {
     {
       verseKey: '106:4',
       note: {
-        ar: 'في الكلمة الثانية الهمزة في أولها والهاء قبل آخرها من أقصى الحلق، والعين في وسطها من وسطه. والخاء في أول الكلمة الأخيرة من أدنى الحلق.',
-        en: 'In the second word, the hamzah at its start and the ha near its end come from the deepest part of the throat, and the ʿayn between them from its middle. The kha at the start of the last word comes from the nearest part.',
+        ar: 'في {w2} الهمزة في أولها والهاء قبل آخرها من أقصى الحلق، والعين في وسطها من وسطه. والخاء في أول {last} من أدنى الحلق.',
+        en: 'In {w2}, the hamzah at its start and the ha near its end come from the deepest part of the throat, and the ʿayn between them from its middle. The kha at the start of {last} comes from the nearest part.',
       },
     },
     {
       verseKey: '113:5',
       note: {
-        ar: 'الحاء في أول الكلمة الثالثة وأول الكلمة الأخيرة من وسط الحلق، والهمزة في أول الكلمة الرابعة من أقصاه.',
-        en: 'The ḥa at the start of the third word and of the last word comes from the middle of the throat, and the hamzah at the start of the fourth word from its deepest part.',
+        ar: 'الحاء في أول {w3} وأول {last} من وسط الحلق، والهمزة في أول {w4} من أقصاه.',
+        en: 'The ḥa at the start of {w3} and of {last} comes from the middle of the throat, and the hamzah at the start of {w4} from its deepest part.',
       },
     },
     {
       verseKey: '113:3',
       note: {
-        ar: 'الغين في أول الكلمة الثالثة من أدنى الحلق، أقربه إلى الفم.',
-        en: 'The ghayn at the start of the third word comes from the nearest part of the throat, closest to the mouth.',
+        ar: 'الغين في أول {w3} من أدنى الحلق، أقربه إلى الفم.',
+        en: 'The ghayn at the start of {w3} comes from the nearest part of the throat, closest to the mouth.',
       },
     },
   ],

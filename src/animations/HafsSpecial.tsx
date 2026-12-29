@@ -463,8 +463,8 @@ export const hafsSadSeen: Clip = {
       duration: LISTEN_MS,
       label: LISTEN,
       caption: {
-        ar: 'استمع إلى الكلمة الرابعة عشرة من البقرة ٢٤٥: كُتبت بالصاد وتُقرأ بالسين.',
-        en: 'Hear the fourteenth word of al-Baqarah 245: written with a sad, read with a seen.',
+        ar: 'استمع إلى {w14@2:245} من البقرة ٢٤٥: كُتبت بالصاد وتُقرأ بالسين.',
+        en: 'Hear {w14@2:245} in al-Baqarah 245: written with a sad, read with a seen.',
       },
       audio: { word: CLIP_WORDS.readSeen },
       render: listenFrame(CLIP_WORDS.readSeen, { ar: 'تُقرأ بالسين', en: 'Read with a seen' }),
@@ -473,8 +473,8 @@ export const hafsSadSeen: Clip = {
       duration: LISTEN_MS,
       label: LISTEN,
       caption: {
-        ar: 'ثم الكلمة الثالثة من الغاشية ٢٢: تُقرأ بالصاد.',
-        en: 'Then the third word of al-Ghashiyah 22: read with a sad.',
+        ar: 'ثم {w3@88:22} من الغاشية ٢٢: تُقرأ بالصاد.',
+        en: 'Then {w3@88:22} in al-Ghashiyah 22: read with a sad.',
       },
       audio: { word: CLIP_WORDS.readSad },
       render: listenFrame(CLIP_WORDS.readSad, { ar: 'تُقرأ بالصاد', en: 'Read with a sad' }),
@@ -538,8 +538,8 @@ export const hafsIsm: Clip = {
       duration: LISTEN_MS,
       label: LISTEN,
       caption: {
-        ar: 'استمع إلى الكلمة الثلاثين من الحجرات ١١ موصولةً بما قبلها: اللام المكسورة بلا همزة.',
-        en: 'Hear the thirtieth word of al-Hujurat 11, joined to the word before: the lam with its kasra, no hamza.',
+        ar: 'استمع إلى {w30@49:11} من الحجرات ١١ موصولةً بما قبلها: اللام المكسورة بلا همزة.',
+        en: 'Hear {w30@49:11} in al-Hujurat 11, joined to the word before: the lam with its kasra, no hamza.',
       },
       audio: { word: CLIP_WORDS.ismJoined },
       render: listenFrame(CLIP_WORDS.ismJoined, { ar: 'موصولة بما قبلها', en: 'Joined to the word before' }),

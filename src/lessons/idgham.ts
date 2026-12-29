@@ -41,8 +41,8 @@ export const idgham: Lesson = {
         {
           verseKey: '104:2',
           note: {
-            ar: 'إدغام بغنّة بعد تنوين: التنوين في آخر الكلمة الثالثة والحرف بعده في أول الكلمة التالية.',
-            en: 'Idgham with ghunnah after tanween: the tanween ends the third word and the letter after it begins the next.',
+            ar: 'إدغام بغنّة بعد تنوين: التنوين في آخر {w3} والحرف بعده في أول الكلمة التالية.',
+            en: 'Idgham with ghunnah after tanween: the tanween ends {w3} and the letter after it begins the next.',
           },
         },
       ],
@@ -58,15 +58,15 @@ export const idgham: Lesson = {
         {
           verseKey: '100:11',
           note: {
-            ar: 'إدغام بلا غنّة: تنوين في آخر الكلمة الرابعة يدخل في اللام في أول الكلمة الخامسة.',
-            en: 'Idgham without ghunnah: the tanween ending the fourth word enters the lam that begins the fifth.',
+            ar: 'إدغام بلا غنّة: تنوين في آخر {w4} يدخل في اللام في أول {w5}.',
+            en: 'Idgham without ghunnah: the tanween ending {w4} enters the lam that begins {w5}.',
           },
         },
         {
           verseKey: '81:25',
           note: {
-            ar: 'إدغام بلا غنّة في الراء بعد تنوين، عند نهاية الكلمة الرابعة.',
-            en: 'Idgham without ghunnah into ra after a tanween, at the end of the fourth word.',
+            ar: 'إدغام بلا غنّة في الراء بعد تنوين، عند نهاية {w4}.',
+            en: 'Idgham without ghunnah into ra after a tanween, at the end of {w4}.',
           },
         },
       ],

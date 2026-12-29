@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { LessonView } from './LessonView'
 import { getVerseMarkup } from '../data/quran'
 import { LocaleProvider } from '../i18n/LocaleProvider'
+import { noteShown } from '../test/notes'
 import { ui } from '../i18n/ui'
 import { allExamples, LESSONS } from '../lessons'
 import { parseTajweed } from '../tajweed/parse'
@@ -58,7 +59,7 @@ describe.each(PRACTICE.map((l) => [l.id, l] as const))('practice lesson %s (L22)
     allExamples(lesson).forEach((example, i) => {
       const card = cards[i]
       expect(card.querySelector('.verse-key')).toHaveAttribute('data-verse-key', example.verseKey)
-      expect(within(card).getByText(example.note[locale])).toBeInTheDocument()
+      expect(within(card).getByText(noteShown(example, locale))).toBeInTheDocument()
       const quran = card.querySelector('.quran')!
       expect(quran).toHaveAttribute('lang', 'ar')
       expect(quran).toHaveAttribute('dir', 'rtl')

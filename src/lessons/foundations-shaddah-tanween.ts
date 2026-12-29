@@ -25,8 +25,8 @@ export const foundationsShaddahTanween: Lesson = {
         {
           verseKey: '1:1',
           note: {
-            ar: 'في الكلمة الثانية شدّة على اللام: حرفان في موضع واحد.',
-            en: 'In the second word the lam carries a shaddah: two letters said in one place.',
+            ar: 'في {w2} شدّة على اللام: حرفان في موضع واحد.',
+            en: 'In {w2} the lam carries a shaddah: two letters said in one place.',
           },
         },
       ],
@@ -42,8 +42,8 @@ export const foundationsShaddahTanween: Lesson = {
         {
           verseKey: '112:4',
           note: {
-            ar: `الكلمة الرابعة تنتهي بتنوين فتح، وصوته ${an}.`,
-            en: `The fourth word ends with a tanween fath, which gives ${SOUNDS.fathatan.ipa}.`,
+            ar: `{w4} تنتهي بتنوين فتح، وصوته ${an}.`,
+            en: `{w4} ends with a tanween fath, which gives ${SOUNDS.fathatan.ipa}.`,
           },
         },
       ],

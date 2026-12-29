@@ -40,8 +40,8 @@ const LETTERS: { letter: string; label: Bilingual; caption: Bilingual; word?: Wo
     letter: 'ج',
     label: { ar: 'الجيم', en: 'Jeem' },
     caption: {
-      ar: 'الجيم: يرتدّ صوتها إذا سكنت. استمع إليها ساكنةً في أول كلمة من سورة الفجر، الآية الأولى.',
-      en: 'Jeem: its sound bounces when it has a sukun. Hear it, with its sukun, in the first word of 89:1.',
+      ar: 'الجيم: يرتدّ صوتها إذا سكنت. استمع إليها ساكنةً في {w1@89:1} أول سورة الفجر.',
+      en: 'Jeem: its sound bounces when it has a sukun. Hear it, with its sukun, in {w1@89:1}, the start of 89:1.',
     },
     word: CLIP_WORDS.qalqalahJeem,
   },

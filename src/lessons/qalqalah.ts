@@ -51,8 +51,8 @@ export const qalqalah: Lesson = {
     {
       verseKey: '96:1',
       note: {
-        ar: 'القاف في الكلمة الأولى ساكنة في وسطها: قلقلة صغرى. والقاف في آخر الآية تسكن عند الوقف: قلقلة كبرى.',
-        en: 'The qaf in the first word has a sukun inside the word: a minor qalqalah. The qaf at the end of the ayah takes a sukun when you stop: a major one.',
+        ar: 'القاف في {w1} ساكنة في وسطها: قلقلة صغرى. والقاف في آخر الآية تسكن عند الوقف: قلقلة كبرى.',
+        en: 'The qaf in {w1} has a sukun inside the word: a minor qalqalah. The qaf at the end of the ayah takes a sukun when you stop: a major one.',
       },
     },
   ],

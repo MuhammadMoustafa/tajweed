@@ -40,8 +40,8 @@ export const waqf: Lesson = {
         {
           verseKey: '89:17',
           note: {
-            ar: 'علامة «صلى» على الحرف الملوَّن في أول الآية: الوصل أولى.',
-            en: 'The sad-lam sign on the colored letter, in the first word: continuing is better.',
+            ar: 'علامة «صلى» على الحرف الملوَّن في {w1}: الوصل أولى.',
+            en: 'The sad-lam sign on the colored letter, in {w1}: continuing is better.',
           },
           marks: [{ word: 1, letter: 3, rule: 'waqf_sign' }],
         },
@@ -56,8 +56,8 @@ export const waqf: Lesson = {
         {
           verseKey: '110:3',
           note: {
-            ar: 'علامة الجيم على الحرف الملوَّن في الكلمة الرابعة: الوقف والوصل سواء.',
-            en: 'The jeem sign on the colored letter, in the fourth word: stopping and continuing are equal.',
+            ar: 'علامة الجيم على الحرف الملوَّن في {w4}: الوقف والوصل سواء.',
+            en: 'The jeem sign on the colored letter, in {w4}: stopping and continuing are equal.',
           },
           marks: [{ word: 4, letter: 8, rule: 'waqf_sign' }],
         },

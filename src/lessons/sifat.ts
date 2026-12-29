@@ -93,58 +93,58 @@ export const sifat: Lesson = {
     {
       verseKey: '114:5',
       note: {
-        ar: 'السين الأولى في الكلمة الثانية ساكنة: اسمع الهمس (النفس يجري) والصفير معها. والصاد في الكلمة الرابعة فيها صفير أيضًا، لكنها مستعلية مطبقة، فتفخَّم بخلاف السين.',
-        en: 'The first seen in the second word has a sukun: hear its hams (the breath flows) and its whistle (safir). The ṣad in the fourth word whistles too, but it is raised and sealed, so it is heavy where seen is light.',
+        ar: 'السين الأولى في {w2} ساكنة: اسمع الهمس (النفس يجري) والصفير معها. والصاد في {w4} فيها صفير أيضًا، لكنها مستعلية مطبقة، فتفخَّم بخلاف السين.',
+        en: 'The first seen in {w2} has a sukun: hear its hams (the breath flows) and its whistle (safir). The ṣad in {w4} whistles too, but it is raised and sealed, so it is heavy where seen is light.',
       },
     },
     {
       verseKey: '113:5',
       note: {
-        ar: 'السين في الكلمتين الثالثة والخامسة رخوة يجري معها الصوت. وعند الوقف على آخر الآية تسكن الدال، فينحبس الصوت عند مخرجها (الشدة) ثم تُسمع القلقلة.',
-        en: 'The seen in the third and fifth words is soft: its sound flows on. Stopping at the end of the ayah gives the last dal a sukun, so its sound stops at the makhraj (shiddah) and then bounces (qalqalah).',
+        ar: 'السين في {w3} و{w5} رخوة يجري معها الصوت. وعند الوقف على آخر الآية تسكن الدال، فينحبس الصوت عند مخرجها (الشدة) ثم تُسمع القلقلة.',
+        en: 'The seen in {w3} and {w5} is soft: its sound flows on. Stopping at the end of the ayah gives the last dal a sukun, so its sound stops at the makhraj (shiddah) and then bounces (qalqalah).',
       },
     },
     {
       verseKey: '1:6',
       note: {
-        ar: 'الصاد والطاء في الكلمة الثانية مستعليتان مطبقتان: أقوى التفخيم. وفي الكلمة الأخيرة: السين الساكنة مستفلة مهموسة، والقاف مستعلية منفتحة، فتفخيمها دون تفخيم الطاء.',
-        en: 'The ṣad and ṭa in the second word are raised and sealed: the heaviest letters. In the last word, the seen with a sukun is low and whispered, while the qaf is raised but open, so it is less heavy than the ṭa.',
+        ar: 'الصاد والطاء في {w2} مستعليتان مطبقتان: أقوى التفخيم. وفي {last}: السين الساكنة مستفلة مهموسة، والقاف مستعلية منفتحة، فتفخيمها دون تفخيم الطاء.',
+        en: 'The ṣad and ṭa in {w2} are raised and sealed: the heaviest letters. In {last}, the seen with a sukun is low and whispered, while the qaf is raised but open, so it is less heavy than the ṭa.',
       },
     },
     {
       verseKey: '1:7',
       excerpt: { from: 6, to: 9 },
       note: {
-        ar: 'في أول الكلمات المعروضة غين ساكنة مستعلية، بعدها ضاد. والضاد المشددة في آخر الكلمات المعروضة: اسمع الاستطالة، يمتد صوتها على حافة اللسان.',
-        en: 'In the first word shown, a raised ghayn with a sukun comes before a ḍad. In the last word shown, listen to the ḍad with shaddah: its sound stretches along the side of the tongue (istitalah).',
+        ar: 'في {w6} غين ساكنة مستعلية، بعدها ضاد. والضاد المشددة في {last}: اسمع الاستطالة، يمتد صوتها على حافة اللسان.',
+        en: 'In {w6}, a raised ghayn with a sukun comes before a ḍad. In {last}, listen to the ḍad with shaddah: its sound stretches along the side of the tongue (istitalah).',
       },
     },
     {
       verseKey: '108:1',
       note: {
-        ar: 'الطاء في الكلمة الثانية مطبقة مفخمة. والكاف في آخر الكلمة الثانية، والكاف بعد «أل» في الثالثة، شديدة مهموسة: ينقطع صوتها ويُسمع معها نفس خفيف. والواو الساكنة بعد فتح في الكلمة الثالثة حرف لين، والثاء بعدها مهموسة رخوة.',
-        en: 'The ṭa in the second word is sealed and heavy. The kaf at the end of the second word, and the kaf after al- in the third, are strong and whispered: its sound stops, with a light breath after it. The waw with a sukun after a fatha in the third word is a lin letter, and the tha after it is whispered and soft.',
+        ar: 'الطاء في {w2} مطبقة مفخمة. والكاف في آخر {w2}، والكاف بعد «أل» في {w3}، شديدة مهموسة: ينقطع صوتها ويُسمع معها نفس خفيف. والواو الساكنة بعد فتح في {w3} حرف لين، والثاء بعدها مهموسة رخوة.',
+        en: 'The ṭa in {w2} is sealed and heavy. The kaf at the end of {w2}, and the kaf after al- in {w3}, are strong and whispered: its sound stops, with a light breath after it. The waw with a sukun after a fatha in {w3} is a lin letter, and the tha after it is whispered and soft.',
       },
     },
     {
       verseKey: '106:4',
       note: {
-        ar: 'الطاء الساكنة في الكلمة الثانية: مطبقة مستعلية مقلقلة. والواو الساكنة بعد فتح في الكلمة الأخيرة حرف لين، تخرج بسهولة، وقبلها خاء مستعلية.',
-        en: 'The ṭa with a sukun in the second word is sealed, raised and has qalqalah. The waw with a sukun after a fatha in the last word is a lin letter that comes out easily, after a raised kha.',
+        ar: 'الطاء الساكنة في {w2}: مطبقة مستعلية مقلقلة. والواو الساكنة بعد فتح في {last} حرف لين، تخرج بسهولة، وقبلها خاء مستعلية.',
+        en: 'The ṭa with a sukun in {w2} is sealed, raised and has qalqalah. The waw with a sukun after a fatha in {last} is a lin letter that comes out easily, after a raised kha.',
       },
     },
     {
       verseKey: '108:2',
       note: {
-        ar: 'اللام المشددة في الكلمة الأولى فيها انحراف. وعند الوقف على الراء في آخر الآية: طرقة واحدة بلا تكرير.',
-        en: 'The lam with shaddah in the first word has inhiraf (its sound leans). When you stop on the ra at the end of the ayah, give it a single tap, without trilling (takrir).',
+        ar: 'اللام المشددة في {w1} فيها انحراف. وعند الوقف على الراء في آخر الآية: طرقة واحدة بلا تكرير.',
+        en: 'The lam with shaddah in {w1} has inhiraf (its sound leans). When you stop on the ra at the end of the ayah, give it a single tap, without trilling (takrir).',
       },
     },
     {
       verseKey: '113:2',
       note: {
-        ar: 'الشين في الكلمة الثانية: انتشار الهواء في الفم (التفشي). والخاء في الكلمة الأخيرة مستعلية مهموسة، والقاف في آخرها شديدة مقلقلة عند الوقف.',
-        en: 'The sheen in the second word: the air spreads through the mouth (tafashshi). In the last word, the kha is raised and whispered, and the qaf at its end is strong, with qalqalah when you stop on it.',
+        ar: 'الشين في {w2}: انتشار الهواء في الفم (التفشي). والخاء في {last} مستعلية مهموسة، والقاف في آخرها شديدة مقلقلة عند الوقف.',
+        en: 'The sheen in {w2}: the air spreads through the mouth (tafashshi). In {last}, the kha is raised and whispered, and the qaf at its end is strong, with qalqalah when you stop on it.',
       },
     },
   ],

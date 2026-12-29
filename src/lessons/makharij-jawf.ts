@@ -38,15 +38,15 @@ export const makharijJawf: Lesson = {
     {
       verseKey: '114:1',
       note: {
-        ar: 'الواو في الكلمة الثانية ساكنة بعد ضم، والألف في الكلمة الأخيرة بعد فتح: كلتاهما حرف مد من الجوف.',
-        en: 'The waw in the second word is sakinah after a damma, and the alif in the last word follows a fatha: both are madd letters from the jawf.',
+        ar: 'الواو في {w2} ساكنة بعد ضم، والألف في {last} بعد فتح: كلتاهما حرف مد من الجوف.',
+        en: 'The waw in {w2} is sakinah after a damma, and the alif in {last} follows a fatha: both are madd letters from the jawf.',
       },
     },
     {
       verseKey: '1:5',
       note: {
-        ar: 'الألف بعد الياء المشددة في الكلمة الأولى والثالثة، والياء الساكنة بعد كسر قبل آخر حرف في الكلمة الأخيرة: حروف مد من الجوف. أما الياء المشددة نفسها فمن وسط اللسان.',
-        en: 'The alif after the ya with shaddah in the first and third words, and the ya sakinah after a kasra just before the last letter of the last word, are madd letters from the jawf. The ya with shaddah itself comes from the middle of the tongue.',
+        ar: 'الألف بعد الياء المشددة في {w1} و{w3}، والياء الساكنة بعد كسر قبل آخر حرف في {last}: حروف مد من الجوف. أما الياء المشددة نفسها فمن وسط اللسان.',
+        en: 'The alif after the ya with shaddah in {w1} and {w3}, and the ya sakinah after a kasra just before the last letter of {last}, are madd letters from the jawf. The ya with shaddah itself comes from the middle of the tongue.',
       },
     },
   ],

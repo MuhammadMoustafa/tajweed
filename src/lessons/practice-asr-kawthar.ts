@@ -40,15 +40,15 @@ export const practiceAsrKawthar: Lesson = {
     {
       verseKey: '103:3',
       note: {
-        ar: 'ألف بعد واو الجماعة لا تُنطق في أربعة مواضع، وهمزات وصل، ولامان شمسيتان، ومدّان طبيعيان، وقلقلة صغرى على الباء الساكنة في وسط الكلمة الأخيرة.',
-        en: 'An alif after the plural waw that is not pronounced, four times; connecting hamzas; two sun lams; two natural madds; and a minor qalqalah on the ba with a sukun in the middle of the last word.',
+        ar: 'ألف بعد واو الجماعة لا تُنطق في أربعة مواضع، وهمزات وصل، ولامان شمسيتان، ومدّان طبيعيان، وقلقلة صغرى على الباء الساكنة في وسط {last}.',
+        en: 'An alif after the plural waw that is not pronounced, four times; connecting hamzas; two sun lams; two natural madds; and a minor qalqalah on the ba with a sukun in the middle of {last}.',
       },
     },
     {
       verseKey: '108:1',
       note: {
-        ar: 'غنّة على النون المشدّدة، ومدّ منفصل (حرف مدّ في آخر كلمة وهمزة في أول التي بعدها)، ومدّ طبيعي، وهمزة وصل في الكلمة الأخيرة.',
-        en: 'A ghunnah on the doubled noon; a separated madd (a madd letter ends one word and a hamza starts the next); a natural madd; and a connecting hamza in the last word.',
+        ar: 'غنّة على النون المشدّدة، ومدّ منفصل (حرف مدّ في آخر كلمة وهمزة في أول التي بعدها)، ومدّ طبيعي، وهمزة وصل في {last}.',
+        en: 'A ghunnah on the doubled noon; a separated madd (a madd letter ends one word and a hamza starts the next); a natural madd; and a connecting hamza in {last}.',
       },
     },
     {
@@ -61,8 +61,8 @@ export const practiceAsrKawthar: Lesson = {
     {
       verseKey: '108:3',
       note: {
-        ar: 'غنّة على النون المشدّدة، وهمزة وصل، وقلقلة صغرى على الباء الساكنة في وسط الكلمة الأخيرة.',
-        en: 'A ghunnah on the doubled noon, a connecting hamza, and a minor qalqalah on the ba with a sukun in the middle of the last word.',
+        ar: 'غنّة على النون المشدّدة، وهمزة وصل، وقلقلة صغرى على الباء الساكنة في وسط {last}.',
+        en: 'A ghunnah on the doubled noon, a connecting hamza, and a minor qalqalah on the ba with a sukun in the middle of {last}.',
       },
     },
   ],
@@ -80,8 +80,8 @@ export const practiceAsrKawthar: Lesson = {
     {
       kind: 'choice',
       prompt: {
-        ar: 'ما نوع القلقلة على الباء الساكنة في وسط الكلمة الأخيرة من سورة الكوثر؟',
-        en: 'What kind of qalqalah is on the ba with a sukun in the middle of the last word of al-Kawthar?',
+        ar: 'ما نوع القلقلة على الباء الساكنة في وسط {last@108:3} من سورة الكوثر؟',
+        en: 'What kind of qalqalah is on the ba with a sukun in the middle of {last@108:3} in al-Kawthar?',
       },
       options: [
         { ar: 'صغرى', en: 'Minor (sughra)' },

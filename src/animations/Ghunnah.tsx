@@ -55,8 +55,8 @@ export const ghunnah: Clip = {
       duration: LISTEN_MS,
       label: { ar: 'استمع', en: 'Listen' },
       caption: {
-        ar: 'استمع إلى الغنة نفسها في القرآن: الميم المشددة في الكلمة الأولى من الآية، حركتان كما عددت.',
-        en: 'Hear the same ghunnah in the Quran: the meem with a shaddah in the first word of the ayah, two counts, just as you counted.',
+        ar: 'استمع إلى الغنة نفسها في القرآن: الميم المشددة في {w1@78:1} أول الآية، حركتان كما عددت.',
+        en: 'Hear the same ghunnah in the Quran: the meem with a shaddah in {w1@78:1} at the start of the ayah, two counts, just as you counted.',
       },
       audio: { word: WORD },
       render: listenFrame,

@@ -35,8 +35,8 @@ export const maddWhenStopping: Lesson = {
         {
           verseKey: '1:4',
           note: {
-            ar: 'الياء الملوّنة في الكلمة الأخيرة مدّ عارض للسكون: عند الوقف تسكن النون بعدها، فتُمدّ حركتين أو أربعًا أو ستًّا. وفي الكلمة الثانية واو ساكنة بعد فتحة، أي حرف لين، لكنك لا تقف عليها فلا تمدّها. والألف الصغيرة في الكلمة الأولى مدّ طبيعي.',
-            en: 'The colored ya in the last word is madd ʿarid lis-sukun: when you stop, the noon after it becomes sakin, so hold it 2, 4 or 6 counts. The second word has a waw sakinah after a fatha, a leen letter, but you read on past it, so it is not stretched. The small alif in the first word is a natural madd.',
+            ar: 'الياء الملوّنة في {last} مدّ عارض للسكون: عند الوقف تسكن النون بعدها، فتُمدّ حركتين أو أربعًا أو ستًّا. وفي {w2} واو ساكنة بعد فتحة، أي حرف لين، لكنك لا تقف عليها فلا تمدّها. والألف الصغيرة في {w1} مدّ طبيعي.',
+            en: 'The colored ya in {last} is madd ʿarid lis-sukun: when you stop, the noon after it becomes sakin, so hold it 2, 4 or 6 counts. {w2} has a waw sakinah after a fatha, a leen letter, but you read on past it, so it is not stretched. The small alif in {w1} is a natural madd.',
           },
         },
       ],
@@ -52,15 +52,15 @@ export const maddWhenStopping: Lesson = {
         {
           verseKey: '106:1',
           note: {
-            ar: 'الياء الملوّنة في الكلمة الأخيرة حرف لين، ساكنة بعد فتحة، والوقف يُسكّن الحرف الذي بعدها، فيجوز مدّها حركتين أو أربعًا أو ستًّا. والألف الصغيرة في الكلمة الأولى مدّ طبيعي.',
-            en: 'The colored ya in the last word is a leen letter, sakin after a fatha. Stopping makes the letter after it sakin, so it may be held 2, 4 or 6 counts. The small alif in the first word is a natural madd.',
+            ar: 'الياء الملوّنة في {last} حرف لين، ساكنة بعد فتحة، والوقف يُسكّن الحرف الذي بعدها، فيجوز مدّها حركتين أو أربعًا أو ستًّا. والألف الصغيرة في {w1} مدّ طبيعي.',
+            en: 'The colored ya in {last} is a leen letter, sakin after a fatha. Stopping makes the letter after it sakin, so it may be held 2, 4 or 6 counts. The small alif in {w1} is a natural madd.',
           },
         },
         {
           verseKey: '106:4',
           note: {
-            ar: 'الواو الملوّنة في الكلمة الأخيرة حرف لين يُمدّ عند الوقف حركتين أو أربعًا أو ستًّا. أما الياء الملوّنة في الكلمة الأولى فمدّ منفصل (درس سابق).',
-            en: 'The colored waw in the last word is a leen letter, held 2, 4 or 6 counts when you stop. The colored ya in the first word is a munfasil madd (an earlier lesson).',
+            ar: 'الواو الملوّنة في {last} حرف لين يُمدّ عند الوقف حركتين أو أربعًا أو ستًّا. أما الياء الملوّنة في {w1} فمدّ منفصل (درس سابق).',
+            en: 'The colored waw in {last} is a leen letter, held 2, 4 or 6 counts when you stop. The colored ya in {w1} is a munfasil madd (an earlier lesson).',
           },
         },
       ],
@@ -69,15 +69,15 @@ export const maddWhenStopping: Lesson = {
       heading: { ar: '٣. مدّ العوض', en: '3. Madd al-ʿiwad' },
       body: {
         ar: 'إذا وقفتَ على كلمة آخرها تنوين فتح، حذفتَ التنوين ونطقتَ مكانه ألفًا تمدّها حركتين، ولذلك سُمّي مدّ العوض: الألف عوض عن التنوين. وفي المصحف تُكتب بعد تنوين الفتح في الغالب ألف لا تُنطق في الوصل، إذ يُنطق التنوين حينئذ نونًا ساكنة. ويُستثنى ما آخره تاء مربوطة، فيُوقف عليه بهاء ساكنة بلا ألف. لا يلوّنه التطبيق، فانظر إلى آخر الآية إذا خُتمت بتنوين فتح.',
-        en: 'When you stop on a word ending in tanween fath, drop the tanween and read an alif in its place, held 2 counts. It is called madd al-ʿiwad ("compensation") because the alif makes up for the dropped tanween. In the mushaf, tanween fath is usually followed by a written alif; while you read on, that alif is silent and the tanween sounds as a sakin noon. A word ending in ta marbutah is the exception: you stop on it with a sakin ha and no alif. The app does not color it, so look at the last word of an ayah that ends in tanween fath.',
+        en: 'When you stop on a word ending in tanween fath, drop the tanween and read an alif in its place, held 2 counts. It is called madd al-ʿiwad ("compensation") because the alif makes up for the dropped tanween. In the mushaf, tanween fath is usually followed by a written alif; while you read on, that alif is silent and the tanween sounds as a sakin noon. A word ending in ta marbutah is the exception: you stop on it with a sakin ha and no alif. The app does not color it, so look for an ayah that ends in tanween fath.',
       },
       animation: 'madd-iwad',
       examples: [
         {
           verseKey: '78:6',
           note: {
-            ar: 'الكلمة الأخيرة آخرها تنوين فتح بعده ألف: إذا وقفتَ عليها حذفتَ التنوين وقرأتَ الألف حركتين، وهو مدّ العوض، ولا يلوّنه التطبيق. والألف الصغيرة الملوّنة في الكلمة نفسها مدّ طبيعي.',
-            en: 'The last word ends in tanween fath followed by an alif: when you stop on it, drop the tanween and read the alif for 2 counts. That is madd al-ʿiwad, left uncolored by the app. The small colored alif in the same word is a natural madd.',
+            ar: '{last} آخرها تنوين فتح بعده ألف: إذا وقفتَ عليها حذفتَ التنوين وقرأتَ الألف حركتين، وهو مدّ العوض، ولا يلوّنه التطبيق. والألف الصغيرة الملوّنة في الكلمة نفسها مدّ طبيعي.',
+            en: '{last} ends in tanween fath followed by an alif: when you stop on it, drop the tanween and read the alif for 2 counts. That is madd al-ʿiwad, left uncolored by the app. The small colored alif in the same word is a natural madd.',
           },
         },
       ],

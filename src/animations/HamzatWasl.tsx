@@ -119,8 +119,8 @@ const WASL_STEPS: ClipStep[] = [
     duration: LISTEN_MS,
     label: { ar: 'استمع: الابتداء', en: 'Listen: starting' },
     caption: {
-      ar: 'استمع إلى أول كلمة من الآية الأولى في سورة العلق: هي بداية القراءة، فتُنطق همزة الوصل فيها.',
-      en: 'Hear the first word of 96:1: it starts the recitation, so its wasl hamza is pronounced.',
+      ar: 'استمع إلى {w1@96:1} أول الآية الأولى في سورة العلق: هي بداية القراءة، فتُنطق همزة الوصل فيها.',
+      en: 'Hear {w1@96:1}, the start of 96:1: it starts the recitation, so its wasl hamza is pronounced.',
     },
     audio: { word: CLIP_WORDS.waslStart },
     render: listenFrame(CLIP_WORDS.waslStart, { ar: 'همزة الوصل تُنطق', en: 'The wasl hamza is read' }),

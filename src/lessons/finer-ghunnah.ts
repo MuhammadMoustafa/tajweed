@@ -37,8 +37,8 @@ export const ghunnahLevels: Lesson = {
     {
       verseKey: '78:1',
       note: {
-        ar: 'المرتبة الأولى: الميم المشددة في الكلمة الأولى.',
-        en: 'Level one: the meem with a shaddah in the first word.',
+        ar: 'المرتبة الأولى: الميم المشددة في {w1}.',
+        en: 'Level one: the meem with a shaddah in {w1}.',
       },
     },
     {

@@ -4,6 +4,7 @@ import { surahName, WORD_RECITATION } from '../../data/quran'
 import { dirOf } from '../../i18n/bilingual'
 import { useLocale } from '../../i18n/LocaleProvider'
 import { formatTemplate, ui } from '../../i18n/ui'
+import { WordedText } from '../../components/WordedText'
 import { clipAudioRef, clipAudioSpan, createHtmlAudioDriver, mediaFragmentUrl, type AudioDriver } from './audio'
 import { labelSpans, type Clip } from './clip'
 import { frameClock, type PlayerClock } from './clock'
@@ -132,7 +133,9 @@ export function AnimationPlayer({ clip, clock = frameClock, audio }: AnimationPl
 
       <p className="player-caption" aria-live="polite">
         {stepLabel && <span className="player-step-count">{stepLabel}</span>}
-        {step.caption && <span className="player-caption-text">{t(step.caption)}</span>}
+        {step.caption && <span className="player-caption-text">
+            <WordedText text={t(step.caption)} />
+          </span>}
         {step.audio && (
           <span className="player-audio-credit">
             {t(ui.recitedBy)} {t(WORD_RECITATION.reciter)} · {stepRef && formatTemplate(locale, ui.wordRef, { ...stepRef, surah: t(surahName(stepRef.surah)), number: stepRef.surah })}

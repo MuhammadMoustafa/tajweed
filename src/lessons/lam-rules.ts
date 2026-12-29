@@ -46,16 +46,16 @@ export const lamRules: Lesson = {
     {
       verseKey: '1:1',
       note: {
-        ar: 'في الكلمتين الأخيرتين اللام الشمسية الملوَّنة، ولا تُنطق. أما لام اسم الله في الكلمة الثانية فمرقَّقة لأن قبلها كسرة (الميم في الكلمة الأولى).',
-        en: 'In the last two words the colored lam is the sun lam, which is not pronounced. The lam of the name of Allah, in the second word, is light because a kasra comes before it (on the last letter of the first word).',
+        ar: 'في {w3} و{w4} اللام الشمسية الملوَّنة، ولا تُنطق. أما لام اسم الله في {w2} فمرقَّقة لأن قبلها كسرة (الميم في {w1}).',
+        en: 'In {w3} and {w4} the colored lam is the sun lam, which is not pronounced. The lam of the name of Allah, in {w2}, is light because a kasra comes before it (on the last letter of {w1}).',
       },
       marks: [{ word: 2, letter: 3, rule: 'tarqeeq' }],
     },
     {
       verseKey: '1:2',
       note: {
-        ar: 'اللام في أول كلمة وفي الكلمة الرابعة قمرية: تُنطق واضحة. ولام اسم الله في الكلمة الثانية مرقَّقة لأن قبلها كسرة.',
-        en: 'The lam in the first word and in the fourth word is a moon lam: it is pronounced clearly. The lam of the name of Allah, in the second word, is light because a kasra comes before it.',
+        ar: 'اللام في {w1} وفي {w4} قمرية: تُنطق واضحة. ولام اسم الله في {w2} مرقَّقة لأن قبلها كسرة.',
+        en: 'The lam in {w1} and in {w4} is a moon lam: it is pronounced clearly. The lam of the name of Allah, in {w2}, is light because a kasra comes before it.',
       },
       marks: [
         { word: 1, letter: 2, rule: 'laam_qamariyah' },
@@ -66,16 +66,16 @@ export const lamRules: Lesson = {
     {
       verseKey: '112:1',
       note: {
-        ar: 'لام اسم الله في الكلمة الثالثة مفخَّمة لأن قبلها فتحة (الواو في الكلمة الثانية).',
-        en: 'The lam of the name of Allah, in the third word, is heavy because a fatha comes before it (on the last letter of the second word).',
+        ar: 'لام اسم الله في {w3} مفخَّمة لأن قبلها فتحة (الواو في {w2}).',
+        en: 'The lam of the name of Allah, in {w3}, is heavy because a fatha comes before it (on the last letter of {w2}).',
       },
       marks: [{ word: 3, letter: 3, rule: 'tafkheem' }],
     },
     {
       verseKey: '112:2',
       note: {
-        ar: 'في الكلمة الثانية لام شمسية لا تُنطق، ويُشدَّد الصاد بعدها. ولام اسم الله في أول الآية مفخَّمة إذا بدأت بها، لأن همزة الوصل تُنطق مفتوحة. أما إذا وصلتها بالآية السابقة فالتنوين في آخرها يُكسر لالتقاء الساكنين، فتُرقَّق اللام.',
-        en: 'In the second word the sun lam is not pronounced and the sad after it is doubled. The lam of the name of Allah at the start of the ayah is heavy when you start here, since the hamzat al-wasl is read with a fatha. Joined to the ayah before, the tanween at its end takes a kasra to meet the silent lam, so the lam turns light.',
+        ar: 'في {w2} لام شمسية لا تُنطق، ويُشدَّد الصاد بعدها. ولام اسم الله في أول الآية مفخَّمة إذا بدأت بها، لأن همزة الوصل تُنطق مفتوحة. أما إذا وصلتها بالآية السابقة فالتنوين في آخرها يُكسر لالتقاء الساكنين، فتُرقَّق اللام.',
+        en: 'In {w2} the sun lam is not pronounced and the sad after it is doubled. The lam of the name of Allah at the start of the ayah is heavy when you start here, since the hamzat al-wasl is read with a fatha. Joined to the ayah before, the tanween at its end takes a kasra to meet the silent lam, so the lam turns light.',
       },
       marks: [{ word: 1, letter: 3, rule: 'tafkheem' }],
     },

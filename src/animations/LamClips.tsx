@@ -167,8 +167,8 @@ export const lamShamsiyyah: Clip = {
       duration: LISTEN_MS,
       label: LISTEN_LABEL,
       caption: {
-        ar: 'استمع إلى الكلمة الثالثة من البسملة: اللام مكتوبة ولا تُسمع، والراء مشدَّدة.',
-        en: 'Hear the third word of the basmala: the lam is written but not heard, and the ra is doubled.',
+        ar: 'استمع إلى {w3@1:1} من البسملة: اللام مكتوبة ولا تُسمع، والراء مشدَّدة.',
+        en: 'Hear {w3@1:1} in the basmala: the lam is written but not heard, and the ra is doubled.',
       },
       audio: { word: CLIP_WORDS.lamShamsiyyah },
       render: () => (
@@ -218,8 +218,8 @@ export const lamQamariyyah: Clip = {
       duration: LISTEN_MS,
       label: LISTEN_LABEL,
       caption: {
-        ar: 'استمع إلى أول كلمة في الآية الثانية من الفاتحة: تسمع اللام واضحة.',
-        en: 'Hear the first word of the second ayah of al-Fatiha: the lam is clearly heard.',
+        ar: 'استمع إلى {w1@1:2} أول الآية الثانية من الفاتحة: تسمع اللام واضحة.',
+        en: 'Hear {w1@1:2}, at the start of the second ayah of al-Fatiha: the lam is clearly heard.',
       },
       audio: { word: CLIP_WORDS.lamQamariyyah },
       render: () => (

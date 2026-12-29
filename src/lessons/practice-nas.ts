@@ -26,43 +26,43 @@ export const practiceNas: Lesson = {
     {
       verseKey: '114:1',
       note: {
-        ar: 'في الكلمة الأخيرة: همزة وصل، ولام شمسية، ونون مشدّدة بغنّة، ومدّ عارض عند الوقف.',
-        en: 'In the last word: a connecting hamza, a sun lam, a doubled noon with ghunnah, and a madd ʿarid when you stop.',
+        ar: 'في {last}: همزة وصل، ولام شمسية، ونون مشدّدة بغنّة، ومدّ عارض عند الوقف.',
+        en: 'In {last}: a connecting hamza, a sun lam, a doubled noon with ghunnah, and a madd ʿarid when you stop.',
       },
     },
     {
       verseKey: '114:2',
       note: {
-        ar: 'الأحكام نفسها في الكلمة الأخيرة؛ سمِّ كل لون قبل أن تنظر إلى المفتاح.',
-        en: 'The same rules in the last word: name each color before you look at the key.',
+        ar: 'الأحكام نفسها في {last}؛ سمِّ كل لون قبل أن تنظر إلى المفتاح.',
+        en: 'The same rules in {last}: name each color before you look at the key.',
       },
     },
     {
       verseKey: '114:3',
       note: {
-        ar: 'مدّ طبيعي في الكلمة الأولى، ثم أحكام الكلمة الأخيرة نفسها.',
-        en: 'A natural madd in the first word, then the same rules in the last word.',
+        ar: 'مدّ طبيعي في {w1}، ثم الأحكام نفسها في {last}.',
+        en: 'A natural madd in {w1}, then the same rules in {last}.',
       },
     },
     {
       verseKey: '114:4',
       note: {
-        ar: 'إخفاء النون قبل الشين، وهمزتا وصل، ونون مشدّدة بغنّة، ومدّ عارض عند الوقف. واللام في الكلمتين الأخيرتين قمرية تُنطق، فلا تُلوَّن.',
-        en: 'Ikhfa of the noon before sheen, two connecting hamzas, a doubled noon with ghunnah, and a madd ʿarid when you stop. The lam in the last two words is a moon lam: it is pronounced, so it stays uncolored.',
+        ar: 'إخفاء النون قبل الشين، وهمزتا وصل، ونون مشدّدة بغنّة، ومدّ عارض عند الوقف. واللام في {w3} و{w4} قمرية تُنطق، فلا تُلوَّن.',
+        en: 'Ikhfa of the noon before sheen, two connecting hamzas, a doubled noon with ghunnah, and a madd ʿarid when you stop. The lam in {w3} and {w4} is a moon lam: it is pronounced, so it stays uncolored.',
       },
     },
     {
       verseKey: '114:5',
       note: {
-        ar: 'لا يُلوَّن إلا الكلمة الأخيرة: همزة وصل، ولام شمسية، ونون مشدّدة بغنّة، ومدّ عارض.',
-        en: 'Only the last word is colored: a connecting hamza, a sun lam, a doubled noon with ghunnah, and a madd ʿarid.',
+        ar: 'لا يُلوَّن إلا {last}: همزة وصل، ولام شمسية، ونون مشدّدة بغنّة، ومدّ عارض.',
+        en: 'Only {last} is colored: a connecting hamza, a sun lam, a doubled noon with ghunnah, and a madd ʿarid.',
       },
     },
     {
       verseKey: '114:6',
       note: {
-        ar: 'همزة وصل ونون مشدّدة بغنّة في الكلمة الثانية، ولامها قمرية تُنطق، ثم أحكام الكلمة الأخيرة نفسها.',
-        en: 'A connecting hamza and a doubled noon with ghunnah in the second word, whose lam is a moon lam and is pronounced; then the same rules in the last word.',
+        ar: 'همزة وصل ونون مشدّدة بغنّة في {w2}، ولامها قمرية تُنطق، ثم الأحكام نفسها في {last}.',
+        en: 'A connecting hamza and a doubled noon with ghunnah in {w2}, whose lam is a moon lam and is pronounced; then the same rules in {last}.',
       },
     },
   ],
@@ -80,8 +80,8 @@ export const practiceNas: Lesson = {
     {
       kind: 'choice',
       prompt: {
-        ar: 'اللام في الكلمة الأخيرة من آيات سورة الناس: ما نوعها؟',
-        en: 'What kind of lam is in the last word of the ayat of an-Nas?',
+        ar: 'اللام في {last@114:1} في سورة الناس: ما نوعها؟',
+        en: 'What kind of lam is in {last@114:1}, in an-Nas?',
       },
       options: [
         { ar: 'شمسية', en: 'A sun lam' },

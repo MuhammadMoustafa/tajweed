@@ -7,6 +7,7 @@ import { exampleExcerpt } from '../lessons/quiz'
 import type { LessonExample, VerseKey, WordKey } from '../lessons/types'
 import type { RuleId } from '../tajweed/rules'
 import { TajweedText } from './TajweedText'
+import { WordedText } from './WordedText'
 
 /** The ayah a text is from, by surah name and number, in the reader's language. */
 export function VerseRef({ verseKey }: { verseKey: VerseKey }) {
@@ -137,10 +138,12 @@ export function AyahExample({ example, highlight }: Props) {
             {t(ui.audioFailed)}
           </span>
         )}
-        <span>{t(example.note)}</span>
+        <span>
+          <WordedText text={t(example.note)} verseKey={example.verseKey} />
+        </span>
         {example.points?.map((point, i) => (
           <span key={i} className="example-point">
-            <strong>{t(point.label)}</strong> {t(point.text)}
+            <strong>{t(point.label)}</strong> <WordedText text={t(point.text)} verseKey={example.verseKey} />
           </span>
         ))}
       </figcaption>

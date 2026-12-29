@@ -59,8 +59,8 @@ export const iqlab: Lesson = {
     {
       verseKey: '69:8',
       note: {
-        ar: 'نون ساكنة في آخر الكلمة الرابعة، قبل الباء في الكلمة التي بعدها.',
-        en: 'A noon sakinah ends the fourth word, before the ba that starts the next.',
+        ar: 'نون ساكنة في آخر {w4}، قبل الباء في الكلمة التي بعدها.',
+        en: 'A noon sakinah ends {w4}, before the ba that starts the next.',
       },
     },
     {

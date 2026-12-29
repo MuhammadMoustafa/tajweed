@@ -44,22 +44,22 @@ export const ghunnahLesson: Lesson = {
     {
       verseKey: '108:1',
       note: {
-        ar: 'النون المشددة في الكلمة الأولى: غنة حركتان.',
-        en: 'The noon with a shaddah in the first word: a ghunnah of two counts.',
+        ar: 'النون المشددة في {w1}: غنة حركتان.',
+        en: 'The noon with a shaddah in {w1}: a ghunnah of two counts.',
       },
     },
     {
       verseKey: '78:1',
       note: {
-        ar: 'الميم المشددة في الكلمة الأولى: غنة حركتان.',
-        en: 'The meem with a shaddah in the first word: a ghunnah of two counts.',
+        ar: 'الميم المشددة في {w1}: غنة حركتان.',
+        en: 'The meem with a shaddah in {w1}: a ghunnah of two counts.',
       },
     },
     {
       verseKey: '114:6',
       note: {
-        ar: 'نونان مشددتان في هذه الآية، في الكلمة الثانية وفي الأخيرة: لكل منهما غنة كاملة حركتان.',
-        en: 'Two noons with a shaddah in this ayah, in the second word and in the last: each gets a full ghunnah of two counts.',
+        ar: 'نونان مشددتان في هذه الآية، في {w2} وفي {last}: لكل منهما غنة كاملة حركتان.',
+        en: 'Two noons with a shaddah in this ayah, in {w2} and in {last}: each gets a full ghunnah of two counts.',
       },
     },
   ],

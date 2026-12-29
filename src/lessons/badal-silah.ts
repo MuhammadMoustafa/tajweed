@@ -33,15 +33,15 @@ export const maddBadalSilah: Lesson = {
         {
           verseKey: '106:1',
           note: {
-            ar: 'في الكلمة الأولى همزة بعدها ياء مدّية: مدّ بدل، حركتان، ولا يلوّنه التطبيق؛ والألف الصغيرة بعدها مدّ طبيعي.',
-            en: 'In the first word, a hamza followed by a madd ya is madd al-badal, 2 counts, left uncolored by the app; the small alif after it is a natural madd.',
+            ar: 'في {w1} همزة بعدها ياء مدّية: مدّ بدل، حركتان، ولا يلوّنه التطبيق؛ والألف الصغيرة بعدها مدّ طبيعي.',
+            en: 'In {w1}, a hamza followed by a madd ya is madd al-badal, 2 counts, left uncolored by the app; the small alif after it is a natural madd.',
           },
         },
         {
           verseKey: '106:4',
           note: {
-            ar: 'في الكلمة الخامسة همزة بعدها ألف: مدّ بدل، حركتان في حفص، ولا يلوّنه التطبيق. أما الياء الملوّنة في الكلمة الأولى فمدّ منفصل (درس سابق).',
-            en: 'The fifth word has a hamza followed by an alif: madd al-badal, 2 counts in Hafs, left uncolored by the app. The colored ya in the first word is a munfasil madd (an earlier lesson).',
+            ar: 'في {w5} همزة بعدها ألف: مدّ بدل، حركتان في حفص، ولا يلوّنه التطبيق. أما الياء الملوّنة في {w1} فمدّ منفصل (درس سابق).',
+            en: '{w5} has a hamza followed by an alif: madd al-badal, 2 counts in Hafs, left uncolored by the app. The colored ya in {w1} is a munfasil madd (an earlier lesson).',
           },
         },
       ],
@@ -57,15 +57,15 @@ export const maddBadalSilah: Lesson = {
         {
           verseKey: '110:3',
           note: {
-            ar: 'الواو الصغيرة الملوّنة في الكلمة الخامسة صلة صغرى: هاء الضمير بين متحرّكين، والحرف بعدها ليس همزة، فتُمدّ حركتين. أما الهاء في الكلمة الرابعة فقبلها ساكن، فلا صلة فيها.',
-            en: 'The small colored waw in the fifth word is silah sughra: the pronoun ha sits between two moving letters and the next letter is not a hamza, so hold it 2 counts. The ha in the fourth word comes after a sakin letter, so it gets no silah.',
+            ar: 'الواو الصغيرة الملوّنة في {w5} صلة صغرى: هاء الضمير بين متحرّكين، والحرف بعدها ليس همزة، فتُمدّ حركتين. أما الهاء في {w4} فقبلها ساكن، فلا صلة فيها.',
+            en: 'The small colored waw in {w5} is silah sughra: the pronoun ha sits between two moving letters and the next letter is not a hamza, so hold it 2 counts. The ha in {w4} comes after a sakin letter, so it gets no silah.',
           },
         },
         {
           verseKey: '104:3',
           note: {
-            ar: 'الواو الصغيرة الملوّنة في الكلمة الثالثة صلة كبرى: هاء الضمير بين متحرّكين، وأول الكلمة التالية همزة، فتُمدّ كالمنفصل أربع حركات أو خمسًا. أما الهاء في آخر الآية فلا صلة فيها عند الوقف، ولذلك لم تُلوَّن واوها الصغيرة.',
-            en: 'The small colored waw in the third word is silah kubra: the pronoun ha sits between two moving letters and the next word starts with a hamza, so hold it like munfasil, 4 or 5 counts. The ha at the end of the ayah gets no silah when you stop there, which is why its small waw is not colored.',
+            ar: 'الواو الصغيرة الملوّنة في {w3} صلة كبرى: هاء الضمير بين متحرّكين، وأول الكلمة التالية همزة، فتُمدّ كالمنفصل أربع حركات أو خمسًا. أما الهاء في آخر الآية فلا صلة فيها عند الوقف، ولذلك لم تُلوَّن واوها الصغيرة.',
+            en: 'The small colored waw in {w3} is silah kubra: the pronoun ha sits between two moving letters and the next word starts with a hamza, so hold it like munfasil, 4 or 5 counts. The ha at the end of the ayah gets no silah when you stop there, which is why its small waw is not colored.',
           },
         },
       ],

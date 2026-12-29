@@ -27,8 +27,8 @@ export const meemSakinah: Lesson = {
         {
           verseKey: '105:4',
           note: {
-            ar: 'الميم الساكنة في الكلمة الأولى بعدها باء: إخفاء شفوي.',
-            en: 'The meem sakinah in the first word is followed by ba: labial ikhfa.',
+            ar: 'الميم الساكنة في {w1} بعدها باء: إخفاء شفوي.',
+            en: 'The meem sakinah in {w1} is followed by ba: labial ikhfa.',
           },
         },
       ],
@@ -44,8 +44,8 @@ export const meemSakinah: Lesson = {
         {
           verseKey: '104:8',
           note: {
-            ar: 'الميم الساكنة في الكلمة الثانية بعدها ميم: إدغام شفوي.',
-            en: 'The meem sakinah in the second word is followed by a meem: labial idgham.',
+            ar: 'الميم الساكنة في {w2} بعدها ميم: إدغام شفوي.',
+            en: 'The meem sakinah in {w2} is followed by a meem: labial idgham.',
           },
         },
       ],
@@ -61,8 +61,8 @@ export const meemSakinah: Lesson = {
         {
           verseKey: '105:2',
           note: {
-            ar: 'الميم الساكنة في الكلمة الثالثة بعدها فاء: إظهار شفوي، فانتبه ولا تُخفها.',
-            en: 'The meem sakinah in the third word is followed by fa: labial izhar. Take care not to hide it.',
+            ar: 'الميم الساكنة في {w3} بعدها فاء: إظهار شفوي، فانتبه ولا تُخفها.',
+            en: 'The meem sakinah in {w3} is followed by fa: labial izhar. Take care not to hide it.',
           },
           marks: [{ word: 3, letter: 5, rule: 'izhar_shafawi' }],
         },

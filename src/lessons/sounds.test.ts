@@ -17,8 +17,8 @@ function bilinguals(value: unknown, found: Bilingual[] = []): Bilingual[] {
   return found
 }
 
-/** Latin letters left once IPA (between slashes) is taken out. */
-const latinOutsideIpa = (text: string) => text.replace(/\/[^/\s]+\//g, '').match(/[A-Za-z]+/g) ?? []
+/** Latin letters left once IPA (between slashes) and word references ({w5}) are taken out. */
+const latinOutsideIpa = (text: string) => text.replace(/\/[^/\s]+\/|\{[^}]*\}/g, '').match(/[A-Za-z]+/g) ?? []
 
 describe('sounds are given as an Arabic syllable or word plus IPA, never as Latin letters (T26)', () => {
   it.each(LESSONS.map((l) => [l.id, l] as const))('no Arabic text in %s (prose, notes, quiz) has Latin letters', (_, lesson) => {

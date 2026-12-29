@@ -38,15 +38,15 @@ export const makharijShafatan: Lesson = {
     {
       verseKey: '108:2',
       note: {
-        ar: 'الفاء في أول الآية من بطن الشفة السفلى مع أطراف الثنايا العليا، والباء في الكلمة الثانية من بين الشفتين بانطباقهما، والواو في أول الكلمة الأخيرة من بين الشفتين بانضمامهما.',
-        en: 'The fa at the start of the ayah comes from the inside of the lower lip against the upper front teeth; the ba in the second word from both lips, closed; and the waw at the start of the last word from both lips, rounded.',
+        ar: 'الفاء في أول الآية من بطن الشفة السفلى مع أطراف الثنايا العليا، والباء في {w2} من بين الشفتين بانطباقهما، والواو في أول {last} من بين الشفتين بانضمامهما.',
+        en: 'The fa at the start of the ayah comes from the inside of the lower lip against the upper front teeth; the ba in {w2} from both lips, closed; and the waw at the start of {last} from both lips, rounded.',
       },
     },
     {
       verseKey: '111:2',
       note: {
-        ar: 'الميم في أول الكلمة الأولى والرابعة وفي الكلمة الخامسة، والباء في آخر الكلمة الأخيرة، من بين الشفتين بانطباقهما.',
-        en: 'The meem at the start of the first and fourth words and in the fifth word, and the ba at the end of the last word, come from both lips, closed.',
+        ar: 'الميم في أول {w1} و{w4} وفي {w5}، والباء في آخر {last}، من بين الشفتين بانطباقهما.',
+        en: 'The meem at the start of {w1} and {w4} and in {w5}, and the ba at the end of {last}, come from both lips, closed.',
       },
     },
   ],

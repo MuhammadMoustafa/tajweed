@@ -32,16 +32,16 @@ export const ra: Lesson = {
         {
           verseKey: '1:2',
           note: {
-            ar: 'الراء في الكلمة الثالثة مفتوحة فهي مفخَّمة.',
-            en: 'The ra in the third word has a fatha, so it is heavy.',
+            ar: 'الراء في {w3} مفتوحة فهي مفخَّمة.',
+            en: 'The ra in {w3} has a fatha, so it is heavy.',
           },
           marks: [{ word: 3, letter: 1, rule: 'tafkheem' }],
         },
         {
           verseKey: '1:7',
           note: {
-            ar: 'الراء في الكلمة الأولى مفتوحة فهي مفخَّمة. والراء في الكلمة الخامسة مكسورة فهي مرقَّقة.',
-            en: 'The ra in the first word has a fatha, so it is heavy. The ra in the fifth word has a kasra, so it is light.',
+            ar: 'الراء في {w1} مفتوحة فهي مفخَّمة. والراء في {w5} مكسورة فهي مرقَّقة.',
+            en: 'The ra in {w1} has a fatha, so it is heavy. The ra in {w5} has a kasra, so it is light.',
           },
           marks: [
             { word: 1, letter: 2, rule: 'tafkheem' },
@@ -57,24 +57,24 @@ export const ra: Lesson = {
         {
           verseKey: '85:21',
           note: {
-            ar: 'الراء في الكلمة الثالثة ساكنة بعد ضمة، فهي مفخَّمة.',
-            en: 'The ra in the third word has a sukun after a damma, so it is heavy.',
+            ar: 'الراء في {w3} ساكنة بعد ضمة، فهي مفخَّمة.',
+            en: 'The ra in {w3} has a sukun after a damma, so it is heavy.',
           },
           marks: [{ word: 3, letter: 2, rule: 'tafkheem' }],
         },
         {
           verseKey: '83:9',
           note: {
-            ar: 'الراء في الكلمة الثانية ساكنة بعد فتحة، فهي مفخَّمة.',
-            en: 'The ra in the second word has a sukun after a fatha, so it is heavy.',
+            ar: 'الراء في {w2} ساكنة بعد فتحة، فهي مفخَّمة.',
+            en: 'The ra in {w2} has a sukun after a fatha, so it is heavy.',
           },
           marks: [{ word: 2, letter: 2, rule: 'tafkheem' }],
         },
         {
           verseKey: '110:3',
           note: {
-            ar: 'الراء في الكلمة الثالثة مفتوحة فهي مفخَّمة. والراء في الكلمة الرابعة ساكنة بعد كسرة أصلية في الكلمة نفسها، ولا حرف استعلاء بعدها، فهي مرقَّقة.',
-            en: 'The ra in the third word has a fatha, so it is heavy. The ra in the fourth word has a sukun after an original kasra in the same word, with no istiʿla letter after it, so it is light.',
+            ar: 'الراء في {w3} مفتوحة فهي مفخَّمة. والراء في {w4} ساكنة بعد كسرة أصلية في الكلمة نفسها، ولا حرف استعلاء بعدها، فهي مرقَّقة.',
+            en: 'The ra in {w3} has a fatha, so it is heavy. The ra in {w4} has a sukun after an original kasra in the same word, with no istiʿla letter after it, so it is light.',
           },
           marks: [
             { word: 3, letter: 1, rule: 'tafkheem' },
@@ -84,16 +84,16 @@ export const ra: Lesson = {
         {
           verseKey: '78:21',
           note: {
-            ar: 'الراء في الكلمة الرابعة ساكنة بعد كسرة أصلية، لكن بعدها في الكلمة نفسها حرف استعلاء هو الصاد، فتبقى مفخَّمة.',
-            en: 'The ra in the fourth word has a sukun after an original kasra, but a letter of istiʿla (the ṣad) follows it in the same word, so it stays heavy.',
+            ar: 'الراء في {w4} ساكنة بعد كسرة أصلية، لكن بعدها في الكلمة نفسها حرف استعلاء هو الصاد، فتبقى مفخَّمة.',
+            en: 'The ra in {w4} has a sukun after an original kasra, but a letter of istiʿla (the ṣad) follows it in the same word, so it stays heavy.',
           },
           marks: [{ word: 4, letter: 2, rule: 'tafkheem' }],
         },
         {
           verseKey: '12:81',
           note: {
-            ar: 'الراء في الكلمة الأولى ساكنة بعد كسرة همزة وصل، وهي كسرة عارضة، فهي مفخَّمة. والراء في الكلمة الثامنة مفتوحة فهي مفخَّمة.',
-            en: 'The ra in the first word has a sukun after the kasra of a hamzat wasl, which is not original, so it is heavy. The ra in the eighth word has a fatha, so it is heavy.',
+            ar: 'الراء في {w1} ساكنة بعد كسرة همزة وصل، وهي كسرة عارضة، فهي مفخَّمة. والراء في {w8} مفتوحة فهي مفخَّمة.',
+            en: 'The ra in {w1} has a sukun after the kasra of a hamzat wasl, which is not original, so it is heavy. The ra in {w8} has a fatha, so it is heavy.',
           },
           marks: [
             { word: 1, letter: 2, rule: 'tafkheem' },
