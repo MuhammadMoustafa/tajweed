@@ -237,9 +237,10 @@ export const ui = {
     ar: 'نص مصحف المدينة برواية حفص (مجمّع الملك فهد لطباعة المصحف الشريف)، وأحكام التلوين، وأسماء السور، وتلاوة الكلمات في الرسوم والأمثلة المختصرة بصوت {reciter}، من:',
     en: 'The text of the Madinah mushaf (riwayah of Hafs, King Fahd Complex), the tajweed coloring, the surah names, and the word recitations in the clips and shortened examples by {reciter}, from:',
   },
+  /** Template filled with `{reciter}` (WORD_RECITATION). */
   aboutAyahAudio: {
-    ar: 'تلاوة الآيات في الأمثلة بصوت الشيخ مشاري العفاسي، من:',
-    en: 'The ayah recitations in the examples by Sheikh Mishary Alafasy, from:',
+    ar: 'تلاوة الآيات في الأمثلة بصوت {reciter}، من:',
+    en: 'The ayah recitations in the examples by {reciter}, from:',
   },
   aboutPoems: {
     ar: 'المتنان (تحفة الأطفال والمقدمة الجزرية)، من:',

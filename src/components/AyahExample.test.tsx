@@ -1,6 +1,6 @@
 import { act, fireEvent, waitFor, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getVerseMarkup, surahName, WORD_RECITATION } from '../data/quran'
+import { getVerseMarkup, surahName } from '../data/quran'
 import { wordsAudioSpan } from '../animations/player/audio'
 import { verseWordTexts } from '../lessons/quiz'
 import type { WordKey } from '../lessons/types'
@@ -106,7 +106,7 @@ describe('AyahExample excerpt', () => {
 
   afterEach(() => vi.unstubAllGlobals())
 
-  it.each(['ar', 'en'] as const)('shows the colored word with one word either side, and names al-Husary, in %s', (locale) => {
+  it.each(['ar', 'en'] as const)('shows the colored word with one word either side in %s', (locale) => {
     localStorage.setItem('tajweed.locale', locale)
     const { container } = render(
       <LocaleProvider>
@@ -117,11 +117,10 @@ describe('AyahExample excerpt', () => {
     for (const i of [4, 5, 6]) expect(quran).toContain(words[i])
     expect(quran).not.toContain(words[0])
     expect(quran).toContain('…')
-    expect(container.querySelector('.audio-credit')).toHaveTextContent(`${ui.recitedBy[locale]} ${WORD_RECITATION.reciter[locale]}`)
     expect(container.querySelector('.verse-toggle')).toHaveTextContent(ui.showFullAyah[locale])
   })
 
-  it('plays only the shown words, from al-Husary, and the full ayah from Alafasy when expanded', () => {
+  it('plays only the shown words, from al-Husary, and his whole ayah when expanded', () => {
     const el = fakeAudio()
     const { container } = render(
       <LocaleProvider>
@@ -133,12 +132,11 @@ describe('AyahExample excerpt', () => {
     expect(el.src).toBe(`${span.url}#t=${span.start / 1000},${span.end / 1000}`)
     expect(span.url).toContain('Husary')
 
-    // Expanded: the whole ayah, the reciter credit goes, Listen plays the ayah file.
+    // Expanded: the whole ayah, and Listen plays the ayah file.
     fireEvent.click(container.querySelector('.verse-toggle')!)
     expect(container.querySelector('.quran')!.textContent).toContain(words[0])
-    expect(container.querySelector('.audio-credit')).toBeNull()
     expect(container.querySelector('.verse-toggle')).toHaveTextContent(ui.showLess.en)
-    expect(container.querySelector('audio')!.getAttribute('src')).toContain('everyayah.com')
+    expect(container.querySelector('audio')!.getAttribute('src')).toBe('https://everyayah.com/data/Husary_128kbps/012011.mp3')
   })
 
   it.each(['ar', 'en'] as const)('says in %s when the shown words cannot be played', async (locale) => {
@@ -162,6 +160,5 @@ describe('AyahExample excerpt', () => {
       </LocaleProvider>,
     )
     expect(container.querySelector('.verse-toggle')).toBeNull()
-    expect(container.querySelector('.audio-credit')).toBeNull()
   })
 })

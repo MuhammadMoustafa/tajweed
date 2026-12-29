@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { getVerseMarkup, surahName, verseAudioUrl, WORD_RECITATION } from '../data/quran'
+import { getVerseMarkup, surahName, verseAudioUrl } from '../data/quran'
 import { createHtmlAudioDriver, wordsAudioSpan } from '../animations/player/audio'
 import { useLocale } from '../i18n/LocaleProvider'
 import { formatTemplate, ui } from '../i18n/ui'
@@ -27,7 +27,7 @@ interface Props {
 /**
  * A lesson example: its ayah (or, for a long one, the excerpt of its words, src/lessons/quiz.ts
  * exampleExcerpt). Listen plays the whole ayah in the full view, and in the excerpt only its shown
- * words, from al-Husary's recitation (WORD_RECITATION).
+ * words; both are al-Husary's recitation (WORD_RECITATION).
  */
 export function AyahExample({ example, highlight }: Props) {
   const { t } = useLocale()
@@ -112,11 +112,6 @@ export function AyahExample({ example, highlight }: Props) {
         )}
         <span>{t(example.note)}</span>
       </figcaption>
-      {shortened && (
-        <p className="audio-credit">
-          {t(ui.recitedBy)} {t(WORD_RECITATION.reciter)}
-        </p>
-      )}
       {excerpt !== undefined && (
         <button type="button" className="verse-toggle" aria-expanded={expanded} onClick={toggleExpanded}>
           {t(expanded ? ui.showLess : ui.showFullAyah)}

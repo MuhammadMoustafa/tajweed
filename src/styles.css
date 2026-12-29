@@ -2082,13 +2082,6 @@ main {
   text-decoration: underline;
 }
 
-/* The reciter of an excerpt's Listen, under the excerpt's figcaption. */
-.audio-credit {
-  margin: 0.25rem 0 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
 /* Small caption inside a lam clip frame (heavy/light note under the letters). */
 .lam-tag {
   font-family: var(--font-ui-ar);

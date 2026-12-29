@@ -27,10 +27,10 @@ export function compareVerseKeys(a: string, b: string): number {
   return 0
 }
 
-/** Per-ayah recitation (Mishary Alafasy) from EveryAyah, e.g. 112:1 → .../112001.mp3 */
+/** Per-ayah recitation by the same reciter as the words (WORD_RECITATION), from EveryAyah, e.g. 112:1 → .../112001.mp3 */
 export function verseAudioUrl(key: VerseKey): string {
   const [surah, ayah] = key.split(':').map((n) => n.padStart(3, '0'))
-  return `https://everyayah.com/data/Alafasy_128kbps/${surah}${ayah}.mp3`
+  return `https://everyayah.com/data/Husary_128kbps/${surah}${ayah}.mp3`
 }
 
 /**

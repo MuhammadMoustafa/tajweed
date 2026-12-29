@@ -46,7 +46,7 @@ export function AboutPage() {
           </a>
         </p>
         <p>
-          {t(ui.aboutAyahAudio)}{' '}
+          {formatTemplate(locale, ui.aboutAyahAudio, { reciter: t(WORD_RECITATION.reciter) })}{' '}
           <a href={EVERYAYAH_URL} {...EXTERNAL}>
             <bdi>EveryAyah</bdi>
           </a>
