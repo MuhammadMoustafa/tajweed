@@ -76,8 +76,8 @@ export const TAJWEED_RULES: Record<TajweedRuleId, TajweedRule<TajweedRuleId>> = 
   madda_obligatory: {
     id: 'madda_obligatory',
     color: 'madd-obligatory',
-    // The API uses this class for both muttasil and munfasil: 4–5 counts in Hafs (red in the mushaf).
-    name: { ar: 'مد متصل أو منفصل (٤–٥ حركات)', en: 'Connected or separated madd (4–5 counts)' },
+    // The API uses this class for muttasil, munfasil and silah kubra: 4–5 counts in Hafs (red in the mushaf).
+    name: { ar: 'مد متصل أو منفصل أو صلة كبرى (٤–٥ حركات)', en: 'Connected, separated or greater silah madd (4–5 counts)' },
   },
   madda_permissible: {
     id: 'madda_permissible',
