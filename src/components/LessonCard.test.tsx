@@ -35,7 +35,7 @@ afterEach(() => {
   localStorage.clear()
 })
 
-const fail = () => recordQuizAttempt(baseLesson.id, 'easy', [{ correct: true }, { correct: false }])
+const fail = () => recordQuizAttempt(baseLesson.id, [{ correct: true }, { correct: false }])
 
 describe('LessonCard primary action', () => {
   const cases: [string, () => void, string, string][] = [
@@ -103,7 +103,7 @@ describe('LessonCard', () => {
   })
 
   it('does not call a passing score a failure on a lesson unmarked again', () => {
-    recordQuizAttempt(baseLesson.id, 'easy', [{ correct: true }])
+    recordQuizAttempt(baseLesson.id, [{ correct: true }])
     setLessonLearned(baseLesson.id, false)
     const { container } = renderCard(baseLesson)
     expect(container.querySelector('.lesson-card-attempt')?.textContent).toBe('Last score 1/1')
@@ -112,8 +112,8 @@ describe('LessonCard', () => {
 
   it('shows the best/last grade and a "Retry quiz" link once a learned lesson has attempts', () => {
     setLessonLearned(baseLesson.id, true)
-    recordQuizAttempt(baseLesson.id, 'easy', [{ correct: true }, { correct: true }, { correct: false }])
-    recordQuizAttempt(baseLesson.id, 'medium', [{ correct: true }, { correct: false }])
+    recordQuizAttempt(baseLesson.id, [{ correct: true }, { correct: true }, { correct: false }])
+    recordQuizAttempt(baseLesson.id, [{ correct: true }, { correct: false }])
 
     const { container, screen } = renderCard(baseLesson)
     expect(container.querySelector('.lesson-card-quiz-link')).toBeNull()

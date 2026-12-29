@@ -1,8 +1,6 @@
 import type { Bilingual } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
-import { DIFFICULTY_LABEL } from '../quiz/difficultyLabel'
-import { DIFFICULTIES, type Difficulty } from '../quiz/pool'
 import { randomSeed } from '../quiz/random'
 
 /** What a lesson's quiz page and the full review share above the questions. */
@@ -21,7 +19,7 @@ export function Choice<T extends string>({
 }) {
   const { t } = useLocale()
   return (
-    <div className="difficulty" role="radiogroup" aria-label={t(label)}>
+    <div className="quiz-choice" role="radiogroup" aria-label={t(label)}>
       <span>{t(label)}:</span>
       {options.map((option) => (
         <button
@@ -37,17 +35,6 @@ export function Choice<T extends string>({
         </button>
       ))}
     </div>
-  )
-}
-
-export function DifficultyChoice({ value, onChange }: { value: Difficulty; onChange: (value: Difficulty) => void }) {
-  return (
-    <Choice
-      label={ui.difficulty}
-      options={DIFFICULTIES.map((d) => ({ value: d, label: DIFFICULTY_LABEL[d] }))}
-      value={value}
-      onChange={onChange}
-    />
   )
 }
 

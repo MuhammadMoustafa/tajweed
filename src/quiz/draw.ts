@@ -8,7 +8,7 @@ import { derivedMarks, isDerivedRule, taggedEvery } from '../tajweed/derived'
 import { writesLetter, type ArabicLetter } from '../tajweed/letters'
 import type { Mark } from '../tajweed/marks'
 import { ALL_RULES, confusableRules, type RuleId } from '../tajweed/rules'
-import { DIFFICULTIES, isPoolRule, type Difficulty, type QuizPool } from './pool'
+import { isPoolRule, type Difficulty, type QuizPool } from './pool'
 import { pick, shuffle, type Rng } from './random'
 
 /** A verse a question is asked on, with its markup resolved (from quran.json or the pool). */
@@ -97,7 +97,7 @@ export function taughtRules(lesson: Lesson, lessons: readonly Lesson[] = LESSONS
 const poolRules = (lesson: Lesson): RuleId[] =>
   lesson.focusRules.filter((rule) => isPoolRule(rule) && (!isWeightRule(rule) || WEIGHT_LESSONS.includes(lesson.id)))
 
-/** Whether a lesson's quiz draws verses from the whole-Quran pool, and so has a difficulty level. */
+/** Whether a lesson's quiz draws verses from the whole-Quran pool. */
 export const usesPool = (lesson: Lesson): boolean => !lesson.quizOnItsSurahs && poolRules(lesson).length > 0
 
 /**
@@ -215,17 +215,17 @@ function resolveAuthored(question: QuizQuestion, weight: WeightScope): DrawnQues
   return { kind, prompt, verseKey, rule, markup, ...(marks ? { marks } : {}) }
 }
 
-/** The pool's verses for `rule` at `difficulty`, or at the nearest difficulty that has some. */
-function tierKeys(pool: QuizPool, rule: RuleId, difficulty: Difficulty): VerseKey[] {
+/**
+ * The pool's tiers in the order the quiz uses them: hard, the only level asked, then the easier
+ * ones for a rule that has no hard verse (the nearest tier that has some).
+ */
+const TIER_ORDER: readonly Difficulty[] = ['hard', 'medium', 'easy']
+
+/** The pool's verses for `rule` from the first tier of TIER_ORDER that has some. */
+function tierKeys(pool: QuizPool, rule: RuleId): VerseKey[] {
   const tiers = isPoolRule(rule) ? pool.rules[rule] : undefined
   if (!tiers) return []
-  return nearestTiers(difficulty).map((d) => tiers[d]).find((keys) => keys.length > 0) ?? []
-}
-
-/** `difficulty`, then the other difficulties from the nearest on. */
-function nearestTiers(difficulty: Difficulty): Difficulty[] {
-  const at = DIFFICULTIES.indexOf(difficulty)
-  return [...DIFFICULTIES].sort((a, b) => Math.abs(DIFFICULTIES.indexOf(a) - at) - Math.abs(DIFFICULTIES.indexOf(b) - at))
+  return TIER_ORDER.map((d) => tiers[d]).find((keys) => keys.length > 0) ?? []
 }
 
 const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${q.verseKey}|${q.kind === 'tap' ? q.rule : q.options[q.correctIndex]}`)
@@ -233,7 +233,7 @@ const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${
 /**
  * One quiz attempt for `lesson`: up to QUIZ_LENGTH questions, all its own and no two the same (a
  * verse and rule, or an authored one). First up to MAX_AUTHORED authored ones, up to
- * MAX_FROM_EXAMPLES from its examples, then verses from `pool` at `difficulty` for its own rules,
+ * MAX_FROM_EXAMPLES from its examples, then verses from `pool` (hard first) for its own rules,
  * and more examples and authored ones if the pool has too few. It comes up short rather than ask
  * about an earlier lesson's rule. A lesson without focus rules gets all its authored questions and
  * nothing else; one with `quizOnItsSurahs` gets nothing from the pool. An ayah is asked about twice
@@ -242,13 +242,11 @@ const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${
  */
 export function drawQuiz({
   lesson,
-  difficulty,
   pool,
   rng,
   lessons = LESSONS,
 }: {
   lesson: Lesson
-  difficulty: Difficulty
   /** Not needed (and may still be loading) for a lesson that does not use it (usesPool). */
   pool?: QuizPool
   rng: Rng
@@ -309,11 +307,11 @@ export function drawQuiz({
 
   const drawPool = usesPool(lesson) ? pool : undefined
 
-  // The lesson's own rules the pool can ask, with their verses at this difficulty, shuffled.
+  // The lesson's own rules the pool can ask, with their verses, shuffled.
   const remaining = new Map(
     poolRules(lesson)
-      .filter((rule) => drawPool && tierKeys(drawPool, rule, difficulty).length > 0)
-      .map((rule) => [rule, shuffle(tierKeys(drawPool!, rule, difficulty), rng)]),
+      .filter((rule) => drawPool && tierKeys(drawPool, rule).length > 0)
+      .map((rule) => [rule, shuffle(tierKeys(drawPool!, rule), rng)]),
   )
   const fromPool: DrawnQuestion[] = []
   const addFromPool = (limit: number) => {
@@ -352,19 +350,17 @@ export type ReviewQuestion = DrawnQuestion & { lessonId: string }
  * One full review (#/review): REVIEW_LENGTH questions on the rules of every lesson, or of those in
  * `learned` only. Up to REVIEW_MAX_AUTHORED authored questions of those lessons, one lesson each
  * where it can, then verses from `pool`: always for one of the rules asked least so far, so no rule
- * dominates, and no ayah twice. A rule's verses come from `difficulty`, and from the nearest others
+ * dominates, and no ayah twice. A rule's verses come from the hard tier, and from the easier tiers
  * only once those are used up. More authored questions fill what the pool cannot (no pool, or no
  * rule in scope); the attempt is short if they run out too.
  */
 export function drawReview({
   learned,
-  difficulty,
   pool,
   rng,
   lessons = LESSONS,
 }: {
   learned?: ReadonlySet<string>
-  difficulty: Difficulty
   pool?: QuizPool
   rng: Rng
   lessons?: readonly Lesson[]
@@ -403,11 +399,11 @@ export function drawReview({
   }
   addAuthored(REVIEW_MAX_AUTHORED, true)
 
-  // Each askable rule's verses still to try, the chosen difficulty's first.
+  // Each askable rule's verses still to try, the hard tier's first.
   const queues = new Map(
     taught.filter(isPoolRule).map((rule) => [
       rule as RuleId,
-      nearestTiers(difficulty).flatMap((d) => shuffle(pool?.rules[rule]?.[d] ?? [], rng)),
+      TIER_ORDER.flatMap((d) => shuffle(pool?.rules[rule]?.[d] ?? [], rng)),
     ]),
   )
   let prefer: 'tap' | 'rule' = 'tap'

@@ -1,4 +1,4 @@
-import { fireEvent, render, waitFor, within } from '@testing-library/react'
+import { render, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
@@ -37,27 +37,21 @@ describe('QuizPage', () => {
     }
   })
 
-  it('redraws from the pool when the difficulty changes', async () => {
+  it('has no difficulty control on a pooled lesson, only New questions', async () => {
     const { container, screen } = renderPage('natural-madd')
     await waitFor(() => expect(container.querySelectorAll('.quiz-question')).toHaveLength(QUIZ_LENGTH))
-    expect(screen.getByRole('radio', { name: 'Easy' })).toHaveAttribute('aria-checked', 'true')
-    const easy = drawnVerses(container)
-
-    fireEvent.click(screen.getByRole('radio', { name: 'Hard' }))
-    expect(screen.getByRole('radio', { name: 'Hard' })).toHaveAttribute('aria-checked', 'true')
-    expect(drawnVerses(container)).not.toEqual(easy)
+    expect(container.querySelector('.quiz-choice')).toBeNull()
+    expect(screen.getByRole('button', { name: /New questions/ })).toBeInTheDocument()
   })
 
-  it('shows only the authored questions, and no difficulty, for a lesson without focus rules', () => {
-    const { container, screen } = renderPage('makharij')
+  it('shows only the authored questions for a lesson without focus rules', () => {
+    const { container } = renderPage('makharij')
     expect(container.querySelectorAll('.quiz-question')).toHaveLength(findLesson('makharij')!.quiz!.length)
-    expect(screen.queryByRole('radiogroup', { name: 'Difficulty' })).toBeNull()
   })
 
-  it('keeps a surah quiz to its surahs, with no difficulty level', () => {
-    const { container, screen } = renderPage('practice-nas')
+  it('keeps a surah quiz to its surahs', () => {
+    const { container } = renderPage('practice-nas')
     for (const verse of drawnVerses(container)) expect(verse).toMatch(/^114:/)
     expect(container.querySelector('.summary')).toHaveTextContent(ui.quizSurahScope.en)
-    expect(screen.queryByRole('radiogroup', { name: 'Difficulty' })).toBeNull()
   })
 })

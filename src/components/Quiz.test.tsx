@@ -38,7 +38,7 @@ const questions: DrawnQuestion[] = [
 const renderQuiz = (shown: readonly DrawnQuestion[] = questions, lessonId = 'qalqalah') => {
   const { container } = render(
     <LocaleProvider>
-      <Quiz questions={shown} lessonId={lessonId} difficulty="easy" />
+      <Quiz questions={shown} lessonId={lessonId} />
     </LocaleProvider>,
   )
   return { container, screen: within(container) }
@@ -225,7 +225,6 @@ describe('Quiz', () => {
 
     const attempts = attemptsForLesson('qalqalah')
     expect(attempts).toHaveLength(1)
-    expect(attempts[0].difficulty).toBe('easy')
     expect(attempts[0].score).toEqual({ correct: 2, total: 2 })
     // The tap question tested qalaqah; the authored choice question carries no rule.
     expect(attempts[0].results).toEqual([

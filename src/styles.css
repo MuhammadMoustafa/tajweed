@@ -2243,14 +2243,14 @@ main {
   margin-block: 1rem;
 }
 
-.difficulty {
+.quiz-choice {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
 }
 
-.difficulty .selected {
+.quiz-choice .selected {
   border-color: var(--accent);
   color: var(--accent);
   font-weight: 600;
@@ -2457,7 +2457,7 @@ main {
   text-decoration: none;
 }
 
-.difficulty button:disabled {
+.quiz-choice button:disabled {
   opacity: 0.5;
   cursor: default;
 }

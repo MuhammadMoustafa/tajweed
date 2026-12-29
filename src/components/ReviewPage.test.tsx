@@ -51,14 +51,12 @@ describe('ReviewPage', () => {
     }
   })
 
-  it('redraws on another level, on the learned rules, and on "New questions"', async () => {
+  it('redraws on the learned rules, and on "New questions"', async () => {
     act(() => setLessonLearned('qalqalah', true))
     const { container, screen } = renderPage()
     await full(container)
-    const easy = drawn(container)
-
-    fireEvent.click(screen.getByRole('radio', { name: 'Hard' }))
-    expect(drawn(container)).not.toEqual(easy)
+    expect(container.querySelector('.quiz-choice [role="radio"]')).not.toBeNull()
+    expect(screen.queryByRole('radio', { name: 'Hard' })).toBeNull()
 
     fireEvent.click(screen.getByRole('radio', { name: 'Learned' }))
     expect(screen.getByRole('radio', { name: 'Learned' })).toHaveAttribute('aria-checked', 'true')
@@ -70,6 +68,7 @@ describe('ReviewPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /New questions/ }))
     expect(drawn(container)).not.toEqual(learned)
+
   })
 
   it('scores an attempt, links the lessons to go over, and records it without marking anything learned', async () => {

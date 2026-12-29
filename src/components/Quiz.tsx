@@ -15,7 +15,6 @@ import {
 } from '../lessons/quiz'
 import { correctToPass, passesQuiz, useProgress, recordQuizAttempt, type QuestionResult } from '../progress'
 import type { DrawnQuestion, DrawnRuleQuestion, DrawnTapQuestion } from '../quiz/draw'
-import type { Difficulty } from '../quiz/pool'
 import { ALL_RULES, type RuleId } from '../tajweed/rules'
 import { VerseRef } from './AyahExample'
 import { TajweedText } from './TajweedText'
@@ -53,13 +52,11 @@ const ruleOf = (question: DrawnQuestion): RuleId | undefined => {
 export function Quiz({
   questions,
   lessonId,
-  difficulty,
   outcome,
   onNewQuestions,
 }: {
   questions: readonly DrawnQuestion[]
   lessonId: string
-  difficulty: Difficulty
   outcome?: (results: readonly boolean[]) => ReactNode
   onNewQuestions?: () => void
 }) {
@@ -111,7 +108,7 @@ export function Quiz({
         rule: ruleOf(question),
         correct: evaluate(question, answers[i]),
       }))
-      recordQuizAttempt(lessonId, difficulty, results)
+      recordQuizAttempt(lessonId, results)
       return
     }
     setShowMissing(true)

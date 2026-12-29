@@ -3,7 +3,6 @@ import { formatScore, ui } from '../i18n/ui'
 import { hasQuiz } from '../lessons/quiz'
 import type { Lesson } from '../lessons/types'
 import { bestAttempt, lastAttempt, passesQuiz, useProgress } from '../progress'
-import { DIFFICULTY_LABEL } from '../quiz/difficultyLabel'
 
 interface LessonCardProps {
   lesson: Lesson
@@ -55,7 +54,7 @@ export function LessonCard({ lesson, isNext }: LessonCardProps) {
             <div className="lesson-card-grade">
               <span className="lesson-card-grade-best">{formatScore(locale, best.score)}</span>
               <span className="lesson-card-grade-last">
-                {t(ui.lastScore)} {formatScore(locale, last.score)} · {t(DIFFICULTY_LABEL[last.difficulty])}
+                {t(ui.lastScore)} {formatScore(locale, last.score)}
               </span>
               <a href={`#/lesson/${lesson.id}/quiz`} className="lesson-card-retry">
                 {t(ui.retryQuizButton)}

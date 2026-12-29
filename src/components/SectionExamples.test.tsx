@@ -60,7 +60,7 @@ describe.each(Object.entries(PLACED))('examples under each section: %s', (id, pl
     expect(allExamples(lesson).map((e) => e.verseKey)).toEqual(placed.flat())
     if (lesson.focusRules.length === 0) return
     const asked = new Set(
-      Array.from({ length: 200 }, (_, seed) => drawQuiz({ lesson, difficulty: 'easy', rng: createRng(seed) }))
+      Array.from({ length: 200 }, (_, seed) => drawQuiz({ lesson, rng: createRng(seed) }))
         .flat()
         .flatMap((q) => (q.kind === 'choice' ? [] : [q.verseKey])),
     )

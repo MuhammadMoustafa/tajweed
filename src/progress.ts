@@ -1,5 +1,4 @@
 import { useMemo, useSyncExternalStore } from 'react'
-import { DIFFICULTIES, type Difficulty } from './quiz/pool'
 import { isRuleId, type RuleId } from './tajweed/rules'
 
 /**
@@ -126,7 +125,6 @@ export interface QuestionResult {
 export interface QuizAttempt {
   /** `new Date().toISOString()`. */
   date: string
-  difficulty: Difficulty
   score: { correct: number; total: number }
   results: readonly QuestionResult[]
 }
@@ -143,14 +141,14 @@ function isQuestionResult(value: unknown): value is QuestionResult {
   return typeof r.correct === 'boolean' && (r.rule === undefined || (typeof r.rule === 'string' && isRuleId(r.rule)))
 }
 
-/** A stored attempt is exactly what recordQuizAttempt writes: a parseable date, a known
- *  difficulty, at least one result (one per question, authored questions included), and a score
- *  derived from those results — `total` is their count and `correct` the number answered right. */
+/** A stored attempt is what recordQuizAttempt writes: a parseable date, at least one result (one
+ *  per question, authored questions included), and a score derived from those results — `total` is
+ *  their count and `correct` the number answered right. A `difficulty` field written before the
+ *  quiz had one level is ignored, so such an attempt still loads. */
 function isQuizAttempt(value: unknown): value is QuizAttempt {
   if (!value || typeof value !== 'object') return false
   const a = value as Record<string, unknown>
   if (typeof a.date !== 'string' || Number.isNaN(Date.parse(a.date))) return false
-  if (!(DIFFICULTIES as readonly string[]).includes(a.difficulty as string)) return false
   if (!Array.isArray(a.results) || a.results.length === 0 || !a.results.every(isQuestionResult)) return false
   if (!a.score || typeof a.score !== 'object') return false
   const score = a.score as Record<string, unknown>
@@ -245,11 +243,10 @@ export const REVIEW_ATTEMPTS_ID = 'review'
  * (`passesQuiz`) also marks a lesson learned, so "next" moves on; a failing one never unmarks
  * it. Never throws.
  */
-export function recordQuizAttempt(lessonId: string, difficulty: Difficulty, results: readonly QuestionResult[]): void {
+export function recordQuizAttempt(lessonId: string, results: readonly QuestionResult[]): void {
   if (results.length === 0) return
   const attempt: QuizAttempt = {
     date: new Date().toISOString(),
-    difficulty,
     score: { correct: results.filter((r) => r.correct).length, total: results.length },
     results: results.map((r) => (r.rule ? { rule: r.rule, correct: r.correct } : { correct: r.correct })),
   }

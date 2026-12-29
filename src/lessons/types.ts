@@ -135,7 +135,7 @@ export interface Lesson {
    *  generated from the examples and the whole-Quran pool (src/quiz/draw.ts). */
   quiz?: QuizQuestion[]
   /** For a lesson that reads whole surahs (its examples are every ayah of them): its quiz asks only
-   *  about those ayat and its authored questions, with no pool verses or difficulty level. */
+   *  about those ayat and its authored questions, with no pool verses. */
   quizOnItsSurahs?: boolean
   /** Both classical poems' coverage of this lesson's rule (src/data/mutoon.json), shown in a
    * collapsed panel after the examples as two always-present, clearly separated sections — Tuhfa

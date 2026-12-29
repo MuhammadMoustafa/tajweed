@@ -115,7 +115,7 @@ describe('quiz attempts', () => {
   it('records an attempt with a derived score, tagging only questions that carried a rule', async () => {
     const { attemptsForLesson, hasAttempts, recordQuizAttempt } = await loadProgress()
 
-    recordQuizAttempt('qalqalah', 'easy', [
+    recordQuizAttempt('qalqalah', [
       { rule: 'qalaqah', correct: true },
       { rule: 'qalaqah', correct: false },
       { correct: true },
@@ -124,7 +124,6 @@ describe('quiz attempts', () => {
     expect(hasAttempts('qalqalah')).toBe(true)
     const attempts = attemptsForLesson('qalqalah')
     expect(attempts).toHaveLength(1)
-    expect(attempts[0].difficulty).toBe('easy')
     expect(attempts[0].score).toEqual({ correct: 2, total: 3 })
     expect(attempts[0].results).toEqual([
       { rule: 'qalaqah', correct: true },
@@ -137,13 +136,13 @@ describe('quiz attempts', () => {
 
   it('does not record an empty attempt', async () => {
     const { attemptsForLesson, recordQuizAttempt } = await loadProgress()
-    recordQuizAttempt('qalqalah', 'easy', [])
+    recordQuizAttempt('qalqalah', [])
     expect(attemptsForLesson('qalqalah')).toEqual([])
   })
 
   it('keeps attempts of other lessons untouched', async () => {
     const { attemptsForLesson, recordQuizAttempt } = await loadProgress()
-    recordQuizAttempt('qalqalah', 'easy', [{ correct: true }])
+    recordQuizAttempt('qalqalah', [{ correct: true }])
     expect(attemptsForLesson('natural-madd')).toEqual([])
   })
 
@@ -151,7 +150,7 @@ describe('quiz attempts', () => {
     const { attemptsForLesson, recordQuizAttempt } = await loadProgress()
     // Each attempt's question count (`score.total`) doubles as its call index, so the surviving
     // range after the cap is easy to check.
-    for (let i = 0; i < 25; i++) recordQuizAttempt('qalqalah', 'easy', Array.from({ length: i + 1 }, () => ({ correct: true })))
+    for (let i = 0; i < 25; i++) recordQuizAttempt('qalqalah', Array.from({ length: i + 1 }, () => ({ correct: true })))
     const attempts = attemptsForLesson('qalqalah')
     expect(attempts).toHaveLength(20)
     // Calls 0..4 (total 1..5) were dropped; 5..24 (total 6..25) remain, oldest first.
@@ -161,12 +160,28 @@ describe('quiz attempts', () => {
 
   it('persists attempts across a fresh module load', async () => {
     const first = await loadProgress()
-    first.recordQuizAttempt('qalqalah', 'hard', [{ correct: true }])
+    first.recordQuizAttempt('qalqalah', [{ correct: true }])
 
     vi.resetModules()
     const reloaded = await loadProgress()
     expect(reloaded.attemptsForLesson('qalqalah')).toHaveLength(1)
-    expect(reloaded.attemptsForLesson('qalqalah')[0].difficulty).toBe('hard')
+  })
+
+  it('still loads attempts stored with a difficulty level, which is ignored', async () => {
+    localStorage.setItem(
+      ATTEMPTS_KEY,
+      JSON.stringify({
+        version: 1,
+        attempts: {
+          qalqalah: [storedAttempt({ difficulty: 'easy' }), storedAttempt({ difficulty: 'nonsense' })],
+        },
+      }),
+    )
+    const { attemptsForLesson } = await loadProgress()
+    expect(attemptsForLesson('qalqalah').map((a) => a.score)).toEqual([
+      { correct: 1, total: 2 },
+      { correct: 1, total: 2 },
+    ])
   })
 
   it('treats corrupted JSON in the attempts key as empty, without throwing', async () => {
@@ -183,7 +198,7 @@ describe('quiz attempts', () => {
 
     localStorage.setItem(
       'tajweed.progress.attempts',
-      JSON.stringify({ version: 99, attempts: { qalqalah: [{ date: 'x', difficulty: 'easy', score: { correct: 1, total: 1 }, results: [] }] } }),
+      JSON.stringify({ version: 99, attempts: { qalqalah: [{ date: 'x', score: { correct: 1, total: 1 }, results: [] }] } }),
     )
     vi.resetModules()
     const reloaded = await loadProgress()
@@ -197,7 +212,7 @@ describe('quiz attempts', () => {
         version: 1,
         attempts: {
           qalqalah: [
-            { date: '2026-01-01T00:00:00.000Z', difficulty: 'easy', score: { correct: 1, total: 1 }, results: [{ correct: true }] },
+            { date: '2026-01-01T00:00:00.000Z', score: { correct: 1, total: 1 }, results: [{ correct: true }] },
             { difficulty: 'easy' }, // missing date/score/results
             { date: '2026-01-02T00:00:00.000Z', difficulty: 'nonsense', score: { correct: 1, total: 1 }, results: [] },
           ],
@@ -214,7 +229,7 @@ describe('quiz attempts', () => {
       throw new Error('quota exceeded')
     })
 
-    expect(() => recordQuizAttempt('qalqalah', 'easy', [{ correct: true }])).not.toThrow()
+    expect(() => recordQuizAttempt('qalqalah', [{ correct: true }])).not.toThrow()
     expect(attemptsForLesson('qalqalah')).toHaveLength(1)
   })
 })
@@ -226,16 +241,16 @@ describe('passing a quiz', () => {
     const { isLessonLearned, passesQuiz, recordQuizAttempt } = await loadProgress()
     expect(passesQuiz({ correct: 4, total: 5 })).toBe(true)
     expect(passesQuiz({ correct: 6, total: 8 })).toBe(false)
-    recordQuizAttempt('ikhfa', 'easy', answers(6, 8))
+    recordQuizAttempt('ikhfa', answers(6, 8))
     expect(isLessonLearned('ikhfa')).toBe(false)
-    recordQuizAttempt('ikhfa', 'easy', answers(7, 8))
+    recordQuizAttempt('ikhfa', answers(7, 8))
     expect(isLessonLearned('ikhfa')).toBe(true)
   })
 
   it('never unmarks a learned lesson when a later attempt fails', async () => {
     const { isLessonLearned, recordQuizAttempt, setLessonLearned } = await loadProgress()
     setLessonLearned('ikhfa', true)
-    recordQuizAttempt('ikhfa', 'hard', answers(1, 8))
+    recordQuizAttempt('ikhfa', answers(1, 8))
     expect(isLessonLearned('ikhfa')).toBe(true)
   })
 })
@@ -243,7 +258,7 @@ describe('passing a quiz', () => {
 describe('full review attempts', () => {
   it('records them without marking anything learned, under an id no lesson has', async () => {
     const progress = await loadProgress()
-    progress.recordQuizAttempt(progress.REVIEW_ATTEMPTS_ID, 'easy', [{ rule: 'qalaqah', correct: true }])
+    progress.recordQuizAttempt(progress.REVIEW_ATTEMPTS_ID, [{ rule: 'qalaqah', correct: true }])
     expect(progress.attemptsForLesson(progress.REVIEW_ATTEMPTS_ID)).toHaveLength(1)
     expect(progress.isLessonLearned(progress.REVIEW_ATTEMPTS_ID)).toBe(false)
     const { findLesson } = await import('./lessons')
@@ -258,7 +273,7 @@ describe('per-rule accuracy', () => {
       qalqalah: [
         {
           date: 'd',
-          difficulty: 'easy',
+         
           score: { correct: 2, total: 3 },
           results: [
             { rule: 'qalaqah', correct: true },
@@ -268,8 +283,8 @@ describe('per-rule accuracy', () => {
         },
       ],
       'natural-madd': [
-        { date: 'd', difficulty: 'easy', score: { correct: 1, total: 1 }, results: [{ rule: 'qalaqah', correct: true }] },
-        { date: 'd', difficulty: 'easy', score: { correct: 0, total: 1 }, results: [{ rule: 'madda_normal', correct: false }] },
+        { date: 'd', score: { correct: 1, total: 1 }, results: [{ rule: 'qalaqah', correct: true }] },
+        { date: 'd', score: { correct: 0, total: 1 }, results: [{ rule: 'madda_normal', correct: false }] },
       ],
     })
 
@@ -281,7 +296,7 @@ describe('per-rule accuracy', () => {
 
   it('returns nothing when no attempt carries a rule', async () => {
     const { ruleStatsFromAttempts } = await loadProgress()
-    expect(ruleStatsFromAttempts({ makharij: [{ date: 'd', difficulty: 'easy', score: { correct: 1, total: 1 }, results: [{ correct: true }] }] })).toEqual(
+    expect(ruleStatsFromAttempts({ makharij: [{ date: 'd', score: { correct: 1, total: 1 }, results: [{ correct: true }] }] })).toEqual(
       [],
     )
   })
@@ -291,7 +306,7 @@ describe('resetAllProgress', () => {
   it('clears both learned lessons and recorded attempts', async () => {
     const { isLessonLearned, setLessonLearned, attemptsForLesson, recordQuizAttempt, resetAllProgress } = await loadProgress()
     setLessonLearned('qalqalah', true)
-    recordQuizAttempt('qalqalah', 'easy', [{ correct: true }])
+    recordQuizAttempt('qalqalah', [{ correct: true }])
 
     resetAllProgress()
 
@@ -307,7 +322,7 @@ describe('resetAllProgress', () => {
 
     act(() => {
       setLessonLearned('qalqalah', true)
-      recordQuizAttempt('qalqalah', 'easy', [{ correct: true }])
+      recordQuizAttempt('qalqalah', [{ correct: true }])
     })
     expect(result.current.count).toBe(1)
     expect(result.current.hasAttempts('qalqalah')).toBe(true)
@@ -327,7 +342,7 @@ const ATTEMPTS_KEY = 'tajweed.progress.attempts'
 function storedAttempt(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     date: '2026-10-01T00:00:00.000Z',
-    difficulty: 'easy',
+   
     score: { correct: 1, total: 2 },
     results: [{ rule: 'qalaqah', correct: true }, { correct: false }],
     ...overrides,
@@ -369,7 +384,7 @@ describe('R1: validating stored progress', () => {
 
   it('accepts what recordQuizAttempt itself writes, across a reload', async () => {
     const first = await loadProgress()
-    first.recordQuizAttempt('qalqalah', 'hard', [{ rule: 'ikhafa', correct: true }, { correct: true }, { rule: 'qalaqah', correct: false }])
+    first.recordQuizAttempt('qalqalah', [{ rule: 'ikhafa', correct: true }, { correct: true }, { rule: 'qalaqah', correct: false }])
     vi.resetModules()
     const reloaded = await loadProgress()
     expect(reloaded.attemptsForLesson('qalqalah')).toEqual(first.attemptsForLesson('qalqalah'))
@@ -400,7 +415,7 @@ describe('R2: reset when storage refuses to remove a key', () => {
   async function resetWithFailingRemoval(failing: readonly string[]) {
     const progress = await loadProgress()
     progress.setLessonLearned('qalqalah', true)
-    progress.recordQuizAttempt('qalqalah', 'easy', [{ rule: 'qalaqah', correct: true }])
+    progress.recordQuizAttempt('qalqalah', [{ rule: 'qalaqah', correct: true }])
     const removeItem = Storage.prototype.removeItem
     vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(function (this: Storage, key: string) {
       if (failing.includes(key)) throw new Error('blocked')
@@ -430,7 +445,7 @@ describe('R2: reset when storage refuses to remove a key', () => {
   it('persists the next change after a refused reset, without the old data', async () => {
     const progress = await resetWithFailingRemoval([LEARNED_KEY, ATTEMPTS_KEY])
     progress.setLessonLearned('ra', true)
-    progress.recordQuizAttempt('ra', 'easy', [{ correct: false }])
+    progress.recordQuizAttempt('ra', [{ correct: false }])
 
     vi.resetModules()
     const reloaded = await loadProgress()
@@ -476,7 +491,7 @@ describe('R3: changes from another tab', () => {
   it("follows another tab's reset, which removes both keys", async () => {
     const { useProgress, setLessonLearned, recordQuizAttempt } = await loadProgress()
     setLessonLearned('qalqalah', true)
-    recordQuizAttempt('qalqalah', 'easy', [{ correct: true }])
+    recordQuizAttempt('qalqalah', [{ correct: true }])
     const { result } = renderHook(() => useProgress())
 
     otherTabWrites(LEARNED_KEY, null)

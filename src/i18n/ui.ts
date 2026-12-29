@@ -116,10 +116,6 @@ export const ui = {
   },
   reviewGoOver: { ar: 'راجع هذه الدروس', en: 'Go over these lessons' },
   reviewNoneMissed: { ar: 'لم تُخطئ في أي سؤال. أحسنت!', en: 'You missed nothing. Well done!' },
-  difficulty: { ar: 'المستوى', en: 'Difficulty' },
-  difficultyEasy: { ar: 'سهل', en: 'Easy' },
-  difficultyMedium: { ar: 'متوسط', en: 'Medium' },
-  difficultyHard: { ar: 'صعب', en: 'Hard' },
   newQuestions: { ar: 'أسئلة جديدة', en: 'New questions' },
   loadingQuiz: { ar: 'جارٍ تحميل الأسئلة…', en: 'Loading questions…' },
   /** Template for a generated tap question; `{rule}` is filled by withRuleName. */

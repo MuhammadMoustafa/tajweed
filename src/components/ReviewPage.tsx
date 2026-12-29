@@ -5,10 +5,9 @@ import { ui } from '../i18n/ui'
 import { LESSONS } from '../lessons'
 import { REVIEW_ATTEMPTS_ID, useProgress } from '../progress'
 import { drawReview, type ReviewQuestion } from '../quiz/draw'
-import type { Difficulty } from '../quiz/pool'
 import { createRng, randomSeed } from '../quiz/random'
 import { Quiz } from './Quiz'
-import { Choice, DifficultyChoice, NewQuestionsButton } from './QuizControls'
+import { Choice, NewQuestionsButton } from './QuizControls'
 
 type Scope = 'all' | 'learned'
 
@@ -39,7 +38,6 @@ export function ReviewPage({ seed: initialSeed }: { seed?: number }) {
   const { t } = useLocale()
   const { learnedIds } = useProgress()
   const pool = useQuizPool(true)
-  const [difficulty, setDifficulty] = useState<Difficulty>('easy')
   const [chosen, setChosen] = useState<Scope>('all')
   const [seed, setSeed] = useState(() => initialSeed ?? randomSeed())
   const anyLearned = LESSONS.some((l) => learnedIds.has(l.id))
@@ -48,8 +46,8 @@ export function ReviewPage({ seed: initialSeed }: { seed?: number }) {
   const learned = scope === 'learned' ? learnedIds : undefined
 
   const questions = useMemo(
-    () => (pool === undefined ? undefined : drawReview({ learned, difficulty, pool: pool ?? undefined, rng: createRng(seed) })),
-    [learned, difficulty, pool, seed],
+    () => (pool === undefined ? undefined : drawReview({ learned, pool: pool ?? undefined, rng: createRng(seed) })),
+    [learned, pool, seed],
   )
 
   return (
@@ -61,7 +59,6 @@ export function ReviewPage({ seed: initialSeed }: { seed?: number }) {
       <p className="summary">{t(ui.reviewIntro)}</p>
 
       <div className="quiz-controls">
-        <DifficultyChoice value={difficulty} onChange={setDifficulty} />
         <Choice<Scope>
           label={ui.reviewScope}
           options={[
@@ -81,10 +78,9 @@ export function ReviewPage({ seed: initialSeed }: { seed?: number }) {
         <p role="status">{t(ui.reviewNoQuestions)}</p>
       ) : (
         <Quiz
-          key={`${difficulty}-${seed}-${learned ? [...learned].join() : scope}`}
+          key={`${seed}-${learned ? [...learned].join() : scope}`}
           questions={questions}
           lessonId={REVIEW_ATTEMPTS_ID}
-          difficulty={difficulty}
           outcome={(results) => <ToGoOver questions={questions} results={results} />}
           onNewQuestions={() => {
             setSeed(randomSeed())

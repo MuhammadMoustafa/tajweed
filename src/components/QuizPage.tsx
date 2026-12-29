@@ -4,30 +4,27 @@ import { useLocale } from '../i18n/LocaleProvider'
 import { ui } from '../i18n/ui'
 import type { Lesson } from '../lessons/types'
 import { drawQuiz, usesPool } from '../quiz/draw'
-import type { Difficulty } from '../quiz/pool'
 import { createRng, randomSeed } from '../quiz/random'
 import { LessonNav } from './LessonNav'
 import { Quiz } from './Quiz'
-import { DifficultyChoice, NewQuestionsButton } from './QuizControls'
+import { NewQuestionsButton } from './QuizControls'
 
 /**
  * A lesson's quiz page (#/lesson/<id>/quiz). Each attempt is drawn from the lesson's examples,
- * its authored questions and, where the lesson uses it (usesPool), the whole-Quran pool at the
- * chosen difficulty; `seed` makes an attempt reproducible (tests), otherwise every visit and "New questions" is fresh.
+ * its authored questions and, where the lesson uses it (usesPool), the whole-Quran pool; `seed` makes an attempt reproducible (tests), otherwise every visit and "New questions" is fresh.
  */
 export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?: number }) {
   const { t } = useLocale()
   const pooled = usesPool(lesson)
   const pool = useQuizPool(pooled)
-  const [difficulty, setDifficulty] = useState<Difficulty>('easy')
   const [seed, setSeed] = useState(() => initialSeed ?? randomSeed())
 
   const questions = useMemo(
     () =>
       pooled && pool === undefined
         ? undefined
-        : drawQuiz({ lesson, difficulty, pool: pool ?? undefined, rng: createRng(seed) }),
-    [lesson, pooled, pool, difficulty, seed],
+        : drawQuiz({ lesson, pool: pool ?? undefined, rng: createRng(seed) }),
+    [lesson, pooled, pool, seed],
   )
 
   const newAttempt = () => {
@@ -46,16 +43,14 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
       )}
 
       <div className="quiz-controls">
-        {pooled && <DifficultyChoice value={difficulty} onChange={setDifficulty} />}
         <NewQuestionsButton onSeed={setSeed} />
       </div>
 
       {questions ? (
         <Quiz
-          key={`${difficulty}-${seed}`}
+          key={seed}
           questions={questions}
           lessonId={lesson.id}
-          difficulty={difficulty}
           // A lesson without focus rules has only its own questions: there is no other set to draw.
           onNewQuestions={lesson.focusRules.length > 0 ? newAttempt : undefined}
         />

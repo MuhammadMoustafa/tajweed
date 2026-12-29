@@ -46,21 +46,14 @@ test.describe('quiz page', () => {
     await expect(page.locator('.quiz-score')).toBeVisible()
   })
 
-  test('the difficulty selector changes the drawn questions', async ({ page }) => {
+  test('the quiz page has no difficulty selector, only New questions', async ({ page }) => {
     // The pool holds API rules and a few derived ones: an API rule's lesson always has verses.
     const custom: readonly string[] = CUSTOM_RULE_IDS
     const lesson = LESSONS.find((l) => l.focusRules.some((r) => !custom.includes(r)))!
     await page.goto(`/#/lesson/${lesson.id}/quiz`)
-    const verses = () =>
-      page.locator('.quiz-question[data-verse]').evaluateAll((els) => els.map((el) => el.getAttribute('data-verse')))
     await expect(page.locator('.quiz-question').first()).toBeVisible()
-    const easy = await verses()
-
-    const hard = page.locator('.difficulty [role="radio"]').nth(2)
-    await hard.click()
-    await expect(hard).toHaveAttribute('aria-checked', 'true')
-    // Tiers never share a verse for a rule, so the pool questions must change.
-    await expect.poll(verses).not.toEqual(easy)
+    await expect(page.locator('.quiz-choice')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /New questions/ })).toBeVisible()
   })
 })
 

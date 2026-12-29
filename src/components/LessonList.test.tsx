@@ -78,7 +78,7 @@ describe('LessonList', () => {
 
   it('keeps a lesson with a failed attempt plain, with the attempt on its card', () => {
     const lesson = LESSONS[0]
-    recordQuizAttempt(lesson.id, 'easy', [{ correct: false }])
+    recordQuizAttempt(lesson.id, [{ correct: false }])
     const { container } = renderList()
 
     const card = cardFor(container, lesson.id)
@@ -89,7 +89,7 @@ describe('LessonList', () => {
 
   it('gives a learned lesson the "learned" state even if it also has attempts, and moves "next" on', () => {
     const [first, second] = LESSONS
-    recordQuizAttempt(first.id, 'easy', [{ correct: true }])
+    recordQuizAttempt(first.id, [{ correct: true }])
     setLessonLearned(first.id, true)
     const { container } = renderList()
 

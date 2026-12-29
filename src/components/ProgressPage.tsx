@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { formatDate, type Bilingual, type Locale } from '../i18n/bilingual'
+import { formatDate, type Locale } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
 import { formatAttemptsCount, formatScore, ui } from '../i18n/ui'
 import { LESSONS, lessonTeaching } from '../lessons'
 import { bestAttempt, lastAttempt, REVIEW_ATTEMPTS_ID, useProgress, type QuizAttempt } from '../progress'
-import { DIFFICULTY_LABEL } from '../quiz/difficultyLabel'
 import { ALL_RULES } from '../tajweed/rules'
 
 /**
@@ -57,11 +56,11 @@ export function ProgressPage() {
                       <dl className="progress-lesson-scores">
                         <div>
                           <dt>{t(ui.bestScore)}</dt>
-                          <dd>{scoreLine(locale, t, best)}</dd>
+                          <dd>{scoreLine(locale, best)}</dd>
                         </div>
                         <div>
                           <dt>{t(ui.lastScore)}</dt>
-                          <dd>{scoreLine(locale, t, last)}</dd>
+                          <dd>{scoreLine(locale, last)}</dd>
                         </div>
                       </dl>
                     )}
@@ -116,8 +115,8 @@ export function ProgressPage() {
   )
 }
 
-/** "6/8 (Easy, Jan 5, 2026)" / "٦/٨ (سهل، ٥ يناير ٢٠٢٦)" for a best/last attempt row. Reuses
+/** "6/8 (Jan 5, 2026)" / "٦/٨ (٥ يناير ٢٠٢٦)" for a best/last attempt row. Reuses
  *  formatScore (src/i18n/ui.ts), the same score formatting the lesson card's grade panel uses. */
-function scoreLine(locale: Locale, t: (text: Bilingual) => string, attempt: QuizAttempt): string {
-  return `${formatScore(locale, attempt.score)} (${t(DIFFICULTY_LABEL[attempt.difficulty])}, ${formatDate(locale, attempt.date)})`
+function scoreLine(locale: Locale, attempt: QuizAttempt): string {
+  return `${formatScore(locale, attempt.score)} (${formatDate(locale, attempt.date)})`
 }

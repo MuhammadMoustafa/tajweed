@@ -29,18 +29,18 @@ describe('ProgressPage', () => {
   })
 
   it('shows the accuracy by rule of a full review alone, linking heavy letters to their lesson', () => {
-    recordQuizAttempt('review', 'easy', [{ rule: 'tafkheem', correct: false }])
+    recordQuizAttempt('review', [{ rule: 'tafkheem', correct: false }])
     const { container, screen } = renderPage()
     expect(container.querySelector('.rule-accuracy-row a')).toHaveAttribute('href', '#/lesson/heavy-light')
     expect(screen.getByRole('button', { name: 'Reset progress' })).toBeInTheDocument()
   })
 
   it('shows a lesson\'s attempt count and best/last score once it has attempts', () => {
-    recordQuizAttempt('qalqalah', 'easy', [
+    recordQuizAttempt('qalqalah', [
       { rule: 'qalaqah', correct: true },
       { rule: 'qalaqah', correct: false },
     ])
-    recordQuizAttempt('qalqalah', 'hard', [
+    recordQuizAttempt('qalqalah', [
       { rule: 'qalaqah', correct: true },
       { rule: 'qalaqah', correct: true },
     ])
@@ -64,11 +64,11 @@ describe('ProgressPage', () => {
 
   it('lists rule accuracy weakest first, linking each rule to the lesson that teaches it', () => {
     // qalaqah: 1/2 (50%), madda_normal: 0/1 (0%) — madda_normal is weaker and must come first.
-    recordQuizAttempt('qalqalah', 'easy', [
+    recordQuizAttempt('qalqalah', [
       { rule: 'qalaqah', correct: true },
       { rule: 'qalaqah', correct: false },
     ])
-    recordQuizAttempt('natural-madd', 'easy', [{ rule: 'madda_normal', correct: false }])
+    recordQuizAttempt('natural-madd', [{ rule: 'madda_normal', correct: false }])
     const { container } = renderPage()
 
     const rows = container.querySelectorAll('.rule-accuracy-row')
@@ -82,7 +82,7 @@ describe('ProgressPage', () => {
 
   it('resets all progress only after confirming', () => {
     setLessonLearned('qalqalah', true)
-    recordQuizAttempt('qalqalah', 'easy', [{ correct: true }])
+    recordQuizAttempt('qalqalah', [{ correct: true }])
     const { screen } = renderPage()
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset progress' }))

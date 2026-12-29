@@ -21,7 +21,7 @@ describe('2026-10-01 review: progress boundaries', () => {
     localStorage.setItem('tajweed.progress.attempts', JSON.stringify({
       version: 1,
       attempts: { qalqalah: [{
-        date: '2026-10-01T00:00:00.000Z', difficulty: 'easy',
+        date: '2026-10-01T00:00:00.000Z',
         score: { correct: 1, total: 1 }, results: [{ rule: 'unknown-rule', correct: true }],
       }] },
     }))
@@ -33,7 +33,7 @@ describe('2026-10-01 review: progress boundaries', () => {
     localStorage.setItem('tajweed.progress.attempts', JSON.stringify({
       version: 1,
       attempts: { qalqalah: [{
-        date: 'invalid-date', difficulty: 'easy',
+        date: 'invalid-date',
         score: { correct: -1, total: 0 }, results: [{ correct: true }],
       }] },
     }))
@@ -43,7 +43,7 @@ describe('2026-10-01 review: progress boundaries', () => {
 
   it('R2: reset stays cleared in memory when storage removal fails', async () => {
     const progress = await import('./progress')
-    progress.recordQuizAttempt('qalqalah', 'easy', [{ correct: true }])
+    progress.recordQuizAttempt('qalqalah', [{ correct: true }])
     vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => { throw new Error('blocked') })
     progress.resetAllProgress()
     expect({
