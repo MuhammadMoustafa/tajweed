@@ -41,7 +41,7 @@ export function QuizPage({ lesson, seed: initialSeed }: { lesson: Lesson; seed?:
         {t(ui.backToLesson)}
       </a>
       <h2>{t(lesson.title)}</h2>
-      {(pooled || lesson.quizOnItsSurahs) && (
+      {lesson.focusRules.length > 0 && (
         <p className="summary">{t(lesson.quizOnItsSurahs ? ui.quizSurahScope : ui.quizScope)}</p>
       )}
 

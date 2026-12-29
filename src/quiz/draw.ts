@@ -38,13 +38,10 @@ export interface DrawnRuleQuestion extends VerseSource {
 /** One question of an attempt, ready to render: generated, or one of the lesson's authored ones. */
 export type DrawnQuestion = DrawnTapQuestion | DrawnRuleQuestion | QuizChoiceQuestion
 
-/** Questions per attempt, when there is enough material. */
+/** Most questions per attempt: a lesson with less material of its own asks fewer. */
 export const QUIZ_LENGTH = 8
 const MAX_AUTHORED = 2
 const MAX_FROM_EXAMPLES = 2
-/** Review questions on earlier lessons' rules, and the own questions a quiz needs before any. */
-export const MAX_EARLIER = 2
-export const MIN_OWN_FOR_EARLIER = 4
 const MAX_OPTIONS = 4
 
 type WeightRule = 'tafkheem' | 'tarqeeq'
@@ -86,7 +83,8 @@ const weightTaught = (lesson: Lesson, lessons: readonly Lesson[]) =>
   WEIGHT_LESSONS.includes(lesson.id) || lessons.some((l) => WEIGHT_LESSONS.includes(l.id) && l.order < lesson.order)
 
 /**
- * Rules a lesson's quiz may ask about: the focus rules of every lesson up to it in `order`. A
+ * Rules a lesson's learner has met: the focus rules of every lesson up to it in `order`, which
+ * "which rule?" may offer as options (a quiz asks only about the lesson's own focus rules). A
  * lesson without focus rules (e.g. makharij) gets none — only its authored questions.
  */
 export function taughtRules(lesson: Lesson, lessons: readonly Lesson[] = LESSONS): RuleId[] {
@@ -95,9 +93,12 @@ export function taughtRules(lesson: Lesson, lessons: readonly Lesson[] = LESSONS
   return [...new Set([...lesson.focusRules, ...rules])]
 }
 
+/** The lesson's own rules the pool can be asked about: heavy and light only in a WEIGHT_LESSONS one. */
+const poolRules = (lesson: Lesson): RuleId[] =>
+  lesson.focusRules.filter((rule) => isPoolRule(rule) && (!isWeightRule(rule) || WEIGHT_LESSONS.includes(lesson.id)))
+
 /** Whether a lesson's quiz draws verses from the whole-Quran pool, and so has a difficulty level. */
-export const usesPool = (lesson: Lesson, lessons: readonly Lesson[] = LESSONS): boolean =>
-  !lesson.quizOnItsSurahs && taughtRules(lesson, lessons).length > 0
+export const usesPool = (lesson: Lesson): boolean => !lesson.quizOnItsSurahs && poolRules(lesson).length > 0
 
 /**
  * Options for "which rule?" on a `rule` letter: the rule, then its look-alikes (confusableRules)
@@ -230,15 +231,14 @@ function nearestTiers(difficulty: Difficulty): Difficulty[] {
 const questionKey = (q: DrawnQuestion) => (q.kind === 'choice' ? undefined : `${q.verseKey}|${q.kind === 'tap' ? q.rule : q.options[q.correctIndex]}`)
 
 /**
- * One quiz attempt for `lesson`, about QUIZ_LENGTH questions. Its own come first: up to
- * MAX_AUTHORED authored ones, up to MAX_FROM_EXAMPLES from its examples, then verses from `pool`
- * at `difficulty` for its own rules, and more examples and authored ones if the pool has too few.
- * A lesson with MIN_OWN_FOR_EARLIER of its own also reviews up to MAX_EARLIER earlier rules from
- * the pool; no quiz is filled up with other lessons' rules. A lesson without focus rules gets all
- * its authored questions and nothing else; one with `quizOnItsSurahs` gets nothing from the pool
- * (so no review either), and may come up short. An ayah is asked about twice only when the lesson's
- * own material has no other left. All randomness comes from `rng`, so a seed reproduces
- * the attempt.
+ * One quiz attempt for `lesson`: up to QUIZ_LENGTH questions, all its own and no two the same (a
+ * verse and rule, or an authored one). First up to MAX_AUTHORED authored ones, up to
+ * MAX_FROM_EXAMPLES from its examples, then verses from `pool` at `difficulty` for its own rules,
+ * and more examples and authored ones if the pool has too few. It comes up short rather than ask
+ * about an earlier lesson's rule. A lesson without focus rules gets all its authored questions and
+ * nothing else; one with `quizOnItsSurahs` gets nothing from the pool. An ayah is asked about twice
+ * (for another rule) only when the lesson has no other left. All randomness comes from `rng`, so a
+ * seed reproduces the attempt.
  */
 export function drawQuiz({
   lesson,
@@ -254,16 +254,29 @@ export function drawQuiz({
   rng: Rng
   lessons?: readonly Lesson[]
 }): DrawnQuestion[] {
-  const weightKnown = weightTaught(lesson, lessons)
-  const weight: WeightScope = { taught: weightKnown, letter: ONE_LETTER_LESSONS[lesson.id] }
+  const weight: WeightScope = { taught: weightTaught(lesson, lessons), letter: ONE_LETTER_LESSONS[lesson.id] }
   const authored = (lesson.quiz ?? []).map((q) => resolveAuthored(q, weight)).filter((q) => q !== undefined)
   const taught = taughtRules(lesson, lessons)
   if (taught.length === 0) return authored
 
-  const shuffled = shuffle(authored, rng)
-  const pickedAuthored = shuffled.slice(0, MAX_AUTHORED)
-  const asked = new Set(pickedAuthored.map(questionKey).filter((k) => k !== undefined))
-  const verses = new Set<VerseKey>(pickedAuthored.flatMap((q) => (q.kind === 'choice' ? [] : [q.verseKey])))
+  const unpicked = shuffle(authored, rng)
+  const pickedAuthored: DrawnQuestion[] = []
+  const asked = new Set<string>()
+  const verses = new Set<VerseKey>()
+  const addAuthored = (limit: number) => {
+    while (pickedAuthored.length < limit && unpicked.length > 0) {
+      const q = unpicked.shift()!
+      const key = questionKey(q)
+      // An example may have asked a tap question's verse and rule already.
+      if (key !== undefined && asked.has(key)) continue
+      if (q.kind !== 'choice') {
+        asked.add(key!)
+        verses.add(q.verseKey)
+      }
+      pickedAuthored.push(q)
+    }
+  }
+  addAuthored(MAX_AUTHORED)
   // Questions on an ayah already asked about, held back until nothing else is left.
   const repeats: { out: DrawnQuestion[]; source: VerseSource; rule: RuleId }[] = []
   let prefer: 'tap' | 'rule' = 'tap'
@@ -294,54 +307,36 @@ export function drawQuiz({
     }
   }
 
-  const drawPool = usesPool(lesson, lessons) ? pool : undefined
+  const drawPool = usesPool(lesson) ? pool : undefined
 
-  // Rules the pool can ask this learner about, with their verses at this difficulty, shuffled.
+  // The lesson's own rules the pool can ask, with their verses at this difficulty, shuffled.
   const remaining = new Map(
-    taught
-      .filter((rule) => drawPool && (weightKnown || !WEIGHT_RULES.includes(rule)) && tierKeys(drawPool, rule, difficulty).length > 0)
+    poolRules(lesson)
+      .filter((rule) => drawPool && tierKeys(drawPool, rule, difficulty).length > 0)
       .map((rule) => [rule, shuffle(tierKeys(drawPool!, rule, difficulty), rng)]),
   )
-  const available = [...remaining.keys()]
-  const current = available.filter(
-    (rule) => lesson.focusRules.includes(rule) && (!WEIGHT_RULES.includes(rule) || WEIGHT_LESSONS.includes(lesson.id)),
-  )
-  const earlier = available.filter((rule) => !lesson.focusRules.includes(rule))
-  const addFromPool = (out: DrawnQuestion[], rules: readonly RuleId[], limit: number) => {
-    while (out.length < limit) {
-      const candidates = rules.filter((rule) => remaining.get(rule)!.length > 0)
+  const fromPool: DrawnQuestion[] = []
+  const addFromPool = (limit: number) => {
+    while (fromPool.length < limit) {
+      const candidates = [...remaining.keys()].filter((rule) => remaining.get(rule)!.length > 0)
       if (candidates.length === 0) return
       const rule = pick(candidates, rng)
       const verseKey = remaining.get(rule)!.shift()!
-      add(out, { verseKey, markup: drawPool!.verses[verseKey] }, rule)
+      add(fromPool, { verseKey, markup: drawPool!.verses[verseKey] }, rule)
     }
   }
 
-  addExamples(MAX_FROM_EXAMPLES)
-  const fromPool: DrawnQuestion[] = []
-  addFromPool(fromPool, current, QUIZ_LENGTH - MAX_EARLIER - pickedAuthored.length - fromExamples.length)
-  addExamples(QUIZ_LENGTH - MAX_EARLIER - pickedAuthored.length - fromPool.length)
   const own = () => fromExamples.length + fromPool.length + pickedAuthored.length
-  // An example may have asked a tap question's verse and rule already.
-  const spare = shuffled.slice(MAX_AUTHORED).filter((q) => !asked.has(questionKey(q) ?? ''))
-  pickedAuthored.push(...spare.slice(0, Math.max(0, QUIZ_LENGTH - MAX_EARLIER - own())))
-  // Only the lesson's own questions are held back to repeat: review verses are plentiful.
-  const addRepeats = (target: number) => {
-    while (own() < target && repeats.length > 0) {
-      const { out, source, rule } = repeats.shift()!
-      add(out, source, rule, true)
-    }
+  addExamples(MAX_FROM_EXAMPLES)
+  addFromPool(QUIZ_LENGTH - pickedAuthored.length - fromExamples.length)
+  addExamples(QUIZ_LENGTH - pickedAuthored.length - fromPool.length)
+  addAuthored(QUIZ_LENGTH - fromExamples.length - fromPool.length)
+  while (own() < QUIZ_LENGTH && repeats.length > 0) {
+    const { out, source, rule } = repeats.shift()!
+    add(out, source, rule, true)
   }
-  addRepeats(QUIZ_LENGTH - MAX_EARLIER)
 
-  const review: DrawnQuestion[] = []
-  if (own() >= MIN_OWN_FOR_EARLIER) addFromPool(review, earlier, MAX_EARLIER)
-  // Room the review did not take goes back to the lesson's own rules.
-  addFromPool(fromPool, current, fromPool.length + QUIZ_LENGTH - own() - review.length)
-  addExamples(fromExamples.length + QUIZ_LENGTH - own() - review.length)
-  addRepeats(QUIZ_LENGTH - review.length)
-
-  return [...fromExamples, ...fromPool, ...review, ...pickedAuthored]
+  return [...fromExamples, ...fromPool, ...pickedAuthored]
 }
 
 /** Questions in a full review, when there is enough material: about two quizzes' worth, so that

@@ -12,8 +12,6 @@ import {
   drawReview,
   REVIEW_LENGTH,
   REVIEW_MAX_AUTHORED,
-  MAX_EARLIER,
-  MIN_OWN_FOR_EARLIER,
   questionFor,
   QUIZ_LENGTH,
   ruleOptions,
@@ -22,7 +20,7 @@ import {
 } from './draw'
 import { DIFFICULTIES, type Difficulty, type QuizPool } from './pool'
 import { createRng } from './random'
-import { allExamples, findLesson, LESSONS, WEIGHT_LESSONS } from '../lessons'
+import { allExamples, findLesson, LESSONS } from '../lessons'
 import { derivedMarks, isDerivedRule } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { writesLetter } from '../tajweed/letters'
@@ -156,10 +154,9 @@ describe('drawQuiz', () => {
     expect(draw(makharij, 'hard', 1)).toEqual(makharij.quiz)
   })
 
-  it.each(['easy', 'medium', 'hard'] as const)('draws a full %s attempt about taught rules only', (difficulty) => {
-    // Natural madd has no tap question, so it needs the earlier rules to choose between.
+  it.each(['easy', 'medium', 'hard'] as const)('draws a full %s attempt about its own rules only', (difficulty) => {
+    // Natural madd has no tap question, so it needs the earlier rules as wrong options.
     for (const [lesson, lessons] of [[qalqalah, LESSONS_HERE], [naturalMadd, LESSONS]] as const) {
-      const taught = taughtRules(lesson, lessons)
       for (const seed of SEEDS) {
         const questions = drawQuiz({ lesson, difficulty, pool, rng: createRng(seed), lessons })
         expect(questions).toHaveLength(QUIZ_LENGTH)
@@ -170,7 +167,7 @@ describe('drawQuiz', () => {
             continue
           }
           const rule = ruleOf(q)!
-          expect(taught).toContain(rule)
+          expect(lesson.focusRules).toContain(rule)
           expect(asked.has(`${q.verseKey}|${rule}`)).toBe(false)
           asked.add(`${q.verseKey}|${rule}`)
           if (q.kind === 'tap') expect(tapCorrectIndices(q.markup, q.rule, q.marks).length).toBeGreaterThan(0)
@@ -196,11 +193,10 @@ describe('drawQuiz', () => {
     }
   })
 
-  it('asks mostly about the lesson’s own rule, and reviews earlier ones', () => {
-    const rules = SEEDS.flatMap((seed) => draw(qalqalah, 'medium', seed).map(ruleOf)).filter(Boolean)
-    const own = rules.filter((r) => r === 'qalaqah').length
-    expect(own).toBeGreaterThan(rules.length / 2)
-    expect(rules).toContain('madda_normal')
+  it('offers an earlier lesson’s rule only as a wrong option', () => {
+    const questions = SEEDS.flatMap((seed) => draw(qalqalah, 'medium', seed))
+    expect(questions.map(ruleOf).filter(Boolean)).not.toContain('madda_normal')
+    expect(questions.flatMap((q) => (q.kind === 'rule' ? q.options : []))).toContain('madda_normal')
   })
 
   it('mixes tap and "which rule?" questions once two rules are taught', () => {
@@ -224,29 +220,27 @@ describe('drawQuiz', () => {
 })
 
 describe('drawQuiz over every lesson', () => {
-  const taughtByPool = (lesson: Lesson, rule: RuleId) =>
-    lesson.focusRules.includes(rule) && (!['tafkheem', 'tarqeeq'].includes(rule) || WEIGHT_LESSONS.includes(lesson.id))
+  // What is asked: an authored question itself, else the verse and the rule or letters asked about.
+  const askedSpan = (q: DrawnQuestion) =>
+    q.kind === 'choice' ? q.prompt.en : `${q.verseKey}|${q.kind === 'tap' ? q.rule : q.letters.join(',')}`
 
   it.each(LESSONS.filter((l) => l.focusRules.length > 0).map((l) => [l.id, l] as const))(
-    '%s: mostly its own questions, never more than two from earlier lessons',
+    '%s: only its own rules, and no question twice',
     (_, lesson) => {
-      const examples = new Set<string>(allExamples(lesson).map((e) => e.verseKey))
       for (const difficulty of DIFFICULTIES) {
         for (const seed of SEEDS) {
           const questions = drawQuiz({ lesson, difficulty, pool, rng: createRng(seed) })
           expect(questions.length).toBeGreaterThan(0)
           expect(questions.length).toBeLessThanOrEqual(QUIZ_LENGTH)
-          // Own: authored, on the lesson's examples, or from the pool for a rule the lesson teaches.
-          const earlier = questions.filter(
-            (q) => q.kind !== 'choice' && !examples.has(q.verseKey) && !(lesson.quiz ?? []).some((a) => a.kind === 'tap' && a.verseKey === q.verseKey) && !taughtByPool(lesson, ruleOf(q)!),
-          )
-          const own = questions.length - earlier.length
-          expect(earlier.length, `${difficulty} ${seed}`).toBeLessThanOrEqual(MAX_EARLIER)
-          if (earlier.length > 0) expect(own).toBeGreaterThanOrEqual(MIN_OWN_FOR_EARLIER)
+          const spans = questions.map(askedSpan)
+          expect(spans, `${difficulty} ${seed}`).toEqual([...new Set(spans)])
+          const rules = questions.flatMap((q) => (q.kind === 'choice' ? [] : [`${q.verseKey}|${ruleOf(q)}`]))
+          expect(rules, `${difficulty} ${seed}`).toEqual([...new Set(rules)])
 
           for (const q of questions) {
             if (q.kind === 'choice') continue
             const rule = ruleOf(q)!
+            expect(lesson.focusRules, `${difficulty} ${seed}`).toContain(rule)
             // A tap answer is every letter of a derived rule in the verse.
             if (q.kind === 'tap' && isDerivedRule(rule) && lesson.id !== 'ra') expect(q.marks).toEqual(derivedMarks(q.markup, rule))
             if (q.kind === 'rule' && (rule === 'tafkheem' || rule === 'tarqeeq'))

@@ -88,8 +88,8 @@ export const ui = {
   shortRef: { ar: '{surah} {ayah}', en: '{surah} {ayah}' },
   backToLesson: { ar: 'العودة إلى الدرس', en: 'Back to the lesson' },
   quizScope: {
-    ar: 'أسئلة في أحكام هذا الدرس، من أمثلته ومن آيات القرآن، وقد يُضاف إليها سؤال أو سؤالان من دروس سابقة.',
-    en: 'Questions on this lesson’s rules, from its examples and from ayat of the Quran, with at most two from earlier lessons.',
+    ar: 'أسئلة في أحكام هذا الدرس وحده، من أمثلته ومن آيات القرآن.',
+    en: 'Questions on this lesson’s rules only, from its examples and from ayat of the Quran.',
   },
   quizSurahScope: {
     ar: 'أسئلة في آيات سور هذا الدرس وحدها.',
