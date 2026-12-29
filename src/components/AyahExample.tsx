@@ -138,6 +138,11 @@ export function AyahExample({ example, highlight }: Props) {
           </span>
         )}
         <span>{t(example.note)}</span>
+        {example.points?.map((point, i) => (
+          <span key={i} className="example-point">
+            <strong>{t(point.label)}</strong> {t(point.text)}
+          </span>
+        ))}
       </figcaption>
       {excerpt !== undefined && (
         <button type="button" className="verse-toggle" aria-expanded={expanded} onClick={toggleExpanded}>

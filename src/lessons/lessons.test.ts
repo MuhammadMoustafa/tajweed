@@ -32,9 +32,19 @@ describe('lessons', () => {
       lesson.sections.forEach((s, i) => {
         if (s.heading) expectBothLanguages(s.heading, `${id}.sections[${i}].heading`)
         if (s.body) expectBothLanguages(s.body, `${id}.sections[${i}].body`)
+        s.spellings?.forEach((letter, j) => {
+          expectBothLanguages(letter.name, `${id}.sections[${i}].spellings[${j}].name`)
+          expectBothLanguages(letter.note, `${id}.sections[${i}].spellings[${j}].note`)
+        })
         if (s.check !== undefined) expect(lesson.quiz?.[s.check]?.kind, `${id}.sections[${i}].check`).toBe('choice')
       })
-      allExamples(lesson).forEach((e) => expectBothLanguages(e.note, `${id} example ${e.verseKey}`))
+      allExamples(lesson).forEach((e) => {
+        expectBothLanguages(e.note, `${id} example ${e.verseKey}`)
+        e.points?.forEach((point, i) => {
+          expectBothLanguages(point.label, `${id} example ${e.verseKey}.points[${i}].label`)
+          expectBothLanguages(point.text, `${id} example ${e.verseKey}.points[${i}].text`)
+        })
+      })
       for (const text of MATN_IDS) {
         const coverage = lesson.mutoon?.[text]
         if (!coverage || coverage === 'not-covered') continue

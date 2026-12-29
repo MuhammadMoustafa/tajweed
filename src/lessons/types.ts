@@ -17,6 +17,8 @@ export type WordKey = `${number}:${number}:${number}`
 export interface LessonExample {
   verseKey: VerseKey
   note: Bilingual
+  /** Named verdicts listed under the note, e.g. one per letter name of an opening. */
+  points?: { label: Bilingual; text: Bilingual }[]
   /** Hand-placed highlights for rules the API markup doesn't tag; see src/tajweed/marks.ts. */
   marks?: Mark[]
   /**
@@ -66,9 +68,21 @@ export interface DecisionTree {
   }
 }
 
+/** A disjointed letter's spoken name, spelled out one box per letter (LetterSpellings). */
+export interface LetterSpelling {
+  name: Bilingual
+  /** The name's Arabic letters, in reading order. Letter names, not Quran text. */
+  letters: string[]
+  /** Index in `letters` of the madd letter that takes the necessary madd, if the name has one. */
+  madd?: number
+  note: Bilingual
+}
+
 export interface LessonSection {
   heading?: Bilingual
   body?: Bilingual
+  /** Letter names spelled out under the section's text. */
+  spellings?: LetterSpelling[]
   /** A clip played under this section, e.g. one makharij area per section. */
   animation?: AnimationId
   /** A decision tree shown under the section's text, as a summary and as a walk-through quiz. */

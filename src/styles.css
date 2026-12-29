@@ -1962,6 +1962,43 @@ main {
   margin-block-end: 0.75rem;
 }
 
+.example-point {
+  flex-basis: 100%;
+  color: var(--text);
+}
+
+/* Letter names spelled out (LessonSection.spellings): the name, a box per letter, then what it means. */
+.spellings {
+  list-style: none;
+  padding: 0;
+}
+
+.spellings li {
+  display: grid;
+  grid-template-columns: 3.5rem auto;
+  justify-content: start;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-block-end: 0.5rem;
+}
+
+.spelling-letters {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.spelling-letters span {
+  min-width: 2.25rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.spellings small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
 /* A section with its own colors shows a detail of the writing: large enough to see a small letter. */
 .writing-detail .quran {
   font-size: 2.5rem;

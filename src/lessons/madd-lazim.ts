@@ -50,16 +50,94 @@ export const maddLazim: Lesson = {
     {
       heading: { ar: 'المدّ اللازم الحرفي وحروفه', en: 'Harfi necessary madd and its letters' },
       body: {
-        ar: 'ثمانية من حروف الهجاء المقطَّعة أسماؤها على ثلاثة أحرف بحرف مدّ في الوسط، يجمعها قولهم «نقص عسلكم»: ن، ق، ص، ع، س، ل، ك، م. كلّها تُمدّ مدًا لازمًا حرفيًا (٦ حركات) إذا وقعت في أوائل السور، إلا العين ففيها للقرّاء وجهان (منهم من يمدّها أربع حركات لا ست)؛ وهذا تفصيل لا يُطال فيه هنا. أما بقية الفواتح فلا مدّ لازم فيها: (ح، ي، ط، ه، ر) أسماؤها على حرفين، والألف اسمها على ثلاثة أحرف ليس في وسطها حرف مدّ.',
-        en: 'Eight of the disjointed letters have three-letter spoken names with a madd letter in the middle, gathered in the phrase «نقص عسلكم» — ن، ق، ص، ع، س، ل، ك، م. Each one is stretched a necessary harfi madd (6 counts) when it opens a surah, except ʿayn (ع), where reciters differ — some give it only four counts instead of six; that detail is not pursued further here. The other opening letters carry no necessary madd: ح، ي، ط، ه، ر have two-letter names, and alif’s name has three letters but no madd letter in the middle.',
+        ar: 'ثمانية من الحروف المقطَّعة أسماؤها على ثلاثة أحرف بحرف مدّ في الوسط، يجمعها قولهم «نقص عسلكم»: ن، ق، ص، ع، س، ل، ك، م. كلّها تُمدّ مدًا لازمًا حرفيًا (٦ حركات) إذا وقعت في أوائل السور، إلا العين ففيها للقرّاء وجهان (منهم من يمدّها أربع حركات لا ست)؛ وهذا تفصيل لا يُطال فيه هنا. أما بقية حروف الفواتح فلا مدّ لازم فيها: ح، ي، ط، ه، ر أسماؤها على حرفين، والألف كما يأتي.',
+        en: 'Eight of the disjointed letters have three-letter spoken names with a madd letter in the middle, gathered in the phrase «نقص عسلكم», that is, the letters ن، ق، ص، ع، س، ل، ك، م. Each one is stretched a necessary harfi madd (6 counts) when it opens a surah, except ʿayn (ع), where reciters differ — some give it only four counts instead of six; that detail is not pursued further here. The other opening letters carry no necessary madd: ح، ي، ط، ه، ر have two-letter names, and alif is shown below.',
       },
+    },
+    {
+      heading: { ar: 'ما معنى «اسمه على ثلاثة أحرف»؟', en: 'What does “a three-letter name” mean?' },
+      body: {
+        ar: 'الحرف المقطَّع لا يُقرأ بصوته، بل يُقرأ باسمه. فإذا تهجّيتَ الاسم عددتَ حروفه.',
+        en: 'A disjointed letter is not read by its sound but by its name. Spell the name out and you can count its letters.',
+      },
+      spellings: [
+        {
+          name: { ar: 'لام', en: 'Lam' },
+          letters: ['ل', 'ا', 'م'],
+          madd: 1,
+          note: {
+            ar: 'ثلاثة أحرف، وأوسطها حرف مدّ: يُمدّ ست حركات.',
+            en: 'Three letters, with a madd letter in the middle: held six counts.',
+          },
+        },
+        {
+          name: { ar: 'نون', en: 'Noon' },
+          letters: ['ن', 'و', 'ن'],
+          madd: 1,
+          note: {
+            ar: 'ثلاثة أحرف، وأوسطها حرف مدّ: يُمدّ ست حركات.',
+            en: 'Three letters, with a madd letter in the middle: held six counts.',
+          },
+        },
+        {
+          name: { ar: 'حا', en: 'Ha' },
+          letters: ['ح', 'ا'],
+          note: {
+            ar: 'حرفان فقط، ولا سكون بعد المدّ: مدّ طبيعي، حركتان.',
+            en: 'Only two letters, with no sukun after the madd letter: natural madd, two counts.',
+          },
+        },
+        {
+          name: { ar: 'ألف', en: 'Alif' },
+          letters: ['أ', 'ل', 'ف'],
+          note: {
+            ar: 'ثلاثة أحرف، لكن ليس أوسطها حرف مدّ: لا مدّ فيه.',
+            en: 'Three letters, but the middle one is not a madd letter: no madd.',
+          },
+        },
+      ],
+    },
+    {
+      heading: { ar: 'المثقَّل والمخفَّف بالمثال', en: 'Muthaqqal and mukhaffaf by example' },
       examples: [
         {
           verseKey: '2:1',
           note: {
-            ar: 'مدّ لازم حرفيّ: هذه فاتحة السورة بحروف مقطَّعة. الحرف الأول ألف لا مدّ فيه. أما اللام فاسمها «لام» بمدّ لازم حرفيّ مثقَّل، لأن الميم الساكنة في آخر اسمها تُدغم في الميم التي يبدأ بها اسم «ميم» بعدها. والميم اسمها «ميم» بمدّ لازم حرفيّ مخفَّف (سكونها العادي في آخر اسمها).',
-            en: 'Harfi necessary madd: this is the surah\'s opening, in disjointed letters. The first, alif, carries no madd. Lam\'s spoken name, لَام /laːm/, is a muthaqqal harfi necessary madd, because the sakin meem that ends its name merges into the meem that starts the next letter’s name, مِيم /miːm/. Meem\'s spoken name, مِيم /miːm/, is a mukhaffaf harfi necessary madd (a plain sukun ends its name).',
+            ar: 'فاتحة سورة البقرة بحروف مقطَّعة، والمدّ اللازم في اسمَي الحرفين الثاني والثالث.',
+            en: 'The disjointed letters that open al-Baqarah: the second and third names carry necessary madd.',
           },
+          points: [
+            {
+              label: { ar: 'لام: مثقَّل.', en: 'Lam: muthaqqal.' },
+              text: {
+                ar: 'آخر «لام» ميم ساكنة، وبعدها ميم أول «ميم»، فتُدغم فيها وتُشدَّد.',
+                en: 'The name lam ends in a sakin meem, and the name meem starts with a meem, so the two merge into one doubled meem.',
+              },
+            },
+            {
+              label: { ar: 'ميم: مخفَّف.', en: 'Meem: mukhaffaf.' },
+              text: {
+                ar: 'آخر «ميم» ميم ساكنة لا تُدغم في شيء بعدها.',
+                en: 'The name meem ends in a sakin meem that merges into nothing after it.',
+              },
+            },
+          ],
+        },
+        {
+          verseKey: '68:1',
+          note: {
+            ar: 'فاتحة سورة القلم بحرف مقطَّع واحد.',
+            en: 'Surah al-Qalam opens with a single disjointed letter.',
+          },
+          points: [
+            {
+              label: { ar: 'نون: مخفَّف.', en: 'Noon: mukhaffaf.' },
+              text: {
+                ar: 'بعد الواو المدّية نون ساكنة بلا إدغام في الواو التي بعدها (رواية حفص من الشاطبية).',
+                en: 'After the madd waw comes a sakin noon, which does not merge into the waw that follows (Hafs by way of the Shatibiyyah).',
+              },
+            },
+          ],
         },
       ],
     },

@@ -2798,6 +2798,27 @@
         ]
       ]
     },
+    "68:1": {
+      "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/068001.mp3",
+      "spans": [
+        [
+          600,
+          3750
+        ],
+        [
+          5550,
+          7170
+        ],
+        [
+          7180,
+          8380
+        ],
+        [
+          8390,
+          11420
+        ]
+      ]
+    },
     "69:8": {
       "url": "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/069008.mp3",
       "spans": [
