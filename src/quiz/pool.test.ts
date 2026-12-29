@@ -3,6 +3,7 @@ import { compareVerseKeys } from '../data/quran'
 import quran from '../data/quran.json'
 import committedPool from '../data/quiz-pool.json'
 import type { RuleId } from '../tajweed/rules'
+import { askedMarkup } from '../tajweed/derived'
 import { buildQuizPool, isPoolRule, POOL_DERIVED_RULES, TIER_ORDER, tierOf, verseRuleStats, type PoolRuleId, type QuizPool, type VerseRuleStats } from './pool'
 
 // Fixture: the lesson verses in quran.json — real API markup, never typed by hand.
@@ -24,8 +25,9 @@ function expectConsistent(pool: QuizPool) {
   for (const [rule, keys] of Object.entries(pool.rules)) {
     if (!isPoolRule(rule as RuleId)) throw new Error(`not a pool rule: ${rule}`)
     const tiers = keys.map((key) => {
-      const markup = pool.verses[key]
-      expect(markup, `${rule} ${key}`).toBeDefined()
+      const verse = pool.verses[key]
+      expect(verse, `${rule} ${key}`).toBeDefined()
+      const markup = askedMarkup(rule as PoolRuleId, key, verse, (next) => pool.verses[next])
       const s = verseRuleStats(markup, rule as PoolRuleId)
       const tier = s && tierOf(s, rule as PoolRuleId)
       expect(tier, `${rule} ${key}`).toBeDefined()

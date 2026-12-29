@@ -251,9 +251,23 @@ export function parseSurahNames(body: unknown): Record<number, { ar: string; en:
   return names
 }
 
-/** Surah number → its name in both languages, for all 114 (throws on anything else). */
-export async function fetchSurahNames(): Promise<Record<number, { ar: string; en: string }>> {
-  return fetchJson(CHAPTERS_API, parseSurahNames)
+/** Surah number → its number of ayat, from the same `/chapters` response as parseSurahNames. */
+export function parseAyahCounts(body: unknown): Record<number, number> {
+  const chapters = array(record(body, 'response').chapters, 'chapters')
+  return Object.fromEntries(
+    chapters.map((c, i) => {
+      const { id, verses_count: count } = record(c, `chapters[${i}]`)
+      if (typeof count !== 'number' || !Number.isInteger(count) || count < 1) {
+        throw new Error(`chapter ${show(id)} verses_count is not a positive whole number: ${show(count)}`)
+      }
+      return [id as number, count]
+    }),
+  )
+}
+
+/** Every surah's name (both languages) and number of ayat, for all 114 (throws on anything else). */
+export async function fetchSurahs(): Promise<{ names: Record<number, { ar: string; en: string }>; ayahCounts: Record<number, number> }> {
+  return fetchJson(CHAPTERS_API, (body) => ({ names: parseSurahNames(body), ayahCounts: parseAyahCounts(body) }))
 }
 
 // --- the whole refresh ----------------------------------------------------------------------
@@ -277,6 +291,9 @@ export async function refreshQuranData(options: {
   wordKeys: (verses: Readonly<Record<string, string>>) => readonly WordKey[]
   /** The verses whose every word's timing is stored, for the full-ayah view (`ayahs`). */
   ayahKeys?: readonly string[]
+  /** Further verses, named from those just downloaded (the next ayah a question runs on into); a
+   *  key past its surah's last ayah is skipped. */
+  moreVerseKeys?: (verses: Readonly<Record<string, string>>) => readonly string[]
   recitationId: number
   outputs: QuranOutputs
   fs?: StagingFs
@@ -305,15 +322,24 @@ export async function refreshQuranData(options: {
     ayahs[verseKey] = ayahTiming(await wordsOf(verseKey as VerseKey))
   }
 
-  const names = await fetchSurahNames()
+  const { names, ayahCounts } = await fetchSurahs()
+  const inSurah = (key: string) => {
+    const [surah, ayah] = key.split(':').map(Number)
+    return ayah <= ayahCounts[surah]
+  }
+  const more = [...new Set(options.moreVerseKeys?.(verses))].filter((key) => !(key in verses) && inSurah(key))
+  for (const key of more) verses[key] = (await fetchTajweedVerses(key))[key]
 
   await writeJsonFiles(
     [
-      { url: outputs.quran, data: { source: tajweedSource(), verses } },
+      {
+        url: outputs.quran,
+        data: { source: tajweedSource(), verses: Object.fromEntries(Object.entries(verses).sort(([a], [b]) => compareVerseKeys(a, b))) },
+      },
       { url: outputs.words, data: { source: wordsSource(recitationId), words, ayahs } },
       { url: outputs.surahs, data: { source: chaptersSource(), names } },
     ],
     options.fs,
   )
-  return { verses: verseKeys.length, words: wordKeys.length, ayahs: ayahKeys.length, surahs: Object.keys(names).length }
+  return { verses: Object.keys(verses).length, words: wordKeys.length, ayahs: ayahKeys.length, surahs: Object.keys(names).length }
 }

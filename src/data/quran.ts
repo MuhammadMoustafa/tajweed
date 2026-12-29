@@ -73,6 +73,12 @@ export function wordAt(spans: readonly (readonly number[])[], ms: number): numbe
   return at === -1 ? undefined : at + 1
 }
 
+/** The verse key after `key` in the same surah (which the surah's last ayah has no verse for). */
+export function nextAyahKey(key: VerseKey): VerseKey {
+  const [surah, ayah] = key.split(':').map(Number)
+  return `${surah}:${ayah + 1}`
+}
+
 /** A surah's name in Arabic and English, from src/data/surahs.json (`npm run fetch-quran`). */
 export function surahName(surah: number): Bilingual {
   const name = (surahs.names as Record<string, Bilingual>)[surah]

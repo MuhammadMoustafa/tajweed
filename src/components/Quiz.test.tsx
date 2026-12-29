@@ -7,7 +7,9 @@ import type { DrawnQuestion } from '../quiz/draw'
 import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, tapCorrectIndices, verseLetters, verseWordTexts } from '../lessons/quiz'
 import { ui } from '../i18n/ui'
 import { answerName } from '../tajweed/rules'
-import { TANWEEN } from '../tajweed/derived'
+import committedPool from '../data/quiz-pool.json'
+import type { QuizPool } from '../quiz/pool'
+import { askedMarkup, derivedMarks, TANWEEN } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { parseTajweed } from '../tajweed/parse'
 import { Quiz } from './Quiz'
@@ -317,5 +319,42 @@ describe('madd "which rule?" answers', () => {
       },
     ])
     for (const id of options) expect(screen.getByRole('radio', { name: answerName(id)[locale] })).toBeInTheDocument()
+  })
+})
+
+describe('izhar across the ayah boundary', () => {
+  const pool = (committedPool as QuizPool).verses
+  const key = (committedPool as QuizPool).rules.izhar!.find(
+    (k) => askedMarkup('izhar', k, pool[k], (next) => pool[next]) !== pool[k],
+  )!
+  const markup = askedMarkup('izhar', key, pool[key], (next) => pool[next])
+  const marks = derivedMarks(markup, 'izhar')!
+  const question: DrawnQuestion = { kind: 'tap', prompt: ui.quizIzharPrompt, verseKey: key, markup, marks, rule: 'izhar' }
+
+  it('shows the ayah number before the next ayah’s words, all tappable, and says what they are', () => {
+    const { container } = renderQuiz([question], 'izhar')
+    const verse = container.querySelector('.quran')!
+    expect(verse.getAttribute('lang')).toBe('ar')
+    expect(verse.getAttribute('dir')).toBe('rtl')
+    const { segments, ayahNumber, nextStart } = parseTajweed(markup)
+    const text = segments.map((s) => s.text).join('')
+    const number = verse.querySelector('.ayah-number')!
+    expect(number.textContent).toBe(ayahNumber)
+    const taps = [...verse.querySelectorAll('.tap')]
+    const after = taps.filter((el) => number.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(after.map((el) => el.textContent).join('')).toBe(text.slice(nextStart).replaceAll(' ', ''))
+    expect(taps).toHaveLength(segmentsToLetters(segments).filter((l) => !l.isSpace).length)
+    expect(verse.textContent!.endsWith(' …')).toBe(true)
+    expect(container.querySelector('.quiz-read-on')!.textContent).toBe(ui.quizReadOn.en)
+  })
+
+  it('passes with the noon and tanween letters alone, and groups them after checking', () => {
+    const { container, screen } = renderQuiz([question], 'izhar')
+    const correct = tapCorrectIndices(markup, 'izhar', marks)
+    const taps = [...container.querySelectorAll('.quran .tap')]
+    for (const i of correct) fireEvent.click(taps[i])
+    fireEvent.click(screen.getByRole('button', { name: ui.checkAnswers.en }))
+    expect(correct).toHaveLength(marks.length)
+    expect(container.querySelector('.quiz-group-label.correct')).not.toBeNull()
   })
 })

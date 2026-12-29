@@ -4,7 +4,7 @@ import { ui, withRuleName } from '../i18n/ui'
 import { allExamples, LESSONS, lessonTeaching, WEIGHT_LESSONS } from '../lessons'
 import { ruleRunLetters, verseLetters } from '../lessons/quiz'
 import type { Lesson, QuizChoiceQuestion, QuizQuestion, VerseKey } from '../lessons/types'
-import { derivedMarks, isDerivedRule, maddKind, taggedEvery } from '../tajweed/derived'
+import { askedMarkup, derivedMarks, isDerivedRule, maddKind, taggedEvery } from '../tajweed/derived'
 import { writesLetter, type ArabicLetter } from '../tajweed/letters'
 import type { Mark } from '../tajweed/marks'
 import { ALL_RULES, answerRule, confusableRules, MADD_KIND_IDS, type AnswerId, type RuleId } from '../tajweed/rules'
@@ -148,6 +148,7 @@ const WEIGHT_PROMPTS = {
 
 /** Tap prompts that must say more than the rule's name: which of the letters involved to tap. */
 const TAP_PROMPTS: Partial<Record<RuleId, Bilingual>> = {
+  izhar: ui.quizIzharPrompt,
   idgham_mithlayn: ui.quizMergedPrompt,
   idgham_mutajanisayn: ui.quizMergedPrompt,
   idgham_mutaqaribayn: ui.quizMergedPrompt,
@@ -191,7 +192,7 @@ export function questionFor(
     // letter's own, and their runs are only neighbours that share it: ask about the first.
     // A madd whose kind the text does not decide is not asked.
     const read = rule === 'madda_obligatory' ? verseLetters(asked.markup) : []
-    const spans = (rule === 'izhar' ? joinTouching(runs) : runs).flatMap((run) => {
+    const spans = runs.flatMap((run) => {
       const answer = rule === 'madda_obligatory' ? maddKind(read, run) : rule
       return answer ? [{ run, answer }] : []
     })
@@ -205,24 +206,13 @@ export function questionFor(
   return prefer === 'tap' ? (tap() ?? which()) : (which() ?? tap())
 }
 
-/** Joins runs that touch but for a space: the derived izhar marks its noon and the throat letter
- *  that causes it, which are two runs when they are in two words. */
-function joinTouching(runs: readonly number[][]): number[][] {
-  const joined: number[][] = []
-  for (const run of runs) {
-    const prev = joined.at(-1)
-    if (prev && prev.at(-1)! + 1 === run[0]) prev.push(...run)
-    else joined.push([...run])
-  }
-  return joined
-}
-
 /** An authored question, with a tap question's markup looked up; undefined if it's missing. */
 function resolveAuthored(question: QuizQuestion, weight: WeightScope): DrawnQuestion | undefined {
   if (question.kind === 'choice') return question
-  const markup = getVerseMarkup(question.verseKey)
-  if (!markup) return undefined
   const { kind, prompt, verseKey, rule } = question
+  const verse = getVerseMarkup(verseKey)
+  if (!verse) return undefined
+  const markup = askedMarkup(rule, verseKey, verse, getVerseMarkup)
   // A tap answer must be every letter of the rule.
   const found = marksFor({ verseKey, markup, marks: question.marks }, rule, weight)
   if (!found?.complete) return undefined
@@ -232,6 +222,11 @@ function resolveAuthored(question: QuizQuestion, weight: WeightScope): DrawnQues
 
 /** The pool's verses for `rule`. */
 const poolKeys = (pool: QuizPool, rule: RuleId): VerseKey[] => (isPoolRule(rule) ? (pool.rules[rule] ?? []) : [])
+
+const poolSource = (pool: QuizPool, verseKey: VerseKey, rule: RuleId): VerseSource => ({
+  verseKey,
+  markup: askedMarkup(rule, verseKey, pool.verses[verseKey], (key) => pool.verses[key]),
+})
 
 const spanKey = (verseKey: VerseKey, rule: RuleId) => `${verseKey}|${rule}`
 
@@ -327,7 +322,9 @@ export function drawQuiz({
   ).sort(byRecency(ranks, exampleKey))
   const takeExample = ({ example, rule }: ExampleItem) => {
     const markup = getVerseMarkup(example.verseKey)
-    if (markup) add(fromExamples, { verseKey: example.verseKey, markup, marks: example.marks }, rule)
+    if (!markup) return
+    const asked = askedMarkup(rule, example.verseKey, markup, getVerseMarkup)
+    add(fromExamples, { verseKey: example.verseKey, markup: asked, marks: example.marks }, rule)
   }
   const addExamples = (limit: number) => {
     while (fromExamples.length < limit && exampleItems.length > 0 && usable(exampleKey(exampleItems[0]))) {
@@ -348,7 +345,7 @@ export function drawQuiz({
   )
   const fromPool: DrawnQuestion[] = []
   const takeFromPool = (verseKey: VerseKey, rule: RuleId) =>
-    add(fromPool, { verseKey, markup: drawPool!.verses[verseKey] }, rule)
+    add(fromPool, poolSource(drawPool!, verseKey, rule), rule)
   const addFromPool = (limit: number) => {
     while (fromPool.length < limit) {
       const candidates = [...remaining.keys()].filter((rule) => {
@@ -471,7 +468,7 @@ export function drawReview({
     const rule = pick(unasked.length > 0 ? unasked : level, rng)
     const verseKey = queues.get(rule)!.shift()!
     if (verses.has(verseKey)) continue
-    const question = questionFor({ verseKey, markup: pool!.verses[verseKey] }, rule, taught, prefer, rng, weight)
+    const question = questionFor(poolSource(pool!, verseKey, rule), rule, taught, prefer, rng, weight)
     if (!question) continue
     add(question, lessonTeaching(rule, scope)!.id)
     prefer = prefer === 'tap' ? 'rule' : 'tap'

@@ -18,6 +18,7 @@ import type { DrawnQuestion, DrawnRuleQuestion, DrawnTapQuestion } from '../quiz
 import { answerName, type RuleId } from '../tajweed/rules'
 import { VerseRef } from './AyahExample'
 import { TajweedText } from './TajweedText'
+import { parseTajweed } from '../tajweed/parse'
 import { WordedText } from './WordedText'
 
 type Answer = { kind: 'tap'; selected: Set<number> } | { kind: 'choice'; index?: number }
@@ -240,6 +241,7 @@ function RuleQuestionVerse({ question }: { question: DrawnRuleQuestion }) {
         target={question.letters}
         excerpt={full ? undefined : around}
       />
+      <ReadOnNote markup={question.markup} />
       <p className="sr-only">
         {t(ui.highlightedPart)}:{' '}
         <span lang="ar">
@@ -257,6 +259,12 @@ function RuleQuestionVerse({ question }: { question: DrawnRuleQuestion }) {
       </div>
     </div>
   )
+}
+
+/** Says that the words after the ayah number are the next ayah's, when the verse runs on. */
+function ReadOnNote({ markup }: { markup: string }) {
+  const { t } = useLocale()
+  return parseTajweed(markup).nextStart === undefined ? null : <p className="quiz-read-on">{t(ui.quizReadOn)}</p>
 }
 
 function TapQuestion({
@@ -296,6 +304,7 @@ function TapQuestion({
   return (
     <div>
       <TajweedText markup={markup} marks={question.marks} interactive={{ selected, onToggle, stateOf }} />
+      <ReadOnNote markup={markup} />
       {checked && (
         <>
           <p className={`quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`}>{verdict}</p>

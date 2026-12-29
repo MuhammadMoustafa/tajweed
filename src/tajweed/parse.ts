@@ -10,6 +10,9 @@ export interface ParsedAyah {
   segments: TajweedSegment[]
   /** Ayah number as printed in Arabic-Indic digits, from `<span class=end>`. */
   ayahNumber?: string
+  /** For markup that runs on past its ayah number into the next ayah's first words (derived.ts
+   *  askedMarkup): the offset in the segments' text where those words start. */
+  nextStart?: number
 }
 
 const TAG = /<(\/?)(tajweed|span)(?:\s+class=([\w-]+))?>/g
@@ -25,6 +28,8 @@ export function parseTajweed(markup: string): ParsedAyah {
   let inEnd = false
   let ayahNumber: string | undefined
   let last = 0
+  let length = 0
+  let endAt: number | undefined
 
   const push = (text: string) => {
     if (!text) return
@@ -32,6 +37,7 @@ export function parseTajweed(markup: string): ParsedAyah {
       ayahNumber = (ayahNumber ?? '') + text
       return
     }
+    length += text.length
     const rule = [...stack].reverse().find((r): r is TajweedRuleId => r !== null)
     const prev = segments.at(-1)
     if (prev && prev.rule === rule) prev.text += text
@@ -44,6 +50,7 @@ export function parseTajweed(markup: string): ParsedAyah {
     const [, closing, tag, cls] = match
     if (tag === 'span') {
       inEnd = !closing && cls === 'end'
+      if (inEnd) endAt = length
     } else if (closing) {
       stack.pop()
     } else {
@@ -57,5 +64,21 @@ export function parseTajweed(markup: string): ParsedAyah {
     tail.text = tail.text.trimEnd()
     if (!tail.text) segments.pop()
   }
-  return { segments, ayahNumber: ayahNumber?.trim() }
+  const total = segments.reduce((sum, s) => sum + s.text.length, 0)
+  return { segments, ayahNumber: ayahNumber?.trim(), ...(endAt !== undefined && endAt < total ? { nextStart: endAt } : {}) }
+}
+
+/** The markup of a verse's first `count` words (split on spaces), never including its ayah number. */
+export function leadingWords(markup: string, count: number): string {
+  let words = 1
+  let last = 0
+  for (const match of [...markup.matchAll(TAG), undefined]) {
+    const to = match?.index ?? markup.length
+    for (let at = last; at < to; at++) {
+      if (markup[at] === ' ' && words++ === count) return markup.slice(0, at)
+    }
+    if (!match || (!match[1] && match[3] === 'end')) return markup.slice(0, to).trimEnd()
+    last = match.index + match[0].length
+  }
+  return markup
 }

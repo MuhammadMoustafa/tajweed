@@ -7,7 +7,7 @@ import fixture from '../../src/test/fixtures/verse-words-1-1.json'
 import type { QuranWord } from '../../src/data/quran.ts'
 import {
   ayahTiming,
-  fetchSurahNames,
+  fetchSurahs,
   fetchTajweedVerses,
   fetchVerseWords,
   parseSurahNames,
@@ -33,7 +33,7 @@ const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body }
 const failed = { ok: false, status: 500, json: async () => ({}) }
 
 const chapters = (count = SURAH_COUNT) =>
-  Array.from({ length: count }, (_, i) => ({ id: i + 1, name_arabic: `fixture-ar-${i + 1}`, name_simple: `fixture-en-${i + 1}` }))
+  Array.from({ length: count }, (_, i) => ({ id: i + 1, name_arabic: `fixture-ar-${i + 1}`, name_simple: `fixture-en-${i + 1}`, verses_count: 7 }))
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -135,7 +135,7 @@ describe('parseSurahNames', () => {
   it('R6: rejects 114 duplicate chapter IDs instead of overwriting them', async () => {
     const duplicates = Array.from({ length: SURAH_COUNT }, () => ({ id: 1, name_arabic: 'fixture-name', name_simple: 'fixture-name' }))
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(ok({ chapters: duplicates })))
-    await expect(fetchSurahNames()).rejects.toThrow(/chapters\?language=en: chapter 1 appears twice/)
+    await expect(fetchSurahs()).rejects.toThrow(/chapters\?language=en: chapter 1 appears twice/)
   })
 
   it('R6: rejects a missing chapter, an id out of range and an empty name', () => {

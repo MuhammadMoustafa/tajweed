@@ -1,3 +1,4 @@
+import { ui } from '../i18n/ui'
 import type { Lesson } from './types'
 
 export const izhar: Lesson = {
@@ -132,16 +133,10 @@ export const izhar: Lesson = {
   quiz: [
     {
       kind: 'tap',
-      prompt: {
-        ar: 'اضغط على النون الساكنة وحرف الحلق بعدها.',
-        en: 'Tap the noon sakinah and the throat letter after it.',
-      },
+      prompt: ui.quizIzharPrompt,
       verseKey: '96:2',
       rule: 'izhar',
-      marks: [
-        { word: 3, letter: 2, rule: 'izhar' },
-        { word: 4, letter: 1, rule: 'izhar' },
-      ],
+      marks: [{ word: 3, letter: 2, rule: 'izhar' }],
     },
     {
       kind: 'choice',

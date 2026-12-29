@@ -2109,6 +2109,13 @@ main {
   border-width: 2px;
 }
 
+.quiz-read-on {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .quiz-missing {
   margin: 0;
   color: var(--tj-quiz-wrong);

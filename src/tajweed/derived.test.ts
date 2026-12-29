@@ -4,14 +4,20 @@ import committedPool from '../data/quiz-pool.json'
 import { allExamples, LESSONS } from '../lessons'
 import { ruleRunLetters, verseLetters } from '../lessons/quiz'
 import type { QuizPool } from '../quiz/pool'
-import { derivedMarks, isDerivedRule, maddKind, type DerivedRuleId } from './derived'
+import { askedMarkup, derivedMarks, isDerivedRule, maddKind, runsOn, TANWEEN, type DerivedRuleId } from './derived'
 import { segmentsToLetters, splitGraphemes } from './graphemes'
 import { applyMarks } from './marks'
-import { parseTajweed } from './parse'
+import { leadingWords, parseTajweed } from './parse'
 
 /** `word.letter` of every mark: positions only, so no Quran text is written here. */
 const places = (verseKey: `${number}:${number}`, rule: DerivedRuleId) =>
   derivedMarks(getVerseMarkup(verseKey)!, rule)?.map((m) => `${m.word}.${m.letter}`)
+
+const letterAt = (key: `${number}:${number}`, word: number, letter: number) =>
+  splitGraphemes(parseTajweed(getVerseMarkup(key)!).segments.map((s) => s.text).join('').split(' ')[word - 1])[letter - 1].segment
+
+/** A noon, or a letter carrying tanween. */
+const isNoon = (letter: string) => letter.startsWith('\u0646') || TANWEEN.test(letter)
 
 describe('derived heavy and light letters', () => {
   it('marks every heavy letter of 112:1: the qaf and the lam of Allah after a fatha', () => {
@@ -48,11 +54,36 @@ describe('derived heavy and light letters', () => {
 })
 
 describe('derived izhar', () => {
-  it('finds both letters, inside a word and across two, and after tanween', () => {
-    expect(places('1:7', 'izhar')).toEqual(['3.2', '3.3'])
-    expect(places('96:2', 'izhar')).toEqual(['3.2', '4.1'])
-    expect(places('106:4', 'izhar')).toEqual(['6.2', '7.1'])
-    expect(places('101:11', 'izhar')).toEqual(['1.3', '2.1'])
+  it('finds the noon or tanween letter only, inside a word, across two and after tanween', () => {
+    expect(places('1:7', 'izhar')).toEqual(['3.2'])
+    expect(places('96:2', 'izhar')).toEqual(['3.2'])
+    expect(places('106:4', 'izhar')).toEqual(['6.2'])
+    expect(places('101:11', 'izhar')).toEqual(['1.3'])
+  })
+
+  it('runs an ayah ending in tanween on into the next ayah, where one follows', () => {
+    const next = getVerseMarkup('96:3')!
+    const asked = (key: `${number}:${number}`) => askedMarkup('izhar', key, getVerseMarkup(key)!, getVerseMarkup)
+    const { segments, nextStart } = parseTajweed(asked('96:2'))
+    const text = segments.map((s) => s.text).join('')
+    expect(text.slice(nextStart)).toBe(parseTajweed(leadingWords(next, 1)).segments.map((s) => s.text).join(''))
+    // Before a hamzat al-wasl the tanween is not izhar, so the answer stays what it was.
+    expect(derivedMarks(asked('96:2'), 'izhar')).toEqual(derivedMarks(getVerseMarkup('96:2')!, 'izhar'))
+    // No next ayah (the surah's last), and no noon at the end.
+    for (const key of ['101:11', '1:7'] as const) expect(asked(key)).toBe(getVerseMarkup(key))
+    expect(askedMarkup('qalaqah', '96:2', getVerseMarkup('96:2')!, getVerseMarkup)).toBe(getVerseMarkup('96:2'))
+  })
+
+  it('shows the next ayah’s words until one does not end in a noon', () => {
+    const pool = (committedPool as QuizPool).verses
+    const asked = (key: `${number}:${number}`) => askedMarkup('izhar', key, pool[key], (k) => pool[k])
+    const running = (committedPool as QuizPool).rules.izhar!.filter((key) => asked(key) !== pool[key])
+    expect(running.length).toBeGreaterThan(0)
+    for (const key of running) {
+      const { segments, nextStart } = parseTajweed(asked(key))
+      const words = segments.map((s) => s.text).join('').slice(nextStart)
+      expect(runsOn(words), key).toBe(false)
+    }
   })
 
   it('is none where the noons are all merged or hidden', () => {
@@ -74,14 +105,16 @@ describe('derived waqf signs', () => {
 })
 
 describe('lesson marks against the derived rules', () => {
-  // Every letter a lesson marks by hand with a derived rule is among those derived for the verse.
+  // Every letter a lesson marks by hand with a derived rule is among those derived for the verse;
+  // the izhar examples also color the throat letter after the noon.
   it('never contradicts a verse the rule can be derived for', () => {
     for (const lesson of LESSONS) {
       for (const example of allExamples(lesson)) {
         for (const mark of example.marks ?? []) {
           if (!isDerivedRule(mark.rule) || mark.letter === undefined || mark.rule === 'waqf_sign') continue
           const derived = places(example.verseKey, mark.rule)
-          if (derived) expect(derived, `${lesson.id} ${example.verseKey}`).toContain(`${mark.word}.${mark.letter}`)
+          const throat = mark.rule === 'izhar' && !isNoon(letterAt(example.verseKey, mark.word, mark.letter))
+          if (derived && !throat) expect(derived, `${lesson.id} ${example.verseKey}`).toContain(`${mark.word}.${mark.letter}`)
         }
       }
     }
@@ -113,7 +146,7 @@ describe('maddKind', () => {
   it('reads the joined vocative and attention particles as munfasil, and the rest of that word as it is', () => {
     expect(lesson('74:1')).toEqual(['madd_munfasil'])
     // The attention ha (munfasil), then the hamza of the same word (muttasil).
-    expect(fromPool('4:78').join(' ')).toContain('madd_munfasil madd_muttasil')
+    expect(fromPool('3:66').join(' ')).toContain('madd_munfasil madd_muttasil')
   })
 
   it('reads silah kubra from the small waw or ya of the pronoun ha', () => {

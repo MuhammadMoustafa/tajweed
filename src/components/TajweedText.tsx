@@ -1,4 +1,4 @@
-import { Fragment, useMemo } from 'react'
+import { Fragment, useMemo, type ReactNode } from 'react'
 import { useLocale } from '../i18n/LocaleProvider'
 import { letterPieces, letterWordPositions, type SegmentState } from '../lessons/quiz'
 import { colorableText, segmentsToLetters } from '../tajweed/graphemes'
@@ -78,7 +78,22 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
   const letters = useMemo(() => (byLetter ? segmentsToLetters(segments) : []), [segments, byLetter])
   const wordOf = useMemo(() => letterWordPositions(letters), [letters])
   const pieceOf = useMemo(() => letterPieces(letters), [letters])
-  const { ayahNumber } = parsed
+  const { ayahNumber, nextStart } = parsed
+  // Where the ayah number goes when the next ayah's words follow it: before this letter.
+  const numberAt = useMemo(() => {
+    if (nextStart === undefined) return undefined
+    let offset = 0
+    return letters.findIndex((l) => {
+      const at = offset
+      offset += l.text.length
+      return at >= nextStart
+    })
+  }, [letters, nextStart])
+  // The mushaf font draws the digits as the ornament that ends an ayah.
+  const number = ayahNumber && <span className="ayah-number">{ayahNumber}</span>
+  // A letter's text, after the ayah number where it starts the next ayah; the space before the
+  // number does not break, which keeps it on the ayah's last line.
+  const spaceText = (text: string, at: number) => (at + 1 === numberAt ? '\u00A0' : text)
   const cutBefore = excerpt !== undefined && excerpt.start > 0
   const cutAfter = excerpt !== undefined && excerpt.end < letters.length
 
@@ -88,7 +103,19 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
     const isTarget = (l: (typeof letters)[number]) => l.tapIndex !== undefined && target!.includes(l.tapIndex)
     const first = shown.findIndex(isTarget)
     const end = shown.findLastIndex(isTarget) + 1
-    const text = (from: number, to: number) => shown.slice(from, to).map((l) => l.text).join('')
+    const start = excerpt?.start ?? 0
+    const text = (from: number, to: number): ReactNode => {
+      const join = (a: number, b: number) => shown.slice(a, b).map((l, i) => spaceText(l.text, start + a + i)).join('')
+      const at = numberAt === undefined ? -1 : numberAt - start
+      return at >= from && at < to ? (
+        <>
+          {join(from, at)}
+          {number} {join(at, to)}
+        </>
+      ) : (
+        join(from, to)
+      )
+    }
     return (
       <>
         {cutBefore && '… '}
@@ -179,10 +206,10 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
     <p className="quran" lang="ar" dir="rtl">
       {interactive
         ? letters.map((letter, i) => {
-            if (letter.isSpace) return letter.text
+            if (letter.isSpace) return spaceText(letter.text, i)
             const index = letter.tapIndex as number
             const state = interactive.stateOf?.(index) ?? (interactive.selected.has(index) ? 'selected' : undefined)
-            return (
+            const tap = (
               <span
                 key={i}
                 role="button"
@@ -200,6 +227,13 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
                 {letter.text}
               </span>
             )
+            return i === numberAt ? (
+              <Fragment key={i}>
+                {number} {tap}
+              </Fragment>
+            ) : (
+              tap
+            )
           })
         : answerWords !== undefined
           ? answerWordsView(answerWords.marked, answerWords.state)
@@ -216,9 +250,9 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
               : recited !== undefined
                 ? wordBlocks(0, letters.length)
                 : segments.map((seg, i) => ruled(i, seg.text, seg.rule))}
-      {/* The mushaf font draws the digits as the ornament that ends an ayah; a no-break space
-          keeps it on the ayah's last line. */}
-      {ayahNumber && !cutAfter && answerWords === undefined && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>}
+      {!cutAfter && answerWords === undefined &&
+        // A no-break space keeps the number on the ayah's last line; next words are cut short.
+        (nextStart !== undefined ? ' …' : ayahNumber && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>)}
     </p>
   )
 }

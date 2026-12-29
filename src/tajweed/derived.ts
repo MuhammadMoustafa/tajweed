@@ -6,10 +6,12 @@
  * madd letter after a heavy letter, a merge this module cannot judge) the whole verse is refused.
  * Not teacher-checked.
  */
+import { nextAyahKey } from '../data/quran'
+import type { VerseKey } from '../lessons/types'
 import { splitGraphemes, type LetterGrapheme } from './graphemes'
 import { SUKUN, writesLetter } from './letters'
 import type { Mark } from './marks'
-import { parseTajweed } from './parse'
+import { leadingWords, parseTajweed } from './parse'
 import type { CustomRuleId, MaddKind, RuleId, TajweedRuleId } from './rules'
 
 export const DERIVED_RULE_IDS = ['izhar', 'izhar_shafawi', 'waqf_sign', 'tafkheem', 'tarqeeq'] as const satisfies readonly CustomRuleId[]
@@ -56,10 +58,12 @@ interface Letter {
   word: number
   letter: number
   api?: TajweedRuleId
+  /** In the next ayah's words (askedMarkup). */
+  next: boolean
 }
 
 function lettersOf(markup: string): Letter[] {
-  const { segments } = parseTajweed(markup)
+  const { segments, nextStart = Infinity } = parseTajweed(markup)
   const apiAt = segments.flatMap((s) => Array.from({ length: s.text.length }, () => s.rule))
   const text = segments.map((s) => s.text).join('')
   const letters: Letter[] = []
@@ -69,7 +73,7 @@ function lettersOf(markup: string): Letter[] {
     if (part) {
       word++
       splitGraphemes(part).forEach(({ segment, index }, i) => {
-        if (LETTER.test(segment)) letters.push({ text: segment, base: segment[0], word, letter: i + 1, api: apiAt[offset + index] })
+        if (LETTER.test(segment)) letters.push({ text: segment, base: segment[0], word, letter: i + 1, api: apiAt[offset + index], next: offset >= nextStart })
       })
     }
     offset += part.length + 1
@@ -79,32 +83,76 @@ function lettersOf(markup: string): Letter[] {
 
 const isThroat = (l: Letter) => l.base === 'آ' || THROAT_LETTERS.some((t) => writesLetter(l.text, t))
 
-/** Noon sakinah and tanween before a throat letter: both letters of each place. */
+const isNoonSakinah = (l: Letter) => l.base === 'ن' && l.text.includes(SUKUN) && !l.text.includes(SHADDA)
+
+/** Whether the last letter said is a noon sakinah or tanween, whose rule the letter after it decides. */
+function endsInNoon(letters: readonly Letter[]): boolean {
+  let last = letters.length - 1
+  // The silent alif after a double fatha.
+  if (last > 0 && TANWEEN_FATH.test(letters[last - 1].text) && isSilentAlif(letters[last])) last--
+  const at = letters[last]
+  return !!at && (TANWEEN.test(at.text) || isNoonSakinah(at) || (at.base === 'ن' && !VOWELLED.test(at.text)))
+}
+
+const isSilentAlif = (l: Letter) => 'اى'.includes(l.base) && !VOWELLED.test(l.text)
+
+/**
+ * The markup a question about `rule` on the ayah is asked on. For izhar, an ayah ending in a noon
+ * sakinah or tanween runs on into the next ayah (`lookup`; none after a surah's last), so that the
+ * letter after it shows: its first words, up to the first that does not itself end in one.
+ */
+export function askedMarkup(
+  rule: RuleId,
+  verseKey: VerseKey,
+  markup: string,
+  lookup: (key: VerseKey) => string | undefined,
+): string {
+  if (rule !== 'izhar' || !endsInNoon(lettersOf(markup))) return markup
+  const next = lookup(nextAyahKey(verseKey))
+  if (!next) return markup
+  let words = ''
+  for (let count = 1; ; count++) {
+    const more = leadingWords(next, count)
+    if (more === words) break
+    words = more
+    const letters = lettersOf(words)
+    if (letters.length > 0 && !endsInNoon(letters)) break
+  }
+  return markup + words
+}
+
+/** Whether `markup` is an ayah whose askedMarkup for izhar needs the next one. */
+export const runsOn = (markup: string): boolean => endsInNoon(lettersOf(markup))
+
+/**
+ * Noon sakinah and tanween before a throat letter: the noon or tanween letter of each place (not
+ * the throat letter that causes it). None when the only places are in the next ayah's words.
+ */
 function izhar(letters: readonly Letter[]): Letter[] | undefined {
   const found: Letter[] = []
   for (let i = 0; i < letters.length; i++) {
     const at = letters[i]
     const tanween = TANWEEN.test(at.text)
-    const sakinah = at.base === 'ن' && at.text.includes(SUKUN) && !at.text.includes(SHADDA)
     // A noon with no mark at all is merged, hidden or a letter name: only the API's tag says which.
     if (at.base === 'ن' && !VOWELLED.test(at.text) && !(at.api && NOON_RULES.includes(at.api))) return undefined
-    if (!tanween && !sakinah) continue
+    if (!tanween && !isNoonSakinah(at)) continue
     let j = i + 1
     // The silent alif after a double fatha.
-    if (TANWEEN_FATH.test(at.text) && letters[j] && 'اى'.includes(letters[j].base) && !VOWELLED.test(letters[j].text)) j++
+    if (TANWEEN_FATH.test(at.text) && letters[j] && isSilentAlif(letters[j])) j++
     const next = letters[j]
     if (!next) continue
     const merged = [at, next].some((l) => l.api && NOON_RULES.includes(l.api))
     if (!isThroat(next)) {
       // e.g. the clear noon before a waw or ya inside one word: not izhar halqi, but clear.
-      if (!merged) return undefined
+      // Into the next ayah no merge is tagged, and before a hamzat al-wasl there is no sakinah.
+      if (!merged && next.next === at.next) return undefined
       continue
     }
     // With a stop sign between them it is izhar only when reading on.
     if (merged || letters.slice(i, j).some((l) => WAQF_SIGN.test(l.text))) return undefined
-    found.push(at, next)
+    found.push(at)
   }
-  return found
+  return found.every((l) => l.next) ? [] : found
 }
 
 /** Meem sakinah before any letter but ba and meem: the meem. */

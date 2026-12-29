@@ -9,8 +9,9 @@
  * Run after adding or changing lesson examples or clip words:  npm run fetch-quran
  */
 import { FETCHED_WORDS } from '../src/animations/words.ts'
-import { splitWordKey, WORD_RECITATION } from '../src/data/quran.ts'
+import { nextAyahKey, splitWordKey, WORD_RECITATION } from '../src/data/quran.ts'
 import { allExamples, excerptWordKeys, LESSONS } from '../src/lessons/index.ts'
+import { runsOn } from '../src/tajweed/derived.ts'
 import { refreshQuranData } from './lib/quran-api.ts'
 
 // The lesson examples' verses, plus each fetched word's own verse (words.test.ts checks every word
@@ -21,6 +22,12 @@ const counts = await refreshQuranData({
   wordKeys: (verses) => [...FETCHED_WORDS, ...excerptWordKeys((key) => verses[key])],
   // Every word of every lesson example's ayah, so the full ayah can be followed word by word (`ayahs`).
   ayahKeys: LESSONS.flatMap((l) => allExamples(l).map((e) => e.verseKey)),
+  // An izhar question on an ayah ending in a noon sakinah or tanween runs on into the next one.
+  moreVerseKeys: (verses) =>
+    LESSONS.filter((l) => l.focusRules.includes('izhar'))
+      .flatMap((l) => [...allExamples(l).map((e) => e.verseKey), ...(l.quiz ?? []).flatMap((q) => (q.kind === 'tap' ? [q.verseKey] : []))])
+      .filter((key) => runsOn(verses[key]))
+      .map(nextAyahKey),
   recitationId: WORD_RECITATION.id,
   outputs: {
     quran: new URL('../src/data/quran.json', import.meta.url),

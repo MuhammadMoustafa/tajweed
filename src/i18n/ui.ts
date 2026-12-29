@@ -125,6 +125,14 @@ export const ui = {
   loadingQuiz: { ar: 'جارٍ تحميل الأسئلة…', en: 'Loading questions…' },
   /** Template for a generated tap question; `{rule}` is filled by withRuleName. */
   quizTapPrompt: { ar: 'اضغط على كل حرف عليه هذا الحكم: {rule}', en: 'Tap every letter with this rule: {rule}' },
+  quizIzharPrompt: {
+    ar: 'أين الإظهار في هذه الآية؟ اضغط على كل نون ساكنة أو تنوين فيه إظهار.',
+    en: 'Where is izhar in this ayah? Tap every noon sakinah or tanween that has izhar.',
+  },
+  quizReadOn: {
+    ar: 'ما بعد رقم الآية هو أول الآية التالية: اقرأ موصولًا.',
+    en: 'The words after the ayah number begin the next ayah: read on into them.',
+  },
   quizMergedPrompt: { ar: 'اضغط على كل حرف يُدغم في الحرف الذي بعده: {rule}', en: 'Tap every letter that merges into the letter after it: {rule}' },
   quizSilentPrompt: { ar: 'اضغط على كل حرف يُكتب ولا يُقرأ أبدًا (غير همزة الوصل واللام الشمسية)', en: 'Tap every letter that is written but never read (not counting connecting hamzas and sun lams)' },
   quizStopSignPrompt: { ar: 'اضغط على كل حرف فوقه علامة وقف', en: 'Tap every letter that carries a stop sign' },

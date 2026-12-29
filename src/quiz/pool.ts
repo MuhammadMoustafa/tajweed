@@ -1,7 +1,7 @@
 import { compareVerseKeys } from '../data/quran'
 import { ruleRunLetters } from '../lessons/quiz'
 import type { VerseKey } from '../lessons/types'
-import { derivedMarks, isDerivedRule, TANWEEN, type DerivedRuleId } from '../tajweed/derived'
+import { askedMarkup, derivedMarks, isDerivedRule, TANWEEN, type DerivedRuleId } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
 import { writesLetter, type ArabicLetter } from '../tajweed/letters'
 import { applyMarks } from '../tajweed/marks'
@@ -153,14 +153,22 @@ export function buildQuizPool(
   for (const rule of [...TAJWEED_RULE_IDS, ...POOL_DERIVED_RULES]) {
     const candidates: Record<Difficulty, VerseKey[]> = { easy: [], medium: [], hard: [] }
     for (const key of keys) {
-      const stats = verseRuleStats(verses[key], rule)
+      const stats = verseRuleStats(askedMarkup(rule, key, verses[key], (next) => verses[next]), rule)
       const tier = stats && tierOf(stats, rule)
       if (tier) candidates[tier].push(key)
     }
     const best = TIER_ORDER.map((d) => candidates[d]).find((found) => found.length > 0)
     if (!best) continue
     rules[rule] = spread(best, perRule)
-    for (const key of rules[rule]) used.add(key)
+    for (const key of rules[rule]) {
+      used.add(key)
+      // The next ayah, when a question on this one runs on into it.
+      const lookup = (next: VerseKey) => {
+        used.add(next)
+        return verses[next]
+      }
+      askedMarkup(rule, key, verses[key], lookup)
+    }
   }
   const poolVerses = Object.fromEntries(keys.filter((key) => used.has(key)).map((key) => [key, verses[key]]))
   return { source, verses: poolVerses, rules }
