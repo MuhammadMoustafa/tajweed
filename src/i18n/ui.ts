@@ -69,6 +69,23 @@ export const ui = {
   stepCheck: { ar: 'تحقّق:', en: 'Check:' },
   stepRight: { ar: 'أحسنت', en: 'Well done' },
   stepWrong: { ar: 'حاول مرة أخرى', en: 'Try again' },
+  // The decision tree of a lesson (DecisionTreeWidget).
+  treeSummary: { ar: 'الملخّص', en: 'Summary' },
+  treeQuiz: { ar: 'اختبر نفسك', en: 'Test yourself' },
+  weightTafkheem: { ar: 'مفخَّمة', en: 'Heavy' },
+  weightTarqeeq: { ar: 'مرقَّقة', en: 'Light' },
+  weightEither: { ar: 'وجهان', en: 'Either way' },
+  treeWhichRule: { ar: 'فما حكم الراء؟', en: 'So what is the rule for the ra?' },
+  treeChoose: { ar: 'اختر', en: 'Choose' },
+  treeRight: { ar: 'صحيح', en: 'Correct' },
+  /** Template filled by formatTemplate with `{answer}`. */
+  treeWrong: { ar: 'الصواب: {answer}', en: 'The right answer: {answer}' },
+  treeRestart: { ar: 'من جديد', en: 'Start again' },
+  closeSheet: { ar: 'إغلاق', en: 'Close' },
+  /** Template filled by formatTemplate with `{title}`, the lesson's. */
+  goToLesson: { ar: 'اذهب إلى درس {title}', en: 'Go to the lesson: {title}' },
+  /** Template filled by formatTemplate with `{surah}` (its name) and `{ayah}`: a short reference. */
+  shortRef: { ar: '{surah} {ayah}', en: '{surah} {ayah}' },
   backToLesson: { ar: 'العودة إلى الدرس', en: 'Back to the lesson' },
   quizScope: {
     ar: 'أسئلة في أحكام هذا الدرس، من أمثلته ومن آيات القرآن، وقد يُضاف إليها سؤال أو سؤالان من دروس سابقة.',

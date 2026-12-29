@@ -1,3 +1,4 @@
+import { raTree } from './ra-tree'
 import type { Lesson } from './types'
 
 export const ra: Lesson = {
@@ -17,11 +18,15 @@ export const ra: Lesson = {
       },
     },
     {
-      heading: { ar: 'الراء المتحركة', en: 'A ra with a vowel' },
+      heading: { ar: 'أحوال الراء', en: 'The cases of the ra' },
       body: {
-        ar: 'انظر إلى حركة الراء نفسها. إذا كانت الراء مفتوحة أو مضمومة فهي مفخَّمة، وإذا كانت مكسورة فهي مرقَّقة. وهذا أسهل أحوالها.',
-        en: 'Look at the ra’s own vowel. A ra with fatha or with damma is heavy; a ra with kasra is light. This is the easiest case.',
+        ar: 'تتبّع حالة الراء في الملخّص، أو اختبر نفسك. وحيث يجوز الوجهان فتعلَّم تلك الكلمات من معلمك.',
+        en: 'Find the case of the ra in the summary, or test yourself. Where it may be said either way, learn those words from a teacher.',
       },
+      tree: raTree,
+    },
+    {
+      heading: { ar: 'الراء المتحركة', en: 'A ra with a vowel' },
       animation: 'ra-vowel',
       examples: [
         {
@@ -47,10 +52,6 @@ export const ra: Lesson = {
     },
     {
       heading: { ar: 'الراء الساكنة', en: 'A ra with a sukun' },
-      body: {
-        ar: 'الراء الساكنة تتبع الحركة التي قبلها. إذا سبقتها فتحة أو ضمة فُخِّمت. وإذا سبقتها كسرة أصلية في الكلمة نفسها رُقِّقت. ولها استثناءان تُفخَّم فيهما مع الكسرة: أن يأتي بعدها في الكلمة نفسها حرف من حروف الاستعلاء، أو أن تكون الكسرة قبلها كسرة همزة وصل، لأنها ليست أصلية في الكلمة.',
-        en: 'A ra with a sukun follows the vowel before it. After a fatha or a damma it is heavy. After an original kasra in the same word it is light. It has two exceptions where it stays heavy despite the kasra: when a letter of istiʿla follows it in the same word, or when the kasra before it belongs to a hamzat wasl, since that kasra is not original to the word.',
-      },
       animation: 'ra-sakinah',
       examples: [
         {
@@ -104,10 +105,6 @@ export const ra: Lesson = {
     },
     {
       heading: { ar: 'الوقف على الراء', en: 'Stopping on a ra' },
-      body: {
-        ar: 'إذا وقفت على راء فإنها تسكن، ويُنظر إلى الحرف الذي قبلها. إن كان قبلها فتحة أو ضمة أو ألف أو واو ساكنة فُخِّمت. وإن كان قبلها كسرة أو ياء ساكنة رُقِّقت. وإن كان قبلها حرف صحيح ساكن فانظر إلى ما قبله: كسرة فترقيق، وفتحة أو ضمة فتفخيم. أما إذا كان الساكن حرف استعلاء قبله كسرة ففي الراء وجهان، تتعلمهما من معلمك.',
-        en: 'When you stop on a ra it takes a sukun, and you look at what is before it. After a fatha, a damma, an alif or a waw sakinah it is heavy. After a kasra or a ya sakinah it is light. If a sakin consonant (not alif, waw or ya) is before it, look at what is before that letter: a kasra means light, a fatha or damma means heavy. When that sakin letter is a letter of istiʿla with a kasra before it, the ra may be said either way; learn these words from a teacher.',
-      },
       animation: 'ra-waqf',
       examples: [
         {
@@ -135,13 +132,6 @@ export const ra: Lesson = {
           marks: [{ word: 7, letter: 6, rule: 'tarqeeq' }],
         },
       ],
-    },
-    {
-      heading: { ar: 'مواضع فيها وجهان', en: 'Words that allow either way' },
-      body: {
-        ar: 'في القرآن كلمات قليلة تجوز فيها الراء بالتفخيم وبالترقيق، وهي مما يتعلمه الطالب من معلمه بعد أن يتقن القواعد السابقة. ونكتفي هنا بمعرفة أن هذه الحالات قليلة ومحدودة، وأن القاعدة العامة هي ما مرّ في هذا الدرس.',
-        en: 'A few words in the Quran allow the ra to be said either heavy or light. A student learns them from a teacher once the rules above are solid. For now, know that these cases are few and limited, and that the general rule is the one in this lesson.',
-      },
     },
   ],
   focusRules: ['tafkheem', 'tarqeeq'],

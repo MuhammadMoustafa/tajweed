@@ -40,7 +40,7 @@ const NOON_RULES: readonly TajweedRuleId[] = ['ikhafa', 'idgham_ghunnah', 'idgha
 /** Letters the API marks as not pronounced on their own (when they carry no vowel). */
 const SILENT_RULES: readonly TajweedRuleId[] = ['ham_wasl', 'slnt', 'laam_shamsiyah', 'idgham_wo_ghunnah']
 
-const HEAVY_LETTERS = ['خ', 'ص', 'ض', 'غ', 'ط', 'ق', 'ظ'] as const
+export const HEAVY_LETTERS = ['خ', 'ص', 'ض', 'غ', 'ط', 'ق', 'ظ'] as const
 const THROAT_LETTERS = ['ء', 'ه', 'ع', 'ح', 'غ', 'خ'] as const
 
 interface Letter {

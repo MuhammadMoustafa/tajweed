@@ -1,4 +1,4 @@
-import type { Bilingual } from '../i18n/bilingual'
+import type { Bilingual, Locale } from '../i18n/bilingual'
 import type { Mark } from '../tajweed/marks'
 import type { RuleId } from '../tajweed/rules'
 import type { AnimationId } from '../animations/ids'
@@ -32,11 +32,47 @@ export interface LessonExample {
   wholeAyah?: string
 }
 
+/** What a ra case ends in: the rule it gets, or both allowed. */
+export type TreeOutcome = 'tafkheem' | 'tarqeeq' | 'either'
+
+/** One answer to a tree's question. Its label may hold references and terms (labelParts, tree.ts). */
+export interface TreeBranch {
+  label: Bilingual
+  then: TreeQuestion | TreeOutcome
+}
+
+export interface TreeQuestion {
+  question: Bilingual
+  branches: TreeBranch[]
+}
+
+/** A term marked in a tree's labels: its sheet shows the letters and links to its lesson. */
+export interface TreeTerm {
+  name: Bilingual
+  /** Arabic letters, spaced. */
+  letters: string
+  lessonId: string
+  /** The bracketed words that mean this term in a label, in each language. */
+  words: Record<Locale, string[]>
+}
+
+/** A rule's cases as questions answered one at a time (DecisionTreeWidget). */
+export interface DecisionTree {
+  terms: Record<string, TreeTerm>
+  root: {
+    question: Bilingual
+    /** The main cases; `heading` names each in the summary. */
+    branches: (TreeBranch & { heading: Bilingual; then: TreeQuestion })[]
+  }
+}
+
 export interface LessonSection {
   heading?: Bilingual
   body?: Bilingual
   /** A clip played under this section, e.g. one makharij area per section. */
   animation?: AnimationId
+  /** A decision tree shown under the section's text, as a summary and as a walk-through quiz. */
+  tree?: DecisionTree
   /** A link shown under the section's text, to another page of the app (a hash route, e.g. `#/letters`). */
   link?: { href: `#/${string}`; label: Bilingual }
   /** The examples of this section's own rule, shown under its text and clip. */

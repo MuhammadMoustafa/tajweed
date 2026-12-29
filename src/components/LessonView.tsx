@@ -8,6 +8,7 @@ import { useProgress } from '../progress'
 import { useEffect, useRef, useState } from 'react'
 import { hasQuiz } from '../lessons/quiz'
 import { AyahExample } from './AyahExample'
+import { DecisionTreeWidget } from './DecisionTreeWidget'
 import { LessonNav } from './LessonNav'
 import { MatnPanel } from './MatnPanel'
 import { StepCheck } from './StepCheck'
@@ -67,6 +68,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
             >
               {section.heading && <h3>{t(section.heading)}</h3>}
               {section.body && <p>{t(section.body)}</p>}
+              {section.tree && <DecisionTreeWidget tree={section.tree} />}
               {section.link && (
                 <a href={section.link.href} className="section-link">
                   {t(section.link.label)} {nextArrow}
