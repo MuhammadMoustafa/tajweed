@@ -75,6 +75,7 @@
   --tj-quiz-selected: #6b46c1;
   --tj-quiz-correct: #1b8a3a;
   --tj-quiz-wrong: #c81e3a;
+  --tj-quiz-missed: #9a6700;
   /* The letter a "which rule?" question asks about: the quiz's own "this letter" color. */
   --tj-quiz-target: var(--tj-quiz-selected);
 
@@ -136,6 +137,7 @@
     --tj-quiz-selected: #b794f4;
     --tj-quiz-correct: #4ccf73;
     --tj-quiz-wrong: #ff6b81;
+    --tj-quiz-missed: #f2c14e;
     --tj-izhar: #b794f6;
     --tj-laam-qamariyah: #ff7fc0;
     --tj-tafkheem: #6f8fe8;
@@ -2127,9 +2129,38 @@ main {
   margin: 0;
 }
 
-/* The words holding the correct letters, after Check (Quiz.tsx); the label sits above them. */
+/* The groups of a tap answer after Check (Quiz.tsx TapQuestion): a label, then its words, each
+   group set off from the next the way the approved mockup shows. */
 .quiz-answer-words {
   margin-top: 0.5rem;
+}
+
+.quiz-group {
+  border-top: 1px solid var(--border);
+  padding-block: 0.6rem;
+}
+
+.quiz-group-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.quiz-group-label.correct {
+  color: var(--tj-quiz-correct);
+}
+
+.quiz-group-label.missed {
+  color: var(--tj-quiz-missed);
+}
+
+.quiz-group-label.wrong {
+  color: var(--tj-quiz-wrong);
+}
+
+/* Words of a group sit apart (a gap between them, never inside one: joining stays). */
+.quiz-answer-words .answer-word + .answer-word {
+  margin-inline-start: 0.9em;
 }
 
 .quiz-score {

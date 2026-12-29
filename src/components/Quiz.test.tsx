@@ -4,7 +4,7 @@ import { getVerseMarkup } from '../data/quran'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { attemptsForLesson } from '../progress'
 import type { DrawnQuestion } from '../quiz/draw'
-import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, tapCorrectIndices, verseLetters } from '../lessons/quiz'
+import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, tapCorrectIndices, verseLetters, verseWordTexts } from '../lessons/quiz'
 import { ui } from '../i18n/ui'
 import { TANWEEN } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
@@ -241,7 +241,8 @@ describe('Quiz', () => {
 })
 
 describe('Quiz feedback for a tap question', () => {
-  // 112:3: the qalqalah letters are in its second and fourth words.
+  // 112:3: its two qalqalah letters are in its second and fourth words; its first letter is no
+  // qalqalah, so a tap there is a wrong pick.
   const tapQuestion: DrawnQuestion = {
     kind: 'tap',
     prompt: { ar: 'اضغط على حرف القلقلة', en: 'Tap the qalqalah letters' },
@@ -249,25 +250,49 @@ describe('Quiz feedback for a tap question', () => {
     markup: getVerseMarkup('112:3')!,
     rule: 'qalaqah',
   }
-
-  it('shows each word holding a correct letter, in verse order, with only those letters colored', () => {
-    const { container } = render(
+  const renderTap = () =>
+    render(
       <LocaleProvider>
         <Quiz questions={[tapQuestion]} lessonId="qalqalah" />
       </LocaleProvider>,
     )
-    const correct = tapCorrectIndices(tapQuestion.markup, 'qalaqah')
+
+  it('separates found, missed and wrong letters into groups, each word once, in verse order', () => {
+    const { container } = renderTap()
+    const [found] = tapCorrectIndices(tapQuestion.markup, 'qalaqah')
     const taps = container.querySelectorAll('.tap')
-    for (const index of correct) fireEvent.click(taps[index])
+    fireEvent.click(taps[found])
+    fireEvent.click(taps[0])
     fireEvent.click(within(container).getByRole('button', { name: 'Check answers' }))
 
-    const answer = container.querySelector('.quiz-answer-words')!
-    expect(answer.querySelector('.quran')).toHaveAttribute('lang', 'ar')
-    expect(answer.querySelector('.quran')).toHaveAttribute('dir', 'rtl')
-    expect(answer.querySelector('.quran')!.textContent).toBe('يَلِدۡ يُولَدۡ')
-    const colored = [...answer.querySelectorAll('.quran span')]
-    expect(colored.map((span) => span.textContent)).toEqual(['دۡ', 'دۡ'])
-    // The bare letters stay readable to screen readers, next to the words.
-    expect(answer.querySelector('.sr-only')).toHaveTextContent(colored.map((s) => s.textContent).join('، '))
+    expect(container.querySelector('.quiz-feedback')).toHaveTextContent('Not correct: you found 1 of 2, and chose 1 extra letter.')
+    const words = verseWordTexts(tapQuestion.markup)
+    const groups = [...container.querySelectorAll('.quiz-group')]
+    expect(groups.map((g) => g.querySelector('.quiz-group-label')!.textContent)).toEqual([
+      '✓ found (1)',
+      '! missed (1)',
+      '✗ does not have the rule (1)',
+    ])
+    // Each group holds only its own word, and colors only its own letters.
+    expect(groups.map((g) => g.querySelector('.quran')!.textContent)).toEqual([words[1], words[3], words[0]])
+    const colored = groups.map((g) => [...g.querySelectorAll('.quran span span')])
+    expect(colored.map((spans) => spans.map((s) => s.textContent))).toEqual([['دۡ'], ['دۡ'], [verseLetters(tapQuestion.markup)[0].text]])
+    expect(colored[0][0]).toHaveStyle({ color: 'var(--tj-quiz-correct)' })
+    expect(colored[1][0]).toHaveStyle({ color: 'var(--tj-quiz-missed)' })
+    expect(colored[2][0]).toHaveStyle({ color: 'var(--tj-quiz-wrong)' })
+    // Color is never the only cue: each group's letters are also named for screen readers.
+    expect(groups[1].querySelector('.sr-only')).toHaveTextContent('missed: دۡ')
+  })
+
+  it('shows only the found group, and "Correct!", when every correct letter is found and nothing else tapped', () => {
+    const { container } = renderTap()
+    for (const index of tapCorrectIndices(tapQuestion.markup, 'qalaqah')) fireEvent.click(container.querySelectorAll('.tap')[index])
+    fireEvent.click(within(container).getByRole('button', { name: 'Check answers' }))
+
+    expect(container.querySelector('.quiz-feedback')).toHaveTextContent('Correct!')
+    const groups = [...container.querySelectorAll('.quiz-group')]
+    expect(groups).toHaveLength(1)
+    expect(groups[0].querySelector('.quiz-group-label')).toHaveTextContent('✓ found (2)')
+    expect(groups[0].querySelector('.quran')!.textContent).toBe('يَلِدۡ يُولَدۡ')
   })
 })

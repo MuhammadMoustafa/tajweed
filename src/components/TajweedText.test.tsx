@@ -52,17 +52,42 @@ describe('TajweedText answer words', () => {
   const verse = getVerseMarkup('112:3')!
   const correct = tapCorrectIndices(verse, 'qalaqah')
 
-  it('shows only the words at the given positions, in verse order, and colors only the marked letters', () => {
+  it('shows only the words holding a marked letter, in verse order, and colors only the marked letters', () => {
     const { container } = render(
       <LocaleProvider>
-        <TajweedText markup={verse} answerWords={{ positions: [2, 4], marked: correct }} />
+        <TajweedText markup={verse} answerWords={{ state: 'correct', marked: correct }} />
       </LocaleProvider>,
     )
     const quran = container.querySelector('.quran')!
     expect(quran.textContent).toBe('يَلِدۡ يُولَدۡ')
-    const colored = [...quran.querySelectorAll('span')]
+    expect(quran.querySelectorAll('.answer-word')).toHaveLength(2)
+    const colored = [...quran.querySelectorAll('span span')]
     expect(colored.map((span) => span.textContent)).toEqual(['دۡ', 'دۡ'])
     for (const span of colored) expect(span).toHaveStyle({ color: 'var(--tj-quiz-correct)' })
     expect(quran.querySelector('.ayah-number')).toBeNull()
+  })
+
+  it('colors the marked letters in the state given: missed letters in the missed color', () => {
+    const { container } = render(
+      <LocaleProvider>
+        <TajweedText markup={verse} answerWords={{ state: 'missed', marked: [correct[1]] }} />
+      </LocaleProvider>,
+    )
+    const colored = [...container.querySelectorAll('.quran span span')]
+    expect(colored.map((span) => span.textContent)).toEqual(['دۡ'])
+    expect(colored[0]).toHaveStyle({ color: 'var(--tj-quiz-missed)' })
+  })
+
+  it('lists a wrong pick that is a small letter standing as its own grapheme', () => {
+    // U+06E5 (small waw) between two spaces: no Arabic letter, so its piece is no API word.
+    const spaced = 'ل\u064E \u06E5 ب'
+    const { container } = render(
+      <LocaleProvider>
+        <TajweedText markup={spaced} answerWords={{ state: 'wrong', marked: [1] }} />
+      </LocaleProvider>,
+    )
+    const colored = [...container.querySelectorAll('.quran span span')]
+    expect(colored.map((span) => span.textContent)).toEqual(['\u06E5'])
+    expect(colored[0]).toHaveStyle({ color: 'var(--tj-quiz-wrong)' })
   })
 })

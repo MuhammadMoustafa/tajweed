@@ -11,7 +11,8 @@ import type { Lesson, LessonExample, QuizChoiceQuestion } from './types'
 export const hasQuiz = (lesson: Lesson): boolean => (lesson.quiz?.length ?? 0) > 0 || lesson.focusRules.length > 0
 
 /** Visual state of a tappable letter; drives color only (see TajweedText). */
-export type SegmentState = 'selected' | 'correct' | 'wrong'
+/** A tap letter's state: picked; a correct letter picked (found) or not (missed); a wrong pick. */
+export type SegmentState = 'selected' | 'correct' | 'missed' | 'wrong'
 
 /** A verse's letters (one per grapheme, and the spaces), with `marks` applied to the API's rules. */
 export function verseLetters(markup: string, marks?: readonly Mark[]): LetterGrapheme[] {
@@ -83,6 +84,19 @@ function wordsOf(letters: readonly LetterGrapheme[]): Piece[] {
 /** The plain text of each of a verse's words, in order (the API's word positions 1, 2, …). */
 export function verseWordTexts(markup: string): string[] {
   return wordsOf(verseLetters(markup)).map((w) => w.text)
+}
+
+/**
+ * The piece (see `wordsOf`) each letter is in, numbered in verse order, undefined for a space. Unlike
+ * `letterWordPositions`, a piece with no Arabic letter (a small letter standing alone) has a number
+ * too, so every tapped letter can be listed.
+ */
+export function letterPieces(letters: readonly LetterGrapheme[]): (number | undefined)[] {
+  const pieces: (number | undefined)[] = letters.map(() => undefined)
+  piecesOf(letters).forEach((piece, i) => {
+    for (let at = piece.start; at < piece.end; at++) pieces[at] = i
+  })
+  return pieces
 }
 
 /**

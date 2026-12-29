@@ -1,6 +1,6 @@
 import { Fragment, useMemo } from 'react'
 import { useLocale } from '../i18n/LocaleProvider'
-import { letterWordPositions, type SegmentState } from '../lessons/quiz'
+import { letterPieces, letterWordPositions, type SegmentState } from '../lessons/quiz'
 import { colorableText, segmentsToLetters } from '../tajweed/graphemes'
 import { applyMarks, type Mark } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
@@ -9,6 +9,7 @@ import { ALL_RULES, type RuleId } from '../tajweed/rules'
 const STATE_COLOR_TOKEN: Record<SegmentState, string> = {
   selected: 'quiz-selected',
   correct: 'quiz-correct',
+  missed: 'quiz-missed',
   wrong: 'quiz-wrong',
 }
 
@@ -54,10 +55,11 @@ interface Props {
    */
   recited?: number
   /**
-   * Quiz feedback (Quiz.tsx): only the whole words at these API positions (1-based), in verse order,
-   * and in them the letters `marked` (tapIndexes) in the correct color. Color only, as everywhere here.
+   * Quiz feedback (Quiz.tsx TapQuestion): one group of a tap answer. Only the words (pieces, see
+   * `letterPieces`) holding a `marked` letter (tapIndex), in verse order, each once; in them only the
+   * marked letters take the state's color. Color only, as everywhere here.
    */
-  answerWords?: { positions: readonly number[]; marked: readonly number[] }
+  answerWords?: { state: Exclude<SegmentState, 'selected'>; marked: readonly number[] }
 }
 
 /**
@@ -75,6 +77,7 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
     interactive !== undefined || target !== undefined || excerpt !== undefined || recited !== undefined || answerWords !== undefined
   const letters = useMemo(() => (byLetter ? segmentsToLetters(segments) : []), [segments, byLetter])
   const wordOf = useMemo(() => letterWordPositions(letters), [letters])
+  const pieceOf = useMemo(() => letterPieces(letters), [letters])
   const { ayahNumber } = parsed
   const cutBefore = excerpt !== undefined && excerpt.start > 0
   const cutAfter = excerpt !== undefined && excerpt.end < letters.length
@@ -99,31 +102,39 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
     )
   }
 
-  // The letters of the words at `positions`, in verse order with one space between words; a run of
-  // marked letters gets the correct color, every other letter stays plain. Runs never cut a word's
-  // joining: only color changes, and a rule span is not drawn here.
-  const answerWordsView = (positions: readonly number[], marked: readonly number[]) => {
-    const runs: { marked: boolean; text: string }[] = []
-    let previousWord: number | undefined
+  // The pieces holding a marked letter, each once in verse order, as spans set apart from each other;
+  // in each, a run of marked letters takes the state's color and every other letter stays plain. Runs
+  // never cut a word's joining: only color changes, and a rule span is not drawn here.
+  const answerWordsView = (marked: readonly number[], state: Exclude<SegmentState, 'selected'>) => {
+    const shown = new Set(letters.flatMap((l, at) => (l.tapIndex !== undefined && marked.includes(l.tapIndex) ? [pieceOf[at]] : [])))
+    const words: { piece: number; runs: { marked: boolean; text: string }[] }[] = []
     letters.forEach((letter, at) => {
-      const word = wordOf[at]
-      if (word === undefined || !positions.includes(word)) return
-      if (previousWord !== undefined && word !== previousWord) runs.push({ marked: false, text: ' ' })
-      previousWord = word
+      const piece = pieceOf[at]
+      if (piece === undefined || !shown.has(piece)) return
+      let word = words.at(-1)
+      if (!word || word.piece !== piece) words.push((word = { piece, runs: [] }))
       const isMarked = letter.tapIndex !== undefined && marked.includes(letter.tapIndex)
-      const last = runs.at(-1)
+      const last = word.runs.at(-1)
       if (last && last.marked === isMarked) last.text += letter.text
-      else runs.push({ marked: isMarked, text: letter.text })
+      else word.runs.push({ marked: isMarked, text: letter.text })
     })
-    return runs.map((run, i) =>
-      run.marked ? (
-        <span key={i} style={{ color: `var(--tj-${STATE_COLOR_TOKEN.correct})` }}>
-          {colorableText(run.text)}
+    // A space between words for screen readers and copying; the gap that shows is the CSS margin.
+    return words.map((word, w) => (
+      <Fragment key={word.piece}>
+        {w > 0 && ' '}
+        <span className="answer-word">
+          {word.runs.map((run, i) =>
+            run.marked ? (
+              <span key={i} style={{ color: `var(--tj-${STATE_COLOR_TOKEN[state]})` }}>
+                {colorableText(run.text)}
+              </span>
+            ) : (
+              <Fragment key={i}>{run.text}</Fragment>
+            ),
+          )}
         </span>
-      ) : (
-        <Fragment key={i}>{run.text}</Fragment>
-      ),
-    )
+      </Fragment>
+    ))
   }
 
   // A rule span, colored when `highlight` includes its rule; any other text is plain.
@@ -191,20 +202,20 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
             )
           })
         : answerWords !== undefined
-          ? answerWordsView(answerWords.positions, answerWords.marked)
+          ? answerWordsView(answerWords.marked, answerWords.state)
           : target !== undefined
-          ? targeted()
-          : excerpt !== undefined
-            ? (
+            ? targeted()
+            : excerpt !== undefined
+              ? (
                 <>
                   {cutBefore && '… '}
                   {wordBlocks(excerpt.start, excerpt.end)}
                   {cutAfter && ' …'}
                 </>
               )
-            : recited !== undefined
-              ? wordBlocks(0, letters.length)
-              : segments.map((seg, i) => ruled(i, seg.text, seg.rule))}
+              : recited !== undefined
+                ? wordBlocks(0, letters.length)
+                : segments.map((seg, i) => ruled(i, seg.text, seg.rule))}
       {/* The mushaf font draws the digits as the ornament that ends an ayah; a no-break space
           keeps it on the ayah's last line. */}
       {ayahNumber && !cutAfter && answerWords === undefined && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>}

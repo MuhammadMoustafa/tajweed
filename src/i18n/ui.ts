@@ -62,7 +62,12 @@ export const ui = {
   },
   /** Template under a failing score of a lesson not yet learned. */
   quizNeeded: { ar: 'تحتاج إلى {needed} من {total} لإتمام الدرس.', en: 'You need {needed} of {total} to complete the lesson.' },
-  correctLetters: { ar: 'الحروف الصحيحة', en: 'Correct letters' },
+  /** The three groups of a tap answer's letters after Check (Quiz.tsx TapQuestion). */
+  foundLetters: { ar: 'أصبت', en: 'found' },
+  missedLetters: { ar: 'فاتك', en: 'missed' },
+  wrongLetters: { ar: 'ليس عليه الحكم', en: 'does not have the rule' },
+  tapVerdictFound: { ar: 'إجابة غير صحيحة: وجدت {found} من {total}', en: 'Not correct: you found {found} of {total}' },
+  tapVerdictExtra: { ar: '، واخترت {extra}', en: ', and chose {extra}' },
   testYourself: { ar: 'اختبر نفسك', en: 'Test yourself' },
   stepNext: { ar: 'التالي', en: 'Next' },
   stepProgress: { ar: 'تقدّمك في الدرس', en: 'Your progress in the lesson' },
@@ -335,6 +340,27 @@ export function formatLearnedCount(locale: Locale, learned: number, total: numbe
 /** "3 attempts" / "٣ محاولة" (see ui.attemptsCount). */
 export function formatAttemptsCount(locale: Locale, count: number): string {
   return formatTemplate(locale, ui.attemptsCount, { count })
+}
+
+/** "2 extra letters" / "حرفين زائدين": the count of a tap answer's wrong picks, with Arabic's forms for 1, 2, 3–10 and more. */
+export function formatExtraLetters(locale: Locale, count: number): string {
+  if (locale === 'en') return `${formatNumber(locale, count)} extra ${count === 1 ? 'letter' : 'letters'}`
+  if (count === 1) return 'حرفًا زائدًا'
+  if (count === 2) return 'حرفين زائدين'
+  if (count <= 10) return `${formatNumber(locale, count)} أحرف زائدة`
+  return `${formatNumber(locale, count)} حرفًا زائدًا`
+}
+
+/**
+ * The verdict under a tap question after Check: "Correct!", or what was found and what was wrongly
+ * picked, e.g. "Not correct: you found 5 of 6, and chose 1 extra letter." (Arabic digits in Arabic).
+ */
+export function tapVerdict(locale: Locale, counts: { found: number; total: number; extra: number }): string {
+  const { found, total, extra } = counts
+  if (found === total && extra === 0) return ui.quizCorrect[locale]
+  const base = formatTemplate(locale, ui.tapVerdictFound, { found, total })
+  const chose = extra === 0 ? '' : formatTemplate(locale, ui.tapVerdictExtra, { extra: formatExtraLetters(locale, extra) })
+  return `${base}${chose}.`
 }
 
 /** "6/8" / "٦/٨" for a quiz attempt's score, in the locale's own digits. Shared by the lesson

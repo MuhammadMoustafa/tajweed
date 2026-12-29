@@ -1,14 +1,13 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Bilingual } from '../i18n/bilingual'
 import { useLocale } from '../i18n/LocaleProvider'
-import { ui } from '../i18n/ui'
+import { tapVerdict, ui } from '../i18n/ui'
 import { navArrows } from '../i18n/bilingual'
 import { adjacentLessons } from '../lessons'
 import {
   contextWindow,
   isChoiceAnswerCorrect,
   isTapAnswerCorrect,
-  letterWordPositions,
   scoreQuiz,
   tapCorrectIndices,
   verseLetters,
@@ -151,7 +150,7 @@ export function Quiz({
                 onChoose={(opt) => chooseOption(i, opt)}
               />
             )}
-            {checked && (
+            {checked && question.kind !== 'tap' && (
               <p className={`quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`}>
                 {isCorrect ? t(ui.quizCorrect) : t(ui.quizIncorrect)}
                 {question.kind === 'choice' && question.explanation && (
@@ -275,22 +274,26 @@ function TapQuestion({
   checked: boolean
   onToggle: (segmentIndex: number) => void
 }) {
-  const { t } = useLocale()
+  const { t, n, locale } = useLocale()
   const { markup } = question
   const letters = verseLetters(markup, question.marks)
   const correct = tapCorrectIndices(markup, question.rule, question.marks)
-  const correctLetters = letters.filter((l) => l.tapIndex !== undefined && correct.includes(l.tapIndex))
-  // The words holding a correct letter, each once, in verse order (letters are in verse order).
-  const wordOf = letterWordPositions(letters)
-  const answerPositions = new Set<number>()
-  letters.forEach((l, at) => {
-    const word = wordOf[at]
-    if (word !== undefined && l.tapIndex !== undefined && correct.includes(l.tapIndex)) answerPositions.add(word)
-  })
+  // Each tapped or correct letter's index, in verse order: the three groups after Check.
+  const indexes = letters.flatMap((l) => (l.tapIndex === undefined ? [] : [l.tapIndex]))
+  const found = indexes.filter((i) => correct.includes(i) && selected.has(i))
+  const missed = indexes.filter((i) => correct.includes(i) && !selected.has(i))
+  const extra = indexes.filter((i) => !correct.includes(i) && selected.has(i))
+  const groups = [
+    { state: 'correct', mark: '✓', label: ui.foundLetters, marked: found },
+    { state: 'missed', mark: '!', label: ui.missedLetters, marked: missed },
+    { state: 'wrong', mark: '✗', label: ui.wrongLetters, marked: extra },
+  ] as const
+  const verdict = tapVerdict(locale, { found: found.length, total: correct.length, extra: extra.length })
+  const isCorrect = missed.length === 0 && extra.length === 0
 
   const stateOf = (index: number): SegmentState | undefined => {
     if (!checked) return selected.has(index) ? 'selected' : undefined
-    if (correct.includes(index)) return 'correct'
+    if (correct.includes(index)) return selected.has(index) ? 'correct' : 'missed'
     return selected.has(index) ? 'wrong' : undefined
   }
 
@@ -298,20 +301,27 @@ function TapQuestion({
     <div>
       <TajweedText markup={markup} marks={question.marks} interactive={{ selected, onToggle, stateOf }} />
       {checked && (
-        <div className="quiz-answer-words">
-          <p className="quiz-summary" aria-hidden="true">
-            {t(ui.correctLetters)}:
-          </p>
-          <TajweedText
-            markup={markup}
-            marks={question.marks}
-            answerWords={{ positions: [...answerPositions], marked: correct }}
-          />
-          {/* The colors are not the only cue: the bare correct letters, for screen readers. */}
-          <p className="sr-only">
-            {t(ui.correctLetters)}: {correctLetters.map((l) => l.text).join('، ')}
-          </p>
-        </div>
+        <>
+          <p className={`quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`}>{verdict}</p>
+          <div className="quiz-answer-words">
+            {groups
+              .filter((g) => g.marked.length > 0)
+              .map((g) => (
+                <div key={g.state} className="quiz-group">
+                  {/* The mark and the label say which group it is; the color only repeats it. */}
+                  <p className={`quiz-group-label ${g.state}`}>
+                    <span aria-hidden="true">{g.mark} </span>
+                    {t(g.label)} ({n(g.marked.length)})
+                  </p>
+                  <TajweedText markup={markup} marks={question.marks} answerWords={{ state: g.state, marked: g.marked }} />
+                  {/* The bare letters of the group, for screen readers. */}
+                  <p className="sr-only">
+                    {t(g.label)}: {letters.filter((l) => l.tapIndex !== undefined && g.marked.includes(l.tapIndex)).map((l) => l.text).join('، ')}
+                  </p>
+                </div>
+              ))}
+          </div>
+        </>
       )}
     </div>
   )
