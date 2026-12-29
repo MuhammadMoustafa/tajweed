@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { getVerseMarkup } from '../data/quran'
+import { writesLetter } from '../tajweed/letters'
 import { applyMarks } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
 import { ra } from './ra'
 import { allExamples } from './index'
+import { verseLetters } from './quiz'
 
 const KASRA = '\u0650'
 
@@ -14,6 +16,31 @@ describe('ra lesson', () => {
       const marked = segments.filter((s) => s.rule === 'tafkheem' || s.rule === 'tarqeeq')
       expect(marked.length, example.verseKey).toBeGreaterThan(0)
       for (const s of marked) expect(s.text.startsWith('\u0631'), `${example.verseKey}: ${s.text}`).toBe(true)
+    }
+  })
+
+  it('marks every ra of every example verse, so each one the learner sees is explained', () => {
+    for (const example of allExamples(ra)) {
+      const ras = verseLetters(getVerseMarkup(example.verseKey)!, example.marks).filter((l) => writesLetter(l.text, 'ر'))
+      expect(ras.map((l) => l.rule === 'tafkheem' || l.rule === 'tarqeeq'), example.verseKey).not.toContain(false)
+      expect(example.marks, example.verseKey).toHaveLength(ras.length)
+    }
+  })
+
+  it('explains the ras of a verse in the order they come, in both languages', () => {
+    const ORDINALS = {
+      en: ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'],
+      ar: ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة'],
+    }
+    const PATTERNS = { en: /(\w+) word/g, ar: /الكلمة ([\u0621-\u064A]+)/g }
+    // Only ordinals count: "the same word" names no position.
+    for (const example of allExamples(ra).filter((e) => e.marks!.length > 1)) {
+      const words = example.marks!.map((m) => m.word)
+      expect(words, example.verseKey).toEqual([...words].sort((a, b) => a - b))
+      for (const locale of ['en', 'ar'] as const) {
+        const named = [...example.note[locale].matchAll(PATTERNS[locale])].map((m) => ORDINALS[locale].indexOf(m[1]) + 1).filter((n) => n > 0)
+        expect(named, `${example.verseKey} ${locale}`).toEqual(words)
+      }
     }
   })
 

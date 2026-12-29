@@ -296,7 +296,7 @@ describe('drawQuiz over every lesson', () => {
       expect(tapCorrectIndices(q.markup, rule, q.marks)).toEqual(ras.filter((l) => l.rule === rule).map((l) => l.tapIndex))
     }
     // These end on a ra that sounds differently stopping and reading on: never tapped.
-    for (const key of ['97:1', '100:11', '102:2', '103:1']) expect(taps.map((q) => q.verseKey)).not.toContain(key)
+    for (const key of ['67:14', '97:1', '103:1']) expect(taps.map((q) => q.verseKey)).not.toContain(key)
   })
 
   it('says a heavy or light tap question elsewhere is about every letter', () => {
