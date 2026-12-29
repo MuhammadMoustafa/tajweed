@@ -2291,3 +2291,8 @@ main {
 .review-topics ul {
   padding-inline-start: 1.25rem;
 }
+
+/* A few words of an ayah sit in the middle of their card. */
+.example.shortened .quran {
+  text-align: center;
+}

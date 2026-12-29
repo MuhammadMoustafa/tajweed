@@ -93,7 +93,7 @@ export function AyahExample({ example, highlight }: Props) {
   }
 
   return (
-    <figure className="card example">
+    <figure className={shortened ? 'card example shortened' : 'card example'}>
       <TajweedText
         markup={markup}
         highlight={highlight}
