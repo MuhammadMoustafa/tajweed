@@ -114,4 +114,4 @@ in brackets picks the agent.
 | T61 | #93 | [task] Foundations: a short section on the small alif, waw and ya. Maintainer 2026-12-28; mockup first. | mockup approval | done |
 | T62 | #94 | [task-easy] One-step animations show no step count or step buttons. Maintainer 2026-12-28. | none | done |
 | T63 | #95 | [task] A long example ayah whose rule is in one word shows that word with one word before and after. Widened 2026-12-28: every long example shows a short ayah or the rule's word with its surroundings. Maintainer 2026-12-28: mockup approved; Listen plays only the shown words, al-Husary. | none | done |
-| T64 | #96 | [task-easy] Example ayat recited by al-Husary instead of Alafasy. Raised 2026-12-28; go-ahead 2026-12-28. | T63 | blocked |
+| T64 | #96 | [task-easy] Example ayat recited by al-Husary instead of Alafasy. Raised 2026-12-28; go-ahead 2026-12-28. | none | done |
