@@ -43,8 +43,8 @@ export const muttasilMunfasil: Lesson = {
     {
       heading: { ar: 'المدّ الجائز المنفصل', en: 'Madd jaiz munfasil' },
       body: {
-        ar: 'إذا وقع حرف المدّ في آخر كلمة، ووقعت الهمزة في أول الكلمة التالية، سُمّي المدّ جائزًا منفصلًا: جائز لأن بعض القراء يمدّه وبعضهم يقصره، ومنفصل لأن حرف المدّ والهمزة في كلمتين منفصلتين. عند حفص من طريق الشاطبية يُمدّ بنفس مقدار المتصل: أربع أو خمس حركات.',
-        en: 'When the madd letter ends one word, and the hamza starts the next word, the madd is called jaiz (permissible) munfasil (separated): permissible because some reciters lengthen it and others shorten it, and separated because the madd letter and the hamza sit in two different words. For Hafs via the Shatibiyyah, it takes the same length as muttasil: 4 or 5 counts.',
+        ar: 'إذا وقع حرف المدّ في آخر كلمة، ووقعت الهمزة في أول الكلمة التالية، سُمّي المدّ جائزًا منفصلًا: منفصل لأن حرف المدّ والهمزة في كلمتين، وجائز لأن من القرّاء من يمدّه ومنهم من يقصره، وقد ورد قصره عن حفص أيضًا من بعض طرق أخرى (طيبة النشر). وهذا الدرس يشرح طريق الشاطبية، وفيه يمدّ حفص المنفصل كالمتصل: أربع أو خمس حركات.',
+        en: 'When the madd letter ends a word and a hamzah begins the next word, it is called madd jaiz munfasil: munfasil (separated) because the madd letter and the hamzah are in two words, and jaiz (permitted) because some reciters lengthen it and some shorten it. Hafs too is reported to shorten it, by some other routes (Tayyibat al-Nashr). This lesson teaches the Shatibiyyah route, in which Hafs lengthens the munfasil like the muttasil: four or five counts.',
       },
       animation: 'madd-munfasil',
       examples: [
