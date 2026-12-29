@@ -4,7 +4,9 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import fixture from '../../src/test/fixtures/verse-words-1-1.json'
+import type { QuranWord } from '../../src/data/quran.ts'
 import {
+  ayahTiming,
   fetchSurahNames,
   fetchTajweedVerses,
   fetchVerseWords,
@@ -175,7 +177,7 @@ describe('refreshQuranData (R7)', () => {
     const fetchStub = vi.fn()
     for (const r of responses()) fetchStub.mockResolvedValueOnce(r)
     vi.stubGlobal('fetch', fetchStub)
-    expect(await run()).toEqual({ verses: 1, words: 2, surahs: SURAH_COUNT })
+    expect(await run()).toEqual({ verses: 1, words: 2, ayahs: 0, surahs: SURAH_COUNT })
     const files = await snapshot()
     expect(Object.keys(files)).toEqual(['quran-words.json', 'quran.json', 'surahs.json'])
     expect(JSON.parse(files['quran.json']).verses).toEqual({ '1:1': 'fixture-mushaf <span class=end>١</span>' })
@@ -218,5 +220,20 @@ describe('refreshQuranData (R7)', () => {
       }),
     ).rejects.toThrow(/every destination was restored: injected rename failure/)
     expect(await snapshot()).toEqual(originals)
+  })
+})
+
+describe('ayahTiming (the full-ayah view)', () => {
+  const word = (position: number, url: string, start: number, end: number): QuranWord => ({ text: `w${position}`, audio: { url, start, end } })
+  const url = 'https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/001001.mp3'
+
+  it('gives the one file and every word span in word order', () => {
+    expect(ayahTiming({ 2: word(2, url, 500, 900), 1: word(1, url, 50, 400) })).toEqual({ url, spans: [[50, 400], [500, 900]] })
+  })
+
+  it('refuses an ayah with no words, a gap in the positions, or words from two files', () => {
+    expect(() => ayahTiming({})).toThrow(/no words/)
+    expect(() => ayahTiming({ 1: word(1, url, 0, 10), 3: word(3, url, 20, 30) })).toThrow(/not positions 1…2/)
+    expect(() => ayahTiming({ 1: word(1, url, 0, 10), 2: word(2, 'https://example.test/x.mp3', 20, 30) })).toThrow(/is in/)
   })
 })

@@ -1,6 +1,6 @@
 import { act, fireEvent, waitFor, render } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getVerseMarkup, surahName } from '../data/quran'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { getAyahTiming, getVerseMarkup, surahName } from '../data/quran'
 import { wordsAudioSpan } from '../animations/player/audio'
 import { verseWordTexts } from '../lessons/quiz'
 import type { WordKey } from '../lessons/types'
@@ -136,7 +136,7 @@ describe('AyahExample excerpt', () => {
     fireEvent.click(container.querySelector('.verse-toggle')!)
     expect(container.querySelector('.quran')!.textContent).toContain(words[0])
     expect(container.querySelector('.verse-toggle')).toHaveTextContent(ui.showLess.en)
-    expect(container.querySelector('audio')!.getAttribute('src')).toBe('https://everyayah.com/data/Husary_128kbps/012011.mp3')
+    expect(container.querySelector('audio')!.getAttribute('src')).toBe(getAyahTiming('12:11')!.url)
   })
 
   it.each(['ar', 'en'] as const)('says in %s when the shown words cannot be played', async (locale) => {
@@ -161,4 +161,168 @@ describe('AyahExample excerpt', () => {
     )
     expect(container.querySelector('.verse-toggle')).toBeNull()
   })
+})
+
+describe('AyahExample word band (the word being recited)', () => {
+  // Animation frames are run by hand, so each test moves the clock exactly and reads the band then.
+  let frames: Map<number, FrameRequestCallback>
+  beforeEach(() => {
+    frames = new Map()
+    let next = 1
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      frames.set(next, cb)
+      return next++
+    })
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id))
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  const runFrame = () => {
+    const due = [...frames.values()]
+    frames.clear()
+    act(() => due.forEach((cb) => cb(0)))
+  }
+  // The middle of word `position` (1-based) in the ayah's file, in seconds.
+  const at = (key: `${number}:${number}`, position: number) => {
+    const [start, end] = getAyahTiming(key)!.spans[position - 1]
+    return (start + end) / 2000
+  }
+  const band = (container: HTMLElement) => container.querySelectorAll('.recited-word')
+  // The band's text without the zero-width joiner that colorableText adds before a small letter.
+  const bandText = (container: HTMLElement) => band(container)[0]?.textContent?.replace(/\u2060/g, '')
+
+  // The shortened view plays through the driver's element: a fake that dispatches its own events.
+  const fakeDriverAudio = () => {
+    const el = Object.assign(new EventTarget(), {
+      src: '',
+      currentTime: 0,
+      error: null,
+      paused: true,
+      play: vi.fn(() => Promise.resolve()),
+      pause: vi.fn(),
+      load: vi.fn(),
+    })
+    class FakeAudio {
+      constructor() {
+        return el
+      }
+    }
+    vi.stubGlobal('Audio', FakeAudio)
+    return el
+  }
+
+  it('bands the one word the full ayah is at, and clears it on pause, end and failure', () => {
+    const { container, audio } = renderFull('112:1')
+    const words = verseWordTexts(getVerseMarkup('112:1')!)
+    fireEvent.play(audio)
+    getAyahTiming('112:1')!.spans.forEach((_, i) => {
+      audio.currentTime = at('112:1', i + 1)
+      runFrame()
+      expect(band(container)).toHaveLength(1)
+      expect(bandText(container)).toBe(words[i])
+    })
+
+    fireEvent.pause(audio)
+    expect(band(container)).toHaveLength(0)
+
+    fireEvent.play(audio)
+    audio.currentTime = at('112:1', 2)
+    runFrame()
+    expect(bandText(container)).toBe(words[1])
+    fireEvent.ended(audio)
+    expect(band(container)).toHaveLength(0)
+
+    fireEvent.play(audio)
+    audio.currentTime = at('112:1', 3)
+    runFrame()
+    expect(bandText(container)).toBe(words[2])
+    fireEvent.error(audio)
+    expect(band(container)).toHaveLength(0)
+    expect(container.querySelector('[role="alert"]')).toBeTruthy()
+  })
+
+  it('stops following the clock when the full ayah is paused by the button or unmounted', () => {
+    const { container, audio, unmount } = renderFull('112:1')
+    const pause = vi.spyOn(audio, 'pause').mockImplementation(() => {})
+    Object.defineProperty(audio, 'paused', { configurable: true, value: false })
+    fireEvent.play(audio)
+    audio.currentTime = at('112:1', 1)
+    runFrame()
+    expect(band(container)).toHaveLength(1)
+    fireEvent.click(container.querySelector('button.play')!)
+    expect(pause).toHaveBeenCalled()
+    expect(band(container)).toHaveLength(0)
+    expect(frames.size).toBe(0)
+
+    fireEvent.play(audio)
+    audio.currentTime = at('112:1', 2)
+    runFrame()
+    unmount()
+    expect(frames.size).toBe(0)
+  })
+
+  it('bands the word the shortened view is at, and clears it when it ends, is stopped or fails', () => {
+    const el = fakeDriverAudio()
+    const { container } = renderExcerpt()
+    const words = verseWordTexts(getVerseMarkup('12:11')!)
+    fireEvent.click(container.querySelector('button.play')!)
+    act(() => {
+      el.dispatchEvent(new Event('playing'))
+    })
+    el.currentTime = at('12:11', 6)
+    runFrame()
+    expect(bandText(container)).toBe(words[5])
+    // The band sits on the whole word, and the colored letter of the rule is inside it.
+    expect(band(container)[0].querySelector('[title]')).not.toBeNull()
+
+    // Stopped by its own button: no band left behind.
+    fireEvent.click(container.querySelector('button.play')!)
+    expect(band(container)).toHaveLength(0)
+
+    // Played to the end of the shown words.
+    fireEvent.click(container.querySelector('button.play')!)
+    act(() => {
+      el.dispatchEvent(new Event('playing'))
+    })
+    el.currentTime = at('12:11', 7)
+    runFrame()
+    expect(bandText(container)).toBe(words[6])
+    el.currentTime = getAyahTiming('12:11')!.spans[6][1] / 1000
+    act(() => {
+      el.dispatchEvent(new Event('timeupdate'))
+    })
+    expect(band(container)).toHaveLength(0)
+    expect(container.querySelector('button.play')).toHaveAttribute('aria-pressed', 'false')
+
+    // A failure while it plays.
+    fireEvent.click(container.querySelector('button.play')!)
+    act(() => {
+      el.dispatchEvent(new Event('playing'))
+    })
+    el.currentTime = at('12:11', 5)
+    runFrame()
+    expect(band(container)).toHaveLength(1)
+    act(() => {
+      el.dispatchEvent(new Event('error'))
+    })
+    expect(band(container)).toHaveLength(0)
+    expect(container.querySelector('[role="alert"]')).toBeTruthy()
+  })
+
+  const renderFull = (key: `${number}:${number}`) => {
+    const view = render(
+      <LocaleProvider>
+        <AyahExample example={{ ...example, verseKey: key }} highlight={[]} />
+      </LocaleProvider>,
+    )
+    const audio = view.container.querySelector('audio')!
+    Object.defineProperty(audio, 'currentTime', { configurable: true, writable: true, value: 0 })
+    return { ...view, audio }
+  }
+  const renderExcerpt = () =>
+    render(
+      <LocaleProvider>
+        <AyahExample example={{ verseKey: '12:11', note: { ar: 'ملاحظة', en: 'A note' }, marks: [{ word: 6, letter: 3, rule: 'hafs_special' }] }} highlight={['hafs_special']} />
+      </LocaleProvider>,
+    )
 })

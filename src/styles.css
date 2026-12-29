@@ -18,6 +18,8 @@
   --top-inset: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --bg: #fdfaf3;
   --surface: #ffffff;
+  /* The soft band behind the word being recited (.recited-word): teal, translucent so the rule colors show through. */
+  --recited-band: #0f766e2e;
   --text: #1f2328;
   --muted: #5d6570;
   --border: #e6e0d2;
@@ -105,6 +107,7 @@
   :root {
     --bg: #121212;
     --surface: #1e1e1e;
+    --recited-band: #5eead438;
     --text: #e8e6e1;
     --muted: #ababab;
     --border: #333333;
@@ -1766,6 +1769,12 @@ main {
 .ayah-number {
   color: var(--muted);
   font-size: 0.8em;
+}
+
+/* The word being recited in a lesson example: a band behind the whole word, background only. */
+.quran .recited-word {
+  background: var(--recited-band);
+  border-radius: 8px;
 }
 
 .example {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getWord } from '../../data/quran'
-import { AUDIO_GIVE_UP_MS, clipAudioRef, clipAudioSpan, createHtmlAudioDriver, mediaFragmentUrl } from './audio'
+import { AUDIO_GIVE_UP_MS, clipAudioRef, clipAudioSpan, createHtmlAudioDriver, followAudioTime, mediaFragmentUrl } from './audio'
 
 /** Stands in for an HTMLAudioElement: no media loads; the test moves `currentTime` and fires events. */
 class FakeAudioElement extends EventTarget {
@@ -119,5 +119,49 @@ describe('createHtmlAudioDriver', () => {
     audio.play(span, vi.fn())
     audio.unlock!()
     expect(element.load).not.toHaveBeenCalled()
+  })
+})
+
+describe('createHtmlAudioDriver onTime (word highlights)', () => {
+  it('reports the file position every frame while the span plays, then stops reporting at its end', () => {
+    const onEnd = vi.fn()
+    const onTime = vi.fn()
+    driver().play(span, onEnd, onTime)
+    element.dispatchEvent(new Event('playing'))
+    element.currentTime = 1.5
+    vi.advanceTimersToNextFrame()
+    expect(onTime).toHaveBeenLastCalledWith(1500)
+    element.currentTime = 2.4
+    vi.advanceTimersToNextFrame()
+    expect(onTime).toHaveBeenLastCalledWith(2400)
+    expect(onEnd).toHaveBeenCalledOnce()
+    const calls = onTime.mock.calls.length
+    vi.advanceTimersToNextFrame()
+    expect(onTime).toHaveBeenCalledTimes(calls)
+  })
+
+  it('stops reporting when stopped early', () => {
+    const onTime = vi.fn()
+    const stop = driver().play(span, vi.fn(), onTime)
+    element.dispatchEvent(new Event('playing'))
+    vi.advanceTimersToNextFrame()
+    stop()
+    const calls = onTime.mock.calls.length
+    vi.advanceTimersToNextFrame()
+    expect(onTime).toHaveBeenCalledTimes(calls)
+  })
+})
+
+describe('followAudioTime', () => {
+  it('reads the position in ms each frame until stopped', () => {
+    const onTime = vi.fn()
+    const stop = followAudioTime(element as unknown as HTMLAudioElement, onTime)
+    element.currentTime = 0.25
+    vi.advanceTimersToNextFrame()
+    expect(onTime).toHaveBeenLastCalledWith(250)
+    stop()
+    const calls = onTime.mock.calls.length
+    vi.advanceTimersToNextFrame()
+    expect(onTime).toHaveBeenCalledTimes(calls)
   })
 })

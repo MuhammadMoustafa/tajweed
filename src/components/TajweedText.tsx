@@ -1,6 +1,6 @@
-import { useMemo } from 'react'
+import { Fragment, useMemo } from 'react'
 import { useLocale } from '../i18n/LocaleProvider'
-import type { SegmentState } from '../lessons/quiz'
+import { letterWordPositions, type SegmentState } from '../lessons/quiz'
 import { colorableText, segmentsToLetters } from '../tajweed/graphemes'
 import { applyMarks, type Mark } from '../tajweed/marks'
 import { parseTajweed } from '../tajweed/parse'
@@ -47,21 +47,28 @@ interface Props {
    * `target` (a "which rule?" question), or alone (a lesson example, its rule spans colored as usual).
    */
   excerpt?: { start: number; end: number }
+  /**
+   * The word at this API position (1-based) gets the band behind it (`.recited-word`, the word
+   * being recited in a lesson example's audio). Only its background changes: the letters, their rule
+   * colors and the word's joining stay as they are.
+   */
+  recited?: number
 }
 
 /**
  * Renders Quran text with tajweed coloring. Rule spans and letter-tap spans change ONLY `color` —
  * any font, size, spacing or padding change inside a word breaks Arabic letter joining.
  */
-export function TajweedText({ markup, highlight, marks, interactive, target, excerpt }: Props) {
+export function TajweedText({ markup, highlight, marks, interactive, target, excerpt, recited }: Props) {
   const { t } = useLocale()
   const parsed = useMemo(() => parseTajweed(markup), [markup])
   const segments = useMemo(
     () => (marks && marks.length > 0 ? applyMarks(parsed.segments, marks) : parsed.segments),
     [parsed.segments, marks],
   )
-  const byLetter = interactive !== undefined || target !== undefined || excerpt !== undefined
+  const byLetter = interactive !== undefined || target !== undefined || excerpt !== undefined || recited !== undefined
   const letters = useMemo(() => (byLetter ? segmentsToLetters(segments) : []), [segments, byLetter])
+  const wordOf = useMemo(() => letterWordPositions(letters), [letters])
   const { ayahNumber } = parsed
   const cutBefore = excerpt !== undefined && excerpt.start > 0
   const cutAfter = excerpt !== undefined && excerpt.end < letters.length
@@ -96,15 +103,32 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
       </span>
     )
 
-  // The shown letters of an excerpt, in runs of one rule span each.
-  const excerptRuns = () => {
-    const runs: { segment: number; text: string }[] = []
-    for (const letter of letters.slice(excerpt?.start ?? 0, excerpt?.end ?? letters.length)) {
-      const last = runs.at(-1)
-      if (last && last.segment === letter.segment) last.text += letter.text
-      else runs.push({ segment: letter.segment, text: letter.text })
+  // The letters `from`..`to` in blocks of one word (or of the spaces between words), each in runs of
+  // one rule span; the recited word's block is wrapped in the band. A rule span never crosses a word
+  // here, so the band sits on whole words.
+  const wordBlocks = (from: number, to: number) => {
+    const blocks: { word: number | undefined; runs: { segment: number; text: string }[] }[] = []
+    for (let at = from; at < to; at++) {
+      const letter = letters[at]
+      let block = blocks.at(-1)
+      if (!block || block.word !== wordOf[at]) {
+        block = { word: wordOf[at], runs: [] }
+        blocks.push(block)
+      }
+      const run = block.runs.at(-1)
+      if (run && run.segment === letter.segment) run.text += letter.text
+      else block.runs.push({ segment: letter.segment, text: letter.text })
     }
-    return runs.map((run, i) => ruled(i, run.text, segments[run.segment].rule))
+    return blocks.map((block, i) => {
+      const body = block.runs.map((run, j) => ruled(j, run.text, segments[run.segment].rule))
+      return block.word !== undefined && block.word === recited ? (
+        <span key={i} className="recited-word">
+          {body}
+        </span>
+      ) : (
+        <Fragment key={i}>{body}</Fragment>
+      )
+    })
   }
 
   return (
@@ -139,11 +163,13 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
             ? (
                 <>
                   {cutBefore && '… '}
-                  {excerptRuns()}
+                  {wordBlocks(excerpt.start, excerpt.end)}
                   {cutAfter && ' …'}
                 </>
               )
-            : segments.map((seg, i) => ruled(i, seg.text, seg.rule))}
+            : recited !== undefined
+              ? wordBlocks(0, letters.length)
+              : segments.map((seg, i) => ruled(i, seg.text, seg.rule))}
       {/* The mushaf font draws the digits as the ornament that ends an ayah; a no-break space
           keeps it on the ayah's last line. */}
       {ayahNumber && !cutAfter && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>}

@@ -19,6 +19,8 @@ const counts = await refreshQuranData({
   verseKeys: [...LESSONS.flatMap((l) => allExamples(l).map((e) => e.verseKey)), ...FETCHED_WORDS.map((k) => splitWordKey(k).verseKey)],
   // The clips' and letters' words, and the words each lesson excerpt shows (read from the markup just fetched).
   wordKeys: (verses) => [...FETCHED_WORDS, ...excerptWordKeys((key) => verses[key])],
+  // Every word of every lesson example's ayah, so the full ayah can be followed word by word (`ayahs`).
+  ayahKeys: LESSONS.flatMap((l) => allExamples(l).map((e) => e.verseKey)),
   recitationId: WORD_RECITATION.id,
   outputs: {
     quran: new URL('../src/data/quran.json', import.meta.url),
@@ -27,5 +29,5 @@ const counts = await refreshQuranData({
   },
 })
 console.log(`Wrote ${counts.verses} verses to src/data/quran.json`)
-console.log(`Wrote ${counts.words} words to src/data/quran-words.json`)
+console.log(`Wrote ${counts.words} words and ${counts.ayahs} ayahs' timings to src/data/quran-words.json`)
 console.log(`Wrote the ${counts.surahs} surah names to src/data/surahs.json`)

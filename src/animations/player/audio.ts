@@ -13,9 +13,10 @@ export interface AudioDriver {
   /**
    * Plays `span` and calls `onEnd` once when it has finished, or with `failed` when it could not play, so a
    * clip never waits forever on audio. The returned function stops it early, without `onEnd`.
-   * Starting a new span stops the previous one.
+   * Starting a new span stops the previous one. `onTime`, if given, gets the file's position (ms) on
+   * every animation frame while the span plays, for word highlights (followAudioTime).
    */
-  play: (span: AudioSpan, onEnd: (failed?: boolean) => void) => () => void
+  play: (span: AudioSpan, onEnd: (failed?: boolean) => void, onTime?: (ms: number) => void) => () => void
   /**
    * Called from a user gesture (a click or key press on the player), before any audio is due:
    * browsers that only let media start from a gesture (iOS Safari, Android WebView) then allow
@@ -59,6 +60,22 @@ export const mediaFragmentUrl = ({ url, start, end }: AudioSpan): string => `${u
 export const AUDIO_GIVE_UP_MS = 10_000
 
 /**
+ * Calls `onTime` with `audio`'s position (ms) on every animation frame until the returned function is
+ * called: the clock the word highlights follow (the driver below, and AyahExample's full ayah).
+ */
+export function followAudioTime(audio: HTMLAudioElement, onTime: (ms: number) => void): () => void {
+  let frame = 0
+  // The first reading is a frame later, so a caller that stops the clock from inside `onTime` has its handle.
+  // The next frame is booked before `onTime`, so a stop from inside it cancels that frame.
+  const tick = () => {
+    frame = requestAnimationFrame(tick)
+    onTime(audio.currentTime * 1000)
+  }
+  frame = requestAnimationFrame(tick)
+  return () => cancelAnimationFrame(frame)
+}
+
+/**
  * Plays spans on one reused audio element (created on first use), so a gesture that unlocked it
  * still counts for later spans. The browser starts at the span via its Media Fragment; the stop at
  * `end` is checked every animation frame (and on `timeupdate`, which still fires in a hidden tab),
@@ -79,30 +96,32 @@ export function createHtmlAudioDriver(createElement: () => HTMLAudioElement = ()
       // load() inside a gesture is what lifts the per-element gesture requirement (WebKit, Chromium).
       audioElement().load()
     },
-    play(span, onEnd) {
+    play(span, onEnd, onTime) {
       unlocked = true
       stopCurrent?.()
       const audio = audioElement()
       const endAt = span.end / 1000
       let done = false
-      let frame = 0
+      let stopFollow: (() => void) | undefined
       const reachedEnd = () => audio.currentTime >= endAt
       const finish = (notify: boolean, failed = false) => {
         if (done) return
         done = true
-        cancelAnimationFrame(frame)
+        stopFollow?.()
         clearTimeout(giveUp)
-        audio.removeEventListener('playing', watch)
+        audio.removeEventListener('playing', follow)
         audio.removeEventListener('timeupdate', onTimeUpdate)
         audio.removeEventListener('ended', onStop)
         audio.removeEventListener('error', onFail)
         audio.pause()
         if (notify) onEnd(failed)
       }
-      function watch() {
-        cancelAnimationFrame(frame)
-        if (reachedEnd()) finish(true)
-        else frame = requestAnimationFrame(watch)
+      function follow() {
+        stopFollow?.()
+        stopFollow = followAudioTime(audio, (ms) => {
+          onTime?.(ms)
+          if (reachedEnd()) finish(true)
+        })
       }
       const onTimeUpdate = () => {
         if (reachedEnd()) finish(true)
@@ -110,7 +129,7 @@ export function createHtmlAudioDriver(createElement: () => HTMLAudioElement = ()
       const onStop = () => finish(true)
       const onFail = () => finish(true, true)
 
-      audio.addEventListener('playing', watch)
+      audio.addEventListener('playing', follow)
       audio.addEventListener('timeupdate', onTimeUpdate)
       audio.addEventListener('ended', onStop)
       audio.addEventListener('error', onFail)

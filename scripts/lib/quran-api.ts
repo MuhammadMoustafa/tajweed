@@ -8,7 +8,7 @@
  * throws with the URL (or verse key) and the offending value, so a changed API fails the fetch
  * instead of writing an incomplete dataset.
  */
-import type { QuranWord } from '../../src/data/quran.ts'
+import type { AyahTiming, QuranWord } from '../../src/data/quran.ts'
 import type { VerseKey, WordKey } from '../../src/lessons/types.ts'
 import { compareVerseKeys, splitWordKey } from '../../src/data/quran.ts'
 import { fetchJson, writeJsonFiles, type StagingFs } from './fetch.ts'
@@ -200,6 +200,22 @@ export async function fetchVerseWords(verseKey: string, recitationId: number): P
   return fetchJson(verseWordsUrl(verseKey, recitationId), (body) => parseVerseWords(body, verseKey))
 }
 
+/** One ayah's audio file and each word's span in ms (AyahTiming, src/data/quran.ts), from its words. Throws unless the words are positions 1…n in one file. */
+export function ayahTiming(words: Record<number, QuranWord>): AyahTiming {
+  const positions = Object.keys(words).map(Number).sort((a, b) => a - b)
+  if (positions.length === 0) throw new Error('an ayah with no words')
+  positions.forEach((position, i) => {
+    if (position !== i + 1) throw new Error(`ayah words are not positions 1…${positions.length}: found ${position} at ${i + 1}`)
+  })
+  const url = words[1].audio.url
+  const spans = positions.map((position): number[] => {
+    const { audio } = words[position]
+    if (audio.url !== url) throw new Error(`word ${position} is in ${audio.url}, not ${url}`)
+    return [audio.start, audio.end]
+  })
+  return { url, spans }
+}
+
 // --- surah names ----------------------------------------------------------------------------
 
 /** Every surah's name, in Arabic and in the API's English transliteration (`name_simple`). */
@@ -259,24 +275,34 @@ export async function refreshQuranData(options: {
   verseKeys: readonly string[]
   /** The words to fetch, from the markup of the verses just downloaded (verse key → markup). */
   wordKeys: (verses: Readonly<Record<string, string>>) => readonly WordKey[]
+  /** The verses whose every word's timing is stored, for the full-ayah view (`ayahs`). */
+  ayahKeys?: readonly string[]
   recitationId: number
   outputs: QuranOutputs
   fs?: StagingFs
-}): Promise<{ verses: number; words: number; surahs: number }> {
+}): Promise<{ verses: number; words: number; ayahs: number; surahs: number }> {
   const { recitationId, outputs } = options
   const verseKeys = [...new Set(options.verseKeys)].sort(compareVerseKeys)
   const verses: Record<string, string> = {}
   for (const key of verseKeys) verses[key] = (await fetchTajweedVerses(key))[key]
   const wordKeys = [...new Set(options.wordKeys(verses))].sort(compareVerseKeys)
+  const ayahKeys = [...new Set(options.ayahKeys ?? [])].sort(compareVerseKeys)
 
   const verseWords = new Map<VerseKey, Record<number, QuranWord>>()
+  const wordsOf = async (verseKey: VerseKey) => {
+    if (!verseWords.has(verseKey)) verseWords.set(verseKey, await fetchVerseWords(verseKey, recitationId))
+    return verseWords.get(verseKey)!
+  }
   const words: Record<string, QuranWord> = {}
   for (const key of wordKeys) {
     const { verseKey, position } = splitWordKey(key)
-    if (!verseWords.has(verseKey)) verseWords.set(verseKey, await fetchVerseWords(verseKey, recitationId))
-    const word = verseWords.get(verseKey)![position]
+    const word = (await wordsOf(verseKey))[position]
     if (!word) throw new Error(`${key}: ${verseKey} has no word ${position}`)
     words[key] = word
+  }
+  const ayahs: Record<string, AyahTiming> = {}
+  for (const verseKey of ayahKeys) {
+    ayahs[verseKey] = ayahTiming(await wordsOf(verseKey as VerseKey))
   }
 
   const names = await fetchSurahNames()
@@ -284,10 +310,10 @@ export async function refreshQuranData(options: {
   await writeJsonFiles(
     [
       { url: outputs.quran, data: { source: tajweedSource(), verses } },
-      { url: outputs.words, data: { source: wordsSource(recitationId), words } },
+      { url: outputs.words, data: { source: wordsSource(recitationId), words, ayahs } },
       { url: outputs.surahs, data: { source: chaptersSource(), names } },
     ],
     options.fs,
   )
-  return { verses: verseKeys.length, words: wordKeys.length, surahs: Object.keys(names).length }
+  return { verses: verseKeys.length, words: wordKeys.length, ayahs: ayahKeys.length, surahs: Object.keys(names).length }
 }

@@ -50,24 +50,14 @@ export default defineConfig({
         // src/update/check.ts) must always reach the network: never add a rule matching it.
         runtimeCaching: [
           {
-            // Recitation audio: cache once played so lessons work offline afterwards.
-            urlPattern: /^https:\/\/everyayah\.com\/data\//,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'recitation-audio',
-              expiration: { maxEntries: 300 },
-              cacheableResponse: { statuses: [0, 200] },
-              rangeRequests: true,
-            },
-          },
-          {
             // Al-Husary's per-ayah recitation, which clips cut words from (ClipStep.audio,
-            // src/data/quran-words.json): cached the same way, on first play.
+            // src/data/quran-words.json) and lesson examples play whole (AyahExample, ayahs): cached
+            // on first play. Room for every example ayah and the clips' ayat (about 150 files).
             urlPattern: /^https:\/\/mirrors\.quranicaudio\.com\/everyayah\//,
             handler: 'CacheFirst',
             options: {
               cacheName: 'word-audio',
-              expiration: { maxEntries: 100 },
+              expiration: { maxEntries: 300 },
               cacheableResponse: { statuses: [0, 200] },
               rangeRequests: true,
             },

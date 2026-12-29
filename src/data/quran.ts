@@ -27,12 +27,6 @@ export function compareVerseKeys(a: string, b: string): number {
   return 0
 }
 
-/** Per-ayah recitation by the same reciter as the words (WORD_RECITATION), from EveryAyah, e.g. 112:1 → .../112001.mp3 */
-export function verseAudioUrl(key: VerseKey): string {
-  const [surah, ayah] = key.split(':').map((n) => n.padStart(3, '0'))
-  return `https://everyayah.com/data/Husary_128kbps/${surah}${ayah}.mp3`
-}
-
 /**
  * The recitation clips play word by word: Mahmoud Khalil al-Husary, murattal, riwayat Hafs —
  * `id` is its Quran Foundation API recitation id, used by `npm run fetch-quran`.
@@ -56,6 +50,28 @@ export function getWord(key: WordKey): QuranWord | undefined {
 }
 
 export const QURAN_WORDS_SOURCE = quranWords.source
+
+/**
+ * One ayah's recitation for the full-ayah view: its audio file (the same file its words are timed
+ * in, so the highlight and the sound share one clock) and each word's span in ms, in word order
+ * (`spans[position - 1]`). Written by `npm run fetch-quran` (scripts/lib/quran-api.ts ayahTiming).
+ */
+export interface AyahTiming {
+  url: string
+  /** `[start, end]` in ms of each word in the file. */
+  spans: number[][]
+}
+
+/** The recitation of every word of a lesson example's ayah (`ayahs` in src/data/quran-words.json). */
+export function getAyahTiming(key: VerseKey): AyahTiming | undefined {
+  return (quranWords.ayahs as Record<string, AyahTiming>)[key]
+}
+
+/** The 1-based word position recited at `ms` in an ayah's `spans` (undefined in a pause between words). */
+export function wordAt(spans: readonly (readonly number[])[], ms: number): number | undefined {
+  const at = spans.findIndex(([start, end]) => ms >= start && ms < end)
+  return at === -1 ? undefined : at + 1
+}
 
 /** A surah's name in Arabic and English, from src/data/surahs.json (`npm run fetch-quran`). */
 export function surahName(surah: number): Bilingual {

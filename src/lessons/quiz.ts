@@ -86,6 +86,18 @@ export function verseWordTexts(markup: string): string[] {
 }
 
 /**
+ * The API position (1-based) of the word each letter is in, undefined for a space or a sign standing
+ * alone: what TajweedText's `recited` word is matched against.
+ */
+export function letterWordPositions(letters: readonly LetterGrapheme[]): (number | undefined)[] {
+  const positions: (number | undefined)[] = letters.map(() => undefined)
+  wordsOf(letters).forEach((word, i) => {
+    for (let at = word.start; at < word.end; at++) positions[at] = i + 1
+  })
+  return positions
+}
+
+/**
  * The stretch of `letters` (indices `start` to `end`, excluding `end`) to show around the letters
  * with the `targets` tapIndexes: whole words only, so nothing is cut inside a word or the target.
  * `around` says how many words to keep either side (QUIZ_CONTEXT for a "which rule?" question,
