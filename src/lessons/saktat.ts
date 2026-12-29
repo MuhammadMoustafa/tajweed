@@ -47,8 +47,8 @@ export const saktat: Lesson = {
     {
       verseKey: '36:52',
       note: {
-        ar: 'سكتة على الألف الملوّنة في آخر الكلمة السادسة، ثم تُكمل. وفوقها أيضًا علامة وقف، فإن وقفتَ فهو وقف لا سكت.',
-        en: 'Pause on the colored alif at the end of the sixth word, then carry on. It also has a stop sign: if you stop there, it is a stop, not a sakt.',
+        ar: 'سكتة على الألف الملوّنة، ثم تُكمل. وفوقها أيضًا علامة وقف، فإن وقفتَ فهو وقف لا سكت.',
+        en: 'Pause on the colored alif, then carry on. It also has a stop sign: if you stop there, it is a stop, not a sakt.',
       },
       marks: [{ word: 6, letter: 6, rule: 'hafs_special' }],
     },

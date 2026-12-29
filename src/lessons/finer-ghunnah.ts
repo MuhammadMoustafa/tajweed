@@ -65,8 +65,8 @@ export const ghunnahLevels: Lesson = {
     {
       verseKey: '1:7',
       note: {
-        ar: 'المرتبة الرابعة: إظهار، نون ساكنة وبعدها حرف حلقي في الكلمة الثالثة.',
-        en: 'Level four: izhar, a noon sakinah followed by a throat letter in the third word.',
+        ar: 'المرتبة الرابعة: إظهار، نون ساكنة وبعدها حرف حلقي.',
+        en: 'Level four: izhar, a noon sakinah followed by a throat letter.',
       },
       marks: [
         { word: 3, letter: 2, rule: 'izhar' },

@@ -22,8 +22,8 @@ export const hafsTwoWays: Lesson = {
         {
           verseKey: '49:11',
           note: {
-            ar: 'اللام الملوّنة في الكلمة الثلاثين مكسورة: عند الوصل تتصل بما قبلها مباشرة، وعند البدء بالكلمة وجهان.',
-            en: 'The colored lam in the thirtieth word has a kasra: reading on, it follows the word before directly; starting at this word, there are two ways.',
+            ar: 'اللام الملوّنة مكسورة: عند الوصل تتصل بما قبلها مباشرة، وعند البدء بالكلمة وجهان.',
+            en: 'The colored lam has a kasra: reading on, it follows the word before directly; starting at this word, there are two ways.',
           },
           marks: [{ word: 30, letter: 2, rule: 'hafs_special' }],
         },
@@ -62,8 +62,8 @@ export const hafsTwoWays: Lesson = {
         {
           verseKey: '27:36',
           note: {
-            ar: 'الياء الصغيرة الملوّنة في آخر الكلمة الثامنة: مفتوحة عند الوصل، ولحفص عند الوقف إثباتها ساكنة أو حذفها.',
-            en: 'The colored small ya at the end of the eighth word: it has a fatha when reading on; stopping there, Hafs may keep it sakin or drop it.',
+            ar: 'الياء الصغيرة الملوّنة: مفتوحة عند الوصل، ولحفص عند الوقف إثباتها ساكنة أو حذفها.',
+            en: 'The colored small ya: it has a fatha when reading on; stopping there, Hafs may keep it sakin or drop it.',
           },
           // The API tags the small ya itself (as a madd); here it is the point of the lesson.
           marks: [{ word: 8, letter: 6, rule: 'hafs_special', override: true }],

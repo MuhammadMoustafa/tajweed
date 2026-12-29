@@ -1,4 +1,4 @@
-import { act, fireEvent, render } from '@testing-library/react'
+import { act, fireEvent, waitFor, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getVerseMarkup, surahName, WORD_RECITATION } from '../data/quran'
 import { wordsAudioSpan } from '../animations/player/audio'
@@ -139,6 +139,20 @@ describe('AyahExample excerpt', () => {
     expect(container.querySelector('.audio-credit')).toBeNull()
     expect(container.querySelector('.verse-toggle')).toHaveTextContent(ui.showLess.en)
     expect(container.querySelector('audio')!.getAttribute('src')).toContain('everyayah.com')
+  })
+
+  it.each(['ar', 'en'] as const)('says in %s when the shown words cannot be played', async (locale) => {
+    localStorage.setItem('tajweed.locale', locale)
+    const el = fakeAudio()
+    el.play.mockImplementation(() => Promise.reject(new Error('offline')))
+    const { container } = render(
+      <LocaleProvider>
+        <AyahExample example={long} highlight={['hafs_special']} />
+      </LocaleProvider>,
+    )
+    fireEvent.click(container.querySelector('button.play')!)
+    await waitFor(() => expect(container.querySelector('[role="alert"]')).toHaveTextContent(ui.audioFailed[locale]))
+    expect(container.querySelector('button.play')).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('shows a short ayah whole, with no toggle', () => {

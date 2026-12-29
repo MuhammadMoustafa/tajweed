@@ -56,8 +56,8 @@ export const izhar: Lesson = {
         { word: 3, letter: 3, rule: 'izhar' },
       ],
       note: {
-        ar: 'في الكلمة الثالثة نون ساكنة يليها حرف حلقي في الكلمة نفسها؛ الملوَّنان هما النون والحرف الحلقي.',
-        en: 'In the third word a noon sakinah is followed by a throat letter in the same word; the two colored letters are the noon and the throat letter.',
+        ar: 'نون ساكنة يليها حرف حلقي في الكلمة نفسها؛ الملوَّنان هما النون والحرف الحلقي.',
+        en: 'A noon sakinah is followed by a throat letter in the same word; the two colored letters are the noon and the throat letter.',
       },
     },
     {

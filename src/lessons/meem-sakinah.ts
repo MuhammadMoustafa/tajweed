@@ -69,8 +69,8 @@ export const meemSakinah: Lesson = {
         {
           verseKey: '1:7',
           note: {
-            ar: 'ميمان ساكنتان: الأولى في الكلمة الرابعة قبل حرف من حروف الحلق، والثانية في الكلمة السابعة قبل الواو. والحكم فيهما إظهار شفوي.',
-            en: 'Two meems with a sukun: the first, in the fourth word, is before a throat letter, and the second, in the seventh word, before waw. Both are labial izhar.',
+            ar: 'ميمان ساكنتان: الأولى قبل حرف من حروف الحلق، والثانية قبل الواو. والحكم فيهما إظهار شفوي.',
+            en: 'Two meems with a sukun: the first is before a throat letter and the second before waw. Both are labial izhar.',
           },
           marks: [
             { word: 4, letter: 5, rule: 'izhar_shafawi' },

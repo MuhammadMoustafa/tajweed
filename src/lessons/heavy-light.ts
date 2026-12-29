@@ -41,8 +41,8 @@ export const heavyLight: Lesson = {
         {
           verseKey: '1:7',
           note: {
-            ar: 'الضاد والألف بعدها، وهما الحرفان الثالث والرابع من الكلمة التاسعة (باللون الأزرق): الضاد مفخَّمة، والألف تتبع الضاد فتُفخَّم معها.',
-            en: 'The ḍad and the alif after it, the third and fourth letters of the ninth word (blue): the ḍad is heavy, and the alif follows it, so it is heavy too.',
+            ar: 'الضاد والألف بعدها (باللون الأزرق): الضاد مفخَّمة، والألف تتبع الضاد فتُفخَّم معها.',
+            en: 'The ḍad and the alif after it (blue): the ḍad is heavy, and the alif follows it, so it is heavy too.',
           },
           marks: [
             { word: 9, letter: 3, rule: 'tafkheem' },
@@ -72,8 +72,8 @@ export const heavyLight: Lesson = {
         {
           verseKey: '1:7',
           note: {
-            ar: 'اللام والألف بعدها، وهما الحرفان الثاني والثالث من الكلمة الثامنة (باللون الأخضر المزرق): الألف تتبع اللام المرققة قبلها فتُرقَّق.',
-            en: 'The lam and the alif after it, the second and third letters of the eighth word (blue-green): the alif follows the light lam before it, so it is light.',
+            ar: 'اللام والألف بعدها (باللون الأخضر المزرق): الألف تتبع اللام المرققة قبلها فتُرقَّق.',
+            en: 'The lam and the alif after it (blue-green): the alif follows the light lam before it, so it is light.',
           },
           marks: [
             { word: 8, letter: 2, rule: 'tarqeeq' },

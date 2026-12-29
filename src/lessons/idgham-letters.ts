@@ -27,8 +27,8 @@ export const idghamLetters: Lesson = {
         {
           verseKey: '2:16',
           note: {
-            ar: 'مثلان: التاء الأولى في الكلمة السابعة ساكنة، والثانية متحركة في بداية الكلمة الثامنة.',
-            en: 'Mithlayn: the first ta, at the end of the seventh word, has a sukun; the second, at the start of the eighth word, carries a vowel.',
+            ar: 'مثلان: التاء الأولى ساكنة في آخر كلمتها، والثانية متحركة في بداية الكلمة التالية.',
+            en: 'Mithlayn: the first ta, at the end of its word, has a sukun; the second, at the start of the next word, carries a vowel.',
           },
           marks: [{ word: 7, letter: 4, rule: 'idgham_mithlayn' }],
         },

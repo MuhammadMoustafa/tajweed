@@ -51,8 +51,8 @@ export const idghamNaqis: Lesson = {
           verseKey: '27:22',
           excerpt: { from: 4, to: 6 },
           note: {
-            ar: 'إدغام ناقص للطاء في التاء: الطاء الملوّنة بالأزرق في الكلمة الخامسة، وبعدها التاء، ويبقى إطباق الطاء.',
-            en: 'Incomplete idgham of ṭa into ta: the ṭa colored blue in the fifth word, with the ta right after it; the ṭa keeps its itbaq.',
+            ar: 'إدغام ناقص للطاء في التاء: الطاء الملوّنة بالأزرق، وبعدها التاء، ويبقى إطباق الطاء.',
+            en: 'Incomplete idgham of ṭa into ta: the ṭa colored blue, with the ta right after it; the ṭa keeps its itbaq.',
           },
           marks: [{ word: 5, letter: 3, rule: 'tafkheem' }],
         },

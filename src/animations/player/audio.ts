@@ -11,11 +11,11 @@ export type AudioSpan = QuranWord['audio']
  */
 export interface AudioDriver {
   /**
-   * Plays `span` and calls `onEnd` once when it has finished — or failed, or could not load, so a
+   * Plays `span` and calls `onEnd` once when it has finished, or with `failed` when it could not play, so a
    * clip never waits forever on audio. The returned function stops it early, without `onEnd`.
    * Starting a new span stops the previous one.
    */
-  play: (span: AudioSpan, onEnd: () => void) => () => void
+  play: (span: AudioSpan, onEnd: (failed?: boolean) => void) => () => void
   /**
    * Called from a user gesture (a click or key press on the player), before any audio is due:
    * browsers that only let media start from a gesture (iOS Safari, Android WebView) then allow
@@ -87,7 +87,7 @@ export function createHtmlAudioDriver(createElement: () => HTMLAudioElement = ()
       let done = false
       let frame = 0
       const reachedEnd = () => audio.currentTime >= endAt
-      const finish = (notify: boolean) => {
+      const finish = (notify: boolean, failed = false) => {
         if (done) return
         done = true
         cancelAnimationFrame(frame)
@@ -95,9 +95,9 @@ export function createHtmlAudioDriver(createElement: () => HTMLAudioElement = ()
         audio.removeEventListener('playing', watch)
         audio.removeEventListener('timeupdate', onTimeUpdate)
         audio.removeEventListener('ended', onStop)
-        audio.removeEventListener('error', onStop)
+        audio.removeEventListener('error', onFail)
         audio.pause()
-        if (notify) onEnd()
+        if (notify) onEnd(failed)
       }
       function watch() {
         cancelAnimationFrame(frame)
@@ -108,14 +108,15 @@ export function createHtmlAudioDriver(createElement: () => HTMLAudioElement = ()
         if (reachedEnd()) finish(true)
       }
       const onStop = () => finish(true)
+      const onFail = () => finish(true, true)
 
       audio.addEventListener('playing', watch)
       audio.addEventListener('timeupdate', onTimeUpdate)
       audio.addEventListener('ended', onStop)
-      audio.addEventListener('error', onStop)
-      const giveUp = setTimeout(onStop, AUDIO_GIVE_UP_MS + span.end - span.start)
+      audio.addEventListener('error', onFail)
+      const giveUp = setTimeout(onFail, AUDIO_GIVE_UP_MS + span.end - span.start)
       audio.src = mediaFragmentUrl(span)
-      audio.play().catch(onStop)
+      audio.play().catch(onFail)
       stopCurrent = () => finish(false)
       return stopCurrent
     },

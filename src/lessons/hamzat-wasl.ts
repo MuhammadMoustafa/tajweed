@@ -61,8 +61,8 @@ export const hamzatWasl: Lesson = {
     {
       verseKey: '72:20',
       note: {
-        ar: 'الواو في آخر الكلمة الثالثة من أصل الفعل، وليست واو الجماعة، ومع ذلك فالألف التي بعدها لا تُقرأ.',
-        en: 'The waw at the end of the third word belongs to the verb itself, not to a plural, yet the alif written after it is still not read.',
+        ar: 'الواو التي قبل الألف الملوّنة من أصل الفعل، وليست واو الجماعة، ومع ذلك فالألف التي بعدها لا تُقرأ.',
+        en: 'The waw before the colored alif belongs to the verb itself, not to a plural, yet the alif written after it is still not read.',
       },
     },
     {

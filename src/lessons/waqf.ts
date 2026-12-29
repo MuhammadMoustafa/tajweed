@@ -48,8 +48,8 @@ export const waqf: Lesson = {
         {
           verseKey: '3:74',
           note: {
-            ar: 'علامة «قلى» على الحرف الملوَّن في الكلمة الرابعة: الوقف أولى.',
-            en: 'The qaf-lam sign on the colored letter, in the fourth word: stopping is better.',
+            ar: 'علامة «قلى» على الحرف الملوَّن: الوقف أولى.',
+            en: 'The qaf-lam sign on the colored letter: stopping is better.',
           },
           marks: [{ word: 4, letter: 4, rule: 'waqf_sign' }],
         },

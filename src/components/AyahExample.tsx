@@ -75,9 +75,10 @@ export function AyahExample({ example, highlight }: Props) {
       if (!span) return fail()
       setFailed(false)
       setPlaying(true)
-      stopExcerpt.current = excerptAudio.play(span, () => {
+      stopExcerpt.current = excerptAudio.play(span, (excerptFailed) => {
         stopExcerpt.current = undefined
         setPlaying(false)
+        if (excerptFailed) setFailed(true)
       })
       return
     }

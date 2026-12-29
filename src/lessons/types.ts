@@ -22,7 +22,7 @@ export interface LessonExample {
   /**
    * The words to show of the ayah, instead of the automatic excerpt (src/lessons/quiz.ts
    * exampleExcerpt): 1-based word positions, first to last, counted as the API does (a hizb or waqf
-   * sign standing alone counts). For a long ayah whose colored letters are far apart, or with none.
+   * sign standing alone is not a word). For a long ayah whose colored letters are far apart, or with none.
    */
   excerpt?: { from: number; to: number }
   /**
