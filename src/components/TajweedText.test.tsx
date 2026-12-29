@@ -1,6 +1,8 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../i18n/LocaleProvider'
+import { getVerseMarkup } from '../data/quran'
+import { tapCorrectIndices } from '../lessons/quiz'
 import { TajweedText } from './TajweedText'
 
 const markup = 'قُلْ هُوَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ أَحَ<tajweed class=qalaqah>د</tajweed>ٌ <span class=end>١</span>'
@@ -42,5 +44,25 @@ describe('TajweedText', () => {
     expect(container.querySelector('.ayah-number')).toHaveTextContent('١')
     // The mushaf font draws the ornament around the digits: no brackets of our own.
     expect(container.querySelector('.ayah-number')!.textContent).toBe('\u00A0١')
+  })
+})
+
+describe('TajweedText answer words', () => {
+  // 112:3 has two qalqalah letters, in its second and fourth words.
+  const verse = getVerseMarkup('112:3')!
+  const correct = tapCorrectIndices(verse, 'qalaqah')
+
+  it('shows only the words at the given positions, in verse order, and colors only the marked letters', () => {
+    const { container } = render(
+      <LocaleProvider>
+        <TajweedText markup={verse} answerWords={{ positions: [2, 4], marked: correct }} />
+      </LocaleProvider>,
+    )
+    const quran = container.querySelector('.quran')!
+    expect(quran.textContent).toBe('يَلِدۡ يُولَدۡ')
+    const colored = [...quran.querySelectorAll('span')]
+    expect(colored.map((span) => span.textContent)).toEqual(['دۡ', 'دۡ'])
+    for (const span of colored) expect(span).toHaveStyle({ color: 'var(--tj-quiz-correct)' })
+    expect(quran.querySelector('.ayah-number')).toBeNull()
   })
 })

@@ -53,20 +53,26 @@ interface Props {
    * colors and the word's joining stay as they are.
    */
   recited?: number
+  /**
+   * Quiz feedback (Quiz.tsx): only the whole words at these API positions (1-based), in verse order,
+   * and in them the letters `marked` (tapIndexes) in the correct color. Color only, as everywhere here.
+   */
+  answerWords?: { positions: readonly number[]; marked: readonly number[] }
 }
 
 /**
  * Renders Quran text with tajweed coloring. Rule spans and letter-tap spans change ONLY `color` —
  * any font, size, spacing or padding change inside a word breaks Arabic letter joining.
  */
-export function TajweedText({ markup, highlight, marks, interactive, target, excerpt, recited }: Props) {
+export function TajweedText({ markup, highlight, marks, interactive, target, excerpt, recited, answerWords }: Props) {
   const { t } = useLocale()
   const parsed = useMemo(() => parseTajweed(markup), [markup])
   const segments = useMemo(
     () => (marks && marks.length > 0 ? applyMarks(parsed.segments, marks) : parsed.segments),
     [parsed.segments, marks],
   )
-  const byLetter = interactive !== undefined || target !== undefined || excerpt !== undefined || recited !== undefined
+  const byLetter =
+    interactive !== undefined || target !== undefined || excerpt !== undefined || recited !== undefined || answerWords !== undefined
   const letters = useMemo(() => (byLetter ? segmentsToLetters(segments) : []), [segments, byLetter])
   const wordOf = useMemo(() => letterWordPositions(letters), [letters])
   const { ayahNumber } = parsed
@@ -90,6 +96,33 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
         {text(end, shown.length)}
         {cutAfter && ' …'}
       </>
+    )
+  }
+
+  // The letters of the words at `positions`, in verse order with one space between words; a run of
+  // marked letters gets the correct color, every other letter stays plain. Runs never cut a word's
+  // joining: only color changes, and a rule span is not drawn here.
+  const answerWordsView = (positions: readonly number[], marked: readonly number[]) => {
+    const runs: { marked: boolean; text: string }[] = []
+    let previousWord: number | undefined
+    letters.forEach((letter, at) => {
+      const word = wordOf[at]
+      if (word === undefined || !positions.includes(word)) return
+      if (previousWord !== undefined && word !== previousWord) runs.push({ marked: false, text: ' ' })
+      previousWord = word
+      const isMarked = letter.tapIndex !== undefined && marked.includes(letter.tapIndex)
+      const last = runs.at(-1)
+      if (last && last.marked === isMarked) last.text += letter.text
+      else runs.push({ marked: isMarked, text: letter.text })
+    })
+    return runs.map((run, i) =>
+      run.marked ? (
+        <span key={i} style={{ color: `var(--tj-${STATE_COLOR_TOKEN.correct})` }}>
+          {colorableText(run.text)}
+        </span>
+      ) : (
+        <Fragment key={i}>{run.text}</Fragment>
+      ),
     )
   }
 
@@ -157,7 +190,9 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
               </span>
             )
           })
-        : target !== undefined
+        : answerWords !== undefined
+          ? answerWordsView(answerWords.positions, answerWords.marked)
+          : target !== undefined
           ? targeted()
           : excerpt !== undefined
             ? (
@@ -172,7 +207,7 @@ export function TajweedText({ markup, highlight, marks, interactive, target, exc
               : segments.map((seg, i) => ruled(i, seg.text, seg.rule))}
       {/* The mushaf font draws the digits as the ornament that ends an ayah; a no-break space
           keeps it on the ayah's last line. */}
-      {ayahNumber && !cutAfter && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>}
+      {ayahNumber && !cutAfter && answerWords === undefined && <span className="ayah-number">{'\u00A0' + ayahNumber}</span>}
     </p>
   )
 }

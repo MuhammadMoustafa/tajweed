@@ -8,6 +8,7 @@ import {
   contextWindow,
   isChoiceAnswerCorrect,
   isTapAnswerCorrect,
+  letterWordPositions,
   scoreQuiz,
   tapCorrectIndices,
   verseLetters,
@@ -271,6 +272,13 @@ function TapQuestion({
   const letters = verseLetters(markup, question.marks)
   const correct = tapCorrectIndices(markup, question.rule, question.marks)
   const correctLetters = letters.filter((l) => l.tapIndex !== undefined && correct.includes(l.tapIndex))
+  // The words holding a correct letter, each once, in verse order (letters are in verse order).
+  const wordOf = letterWordPositions(letters)
+  const answerPositions = new Set<number>()
+  letters.forEach((l, at) => {
+    const word = wordOf[at]
+    if (word !== undefined && l.tapIndex !== undefined && correct.includes(l.tapIndex)) answerPositions.add(word)
+  })
 
   const stateOf = (index: number): SegmentState | undefined => {
     if (!checked) return selected.has(index) ? 'selected' : undefined
@@ -282,9 +290,20 @@ function TapQuestion({
     <div>
       <TajweedText markup={markup} marks={question.marks} interactive={{ selected, onToggle, stateOf }} />
       {checked && (
-        <p className="quiz-summary">
-          {t(ui.correctLetters)}: {correctLetters.map((l) => l.text).join('، ')}
-        </p>
+        <div className="quiz-answer-words">
+          <p className="quiz-summary" aria-hidden="true">
+            {t(ui.correctLetters)}:
+          </p>
+          <TajweedText
+            markup={markup}
+            marks={question.marks}
+            answerWords={{ positions: [...answerPositions], marked: correct }}
+          />
+          {/* The colors are not the only cue: the bare correct letters, for screen readers. */}
+          <p className="sr-only">
+            {t(ui.correctLetters)}: {correctLetters.map((l) => l.text).join('، ')}
+          </p>
+        </div>
       )}
     </div>
   )

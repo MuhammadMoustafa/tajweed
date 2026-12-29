@@ -4,7 +4,7 @@ import { getVerseMarkup } from '../data/quran'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { attemptsForLesson } from '../progress'
 import type { DrawnQuestion } from '../quiz/draw'
-import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, verseLetters } from '../lessons/quiz'
+import { CONTEXT_WORDS_AFTER, CONTEXT_WORDS_BEFORE, ruleRunLetters, tapCorrectIndices, verseLetters } from '../lessons/quiz'
 import { ui } from '../i18n/ui'
 import { TANWEEN } from '../tajweed/derived'
 import { segmentsToLetters } from '../tajweed/graphemes'
@@ -237,5 +237,37 @@ describe('Quiz', () => {
     tapTheQalqalahLetter(container)
     fireEvent.click(screen.getByRole('button', { name: 'Check answers' }))
     expect(attemptsForLesson('qalqalah')).toHaveLength(0)
+  })
+})
+
+describe('Quiz feedback for a tap question', () => {
+  // 112:3: the qalqalah letters are in its second and fourth words.
+  const tapQuestion: DrawnQuestion = {
+    kind: 'tap',
+    prompt: { ar: 'اضغط على حرف القلقلة', en: 'Tap the qalqalah letters' },
+    verseKey: '112:3',
+    markup: getVerseMarkup('112:3')!,
+    rule: 'qalaqah',
+  }
+
+  it('shows each word holding a correct letter, in verse order, with only those letters colored', () => {
+    const { container } = render(
+      <LocaleProvider>
+        <Quiz questions={[tapQuestion]} lessonId="qalqalah" />
+      </LocaleProvider>,
+    )
+    const correct = tapCorrectIndices(tapQuestion.markup, 'qalaqah')
+    const taps = container.querySelectorAll('.tap')
+    for (const index of correct) fireEvent.click(taps[index])
+    fireEvent.click(within(container).getByRole('button', { name: 'Check answers' }))
+
+    const answer = container.querySelector('.quiz-answer-words')!
+    expect(answer.querySelector('.quran')).toHaveAttribute('lang', 'ar')
+    expect(answer.querySelector('.quran')).toHaveAttribute('dir', 'rtl')
+    expect(answer.querySelector('.quran')!.textContent).toBe('يَلِدۡ يُولَدۡ')
+    const colored = [...answer.querySelectorAll('.quran span')]
+    expect(colored.map((span) => span.textContent)).toEqual(['دۡ', 'دۡ'])
+    // The bare letters stay readable to screen readers, next to the words.
+    expect(answer.querySelector('.sr-only')).toHaveTextContent(colored.map((s) => s.textContent).join('، '))
   })
 })

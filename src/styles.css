@@ -2115,6 +2115,11 @@ main {
   margin: 0;
 }
 
+/* The words holding the correct letters, after Check (Quiz.tsx); the label sits above them. */
+.quiz-answer-words {
+  margin-top: 0.5rem;
+}
+
 .quiz-score {
   font-weight: 600;
 }
